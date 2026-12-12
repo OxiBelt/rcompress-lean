@@ -117,3 +117,10 @@ import RCompress.Formats.Brotli.Code
 import RCompress.Formats.Brotli.Prefix
 import RCompress.Formats.Brotli.RunDigits
 import RCompress.Formats.Brotli.Bounds
+import RCompress.Formats.Brotli.Hex
+import RCompress.Formats.Brotli.Transforms
+import RCompress.Formats.Brotli.Dictionary
+import RCompress.Formats.Brotli.Builtin
+import RCompress.Algorithms.BrotliContext
+import RCompress.Algorithms.ContextCertificate
+import RCompress.Algorithms.ContextCount

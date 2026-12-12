@@ -489,6 +489,35 @@ def brotliCodeChecks : IO Unit := do
       check "Brotli cumulative runs" (total == n && digits.all (fun x => x < r))
   IO.println "Brotli singleton, permutations, complex prefix and repeat checks passed"
 
+def dictionaryChecks : IO Unit := do
+  let some s := Brotli.standard | throw <| IO.userError "Brotli data CRC or shape"
+  check "base word" (s.dict.get 4 0 == some "time".toUTF8.toList)
+  check "fermentation" (s.dict.get 4 (1024*9) == some "Time".toUTF8.toList)
+  check "ferment malformed" (Brotli.applyUnits .ferment true [65,97,234,129] == [65,65,234,129])
+  check "shift positive" (Brotli.applyUnits (.shift 1) true
+    [127,192,0,225,128,128,240,128,128,128] == [0,192,1,225,128,129,240,128,128,129])
+  check "shift negative" (Brotli.applyUnits (.shift 65535) false [0,65] == [127,65])
+  check "shift incomplete" (Brotli.applyUnits (.shift 256) true [128,240,130] == [128,240,130])
+  check "invalid transform parameter" ((Brotli.sharedAction 1 1).isNone)
+  for n in [4:25] do
+    let count := Brotli.population Brotli.depths n
+    for i in [:count] do
+      let word := s.dict.words.fetch n i
+      check "dictionary word" (word.length == n && s.dict.get n i == some word)
+    check "offset limit" ((s.dict.get n (s.dict.capacity n)).isNone)
+    for idx in [:121] do
+      let some bytes := s.dict.get n ((idx+1)*count-1) | throw <| IO.userError "transform"
+      check "transform length" (bytes.length ≤ 37)
+  check "context census" ((Brotli.Context.states s.context).length == 3168)
+  for x in Brotli.Context.octets do
+    for y in Brotli.Context.octets do
+      let state := Brotli.Context.shift (y.toNat*16) x
+      check "context fits" (state < 4096)
+      for mode in [:4] do
+        check "context selector" (Brotli.Context.context state mode ==
+          Brotli.contextID s.context mode x y)
+  IO.println "Brotli dictionary, transforms, census and 262144 context comparisons passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -506,4 +535,5 @@ def main : IO Unit := do
   checksumChecks
   wrapperChecks
   brotliCodeChecks
+  dictionaryChecks
   oracleChecks

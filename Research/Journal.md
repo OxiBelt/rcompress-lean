@@ -304,3 +304,20 @@ literal and rejects an undersized alphabet. [Handoff](BrotliCodes.md).
 
 **Next.** Extract and check the normative dictionary and transformation
 data. Prove their reference bounds and model context selection.
+
+## 21 · Static dictionary and minimal context state
+
+**Theorem.** Mixed-radix dictionary lookup agrees with independent
+slicing. Standard transformed output has a 37-byte upper bound. A
+standalone arbitrary-mode literal context machine has exactly 3,168
+distinguishable states. A 12-bit representation is sufficient and
+fixed-width minimal.
+
+**Experiment.** All five standard assets passed RFC size and CRC checks.
+The full selector comparison covered 262,144 cases. A direct census
+attempt timed out. Classification and mask reduction completed the
+kernel proof. [Details and data provenance](BrotliDictionary.md).
+
+**Next.** Model insert/copy and distance symbols, context-map inversion,
+block switching and meta-block execution. Preserve dictionary reference
+and zero-output semantics.

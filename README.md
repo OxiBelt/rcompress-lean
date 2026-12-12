@@ -23,6 +23,7 @@ The [DEFLATE stream study](Research/Deflate.md) composes stored and compressed b
 The [checksum study](Research/Checksums.md) covers adaptive Adler reduction, CRC table construction and four independent lanes.
 The [zlib and gzip study](Research/Wrappers.md) covers optional fields, dictionaries, checksums and member concatenation.
 The [Brotli prefix study](Research/BrotliCodes.md) covers zero-bit leaves and cumulative run coding.
+The [static dictionary and context study](Research/BrotliDictionary.md) proves the exact 12-bit context bound.
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method
@@ -62,4 +63,4 @@ reference for future handoffs. External non-Rust codecs can supply or
 cross-check vectors only. No production integration, Rust benchmarking
 or hardware performance claims belong in this repository.
 
-Licensed under [Apache-2.0](LICENSE).
+Original work is licensed under [Apache-2.0](LICENSE). The extracted RFC 7932 data have a separate [notice and Simplified BSD terms](RCompress/Formats/Brotli/Data/LICENSE).

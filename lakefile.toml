@@ -1,6 +1,6 @@
 name = "rcompress-lean"
 version = "0.1.0"
-defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Audit"]
+defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "ExtractRFC", "Audit"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -37,3 +37,7 @@ root = "Vectors"
 [[lean_exe]]
 name = "Layouts"
 root = "Layouts"
+
+[[lean_exe]]
+name = "ExtractRFC"
+root = "ExtractRFC"
