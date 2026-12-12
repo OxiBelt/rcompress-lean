@@ -1,0 +1,41 @@
+# Coverage ledger
+
+Each row is open unless linked to evidence. Partial rows record only the
+specified features. Completion requires an independent relation, executable
+encoder and decoder coverage, soundness, decoder completeness, round trip,
+streaming and applicable bounds, plus valid and invalid vectors. Subdivide
+rows by clause when implementation starts. Check errata before closing a
+row. Record differing interpretations separately from normative rules.
+
+| Standard and clauses | Obligation | Evidence |
+|---|---|---|
+| [1951](https://www.rfc-editor.org/rfc/rfc1951.html) §§3.1–3.2.2 | Packing, bit order, canonical codes | Open |
+| 1951 §§3.2.3–3.2.4 | Blocks, termination, stored data | Open |
+| 1951 §3.2.5 | Lengths, distances and overlapping copies | Open |
+| 1951 §§3.2.6–3.2.7 | Fixed and dynamic codes, tree repetitions, reserved symbols | Open |
+| 1951 §3.3 | Full legal range and compliance | Open |
+| [8878](https://www.rfc-editor.org/rfc/rfc8878.html) §§3.1–3.1.1.2 | Frames, checksums, window, block headers, raw and RLE blocks | Open |
+| 8878 §3.1.1.3 | Compressed blocks, literal modes and sequence coding | Open |
+| 8878 §§3.1.1.4–3.1.2 | Sequence execution, repeat offsets, skippable frames and concatenation | Open |
+| 8878 §4.1 | Finite State Entropy tables, reverse bits and transitions | Open |
+| 8878 §4.2 | Huffman weights, tree construction and literal streams | Open |
+| 8878 §5 and appendix A | Dictionaries, offsets and predefined tables | Open |
+| [9659](https://www.rfc-editor.org/rfc/rfc9659.html) §§3, 5.1 | HTTP zstd window rules separate from general frames | Open |
+| [1950](https://www.rfc-editor.org/rfc/rfc1950.html) §§2.1–2.3 | Header, dictionary identifier, payload, Adler-32 and compliance | Open |
+| [1952](https://www.rfc-editor.org/rfc/rfc1952.html) §§2.1–2.3.1.2 | Members, fields, optional header CRC, flags and extras | Open |
+| 1952 §§2.3.1, 2.3.1.2 | Payload, CRC-32, ISIZE, member boundaries and compliance | Open |
+| [7932](https://www.rfc-editor.org/rfc/rfc7932.html) §§1.5–4 | Packing, prefix codes, insert/copy lengths and distances | Open |
+| 7932 §§5–7 | Block types, context modeling and maps | Open |
+| 7932 §8 and appendices A–B | Static dictionary and transforms | Open |
+| 7932 §§9–10 | Headers, meta-blocks, metadata, decoding and termination | Open |
+| [9841](https://www.rfc-editor.org/rfc/rfc9841.html) §§1–5 | Shared dictionaries, transforms, varints and dictionary stream | Open |
+| 9841 §§6–7 | Large-window and shared compressed streams | Open |
+| 9841 §8 | Container, chunks, resources, continuation, metadata, directory and footer | Open |
+
+Use the RFC Editor records for
+[1952](https://www.rfc-editor.org/rfc/inline-errata/rfc1952.html),
+[8878](https://www.rfc-editor.org/rfc/inline-errata/rfc8878.html) and
+[7932](https://www.rfc-editor.org/rfc/inline-errata/rfc7932.html)
+to track verified corrections. An executable resource cap does not narrow
+the validity relation. Record an out-of-budget result separately from a
+malformed stream.

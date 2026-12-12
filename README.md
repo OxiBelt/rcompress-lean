@@ -1,0 +1,44 @@
+# rcompress-lean
+
+An independent Lean 4 laboratory for lossless compression. The central
+question is which choices can save bits, work, space or streaming delay
+while preserving every required observation of the codec.
+
+**Status.** The first layer establishes an ordered cost model. No complete
+wire codec is claimed. See the [standards ledger](Research/Standards.md)
+for the exact scope and [journal](Research/Journal.md) for reproducible
+results. The [program](Research/Program.md) explains the research method
+and how to resume it.
+
+## Reproduce
+
+Install Elan. From the repository root, run the following commands.
+
+```sh
+lake build
+lake test
+LEAN_NUM_THREADS=2 lake env leanchecker -v --fresh RCompress
+```
+
+The toolchain and dependency graph are pinned. Allow network access for the
+initial toolchain and dependency downloads. Use `lake clean rcompress-lean`
+before building to repeat a clean local qualification. To run the audit
+even after a cache hit, run `lake env lean Audit.lean`.
+
+All research modules must be reachable from `RCompress.lean`. The audit
+walks that source tree, checks the import closure and rejects transitive
+axiom dependencies outside Lean's `propext`, `Classical.choice` and
+`Quot.sound`. Its counts include generated declarations. A fresh kernel
+replay rechecks the import closure. Neither check establishes that a
+proposition accurately expresses an RFC. Read its statement, scope and
+independent vectors as well.
+
+## Boundaries
+
+Codecs, proof models, experiments and generators live here in Lean.
+[OxiBelt/rcompress](https://github.com/OxiBelt/rcompress) is a read-only
+reference for future handoffs. External non-Rust codecs can supply or
+cross-check vectors only. No production integration, Rust benchmarking
+or hardware performance claims belong in this repository.
+
+Licensed under [Apache-2.0](LICENSE).
