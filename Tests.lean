@@ -717,6 +717,40 @@ def sharedChecks : IO Unit := do
       some [1,2,3,4])
   IO.println "Shared Brotli varints, dictionary streams, transforms, references and windows passed"
 
+open Shared Shared.Fused in
+def splitChecks : IO Unit := do
+  let some s := Brotli.standard | throw <| IO.userError "Brotli data"
+  let a : Bytes := [65,65]
+  check "one-bit witness" (Shared.One.emit 2 1 2 == [34,0,0,0,4,64,0,18,16])
+  check "one-bit control" (Shared.One.emit 2 2 2 == [34,0,0,0,4,64,0,18,80])
+  check "portable AA" (Shared.inflate s {lz := a} 2 (Shared.encode a.toArray 1 2) == some a)
+  for d in [1,2,3,4,5,8,14,16,32,511,512,2048,65520,65521] do
+    let seed := (List.range d).map fun i => UInt8.ofNat (i*29+7)
+    let dict := [23,24] ++ seed
+    let f : Shared.File := {lz := dict}
+    for r in [0,1,2,3,7,16,69,70,134] do
+      if d+r ≥ 2 then
+        let out := seed ++ (List.range r).map (fun i => seed[i%d]?.getD 0)
+        let result := Shared.encode dict.toArray d (d+r)
+        check "split size" (result.length ≤ 22)
+        check "split output" (Shared.inflate s f (d+r) result == some out)
+        check "split credit" ((Shared.inflate s f (d+r-1) result).isNone)
+        if d ≥ 2 && r ≥ 2 then
+          let parts := Shared.Split.packPair d r
+          check "baseline split" (Shared.inflate s f (d+r) parts == some out)
+          for m in [Mode.explicitTag,Mode.cacheTag,Mode.implicitTag] do
+            if m.enabled r then
+              check "legal second command" (Shared.inflate s f (d+r) (emit m d r) == some out)
+        if d ≥ 2 && r > 0 then
+          let pads := Shared.Padded.emit d r 89
+          check "dictionary with literal tail" (Shared.inflate s f (d+r) pads ==
+            some (seed ++ List.replicate r 89))
+  check "implicit endpoint" (decide (Mode.implicitTag.enabled 69) &&
+    !decide (Mode.implicitTag.enabled 70))
+  check "cache costs extra" ((raw .explicitTag 2 2).length < (raw .cacheTag 2 2).length)
+  check "cache saves" ((raw .cacheTag 2048 2048).length < (raw .explicitTag 2048 2048).length)
+  IO.println "Split and fused references, mode selection and one-byte exceptions passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -740,4 +774,5 @@ def main : IO Unit := do
   streamBrotliChecks
   tileChecks
   sharedChecks
+  splitChecks
   oracleChecks

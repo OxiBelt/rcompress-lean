@@ -394,3 +394,19 @@ Pin the one-bit distinction and the nonempty-history example.
 **Next.** Develop a compatible split-copy encoder and an indexed
 context-routing scheme. Complete container grammar and execution with
 the conflicting footer clauses kept visible.
+
+## 27 · Compatible shared copies
+
+**Theorem.** Splitting at the external dictionary boundary preserves
+periodic replay. Two-symbol canonical codes need one encoder comparison.
+Reprice the distance under three modes for optimal bits and bytes within
+the menu. Fusion saves at least six bytes over separate blocks. The
+complete strategy needs at most 22 wire bytes, excluding the dictionary.
+
+**Experiment.** All 18,796 price problems matched the serialized
+oracle. The final writer passed all 44 paired corpus checks and all 75
+additional external boundary cases. [Details and handoff](SharedSplit.md).
+
+**Next.** Index capacity intervals once per word length. Investigate
+whether a context permutation can be handled without materializing
+64 reordered lists. Follow with container and resource validation.

@@ -48,6 +48,31 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["br-dictionary"] =>
     if xs.length ≤ Shared.maxPrefix true then some (Shared.File.put {lz := xs}) else none
   | ["br-normalize-dictionary"] => (Shared.File.read true xs).map Shared.File.put
+  | ["br-padded", dist, len, byte] =>
+    let d ← dist.toNat?
+    let r ← len.toNat?
+    let b ← byte.toNat?
+    if 2 ≤ d ∧ d ≤ xs.length ∧ 0 < r ∧ d+r ≤ 16777216 ∧ b < 256 then
+      some (Shared.Padded.emit d r (UInt8.ofNat b))
+    else none
+  | ["br-repeat", dist, len] =>
+    let d ← dist.toNat?
+    let n ← len.toNat?
+    if 0 < d ∧ d ≤ xs.length ∧ d ≤ 16777200 ∧ 2 ≤ n ∧ n ≤ 16777216 then
+      some (Shared.encode xs.toArray d n)
+    else none
+  | ["br-fused", dist, len] =>
+    let d ← dist.toNat?
+    let n ← len.toNat?
+    if 0 < d ∧ d ≤ xs.length ∧ d ≤ 16777200 ∧ 2 ≤ n ∧ n ≤ 16777216 then
+      some (Shared.Fused.portable xs.toArray d n)
+    else none
+  | ["br-split", dist, len] =>
+    let d ← dist.toNat?
+    let n ← len.toNat?
+    if 0 < d ∧ d ≤ xs.length ∧ d ≤ 16777200 ∧ 2 ≤ n ∧ n ≤ 16777216 then
+      some (Shared.Split.encode xs.toArray d n)
+    else none
   | ["br-copy", dist, len] =>
     let d ← dist.toNat?
     let n ← len.toNat?

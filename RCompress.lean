@@ -165,3 +165,15 @@ import RCompress.Formats.Shared.Stream
 import RCompress.Formats.Shared.One
 import RCompress.Formats.Shared.References
 import RCompress.Experiments.Shared
+import RCompress.Formats.Shared.Direct
+import RCompress.Formats.Shared.Split
+import RCompress.Formats.Shared.Compatibility
+import RCompress.Formats.Brotli.Binary
+import RCompress.Formats.Brotli.Duo
+import RCompress.Formats.Shared.FusedPlan
+import RCompress.Formats.Shared.Modes
+import RCompress.Formats.Shared.Fused
+import RCompress.Cost.SharedPair
+import RCompress.Algorithms.Portable
+import RCompress.Formats.Shared.Padding
+import RCompress.Algorithms.SharedEncode

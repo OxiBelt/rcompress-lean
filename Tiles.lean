@@ -75,6 +75,42 @@ def frontiers : IO Unit := do
           IO.println s!"{label},{n},{a.i},{a.j},{a.count n},{c.bits/8},{c.rounds},{c.history}"
   IO.println s!"checked {cases} priced tile frontiers"
 
+open Shared Shared.Fused in
+def splitSurvey : IO Unit := do
+  let modes := [Mode.explicitTag,.cacheTag,.implicitTag]
+  let bounds := ((List.range 24).flatMap fun w => [2^w-1,2^w,2^w+1]) ++
+    (Brotli.copies.flatMap fun b => [b.base,b.last]) ++ [65519,65520,65521,16777200]
+  let menu := ((List.range 70 ++ bounds).filter (· ≥ 2)).eraseDups
+  let mut total := 0
+  let mut choices := #[0,0,0]
+  let mut gain := 0
+  let mut strict := 0
+  let mut widths := 0
+  let mut sameSize := 0
+  for d in menu do
+    for r in menu do
+      if d ≤ 16777200 && d+r ≤ 16777216 then
+        let plans := modes.filter fun m => decide (m.enabled r)
+        let m := pick d r
+        let encs := plans.map fun v => (emit v d r).length
+        let lens := plans.map fun v => (raw v d r).length
+        let bytes := (emit m d r).length
+        unless lens.min? == some (raw m d r).length && encs.min? == some bytes &&
+            plans.all (fun v => (raw v d r).length == fixed d r + cost v d r) do
+          throw <| IO.userError s!"wire optimum mismatch at d={d} r={r}"
+        let before := (Split.packPair d r).length
+        unless bytes ≤ before && bytes ≤ 22 do throw <| IO.userError "wire regression"
+        if bytes < before then strict := strict+1
+        if encs.length > encs.eraseDups.length && lens.length == lens.eraseDups.length then
+          sameSize := sameSize + 1
+        gain := gain + before - bytes
+        total := total + 1
+        widths := max widths bytes
+        choices := choices.modify (modes.idxOf m) (· + 1)
+  IO.println s!"checked {total} fused wire minima, choices {choices}, byte-only ties {sameSize}"
+  IO.println s!"shorter on {strict} pairs, {gain} bytes saved, largest chosen {widths}"
+
 def main : IO Unit := do
   lengths
   frontiers
+  splitSurvey

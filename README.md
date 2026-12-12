@@ -29,6 +29,7 @@ The [Brotli replay study](Research/BrotliReplay.md) verifies all copy sources an
 The [Brotli stream study](Research/BrotliStreams.md) verifies multi-block decoding and stored and singleton writers.
 The [Brotli tiling study](Research/BrotliTiles.md) proves a 12-period inverse, exact exceptions and a speculative whole-stream decoder.
 The [Shared Brotli study](Research/SharedDictionary.md) covers dictionary files, large windows and a cross-decoder discrepancy.
+The [split-reference study](Research/SharedSplit.md) derives compatible repeats and exact two-command fusion costs.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
