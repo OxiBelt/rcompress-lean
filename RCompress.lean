@@ -52,3 +52,12 @@ import RCompress.Formats.Zstd.FSE.WriteCounts
 import RCompress.Formats.Zstd.FSE.Description
 import RCompress.Formats.Zstd.FSE.Allocation
 import RCompress.Formats.Zstd.FSE.Layout
+import RCompress.Formats.Zstd.Codes
+import RCompress.Formats.Zstd.Triples
+import RCompress.Formats.Zstd.Chain
+import RCompress.Formats.Zstd.Encode
+import RCompress.Algorithms.OffsetPrice
+import RCompress.Algorithms.OffsetWire
+import RCompress.Formats.Zstd.SeqHeader
+import RCompress.Formats.Zstd.Section
+import RCompress.Experiments.OffsetWire

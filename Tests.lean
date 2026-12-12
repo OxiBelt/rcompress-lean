@@ -221,6 +221,36 @@ def fseChecks : IO Unit := do
   check "one symbol table" ((readDescription 9 256 (Description.mk 5 [32]).bytes).isNone)
   IO.println "FSE truncated fields, counts, tables, inverse and sentinel checks passed"
 
+def seqChecks : IO Unit := do
+  for n in [0,1,127,128,255,256,32511,32512,98047] do
+    check "variable count" (Seq.readAmount (Seq.writeAmount n ++ [42]) == some (n,[42]))
+  for mode in [:256] do
+    if mode % 4 != 0 then
+      check "reserved mode" ((Seq.readTables (some Seq.defaults) [UInt8.ofNat mode,0,0,0]).isNone)
+  check "missing prior" ((Seq.readTables none [0xfc]).isNone)
+  check "repeat columns" (Seq.readTables (some Seq.defaults) [0xfc,33] == some (Seq.defaults,[33]))
+  check "empty section" (Seq.readSection (some Seq.defaults) [0] == some ([],some Seq.defaults))
+  check "empty section tail" ((Seq.readSection none [0,0]).isNone)
+  let hello := [Sequence.mk 6 9 11]
+  check "external default stream" (Seq.decodePayload Seq.defaults 1 [49,74,17] == some hello)
+  check "backwards encoding" (Seq.encodePayload Seq.defaults hello == some [49,74,17])
+  check "external length 257" (Seq.decodePayload Seq.defaults 1 [126,10,96,1] ==
+    some [Sequence.mk 2 1 257])
+  check "extra useful bit" ((Seq.decodePayload Seq.defaults 1 [0,49,74,17]).isNone)
+  check "RLE columns" ((Seq.readSection none [1,0x54,1,0,0,1]).map Prod.fst ==
+    some [Sequence.mk 1 1 3])
+  check "bad RLE symbol" ((Seq.readSection none [1,0x54,36,0,0,1]).isNone)
+  let encoded := (Description.mk 6 defaultLL).bytes ++ (Description.mk 5 defaultOF).bytes ++
+    (Description.mk 6 defaultML).bytes
+  check "transmitted columns" (Seq.readSection none ([1,0xa8] ++ encoded ++ [49,74,17]) ==
+    some (hello,some Seq.defaults))
+  for k in [3,4,12,32,35,36,43,258,259,4098,131074] do
+    for paired in [true,false] do
+      let qs := OffsetWire.exampleSeq k paired
+      let some raw := Seq.standard qs | throw <| IO.userError "default sequence encoding"
+      check "whole sequence section" (Seq.readSection none raw == some (qs,some Seq.defaults))
+  IO.println "interleaved FSE payloads and all sequence table modes passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -229,4 +259,5 @@ def main : IO Unit := do
   zstdSequenceChecks
   zstdFrameChecks
   fseChecks
+  seqChecks
   oracleChecks

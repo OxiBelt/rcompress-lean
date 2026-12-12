@@ -8,6 +8,9 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   match args with
   | ["zstd-plain"] => some (Zstd.encodePlain xs)
   | ["unzstd-plain", limit] => Zstd.decodePlain Zstd.httpMax (← limit.toNat?) xs
+  | ["repeat-old"] => Experiments.OffsetWire.frame 12 false
+  | ["repeat-new"] => Experiments.OffsetWire.frame 12 true
+  | ["repeat-source"] => (Experiments.OffsetWire.output 12 false).map Prod.fst
   | ["fixed-encode"] => some (Deflate.greedyFixed [] xs)
   | ["fixed-optimal"] =>
     if xs.length ≤ 12 then some (Deflate.optimalFixed [] xs) else none

@@ -163,3 +163,19 @@ fixtures. All 6,624 default symbol/successor pairs agreed. The
 **Next.** Interleave the literal-length, offset and match-length
 machines. Check whether the repeat-pair extra-bit result survives FSE
 prices, initial states, end marker, byte rounding and headers.
+
+## 11 · Interleaving and wire repricing
+
+**Theorem.** The three interleaved machines have an exact section
+reader. With predefined tables the offset price separates, including
+the distinct last price. The five-state optimizer preserves the
+continuation and cannot increase serialized payload size under the
+documented window and dictionary assumptions.
+
+**Experiment.** The reference decoder accepted both 30- and 29-byte
+frames and produced the same 56 bytes. Of 15,360 controlled assignments,
+5,846 saved one byte and all others tied. [Evidence](SequenceWire.md).
+
+**Next.** Decode raw, RLE and Huffman literals, including transmitted
+weights and four streams. Assemble compressed blocks with their
+persistent tables, dictionaries and checksums.

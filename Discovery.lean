@@ -164,6 +164,25 @@ def indexSurvey : IO Unit := do
     let cases := t.cells.size * alphabet
     IO.println s!"{name},{t.cells.size},{alphabet},{cases},{reads},{cases},{storage}"
 
+def wireSweep : IO Unit := do
+  IO.println "first_distance,last_distance,cases,wins,ties,bytes_saved,maximum_saving"
+  for (a,b) in [(5,8),(9,16),(17,32),(33,64)] do
+    let mut wins := 0
+    let mut total := 0
+    let mut peak := 0
+    for d in [a:b+1] do
+      for k in [3:259] do
+        let old : List Sequence := [⟨d+1,d+3,k⟩,⟨0,d+4,k⟩,⟨0,1,k⟩,⟨0,d+3,k⟩]
+        let some new := Seq.rewrite initial old | throw <| IO.userError "no repeat assignment"
+        let some x := Seq.standard old | throw <| IO.userError "old encoding failed"
+        let some y := Seq.standard new | throw <| IO.userError "new encoding failed"
+        unless y.length ≤ x.length do throw <| IO.userError "repricing regression"
+        if y.length < x.length then wins := wins + 1
+        peak := max peak (x.length-y.length)
+        total := total + (x.length-y.length)
+    let cases := (b+1-a)*256
+    IO.println s!"{a},{b},{cases},{wins},{cases-wins},{total},{peak}"
+
 def main : IO Unit := do
   copies
   exact
@@ -172,3 +191,4 @@ def main : IO Unit := do
   mixedSurvey
   offsets
   indexSurvey
+  wireSweep
