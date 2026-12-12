@@ -65,4 +65,85 @@ def frameFields : IO Unit := do
   verify "many one-byte chunks" ((Frame.parse pads).map (·.entries.length) == some 8192)
   IO.println "Shared container syntax, exact offsets, metadata, directory and footer passed"
 
+def frameLayout : IO Unit := do
+  let core : List Piece := [
+    metadata .global [custom []],.padding 0,metadata .metadata [named "a"],
+    .padding 8,data .first [2],data .middle [],.padding 1,data .last [3],
+    metadata .post [custom []],data .whole [],
+    metadata (.repeated false) [named "a"],metadata (.repeated true) []]
+  for variant in [Convention.main,.ordering] do
+    let p : Profile := {convention := variant}
+    let inv : Profile := {convention := if variant = .main then .ordering else .main}
+    let raw := Builder.emit p core
+    verify "directory builder" (inspect p raw == some (Builder.frame p core))
+    verify "opposite footer interpretation" ((inspect inv raw).isNone)
+    verify "trailing padding" ((inspect p (raw ++ [0])).isNone)
+    let sizeZero := core ++ [.directory (Builder.dir core),.footer ⟨0,Builder.ptr core⟩]
+    let explicit := Frame.put (variant.encode true) sizeZero
+    verify "size omitted" ((inspect p explicit).isSome)
+    verify "trailing padding interpretation" ((inspect {p with paddingAfterFooter := true}
+      (explicit ++ [0])).isSome && (inspect p (explicit ++ [0])).isNone)
+    let badFoot (tail : Footer) :=
+      Frame.put (variant.encode true) (core ++ [.directory (Builder.dir core),.footer tail])
+    verify "wrong directory position" ((inspect p (badFoot ⟨0,Builder.ptr core+1⟩)).isNone)
+    verify "wrong file size" ((inspect p (badFoot ⟨1,Builder.ptr core⟩)).isNone)
+    let wrong (dir : Container.Directory) :=
+      Frame.put (variant.encode true) (core ++ [.directory dir,.footer ⟨0,Builder.ptr core⟩])
+    let dir := Builder.dir core
+    verify "missing entry" ((inspect p (wrong {dir with entries := dir.entries.dropLast})).isNone)
+    verify "wrong repeat pointer" ((inspect p (wrong {dir with repeated := 0})).isNone)
+    let changed := dir.entries.modify 0 (fun e => {e with head := e.head ++ [0]})
+    verify "wrong copied header" ((inspect p (wrong {dir with entries := changed})).isNone)
+    for n in [0,1,95,96,97,98,99,100,101,102,103,104,105,124,125,126,127,128,16384] do
+      let xs := List.replicate n 3
+      let small := Store.compact p xs
+      let complete := Store.complete p xs
+      verify "compact inspect" (inspect p small == some (Store.compactFrame p xs))
+      verify "extended inspect" (inspect p complete == some (Builder.frame p [Store.piece xs]))
+      verify "convention mismatch" ((inspect inv small).isNone && (inspect inv complete).isNone)
+  let a := data .whole []
+  let b := data .first []
+  let c := data .middle []
+  let d := data .last []
+  let z := metadata .metadata []
+  let post := metadata .post []
+  verify "compact multipart" ((inspect {} (Frame.put 0 [b,.padding 0,c,d])).isSome)
+  for cases in [[],[a,a],[z,a],[c],[b],[d],[b,a,d],[b,b,d],[a,post],[a,.footer ⟨0,0⟩]] do
+    verify "invalid compact" ((inspect {} (Frame.put 0 cases)).isNone)
+  for cases in [[a],[z,a],[c],[b],[d],[b,b,d],[a,.footer ⟨0,0⟩,.footer ⟨0,0⟩],
+      [z,z,a,.footer ⟨0,0⟩],[a,post,post,.footer ⟨0,0⟩],[z,metadata .global [],a,.footer ⟨0,0⟩],
+      [post,a,.footer ⟨0,0⟩],[a,metadata (.repeated false) [],.footer ⟨0,0⟩]] do
+    verify "invalid extended" ((inspect {} (Frame.put 4 cases)).isNone)
+  verify "grammar alone insufficient" ((inspect {} (Frame.put 4 syntaxPieces)).isNone)
+  let shortCase := Frame.signature ++ [4,0x84,0,2,0,0,7]
+  let useHeader (h : Bytes) := shortCase ++ Chunk.put (.directory ⟨0,[⟨5,h⟩]⟩) ++
+    Chunk.put (.footer ⟨0,11⟩)
+  verify "nonminimal header retained" ((inspect {} (useHeader [0x84,0,2,0,0])).isSome)
+  verify "normalized header mismatch" ((inspect {} (useHeader [4,2,0,0])).isNone)
+  IO.println "Container ordering, exact directory and two footer conventions passed"
+
+def fixedPoints : IO Unit := do
+  let mut checked := 0
+  let mut collisions := 0
+  let mut lost := 0
+  let boundaries := (List.range 10).flatMap fun i =>
+    (List.range 40).map fun step => 128^i + step - 20
+  for n in List.range 4096 ++ boundaries do
+    if n < 2^63-9 then
+      let sizes := ((List.range 9).map (n+·+1)).filter fun y => y == n + (Varint.put y).length
+      verify "least sized footer" (sizes.min? == some (SelfSize.solve n))
+      if sizes.length > 1 then collisions := collisions+1
+    if 0 < n && n ≤ 2^63+8 then
+      let widths := (List.range 10).filter fun w => 0 < w && w ≤ n && n-w < 128^w
+      verify "minimal padding width" (widths.min? == some (Pad.widthFor n))
+      let head := (Pad.chunk n).lengthField
+      verify "padding varint" (Varint.field.all head == some (n-head.length))
+      if head.length > (Varint.put (n-head.length)).length then lost := lost+1
+      if n < 17000 then
+        verify "exact padding" ((Pad.put n).length == n &&
+          Chunk.parser.all (Pad.put n) == some (Pad.chunk n))
+    checked := checked+1
+  verify "padding gap" (Pad.widthFor 129 == 2 && Pad.payload 129 == 127)
+  IO.println s!"checked {checked} footer/padding samples, {collisions} double roots, {lost} extended fields"
+
 end Checks

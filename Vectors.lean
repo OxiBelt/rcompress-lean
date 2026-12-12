@@ -35,6 +35,10 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       some (Brotli.Uniform.Tile.shortest (UInt8.ofNat b) n)
     else none
   | ["unbr-fast", limit] => Brotli.Uniform.fast (← Brotli.standard) (← limit.toNat?) xs
+  | ["box-store"] =>
+    if xs.length + 3 < 2^63 then some (Container.Store.compact {} xs) else none
+  | ["box-indexed"] =>
+    if xs.length + 54 < 2^63 then some (Container.Store.complete {} xs) else none
   | ["br-store"] => some (Brotli.directStore xs)
   | ["br"] => some (Brotli.Uniform.choose Brotli.Uniform.fill xs)
   | ["br-fill", val, count] =>

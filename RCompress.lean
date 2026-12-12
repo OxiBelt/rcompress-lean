@@ -194,3 +194,10 @@ import RCompress.Formats.Container.Chunk
 import RCompress.Formats.Container.Frame
 import RCompress.Formats.Container.Metadata
 import RCompress.Experiments.Container
+import RCompress.Formats.Container.Ordering
+import RCompress.Formats.Container.DirectoryCheck
+import RCompress.Formats.Container.Layout
+import RCompress.Algorithms.FooterSize
+import RCompress.Algorithms.ExactPadding
+import RCompress.Formats.Container.Builder
+import RCompress.Formats.Container.Store

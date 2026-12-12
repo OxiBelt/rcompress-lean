@@ -32,6 +32,7 @@ The [Shared Brotli study](Research/SharedDictionary.md) covers dictionary files,
 The [split-reference study](Research/SharedSplit.md) derives compatible repeats and exact two-command fusion costs.
 The [dictionary routing study](Research/SharedRouting.md) proves indexed context selection, size bounds and per-workload trade-offs.
 The [container syntax study](Research/ContainerWire.md) verifies the framing grammar and documents incompatible footer clauses.
+The [layout study](Research/ContainerLayout.md) proves resource ordering, directory correspondence, self-sizing footers and exact padding.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

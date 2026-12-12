@@ -441,3 +441,19 @@ reverse integer checks and 8,192 padding chunks passed.
 **Next.** Validate layout separately from syntax. Track resource
 boundaries, direct and partial data, repeat metadata correspondence and
 directory references before accepting extracted output.
+
+## 30 · Layout and exact byte counts
+
+**Theorem.** A single ordering scan checks resource grammar and
+metadata adjacency. Directory entries bind to original input offsets
+and bytes. The extended writer computes the least self-consistent
+size with at most one correction. All positive legal padding spans
+need at most one chunk.
+
+**Counterexamples.** Footer base 126 has two fixed points. Single
+padding span 129 admits no shortest-varint representation. Width
+enumeration over 4,496 samples and both footer profiles passed.
+[Derivation and handoff](ContainerLayout.md).
+
+**Next.** Implement the 256-bit HighwayHash checksum with explicit key
+handling, then resolve content dependencies and continuation streams.

@@ -799,4 +799,6 @@ def main : IO Unit := do
   splitChecks
   routeChecks
   Checks.frameFields
+  Checks.frameLayout
+  Checks.fixedPoints
   oracleChecks
