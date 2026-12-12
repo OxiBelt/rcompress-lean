@@ -532,3 +532,20 @@ The half-output split passed all 44 full Brotli vectors.
 **Next.** Replace exhaustive list-based parse construction with an
 indexed candidate generator and exact dynamic programming. Integrate
 compressed parses into DEFLATE and Zstandard and compare by workload.
+
+## 36 · Indexed match graph
+
+**Theorem.** Full-depth hash chains preserve every legal parse for
+minimum lengths of at least three. Every depth is sound. A guarded
+prefix comparison preserves greedy decisions with at most one extra
+comparison per source. Total comparisons are bounded by 4Dn at
+minimum length three.
+
+**Experiment.** The full graph agreed with 16,388 exhaustive cases.
+Depth eight lost bits on 200 of 32,767 binary words versus depth one.
+An 11-byte witness increases the fixed block by one byte. The full
+[handoff and corpus frontiers](IndexedMatches.md) preserve the loss.
+
+**Next.** Emit indexed parses at scale with a bounded bit writer.
+Use the same graph to replace greedy selection with certified dynamic
+programming and expose costs relevant to Zstandard.

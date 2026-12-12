@@ -251,3 +251,14 @@ import RCompress.Algorithms.BrotliCut
 import RCompress.Formats.Container.Two
 import RCompress.Formats.Container.Earliest
 import RCompress.Cost.ReplayCuts
+import RCompress.Spec.At
+import RCompress.Algorithms.LCP
+import RCompress.Algorithms.HashIndex
+import RCompress.Algorithms.CandidateGraph
+import RCompress.Algorithms.IndexedGreedy
+import RCompress.Algorithms.Longer
+import RCompress.Cost.Longer
+import RCompress.Algorithms.HashGreedy
+import RCompress.Cost.Greedy
+import RCompress.Cost.IndexedBill
+import RCompress.Experiments.Depth

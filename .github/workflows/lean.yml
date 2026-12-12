@@ -32,3 +32,5 @@ jobs:
         run: lake exe Tiles
       - name: Compare dictionary routing with linear lookup and private rows
         run: lake exe Routes
+      - name: Cross-check indexed match graphs and search-depth examples
+        run: lake exe Matches
