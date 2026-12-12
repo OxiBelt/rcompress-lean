@@ -33,6 +33,7 @@ The [split-reference study](Research/SharedSplit.md) derives compatible repeats 
 The [dictionary routing study](Research/SharedRouting.md) proves indexed context selection, size bounds and per-workload trade-offs.
 The [container syntax study](Research/ContainerWire.md) verifies the framing grammar and documents incompatible footer clauses.
 The [layout study](Research/ContainerLayout.md) proves resource ordering, directory correspondence, self-sizing footers and exact padding.
+The [HighwayHash study](Research/Highway.md) checks the frozen 256-bit profile and verifies speculative streaming updates.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

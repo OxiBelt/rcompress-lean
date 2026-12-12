@@ -1,5 +1,6 @@
 import RCompress
 import Checks.Framing
+import Checks.Highway
 
 open RCompress
 
@@ -801,4 +802,5 @@ def main : IO Unit := do
   Checks.frameFields
   Checks.frameLayout
   Checks.fixedPoints
+  Checks.highway
   oracleChecks

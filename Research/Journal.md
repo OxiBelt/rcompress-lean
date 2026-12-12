@@ -457,3 +457,18 @@ enumeration over 4,496 samples and both footer profiles passed.
 
 **Next.** Implement the 256-bit HighwayHash checksum with explicit key
 handling, then resolve content dependencies and continuation streams.
+
+## 31 · HighwayHash-256 and speculative packet updates
+
+**Theorem.** Independent two-lane input folds and a speculative
+half-packet schedule preserve the four-lane hash. The schedule has
+at most one discarded input transition. A caller-supplied key is
+required for checksums and external dictionary IDs.
+
+**Experiment.** Both schedules matched all 65 pinned public answers
+and 2,951 streaming splits. A premature commit changes a partial
+message. [Key profile, work and latency assumptions](Highway.md).
+
+**Next.** Resolve internal and external dictionaries, preserve partial
+resources and validate hashes over their full contents. Keep continuation
+state separate from the resource boundaries.

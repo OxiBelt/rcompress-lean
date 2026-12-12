@@ -201,3 +201,11 @@ import RCompress.Algorithms.FooterSize
 import RCompress.Algorithms.ExactPadding
 import RCompress.Formats.Container.Builder
 import RCompress.Formats.Container.Store
+import RCompress.Checksum.Highway.Lanes
+import RCompress.Checksum.Highway.Finalize
+import RCompress.Core.Packets
+import RCompress.Checksum.Highway.Stream
+import RCompress.Algorithms.HighwayHalf
+import RCompress.Pipeline.HighwayAhead
+import RCompress.Cost.Highway
+import RCompress.Formats.Container.Checksum
