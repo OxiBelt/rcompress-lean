@@ -334,3 +334,17 @@ parameter sweep passed. [Scope and handoff](BrotliCommands.md).
 **Next.** Assemble compressed meta-block execution. Treat a copy
 producing zero transformed bytes separately from the usual progress
 argument. Connect block lengths and alignment to full streams.
+
+## 23 · Brotli replay
+
+**Theorem.** The three copy sources preserve byte and cache semantics.
+The command evaluator is complete even for finite executions containing
+zero-bit, zero-output commands. An unchanged-state loop can be rejected
+without narrowing the inductive relation.
+
+**Experiment.** Counts through 2,048 silent commands followed by a real
+switch passed. Overlap and dictionary spill checks also passed.
+[Proof and handoff](BrotliReplay.md).
+
+**Next.** Assemble window and meta-block headers, alignment, final
+padding and whole-stream encode/decode. Cross-check the public corpus.

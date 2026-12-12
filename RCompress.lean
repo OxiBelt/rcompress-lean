@@ -129,3 +129,9 @@ import RCompress.Formats.Brotli.Distance
 import RCompress.Formats.Brotli.Switch
 import RCompress.Formats.Brotli.Move
 import RCompress.Formats.Brotli.Maps
+import RCompress.Formats.Brotli.Sources
+import RCompress.Formats.Brotli.Copy
+import RCompress.Formats.Brotli.Instruction
+import RCompress.Formats.Brotli.Silent
+import RCompress.Formats.Brotli.Body
+import RCompress.Experiments.Brotli

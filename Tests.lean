@@ -561,6 +561,29 @@ def commandChecks : IO Unit := do
   check "context overrun" (((Brotli.contextMap 3 2).run m).isNone)
   IO.println "Brotli commands, distance endpoints, block counts and compact context maps passed"
 
+def replayChecks : IO Unit := do
+  let some s := Brotli.standard | throw <| IO.userError "Brotli data"
+  let e := Br.standardEnv s
+  let out (n : Nat) (bits : Bits) :=
+    (Brotli.compressed e {} n (bits ++ [true])).map fun (h,r) =>
+      (h.bytes.toList,h.recent,r)
+  let recent : Brotli.Recent := {}
+  let lit := Br.oneCommand 65 ⟨3,4,false⟩ 16
+  check "insert-only command" (out 3 lit == some ([65,65,65],recent,[true]))
+  check "insert exceeds remaining" ((out 2 lit).isNone)
+  let run := Br.oneCommand 65 ⟨1,4,false⟩ 16 ++ [false]
+  check "overlap distance one" (out 5 run == some (List.replicate 5 65,⟨1,4,11,15⟩,[true]))
+  check "copy overrun" ((out 4 run).isNone)
+  let word := Br.oneCommand 0 ⟨0,4,false⟩ 16 ++ [false]
+  check "static dictionary cache" (out 4 word == some ("time".toUTF8.toList,recent,[true]))
+  check "shared copy crosses into history" ((Br.sharedCopy s).map (·.bytes.toList) ==
+    some [7,8,9,10,2,3,7,8,9,10,2,3,7,8])
+  check "zero-output loop" ((Br.stalled s).isNone)
+  for k in [1,2,31,2048] do
+    check "silent finite commands" ((Br.silentThenLiteral s k).map (fun (h,r) =>
+      (h.bytes.toList,r)) == some ([65],[true]))
+  IO.println "Brotli insert, copy, cache and silent progress cases passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -580,4 +603,5 @@ def main : IO Unit := do
   brotliCodeChecks
   dictionaryChecks
   commandChecks
+  replayChecks
   oracleChecks
