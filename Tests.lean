@@ -129,9 +129,36 @@ def fixedChecks : IO Unit := do
     ((List.range 256).map fun x => .lit (UInt8.ofNat x))) == some ((List.range 256).map UInt8.ofNat))
   IO.println "fixed DEFLATE alphabet, 32768 distances, 256 lengths and negative cases passed"
 
+open RCompress.Zstd
+
+def zstdSequenceChecks : IO Unit := do
+  let seqs := fun (vs : List Nat) => vs.map fun v => Sequence.mk 0 v 3
+  let localChoice := seqs [10,11,1,10]
+  let cheaper := seqs [10,11,3,2]
+  check "repeat reprice" (decide (reprice Nat.log2 initial localChoice = some cheaper))
+  let replay := execute ⟨32,[],.rfc⟩ initial [0,1,2,3,4,5,6,7] [42] 13
+  let expected : Option (Bytes × Repeats) := some ([1,2,3,3,4,5,7,1,2,3,3,4,42], ⟨7,7,8⟩)
+  check "same output and continuation" (replay localChoice == expected && replay cheaper == expected)
+  check "zero predecessor" ((resolve initial 0 3).isNone)
+  check "zero value" ((resolve initial 1 0).isNone)
+  check "repeated slot two" (resolve initial 0 1 == some ⟨4,1,8⟩)
+  check "repeat upper slot" (resolve initial 0 2 == some ⟨8,1,4⟩)
+  check "insufficient literals" ((execute ⟨32,[],.rfc⟩ initial [] [] 8 [⟨1,1,3⟩]).isNone)
+  check "overlap" (execute ⟨32,[],.rfc⟩ initial [] [20,21] 5 [⟨1,1,3⟩] ==
+    some ([20,20,20,20,21],initial))
+  check "literal leftovers charged" ((execute ⟨32,[],.rfc⟩ initial [] [20,21] 4 [⟨1,1,3⟩]).isNone)
+  let edge := fun rule => execute ⟨4,[5],rule⟩ initial [1,2,3,4] [] 3
+  check "strict distance endpoint" ((edge .rfc (seqs [7])).isNone)
+  check "inclusive distance endpoint" ((edge .inclusive (seqs [7])).isSome)
+  check "dictionary through endpoint" ((edge .rfc (seqs [8])).isSome)
+  check "dictionary before endpoint" ((edge .inclusive (seqs [8])).isNone)
+  check "five slots" ((DP.run Nat.log2 initial fiveWitness).labels.length == 5)
+  IO.println "Zstandard sequence semantics, endpoint profiles and five-state repricing passed"
+
 def main : IO Unit := do
   costs
   streaming
   bitChecks
   fixedChecks
+  zstdSequenceChecks
   oracleChecks

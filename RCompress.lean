@@ -27,3 +27,10 @@ import RCompress.Formats.Deflate.Item
 import RCompress.Formats.Deflate.Body
 import RCompress.Formats.Deflate.Single
 import RCompress.Experiments.Deflate
+import RCompress.Formats.Zstd.Repeat
+import RCompress.Formats.Zstd.Assignments
+import RCompress.Algorithms.RepeatPair
+import RCompress.Algorithms.RepeatSpace
+import RCompress.Algorithms.RepeatDP
+import RCompress.Formats.Zstd.Sequences
+import RCompress.Formats.Zstd.Rewrite

@@ -117,3 +117,19 @@ the exact bytes, bounds and unresolved multi-block obligations.
 **Next.** Decode Zstandard repeat offsets, separately model table and
 history state, and establish a frame-level executable path. Then grow
 the DEFLATE coverage to stored, dynamic and multi-block streams.
+
+## 08 · Stateful Zstandard parsing
+
+**Theorem.** For a fixed sequence of actual distances and literal counts,
+every legal alias assignment fits a five-history envelope. All five are
+reachable. An exact additive-price optimizer retains at most five labels
+and expands at most twenty per request. Sequence execution preserves
+both bytes and final offsets after same-endpoint repricing.
+
+**Experiment.** 69,905 request lists agreed with exhaustive terminal
+minima. A local predecessor insertion can strictly reduce offset extra
+bits. Total wire savings remain open until the FSE states and headers
+are charged. See the [derivation and caveats](RepeatStates.md).
+
+**Next.** Connect frame headers and block boundaries to the sequence
+model, then compare offset rewrites with serialized sequence streams.

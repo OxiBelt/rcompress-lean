@@ -107,9 +107,48 @@ def mixedSurvey : IO Unit := do
           margin := max margin (fixed - bestCost)
       IO.println s!"{u},{v},{w},{256*w},{wins},{robust},{margin}"
 
+open RCompress.Zstd
+
+def requestsOf : Nat → List (List Request)
+  | 0 => [[]]
+  | n+1 =>
+    let choices := [0,1].flatMap fun l =>
+      [1,2,3,4,5,7,8,9].map fun d => Request.mk l d
+    (requestsOf n).flatMap fun qs => choices.map (· :: qs)
+
+def offsets : IO Unit := do
+  IO.println "requests,inputs,assignments,labels,maximum_labels,first_alias_losses,max_bit_gap"
+  for n in [:5] do
+    let cases := requestsOf n
+    let mut raw := 0
+    let mut total := 0
+    let mut peak := 0
+    let mut losses := 0
+    let mut gap := 0
+    for qs in cases do
+      let all := assignments initial qs
+      let live := (DP.run Nat.log2 initial qs).labels
+      let costs := all.map extraPrice
+      raw := raw + all.length
+      total := total + live.length
+      peak := max peak live.length
+      for x in live do
+        unless (all.any fun (vs, s) => vs == x.rev.reverse && s == x.state) &&
+            ((all.filter fun a => a.2 == x.state).map extraPrice).min? == some x.cost do
+          throw <| IO.userError s!"unsupported label on {repr qs}"
+      for (_,s) in all do
+        unless live.any (fun x => x.state == s) do
+          throw <| IO.userError s!"missing state on {repr qs}"
+      if let (some first, some opt) := (costs.head?, costs.min?) then
+        if opt < first then
+          losses := losses + 1
+          gap := max gap (first - opt)
+    IO.println s!"{n},{cases.length},{raw},{total},{peak},{losses},{gap}"
+
 def main : IO Unit := do
   copies
   exact
   scans
   mixedOracle
   mixedSurvey
+  offsets

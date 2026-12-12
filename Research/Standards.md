@@ -16,7 +16,7 @@ row. Record differing interpretations separately from normative rules.
 | 1951 §3.3 | Full legal range and compliance | Open |
 | [8878](https://www.rfc-editor.org/rfc/rfc8878.html) §§3.1–3.1.1.2 | Frames, checksums, window, block headers, raw and RLE blocks | Open |
 | 8878 §3.1.1.3 | Compressed blocks, literal modes and sequence coding | Open |
-| 8878 §§3.1.1.4–3.1.2 | Sequence execution, repeat offsets, skippable frames and concatenation | Open |
+| 8878 §§3.1.1.4–3.1.2 | Sequence execution, repeat offsets, skippable frames and concatenation | [Sequence semantics and repeats](RepeatStates.md), framing open |
 | 8878 §4.1 | Finite State Entropy tables, reverse bits and transitions | Open |
 | 8878 §4.2 | Huffman weights, tree construction and literal streams | Open |
 | 8878 §5 and appendix A | Dictionaries, offsets and predefined tables | Open |
