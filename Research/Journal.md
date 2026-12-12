@@ -633,3 +633,21 @@ comparison model. [Handoff and cost equations](ForcedOffsets.md).
 
 **Next.** Change the parse itself. Bound the approximation error of a
 price that is simple enough to support efficient match search.
+
+## 42 · A sharp local price and a wire approximation
+
+**Theorem.** The same sequence can require 23 or 25 bits depending on
+the successor state. No state-blind price can improve the local ratio
+over all legal successor triples. An additive price attains it and
+lifts to a complete-frame bound against the explicit-offset wire
+oracle. Literal pool RLE, header rounding and the missing last update
+are included. Valid block-local candidate scores fit in 25 bits.
+
+**Experiment.** 20,404,941 parses over 131,071 words reveal 268
+one-byte misses after fallback. The price-tie witness needs 15 bytes. A second
+witness has lower price and larger output than greedy. 165 measured
+workload plans include tradeoffs between size and decoder waves.
+[Bounds, witnesses, and scope](ZstdPrices.md).
+
+**Next.** Investigate a quotient of the predefined reverse FSE states
+that preserves exact future bit costs. Keep sizing and emission separate.

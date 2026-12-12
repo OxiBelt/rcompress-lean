@@ -22,6 +22,13 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "routed" => some (Zstd.Group.routed src)
       | "mask" => some (Zstd.Group.masked false src)
       | "slots" => some (Zstd.Group.masked true src)
+      | "dp" | "dp-direct" | "portfolio" | "dp-all" =>
+        let fee := Zstd.Estimate.source (if mode == "dp-all" then 131072 else 258)
+          (min 65536 (Zstd.Group.width b)) d
+        let proposal := Zstd.Group.masked true fee
+        if mode == "dp-direct" then some (Zstd.Group.engine fee false)
+        else if mode == "portfolio" then some (Zstd.Group.portfolio proposal (Zstd.Group.masked true src))
+        else some proposal
       | _ => none
     some (Zstd.Group.frame e b xs)
   | ["zstd-plain"] => some (Zstd.encodePlain xs)

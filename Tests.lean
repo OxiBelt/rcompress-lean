@@ -11,6 +11,7 @@ import Checks.Shortest
 import Checks.Adaptive
 import Checks.Group
 import Checks.Aliases
+import Checks.ZstdPrice
 
 open RCompress
 
@@ -825,4 +826,5 @@ def main : IO Unit := do
   Checks.adaptive
   Checks.groups
   Checks.aliasSchedules
+  Checks.zstdPrice
   oracleChecks

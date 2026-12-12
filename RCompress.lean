@@ -303,3 +303,11 @@ import RCompress.Algorithms.RepeatFast
 import RCompress.Cost.RepeatWork
 import RCompress.Algorithms.AliasMask
 import RCompress.Cost.AliasMask
+import RCompress.Cost.ZstdPrice
+import RCompress.Cost.ZstdOptimum
+import RCompress.Cost.ZstdChain
+import RCompress.Cost.ZstdBlock
+import RCompress.Algorithms.ZstdGraph
+import RCompress.Cost.ZstdGuarantee
+import RCompress.Experiments.PriceLoss
+import RCompress.Cost.ZstdNarrow
