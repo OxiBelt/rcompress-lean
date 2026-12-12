@@ -15,7 +15,7 @@ row. Record differing interpretations separately from normative rules.
 | 1951 §§3.2.6–3.2.7 | Fixed and dynamic codes, tree repetitions, reserved symbols | [Fixed](Fixed.md) and [dynamic trees](Dynamic.md) |
 | 1951 §3.3 | Full legal range and compliance | [Profile-qualified stream proofs](Deflate.md) |
 | [8878](https://www.rfc-editor.org/rfc/rfc8878.html) §§3.1–3.1.1.2 | Frames, checksums, window, block headers, raw and RLE blocks | [Framing and plain blocks](ZstdFrames.md), [checksum and assembly](ZstdDecoder.md) |
-| 8878 §3.1.1.3 | Compressed blocks, literal modes and sequence coding | [Sequences](SequenceWire.md), [literals](ZstdLiterals.md), [block assembly](ZstdDecoder.md) |
+| 8878 §3.1.1.3 | Compressed blocks, literal modes and sequence coding | [Sequences](SequenceWire.md), [literals](ZstdLiterals.md), [block assembly](ZstdDecoder.md), [full compressed-frame writer](ZstdGroups.md) |
 | 8878 §§3.1.1.4–3.1.2 | Sequence execution, repeat offsets, skippable frames and concatenation | [Sequence semantics](RepeatStates.md), [framing and skips](ZstdFrames.md) |
 | 8878 §4.1 | Finite State Entropy tables, reverse bits and transitions | [Description and layout proofs](FSE.md), [interleaving](SequenceWire.md) |
 | 8878 §4.2 | Huffman weights, tree construction and literal streams | [Literal section proofs](ZstdLiterals.md) |

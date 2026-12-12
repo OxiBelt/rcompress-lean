@@ -597,3 +597,22 @@ limit. The guarded plan joins five of eleven work and space frontiers.
 
 **Next.** Investigate the remaining price scans, prefixes that pass the
 first change, and which choices survive a stateful Zstandard encoder.
+
+## 40 · Complete Zstandard frames from shared match graphs
+
+**Theorem.** Grouping scalar tokens preserves both window semantics.
+The 43,690 sequence bound is attainable. Repricing the grouped
+sequences never increases whole-frame length under a fixed local parser
+and block partition. This holds even if one proposal changes the block
+kind and repeat history. Full-width frames also fit the previous plain
+encoder's size.
+
+**Experiment.** 66 corpus vectors and both maximum-sequence vectors
+passed the external and Lean decoders. 32 KiB blocks dominate 128 KiB
+on ptt5 in this experiment. A calculated 16-byte state divergence is
+now a kernel-checked regression.
+[Formal pipeline and workload frontiers](ZstdGroups.md).
+
+**Next.** Eliminate forced repeat assignments and compare alternate
+prices for match selection. Preserve the full-frame guarantee when
+switching encoders.

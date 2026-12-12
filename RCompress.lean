@@ -290,3 +290,10 @@ import RCompress.Cost.RunSolver
 import RCompress.Cost.PriceCounts
 import RCompress.Cost.FusedMeter
 import RCompress.Cost.IndexModel
+import RCompress.Formats.Zstd.Group
+import RCompress.Formats.Zstd.GroupSection
+import RCompress.Formats.Zstd.GroupBlock
+import RCompress.Formats.Zstd.GroupStream
+import RCompress.Experiments.MaxSequences
+import RCompress.Cost.Group
+import RCompress.Experiments.BlockSwitch

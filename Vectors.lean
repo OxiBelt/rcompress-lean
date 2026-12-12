@@ -9,6 +9,18 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["unzstd", limit] => Zstd.decode Zstd.http (← limit.toNat?) xs
   | ["unzstd-inclusive", limit] =>
     Zstd.decode {Zstd.http with rule := .inclusive} (← limit.toNat?) xs
+  | ["zstd-max","direct"] => some (Experiments.MaxSequences.frame false 43690)
+  | ["zstd-max","priced"] => some (Experiments.MaxSequences.frame true 43690)
+  | ["zstd-max","source"] => some (Experiments.MaxSequences.source 43690)
+  | ["zstd-code",mode,width,depth] =>
+    let b ← width.toNat?
+    let d ← depth.toNat?
+    let src := Zstd.Group.greedy (min 65536 (Zstd.Group.width b)) d
+    let e ← match mode with
+      | "direct" => some (Zstd.Group.engine src false)
+      | "priced" => some (Zstd.Group.engine src true)
+      | _ => none
+    some (Zstd.Group.frame e b xs)
   | ["zstd-plain"] => some (Zstd.encodePlain xs)
   | ["unzstd-plain", limit] => Zstd.decodePlain Zstd.httpMax (← limit.toNat?) xs
   | ["weights", mode, lanes] =>
