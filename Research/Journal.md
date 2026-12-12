@@ -237,3 +237,17 @@ fixtures passed after trimming. [Handoff](IndexedHistory.md).
 **Next.** Extend DEFLATE to the dynamic header alphabet and its
 run-length coding, stored blocks, mixed block histories and container
 boundaries. Carry indexed execution into those studies.
+
+## 16 · Dynamic DEFLATE
+
+**Theorem.** The dynamic payload reader is exact under the specified
+tree policy. The width-run dynamic program minimizes header bits for
+each code-length alphabet. Taking the longest zero run is suboptimal
+in a verified 139-width example.
+
+**Experiment.** The three candidate trees cost 1335, 313 and 409 bits
+for the dense example. GNU gzip accepted the five dense vectors and a
+cross-boundary repeat. [Evidence](Dynamic.md).
+
+**Next.** Assemble all three DEFLATE block kinds with correct alignment,
+history and unused input, then connect the zlib and gzip containers.

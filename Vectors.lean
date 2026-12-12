@@ -17,6 +17,11 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["repeat-old"] => Experiments.OffsetWire.frame 12 false
   | ["repeat-new"] => Experiments.OffsetWire.frame 12 true
   | ["repeat-source"] => (Experiments.OffsetWire.output 12 false).map Prod.fst
+  | ["dynamic-encode"] =>
+    let ts := LZ.greedy Deflate.limits [] xs
+    let b := Deflate.Dynamic.dense
+    some (Wire.pack (Wire.low 3 5 ++ Deflate.Dynamic.denseHeader ++ Deflate.body b.ll b.dd ts))
+  | ["cross-empty"] => some Experiments.Headers.emptyBlock
   | ["fixed-encode"] => some (Deflate.greedyFixed [] xs)
   | ["fixed-optimal"] =>
     if xs.length ≤ 12 then some (Deflate.optimalFixed [] xs) else none

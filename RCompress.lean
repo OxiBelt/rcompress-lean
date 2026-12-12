@@ -87,3 +87,12 @@ import RCompress.Formats.Zstd.Decoder
 import RCompress.Formats.Zstd.Indexed
 import RCompress.Algorithms.SourceCost
 import RCompress.Formats.Zstd.History
+import RCompress.Formats.Deflate.Runs
+import RCompress.Formats.Deflate.Widths
+import RCompress.Core.FieldVector
+import RCompress.Formats.Deflate.CodeHeader
+import RCompress.Formats.Deflate.Dynamic
+import RCompress.Algorithms.HeaderDP
+import RCompress.Formats.Deflate.HeaderEncode
+import RCompress.Formats.Deflate.DynamicEncode
+import RCompress.Experiments.Headers

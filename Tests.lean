@@ -347,6 +347,31 @@ def bufferChecks : IO Unit := do
     check "capped block history" (runBlocks Zstd.blocks ctx blocks == actual && actual == expected)
   IO.println "indexed overlap, replay and trimmed block history passed"
 
+def dynamicChecks : IO Unit := do
+  let sizes (b : Dynamic.Books) :=
+    Dynamic.menu.map fun f => (Dynamic.attempt .complete b f).map List.length
+  check "dense tree menu" (sizes Dynamic.dense == [some 1335,some 313,some 409])
+  check "cross tree menu" (sizes Headers.crossing == [some 1107,some 99,some 104])
+  check "cross boundary in one description" (Headers.emptyBlock ==
+    [5,225,37,217,182,109,219,182,109,167,238,63,66])
+  let data := Headers.crossHeader ++ body Headers.crossing.ll Headers.crossing.dd []
+  check "cross boundary" (Dynamic.readPayload .complete [] 0 (data ++ [true]) ==
+    some ([],[true]))
+  let header := Dynamic.denseHeader
+  check "header truncation" ((List.range header.length).all fun n =>
+    (Dynamic.readHeader .complete (header.take n)).isNone)
+  let run := (Dynamic.Run.mk 16 0).bits Headers.rle
+  check "missing previous" ((Dynamic.readWidths Headers.rle none 3 run).isNone)
+  check "repeat exceeds count" ((Dynamic.readWidths Headers.rle (some 1) 2 run).isNone)
+  check "active zero copy" (Dynamic.readWidths Headers.rle (some 0) 3 run == some ([0,0,0],[]))
+  check "bad literal count" ((Dynamic.readHeader .complete (List.replicate 128 true)).isNone)
+  check "missing end marker" ((Dynamic.make .complete 257 (List.replicate 258 0)).isNone)
+  check "oversubscribed" ((Dynamic.make .complete 257 (List.replicate 258 1)).isNone)
+  check "all literals" ((Dynamic.make .complete 257 (Headers.crossing.literals ++ [0])).isSome)
+  check "139 cost" ((Dynamic.DP.optimize Headers.rle none (List.replicate 139 0)).map
+    List.length == some 13)
+  IO.println "dynamic header costs, boundary repeat, count checks and termination passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -359,4 +384,5 @@ def main : IO Unit := do
   literalChecks
   decoderChecks
   bufferChecks
+  dynamicChecks
   oracleChecks
