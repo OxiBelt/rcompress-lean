@@ -278,3 +278,15 @@ import RCompress.Algorithms.Rising
 import RCompress.Algorithms.IntervalSolver
 import RCompress.Formats.Deflate.Interval
 import RCompress.Cost.SuffixTable
+import RCompress.Algorithms.RunEnds
+import RCompress.Algorithms.AdaptiveIndex
+import RCompress.Algorithms.PartitionSolver
+import RCompress.Formats.Deflate.Partition
+import RCompress.Cost.Adaptive
+import RCompress.Algorithms.UnitDistance
+import RCompress.Algorithms.RunSolver
+import RCompress.Formats.Deflate.RunSolver
+import RCompress.Cost.RunSolver
+import RCompress.Cost.PriceCounts
+import RCompress.Cost.FusedMeter
+import RCompress.Cost.IndexModel

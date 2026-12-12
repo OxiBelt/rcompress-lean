@@ -8,6 +8,7 @@ import Checks.Cuts
 import Checks.Matches
 import Checks.Writer
 import Checks.Shortest
+import Checks.Adaptive
 
 open RCompress
 
@@ -819,4 +820,5 @@ def main : IO Unit := do
   Checks.indexedMatches
   Checks.writer
   Checks.shortest
+  Checks.adaptive
   oracleChecks

@@ -22,6 +22,8 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     let b := Deflate.Dynamic.dense
     some (Wire.pack (Wire.low 3 5 ++ Deflate.Dynamic.denseHeader ++ Deflate.body b.ll b.dd ts))
   | ["cross-empty"] => some Experiments.Headers.emptyBlock
+  | ["dp-runs", slots] => some (Deflate.Shortest.runs (← slots.toNat?) xs)
+  | ["dp-change", slots] => some (Deflate.Shortest.adaptive (← slots.toNat?) xs)
   | ["dp-fixed", depth] => some (Deflate.Shortest.compress 65536 (← depth.toNat?) xs)
   | ["dp-reference", depth] => some (Deflate.Shortest.encode 65536 (← depth.toNat?) xs)
   | ["indexed-fixed", depth] => some (Deflate.Packed.indexed 65536 (← depth.toNat?) [] xs)

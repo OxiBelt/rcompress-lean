@@ -166,3 +166,11 @@ The initial full-depth ptt5 attempt reached the 120-second limit.
 That is a qualification failure for this search implementation.
 A full-depth optimization must preserve the entire legal graph up to
 the stated dominance, not silently reduce the depth.
+
+### Longer retry
+
+At the [adaptive-index milestone](AdaptiveIndex.md) a full-depth
+ptt5 retry with a 600-second cap produced 61,245 bytes and passed both
+decoders. The original 120-second failure remains part of the record.
+Both new full-depth solvers then produced the same stream within the
+original cap. These are completion checks under a resource limit.

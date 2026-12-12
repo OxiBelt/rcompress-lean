@@ -579,3 +579,21 @@ rounds. The initial full-depth ptt5 qualification timed out.
 
 **Next.** Investigate additional keys for dense match chains without
 changing the admissible optimum. Keep all failed attempts visible.
+
+## 39 · Run-dependent match search
+
+**Theorem.** A first-change key is safe for sufficiently long matches.
+The primary chain covers the short ones. At an interior byte of a run,
+distance one dominates that entire shorter interval for ordered prices.
+The guarded solver preserves the global fixed-block minimum. All three
+plans price exactly the same number of copy lengths, and a fused
+observer recovers the exact comparison counts of the original scan.
+
+**Experiment.** Both counter paths agree on 11 complete files. The
+initial guarded solver rebuilt a graph inside a helper and timed out on
+three files. Explicit graph sharing passed all 11 under the original
+limit. The guarded plan joins five of eleven work and space frontiers.
+[Counts, proof links and reproduction](AdaptiveIndex.md).
+
+**Next.** Investigate the remaining price scans, prefixes that pass the
+first change, and which choices survive a stateful Zstandard encoder.
