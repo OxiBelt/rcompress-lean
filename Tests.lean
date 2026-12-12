@@ -518,6 +518,49 @@ def dictionaryChecks : IO Unit := do
           Brotli.contextID s.context mode x y)
   IO.println "Brotli dictionary, transforms, census and 262144 context comparisons passed"
 
+def commandChecks : IO Unit := do
+  for n in [1:257] do
+    check "small integer code" (Brotli.small.run (Brotli.putSmallCount n ++ [true]) ==
+      some (n,[true]))
+  for i in [:704] do
+    let l := Brotli.insertIndex i
+    let c := Brotli.copyIndex i
+    check "combined command inverse" (l < 24 && c < 24 && Brotli.combine l c (i < 128) == i)
+    let some lb := Brotli.inserts[l]? | throw <| IO.userError "bad insertion index"
+    let some cb := Brotli.copies[c]? | throw <| IO.userError "bad copy index"
+    for q in [Brotli.Command.mk lb.base cb.base (decide (i < 128)),
+        Brotli.Command.mk lb.last cb.last (decide (i < 128))] do
+      check "command tails" ((Brotli.commandLengths i).run (Brotli.tailOf q ++ [true,false]) ==
+        some (q,[true,false]))
+  let r : Brotli.Recent := {}
+  check "initial distances" (((List.range 16).map r.short) ==
+    [4,11,15,16,3,5,2,6,1,7,10,12,9,13,8,14])
+  check "unrepresentable distance" (((Brotli.Distances.mk 0 0 false).distance
+    {r with last := 1} 4).run [] |>.isNone)
+  for p in [:4] do
+    for d in [:16] do
+      for large in [false,true] do
+        let param : Brotli.Distances := ⟨p,d*2^p,large⟩
+        for tag in [16:param.alphabet] do
+          if param.allowed tag then
+            let n := param.bits tag
+            for extra in [0,2^n-1] do
+              let delta := param.resolve r tag extra
+              check "distance boundaries" (param.inverse delta == (tag,extra))
+              check "distance cap" (if large then delta ≤ 2^63-4 else n ≤ 24)
+  let order := List.range 256
+  let values := [0,1,2,1,1,1,255,0,3,4,5]
+  check "MTF" (Brotli.MTF.decode order (Brotli.MTF.encode order values) == some values)
+  let compact := [(2,1),(0,30),(1,1),(0,5)]
+  check "fused zero runs" (Brotli.MTF.replay order compact ==
+    Brotli.MTF.decode order (Brotli.MTF.expand compact))
+  check "illegal index" ((Brotli.MTF.decode [0,1] [2]).isNone)
+  let m := [true] ++ low 4 1 ++ low 2 1 ++ Brotli.simpleBits 4 [2,3] false ++
+    [false] ++ low 2 0 ++ [true,true]
+  check "context map" ((Brotli.contextMap 5 2).run m == some (#[0,0,0,0,1],[]))
+  check "context overrun" (((Brotli.contextMap 3 2).run m).isNone)
+  IO.println "Brotli commands, distance endpoints, block counts and compact context maps passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -536,4 +579,5 @@ def main : IO Unit := do
   wrapperChecks
   brotliCodeChecks
   dictionaryChecks
+  commandChecks
   oracleChecks

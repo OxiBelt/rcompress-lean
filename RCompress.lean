@@ -124,3 +124,8 @@ import RCompress.Formats.Brotli.Builtin
 import RCompress.Algorithms.BrotliContext
 import RCompress.Algorithms.ContextCertificate
 import RCompress.Algorithms.ContextCount
+import RCompress.Formats.Brotli.Lengths
+import RCompress.Formats.Brotli.Distance
+import RCompress.Formats.Brotli.Switch
+import RCompress.Formats.Brotli.Move
+import RCompress.Formats.Brotli.Maps

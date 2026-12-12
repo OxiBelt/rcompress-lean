@@ -321,3 +321,16 @@ kernel proof. [Details and data provenance](BrotliDictionary.md).
 **Next.** Model insert/copy and distance symbols, context-map inversion,
 block switching and meta-block execution. Preserve dictionary reference
 and zero-output semantics.
+
+## 22 · Brotli command layer
+
+**Theorem.** All combined code squares have a valid inverse. Legal
+explicit distance encodings recover the requested positive distance.
+Compact move-to-front replay avoids reordering repeated zero indices.
+
+**Experiment.** All 704 code endpoints and the ordinary/large distance
+parameter sweep passed. [Scope and handoff](BrotliCommands.md).
+
+**Next.** Assemble compressed meta-block execution. Treat a copy
+producing zero transformed bytes separately from the usual progress
+argument. Connect block lengths and alignment to full streams.

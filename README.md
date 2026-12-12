@@ -24,6 +24,7 @@ The [checksum study](Research/Checksums.md) covers adaptive Adler reduction, CRC
 The [zlib and gzip study](Research/Wrappers.md) covers optional fields, dictionaries, checksums and member concatenation.
 The [Brotli prefix study](Research/BrotliCodes.md) covers zero-bit leaves and cumulative run coding.
 The [static dictionary and context study](Research/BrotliDictionary.md) proves the exact 12-bit context bound.
+The [Brotli command study](Research/BrotliCommands.md) covers length and distance inverses, switching and fused context maps.
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method
