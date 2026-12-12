@@ -194,3 +194,18 @@ root choice could match it. See [the layout handoff](PrefixCodes.md).
 **Next.** Connect the longer-first alphabet to Zstandard weight and
 literal streams, then reuse shorter-first alphabets for DEFLATE and
 Brotli. Recheck singleton and incomplete-tree policies independently.
+
+## 13 · Huffman literals
+
+**Theorem.** Both tree representations and all four literal block
+types have exact readers. One and four streams include precise jump
+lengths and terminal conditions. A sparse book has a five-byte FSE
+description versus 50 bytes direct.
+
+**Experiment.** Independent decoding of all four tree/stream variants
+passed. The worked example discrepancy is reproducible with both Lean
+and the external decoder. [Details](ZstdLiterals.md).
+
+**Next.** Assemble stateful block execution, frame checksums and
+dictionaries. Exercise actual reference frames containing new and
+reused tables in addition to the synthetic fixtures.

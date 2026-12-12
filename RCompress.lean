@@ -70,3 +70,13 @@ import RCompress.Prefix.Fixed
 import RCompress.Prefix.Synthesis
 import RCompress.Oracle.Layouts
 import RCompress.Prefix.Collapse
+import RCompress.Formats.Zstd.Huffman.Weights
+import RCompress.Formats.Zstd.Huffman.Dual
+import RCompress.Formats.Zstd.Huffman.Header
+import RCompress.Formats.Zstd.Huffman.Streams
+import RCompress.Formats.Zstd.Huffman.FourEncode
+import RCompress.Formats.Zstd.LiteralHeader
+import RCompress.Formats.Zstd.Literals
+import RCompress.Formats.Zstd.Huffman.DualEncode
+import RCompress.Formats.Zstd.LiteralEncode
+import RCompress.Experiments.Weights

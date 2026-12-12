@@ -251,6 +251,39 @@ def seqChecks : IO Unit := do
       check "whole sequence section" (Seq.readSection none raw == some (qs,some Seq.defaults))
   IO.println "interleaved FSE payloads and all sequence table modes passed"
 
+def literalChecks : IO Unit := do
+  for n in [0,1,31,32,4095,4096,131072] do
+    for k in [:2] do
+      let bytes := Literals.rawHeader k n
+      check "raw literal sizes" (Literals.readHeader (bytes ++ [7]) ==
+        some (Literals.raw k n,[7]))
+  for n in [6,1023,1024,16383,16384,131072] do
+    for k in [2,3] do
+      let bytes := Literals.header k n n true
+      check "four-stream sizes" (Literals.readHeader (bytes ++ [2,3]) ==
+        some (Literals.Header.mk k n n true,[2,3]))
+  check "four-stream input minimum" ((Literals.readHeader (Literals.header 2 5 12 true)).isNone)
+  check "four-stream packed minimum" ((Literals.readHeader (Literals.header 2 12 5 true)).isNone)
+  check "missing repeat tree" ((Literals.read none 10 (Literals.header 3 0 1 false ++ [1])).isNone)
+  check "invalid weights" ((Huffman.finish [2,2]).isNone && (Huffman.finish [1,2,2]).isNone)
+  check "literal code order" (Weights.exampleRead [16,13] == some [0,1,5,4] &&
+    Weights.exampleRead [1,13] == some [0,1,4,5])
+  for direct in [false,true] do
+    for four in [false,true] do
+      let some frame := Weights.demo direct four | throw <| IO.userError "missing frame"
+      let some (.standard _ [b] none,[]) := readFrame frame | throw <| IO.userError "bad frame"
+      let some (out,some book,[0]) := Literals.read none 8 b.payload |
+        throw <| IO.userError "bad literal stream"
+      check "literal data" (out == Weights.sample)
+      check "literal output cap" ((Literals.read none 7 b.payload).isNone)
+      let repeated := Literals.reuse book four Weights.sample
+      let some (out',some _,[]) := Literals.read (some book) 8 repeated |
+        throw <| IO.userError "bad repeated stream"
+      check "treeless" (out' == out)
+      check "truncated literal payload" ((List.range repeated.length).all fun i =>
+        (Literals.read (some book) 8 (repeated.take i)).isNone)
+  IO.println "Zstandard literal headers, dual-state weights and one/four streams passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -260,4 +293,5 @@ def main : IO Unit := do
   zstdFrameChecks
   fseChecks
   seqChecks
+  literalChecks
   oracleChecks

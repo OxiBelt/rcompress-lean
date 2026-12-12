@@ -8,6 +8,9 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   match args with
   | ["zstd-plain"] => some (Zstd.encodePlain xs)
   | ["unzstd-plain", limit] => Zstd.decodePlain Zstd.httpMax (← limit.toNat?) xs
+  | ["weights", mode, lanes] =>
+    if mode ∈ ["direct","fse"] ∧ lanes ∈ ["one","four"] then
+      Experiments.Weights.demo (mode == "direct") (lanes == "four") else none
   | ["repeat-old"] => Experiments.OffsetWire.frame 12 false
   | ["repeat-new"] => Experiments.OffsetWire.frame 12 true
   | ["repeat-source"] => (Experiments.OffsetWire.output 12 false).map Prod.fst
