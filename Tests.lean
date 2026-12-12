@@ -661,6 +661,62 @@ def tileChecks : IO Unit := do
   check "legal exceptions" (Tile.exceptions.length == 2796)
   IO.println "Brotli exact tilings, speculative fill and mutations passed"
 
+open Shared Experiments.SharedVectors in
+def sharedChecks : IO Unit := do
+  let some s := Brotli.standard | throw <| IO.userError "Brotli data"
+  for i in [:9] do
+    let start := 128^i
+    for x in [start-1,start,2*start-1,start*128-1] do
+      let raw := Varint.put x
+      check "varint suffix" (Varint.field.run (raw ++ [17]) == some (x,raw.length,[17]))
+      check "reverse varint" (Varint.reverseRead (3 :: raw.reverse) == some ([3],x))
+  check "redundant groups" (Varint.field.all (List.replicate 8 128 ++ [0]) == some 0)
+  check "ninth continuation" ((Varint.field.all (List.replicate 9 128 ++ [0])).isNone)
+  check "truncated varint" ((Varint.field.all [128]).isNone)
+  check "large varint" ((Varint.field.all (Varint.put (2^63))).isNone)
+  let raw : Shared.File := {lz := [1,2,3,4]}
+  check "redundant length" (Shared.File.read true [145,0,132,0,1,2,3,4,0,0] == some raw)
+  check "zero dictionary" (Shared.File.read false minimal == some {lz := []})
+  let maximum : Recipes := ⟨List.replicate 255 (List.replicate 255 33),
+    List.replicate 255 ⟨255,255,0⟩,[]⟩
+  for d in [raw,custom,builtins,badOp allOps,badOp maximum,
+      badOp ⟨[],[],[]⟩,badOp {simple with strings := [[1,2],[3]]}] do
+    check "shared file" (Shared.File.read true d.put == some d)
+    check "file suffix" ((Shared.File.read true (d.put ++ [1])).isNone)
+  for i in [:custom.put.length] do
+    check "truncated dictionary" ((Shared.File.read true (custom.put.take i)).isNone)
+  for bad in [⟨[],[⟨0,0,23⟩],[]⟩,⟨[],[⟨1,0,0⟩],[]⟩,⟨[],[⟨0,1,21⟩],[0]⟩,
+      ⟨[[]],[⟨0,0,0⟩],[]⟩,⟨[],[⟨0,0,22⟩],[]⟩,
+      ⟨[],[⟨0,0,0⟩,⟨0,0,21⟩],[1,0]⟩,⟨List.replicate 256 [0],[],[]⟩] do
+    check "illegal transform" ((Shared.File.read true (badOp bad).put).isNone)
+  let invalidTables : List Tables := [
+    {words := [⟨16 :: List.replicate 27 0,[]⟩]},
+    {words := List.replicate 65 (words "aaaa" "bbbb")},
+    {recipes := [simple],map := ⟨[],none⟩},
+    {recipes := [simple],map := ⟨[⟨1,0⟩],none⟩},
+    {recipes := [simple],map := ⟨[⟨0,2⟩],none⟩},
+    {recipes := [simple],map := ⟨[⟨0,0⟩],some (List.replicate 64 1)⟩}]
+  for tables in invalidTables do
+    check "invalid dictionary map" ((Shared.File.read true (Shared.File.mk [] tables).put).isNone)
+  let customRef (d : Nat) (str : String) :=
+    let text := str.toUTF8.toList
+    Shared.decompress s true custom.put text.length (Shared.One.emit text.length d 4) == some text
+  check "context-selected affixes" (customRef 1 "(ijkl)" && customRef 2 "(mnop)")
+  check "shift first and all" (customRef 3 "jjkl" && customRef 5 "hijk")
+  check "overflow to next dictionaries" (customRef 9 "abcd" && customRef 11 "time")
+  for n in [2,3,4,5,7,8,16,51,258] do
+    for d in [1:5] do
+      check "periodic prefix" (Shared.decompress s false raw.put n (Shared.One.emit n d n) ==
+        some (LZ.periodic raw.lz d n))
+  let xy : Shared.File := {lz := [120,121]}
+  let ctrl : Shared.File := {lz := [120,121,65,66]}
+  check "crossing" (Shared.inflate s xy 7 (cross 5) == some "ABCxyAB".toUTF8.toList)
+  check "non-crossing" (Shared.inflate s ctrl 7 (cross 7) == some "ABCxyAB".toUTF8.toList)
+  for n in [10:63] do
+    check "large-window data" (Shared.inflate s raw 4 (Shared.windowStore ⟨n,true⟩ [1,2,3,4]) ==
+      some [1,2,3,4])
+  IO.println "Shared Brotli varints, dictionary streams, transforms, references and windows passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -683,4 +739,5 @@ def main : IO Unit := do
   replayChecks
   streamBrotliChecks
   tileChecks
+  sharedChecks
   oracleChecks

@@ -42,6 +42,20 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     let n ← count.toNat?
     if b < 256 ∧ 0 < n ∧ n ≤ 16777216 then some (Brotli.Uniform.fill (UInt8.ofNat b) n)
     else none
+  | ["br-cross-vector"] => some (Experiments.SharedVectors.cross 5)
+  | ["br-cross-control"] => some (Experiments.SharedVectors.cross 7)
+  | ["br-custom-dictionary"] => some Experiments.SharedVectors.custom.put
+  | ["br-dictionary"] =>
+    if xs.length ≤ Shared.maxPrefix true then some (Shared.File.put {lz := xs}) else none
+  | ["br-normalize-dictionary"] => (Shared.File.read true xs).map Shared.File.put
+  | ["br-copy", dist, len] =>
+    let d ← dist.toNat?
+    let n ← len.toNat?
+    if 0 < d ∧ d ≤ 67108860 ∧ 2 ≤ n ∧ n ≤ 16777216 then some (Shared.One.emit n d n)
+    else none
+  | ["br-window", bits] =>
+    let n ← bits.toNat?
+    if 10 ≤ n ∧ n ≤ 62 then some (Shared.windowStore ⟨n,true⟩ xs) else none
   | ["unbr", limit] => Brotli.decompress (← Brotli.standard) (← limit.toNat?) xs
   | ["unbr-large", limit] =>
     let s ← Brotli.standard
@@ -58,6 +72,13 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
 def main (args : List String) : IO UInt32 := do
   let xs ← (← IO.getStdin).readBinToEnd
   let result ← match args with
+    | ["unbr-dict",kind,path,limit] => do
+      let data := (← IO.FS.readBinFile path).toList
+      let provided := match kind with
+        | "raw" => if data.length ≤ Shared.maxPrefix true then some (Shared.File.mk data {}) else none
+        | "serialized" => Shared.File.read true data
+        | _ => none
+      pure (do Shared.inflate (← Brotli.standard) (← provided) (← limit.toNat?) xs.toList)
     | ["unzstd-dict",kind,path,limit] => do
       let data := (← IO.FS.readBinFile path).toList
       let provided := match kind with

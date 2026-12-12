@@ -151,3 +151,17 @@ import RCompress.Algorithms.TileGaps
 import RCompress.Algorithms.TileProbe
 import RCompress.Cost.BrotliTile
 import RCompress.Algorithms.TileCensus
+import RCompress.Core.ByteGrammar
+import RCompress.Core.Varint
+import RCompress.Core.ByteSeries
+import RCompress.Core.Serialization
+import RCompress.Formats.Shared.Words
+import RCompress.Formats.Shared.Affixes
+import RCompress.Formats.Shared.Recipes
+import RCompress.Formats.Shared.Bindings
+import RCompress.Formats.Shared.Dictionary
+import RCompress.Formats.Shared.Compile
+import RCompress.Formats.Shared.Stream
+import RCompress.Formats.Shared.One
+import RCompress.Formats.Shared.References
+import RCompress.Experiments.Shared

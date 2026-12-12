@@ -378,3 +378,19 @@ period. External decoding and the shortcut passed 35 boundary streams.
 
 **Next.** Assemble the Shared Brotli dictionary, extension streams and
 container. Keep extension modes explicit at the byte interface.
+
+## 26 · Standalone Shared Brotli
+
+**Theorem.** Counted byte grammars prove exact suffix and size.
+The dictionary reader and writer cover conditional tables, shifts and
+bindings. A single prefix reference equals periodic reconstruction,
+and a transformed word yields at most 541 bytes.
+
+**Experiment.** Large-window vectors passed in both directions.
+The external CLI rejected all 11 cross-boundary copies it was given.
+Pin the one-bit distinction and the nonempty-history example.
+[Evidence and interpretation](SharedDictionary.md).
+
+**Next.** Develop a compatible split-copy encoder and an indexed
+context-routing scheme. Complete container grammar and execution with
+the conflicting footer clauses kept visible.

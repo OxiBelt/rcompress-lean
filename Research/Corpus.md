@@ -145,3 +145,43 @@ kennedy.xls reached the per-file qualification limit. Up to six ran
 concurrently. After the [history lifetime change](BrotliStreams.md)
 the same 44 complete files passed. Both writers passed all 11 members
 in the reverse direction and all 21 singleton lengths passed.
+
+## Shared Brotli
+
+Use the 11 Canterbury prefixes and Brotli CLI 1.2.0. The path below
+assumes the tool is on the search path. All 22 large-window streams
+passed in each direction. All 11 dictionary-compressed inputs passed
+with both the raw dictionary and the equivalent serialized one. The
+reference decoder accepted all 11 nonspilling copies and rejected
+the 11 spanning copies. The latter reproduced two copies of each
+input under the Lean model. See [the reduced witnesses](SharedDictionary.md#reproduction-and-interoperability).
+
+```bash
+set -euo pipefail
+v=../../.lake/build/bin/Vectors
+for f in *.head; do
+  for w in 25 30; do
+    brotli --large_window="$w" -q 6 -c < "$f" | "$v" unbr-large 2048 | cmp - "$f"
+    "$v" br-window "$w" < "$f" | brotli -dc | cmp - "$f"
+  done
+  "$v" br-dictionary < "$f" > "$f.shared"
+  "$v" br-normalize-dictionary < "$f.shared" | cmp - "$f.shared"
+  brotli -q 9 -D "$f" -c < "$f" > "$f.dict.br"
+  "$v" unbr-dict raw "$f" 2048 < "$f.dict.br" | cmp - "$f"
+  "$v" unbr-dict serialized "$f.shared" 2048 < "$f.dict.br" | cmp - "$f"
+  "$v" br-copy 2048 2048 </dev/null | brotli -dc -D "$f" | cmp - "$f"
+  cat "$f" "$f" > "$f.twice"
+  "$v" br-copy 2048 4096 </dev/null > "$f.cross.br"
+  "$v" unbr-dict serialized "$f.shared" 4096 < "$f.cross.br" | cmp - "$f.twice"
+  if brotli -dc -D "$f" < "$f.cross.br" > "$f.cross.out"; then
+    cmp "$f.cross.out" "$f.twice"
+  else
+    echo "reference rejected $f.cross.br"
+  fi
+done
+```
+
+For the two-byte witness, write `AA` without a newline as the raw
+dictionary. Use `Vectors br-copy 1 2` and `Vectors br-copy 2 2` on
+empty stdin. For the nonempty-history pair use `br-cross-vector` and
+`br-cross-control` with dictionaries `xy` and `xyAB` respectively.
