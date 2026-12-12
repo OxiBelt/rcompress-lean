@@ -102,3 +102,8 @@ import RCompress.Formats.Deflate.Blocks
 import RCompress.Formats.Deflate.Streams
 import RCompress.Formats.Deflate.Encode
 import RCompress.Experiments.MixedBlocks
+import RCompress.Checksum.Adler
+import RCompress.Algorithms.AdlerBatch
+import RCompress.Checksum.CRC
+import RCompress.Algorithms.CRCLanes
+import RCompress.Cost.Adler

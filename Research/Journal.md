@@ -264,3 +264,17 @@ and large stored streams passed. [Proofs and interpretation](Deflate.md).
 
 **Next.** Model Adler-32 and CRC-32 as independent checksum
 recurrences. Prove refinements and compose the zlib and gzip wrappers.
+
+## 18 · Wrapper checksums
+
+**Theorem.** Adler batching has an exact safe-length criterion, an
+eight-decision adaptive solution and a threshold ruling out gains.
+CRC table lookup and four independent byte lanes refine the reflected
+bit recurrence. Both checksums admit a chunk composition law.
+
+**Experiment.** Fixed batching took 24 reduction pairs per 128 KiB
+constant test. Adaptive batching saved one pair on zeros and tied on
+four other inputs. Both reference trailers match. [Handoff](Checksums.md).
+
+**Next.** Preserve zlib preset-dictionary and gzip optional-header
+semantics, verify content checks and enforce cumulative member limits.

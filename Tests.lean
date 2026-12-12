@@ -398,6 +398,33 @@ def blockChecks : IO Unit := do
       (Deflate.alternatives s ts).all (fun z => best.length ≤ z.length))
   IO.println "DEFLATE block composition, stored boundaries and trailing bytes passed"
 
+def checksumChecks : IO Unit := do
+  let vector := "123456789".toUTF8.toList
+  check "CRC-32" (CRC.digest4 vector == 0xcbf43926 && CRC.checksum [] == 0)
+  check "Adler-32" (Adler.checksum vector == 0x091e01de && Adler.checksum [] == 1)
+  let sample := (List.range 513).map UInt8.ofNat
+  for i in [:514] do
+    let x := sample.take i
+    let y := sample.drop i
+    let state := CRC.run CRC.init x
+    check "CRC segment" (CRC.run CRC.init sample ==
+      CRC.ticks (8*y.length) state ^^^ CRC.run 0 y)
+    check "CRC lanes" (CRC.checksum x == CRC.digest4 x)
+    check "Adler segment" (Adler.run Adler.start sample == Adler.reduce
+      (Adler.combine (Adler.run Adler.start x) (Adler.run Adler.zero y) y.length))
+  for n in [5551,5552,5553,5802,5803,5804,65536] do
+    let xs : Bytes := List.replicate n 255
+    check "Adler fixed" (Adler.checksum xs == Adler.digest xs)
+    check "Adler dynamic" (Adler.grouped true Adler.start xs == Adler.run Adler.start xs)
+  check "Adler maximum start" (Adler.batchSize Adler.start == 5803)
+  let mut costs : List Nat := []
+  for value in ([0,1,42,127,255] : List UInt8) do
+    let xs := List.replicate 131072 value
+    costs := Adler.reductions true Adler.start xs :: costs
+    check "fixed reductions" (Adler.reductions false Adler.start xs == 24)
+  check "adaptive reductions" (costs.reverse == [23,24,24,24,24])
+  IO.println "CRC lanes, Adler reduction policies and chunk composition passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -412,4 +439,5 @@ def main : IO Unit := do
   bufferChecks
   dynamicChecks
   blockChecks
+  checksumChecks
   oracleChecks

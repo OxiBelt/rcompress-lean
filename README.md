@@ -20,6 +20,7 @@ The [Zstandard decoder](Research/ZstdDecoder.md) composes frames, dictionaries, 
 The [indexed replay study](Research/IndexedHistory.md) replaces repeated list traversals and bounds retained block history.
 The [dynamic DEFLATE study](Research/Dynamic.md) proves optimal run coding under an explicit codebook menu.
 The [DEFLATE stream study](Research/Deflate.md) composes stored and compressed blocks with exact suffix handling.
+The [checksum study](Research/Checksums.md) covers adaptive Adler reduction, CRC table construction and four independent lanes.
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method
