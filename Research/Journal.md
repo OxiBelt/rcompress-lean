@@ -348,3 +348,18 @@ switch passed. Overlap and dictionary spill checks also passed.
 
 **Next.** Assemble window and meta-block headers, alignment, final
 padding and whole-stream encode/decode. Cross-check the public corpus.
+
+## 24 · Brotli streams
+
+**Theorem.** Full-stream acceptance is equivalent to a finite derivation
+within output credit. Stored bytes bypass bit packing with exact size.
+One singleton insertion represents any uniform nonempty meta-block in
+9–13 bytes. Adaptive choice preserves the stored size bound.
+
+**Experiment.** The 44 whole-file vectors passed after removing a
+retained history alias. Both Lean writers and all 21 boundary-length
+streams passed reference decoding. [Findings and limits](BrotliStreams.md).
+
+**Next.** Investigate whether a repeated zero-bit command can avoid the
+insertion-width jumps. Verify an inverse decision procedure and a
+decoder specialization. Continue with the Shared Brotli extensions.

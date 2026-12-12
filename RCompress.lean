@@ -135,3 +135,11 @@ import RCompress.Formats.Brotli.Instruction
 import RCompress.Formats.Brotli.Silent
 import RCompress.Formats.Brotli.Body
 import RCompress.Experiments.Brotli
+import RCompress.Formats.Brotli.Header
+import RCompress.Formats.Brotli.Meta
+import RCompress.Formats.Brotli.Stream
+import RCompress.Formats.Brotli.Store
+import RCompress.Formats.Brotli.Aligned
+import RCompress.Formats.Brotli.Singleton
+import RCompress.Formats.Brotli.Fill
+import RCompress.Formats.Brotli.Choose

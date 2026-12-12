@@ -113,3 +113,35 @@ done
 cat *.bin > all.can
 cat *.bin.6.gz | ../../.lake/build/bin/Vectors gunzip 2810784 | cmp - all.can
 ```
+
+## Brotli
+
+Brotli CLI 1.2.0 was used only for fixture generation and compatibility
+checks. Run in the corpus directory with the pinned members above. Use
+the local path to that executable as needed.
+
+```bash
+set -euo pipefail
+v=../../.lake/build/bin/Vectors
+for f in *.head *.bin; do
+  for q in 0 4 6 11; do
+    brotli -q "$q" -c < "$f" > "$f.$q.br"
+    timeout 120 "$v" unbr 1100000 < "$f.$q.br" | cmp - "$f"
+  done
+done
+for f in *.bin; do
+  "$v" br-store < "$f" | brotli -dc | cmp - "$f"
+  "$v" br < "$f" | brotli -dc | cmp - "$f"
+done
+for n in 1 2 3 4 5 6 7 34 98 258 259 1090 2114 6210 22594 65535 65536 65537 1048576 1048577 16777216; do
+  head -c "$n" /dev/zero > run.zeros
+  "$v" br-fill 0 "$n" </dev/null | brotli -dc | cmp - run.zeros
+done
+```
+
+The original decoder passed 20 small fixtures, 44 prefixes with a
+2,048-byte output cap, and 40 complete files. All four versions of
+kennedy.xls reached the per-file qualification limit. Up to six ran
+concurrently. After the [history lifetime change](BrotliStreams.md)
+the same 44 complete files passed. Both writers passed all 11 members
+in the reverse direction and all 21 singleton lengths passed.

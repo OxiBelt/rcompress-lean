@@ -31,6 +31,11 @@ theorem progress_iff {before after : Nat} {s next : Categories} {bs rest : Bits}
   unfold progress
   split <;> simp_all <;> grind
 
+/-- Compute size before handing over ownership. Keeping the old history
+    alive until after the copy forces array sharing on every command. -/
+@[noinline] def handoff (before : Nat) (e : Environment) (h : History) (k : Nat) (op : Instruction) :=
+  (before, issue e h k op)
+
 def run (e : Environment) (c : Coding) (s : Categories) (h : History) (k : Nat)
     (bs : Bits) : Option (History × Bits) :=
   if k = 0 then if s.covered then some (h,bs) else none
@@ -39,11 +44,13 @@ def run (e : Environment) (c : Coding) (s : Categories) (h : History) (k : Nat)
     | none => none
     | some (op,r) =>
       if op.sized then
-        match issue e h k op with
+        let step := handoff h.bytes.size e h k op
+        let before := step.1
+        match step.2 with
         | none => none
         | some next =>
-          if progress h.bytes.size next.bytes.size s op.categories bs r then
-            run e c op.categories next (k - (next.bytes.size - h.bytes.size)) r
+          if progress before next.bytes.size s op.categories bs r then
+            run e c op.categories next (k - (next.bytes.size - before)) r
           else none
       else none
 termination_by (k + bs.length,s.rank)
@@ -51,6 +58,7 @@ decreasing_by
   have short := Grammar.consumed _got
   have move := progress_iff.mp (by assumption :
     progress h.bytes.size next.bytes.size s op.categories bs r = true)
+  simp only [handoff]
   by_cases size : k - (next.bytes.size - h.bytes.size) + r.length < k + bs.length
   · exact Prod.Lex.left _ _ size
   · have eq : k - (next.bytes.size - h.bytes.size) + r.length = k + bs.length := by omega
@@ -84,11 +92,12 @@ theorem run_sound (e : Environment) (c : Coding) (s : Categories) (h : History)
     next op r parsed =>
       split at ok
       next sized =>
+        simp only [handoff] at ok
         split at ok
         next => contradiction
         next next issued =>
-          split at ok
-          next advances =>
+          by_cases advances : progress h.bytes.size next.bytes.size s op.categories bits r = true
+          · simp only [advances,↓reduceIte] at ok
             have gate := (insertion_gate parsed).1
             obtain ⟨sem,limit⟩ := (issue_iff gate).mp issued
             have short := Grammar.consumed parsed
@@ -104,7 +113,7 @@ theorem run_sound (e : Environment) (c : Coding) (s : Categories) (h : History)
             obtain ⟨b,sub,tail⟩ := run_sound _ _ _ _ _ _ ok
             obtain ⟨a,cmd,front⟩ := (Grammar.run_iff ..).mp parsed
             exact ⟨_,.command (by omega) cmd sized sem limit sub,by rw [front,tail,List.append_assoc]⟩
-          next => contradiction
+          · simp [advances] at ok
       next => contradiction
 termination_by (k + bits.length,s.rank)
 decreasing_by assumption
@@ -125,7 +134,7 @@ theorem Body.complete (spec : Body e c s h k result bits) (rest : Bits) :
       next q r eq =>
         rw [first] at eq
         obtain ⟨rfl,rfl⟩ := Prod.mk.inj (Option.some.inj eq)
-        simp only [valid,↓reduceIte,issued,moves,ih]
+        simp only [valid,↓reduceIte,handoff,issued,moves,ih]
     · have stuck := mt progress_iff.mpr moves
       have := action.grows
       simp only [List.length_append] at stuck

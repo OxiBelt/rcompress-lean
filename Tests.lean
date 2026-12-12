@@ -584,6 +584,55 @@ def replayChecks : IO Unit := do
       (h.bytes.toList,r)) == some ([65],[true]))
   IO.println "Brotli insert, copy, cache and silent progress cases passed"
 
+def streamBrotliChecks : IO Unit := do
+  let some s := Brotli.standard | throw <| IO.userError "Brotli data"
+  let ref : List (Bytes × Bytes) := [
+    ([63],[]), ([15,0,128,65,3],[65]),
+    ([31,17,0,0,164,20,64,114,16,69,144,169,195,115,250,5],"hello hello hello\n".toUTF8.toList),
+    ([31,11,0,0,36,131,132,134,226,147,32,52],"ABCABCABCABC".toUTF8.toList),
+    ([31,2,1,0,36,0,98,177,64,120],List.replicate 259 0)]
+  for (encoded,plain) in ref do
+    check "Brotli reference" (Brotli.decompress s plain.length encoded == some plain)
+    for n in [:encoded.length] do
+      check "truncated Brotli" ((Brotli.decompress s plain.length (encoded.take n)).isNone)
+    check "surplus octet" ((Brotli.decompress s plain.length (encoded ++ [0])).isNone)
+    unless plain.isEmpty do
+      check "output cap" ((Brotli.decompress s (plain.length-1) encoded).isNone)
+  for large in [false,true] do
+    for n in [10:(if large then 63 else 25)] do
+      let w : Brotli.Window := ⟨n,large⟩
+      let raw := pack (w.wire ++ Brotli.stop)
+      check "window" (Brotli.decode s.context (Brotli.ordinary s) large 0 raw == some [])
+      if large then check "large opt-in" ((Brotli.decompress s 0 raw).isNone)
+  for n in [0,9,63] do
+    let w : Brotli.Window := ⟨n,true⟩
+    check "large window limit" (((Brotli.window true).run w.wire).isNone)
+  check "reserved extension" (((Brotli.window true).run (low 8 145 ++ low 6 30)).isNone)
+  let metadata := pack ([false,true,false,true,true,false,true,false] ++ low 8 1 ++ unpack [8,9])
+  check "metadata discarded" (Brotli.decompress s 0 metadata == some [])
+  check "noncanonical metadata" ((Brotli.decompress s 0
+    (pack ([false,true,false,true,true,false,false,true] ++ low 16 0 ++ unpack [42]))).isNone)
+  check "reserved metadata" ((Brotli.decompress s 0 [58]).isNone)
+  check "final fill" ((Brotli.decompress s 0 [134]).isNone)
+  check "stored fill" ((Brotli.decompress s 1 [0,0,144,65,3]).isNone)
+  for n in [0,1,2,3,4,5,6,10,18,65,97,193,258,1090,2114,6209,6210,22594,65536,65537] do
+    let plain := List.replicate n 255
+    let raw := Brotli.directStore plain
+    check "stored bytes" (raw.length == Brotli.storedSize n)
+    check "stored blocks" (Brotli.decompress s n raw == some plain)
+    let best := Brotli.Uniform.choose Brotli.Uniform.fill plain
+    check "size envelope" (best.length ≤ raw.length)
+    check "adaptive" (Brotli.decompress s n best == some plain)
+    if n > 0 then
+      let fill := Brotli.Uniform.fill 255 n
+      check "singleton size" (9 ≤ fill.length && fill.length ≤ 13)
+      check "singleton" (Brotli.decompress s n fill == some plain)
+  for n in [65537,1048576,1048577,16777216] do
+    let enc := Brotli.Uniform.fill 0 n
+    check "long insertion length" (enc.length == 13)
+    check "reject oversized before literal expansion" ((Brotli.decompress s (n-1) enc).isNone)
+  IO.println "Brotli streams, bounds, alignment, metadata and writers passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -604,4 +653,5 @@ def main : IO Unit := do
   dictionaryChecks
   commandChecks
   replayChecks
+  streamBrotliChecks
   oracleChecks

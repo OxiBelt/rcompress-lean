@@ -116,9 +116,10 @@ def copy (e : Environment) (h : History) (v : Reference) (k : Nat) : Option Hist
   if d = 0 then none else
     if d ≤ m + e.sources.lz.size then
       if n ≤ k then
+        let recent := h.recent
         let bytes := if d ≤ m then appendCopy h.bytes d n
           else fromDictionary e.sources.lz h.bytes d (d-m) n
-        return ⟨bytes,h.recent.record v.tag d⟩
+        return ⟨bytes,recent.record v.tag d⟩
       else none
     else if 4 ≤ n ∧ n ≤ 31 then
       let dicts ← e.sources.order v.context

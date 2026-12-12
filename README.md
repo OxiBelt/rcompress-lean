@@ -26,7 +26,9 @@ The [Brotli prefix study](Research/BrotliCodes.md) covers zero-bit leaves and cu
 The [static dictionary and context study](Research/BrotliDictionary.md) proves the exact 12-bit context bound.
 The [Brotli command study](Research/BrotliCommands.md) covers length and distance inverses, switching and fused context maps.
 The [Brotli replay study](Research/BrotliReplay.md) verifies all copy sources and termination with empty transformed words.
-wire codec is claimed. See the [standards ledger](Research/Standards.md)
+The [Brotli stream study](Research/BrotliStreams.md) verifies multi-block decoding and stored and singleton writers.
+
+See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method
 and how to resume it.
