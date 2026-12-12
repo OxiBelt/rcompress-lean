@@ -16,3 +16,7 @@ import RCompress.Pipeline.Mixed
 import RCompress.Oracle.Tilings
 import RCompress.Algorithms.MixedPruning
 import RCompress.Pipeline.Setup
+import RCompress.Core.Fields
+import RCompress.Core.Packing
+import RCompress.Core.Reservoir
+import RCompress.Pipeline.Fields

@@ -65,7 +65,30 @@ def oracleChecks : IO Unit := do
   check "frontier" (frontier [a, b, a, c] == [a,b])
   IO.println s!"oracle passed {cases.length} words, {count} parses, {losses} greedy losses"
 
+open RCompress.Wire
+
+def bitChecks : IO Unit := do
+  let xs : List UInt8 := [0x80,0x01,0xfe,0x7f,0x81]
+  for x in [:256] do
+    let b := UInt8.ofNat x
+    check "octet" (pack (unpack [b]) == [b])
+    check "MSB-first" (readHigh 8 (high 8 x ++ [true]) == some (x,[true]))
+    check "LSB-first" (readLow 8 (low 8 x ++ [false]) == some (x,[false]))
+  check "wire packing" (pack (low 3 3 ++ high 8 0x71 ++ high 7 0) == [0x73,0x04,0x00])
+  for k in [:8] do
+    let bits := low k 85
+    for n in [:6] do
+      let input := xs.take n
+      let full := bits ++ unpack input
+      for w in [:50] do
+        check "buffer semantics" (Reservoir.observe ((Reservoir.ofBits bits).request input w) ==
+          readLow w full)
+        check "end padding" (unpack (pack (full.take w)) == align (full.take w))
+        check "combined fields" (joined (w/3) (w-w/3) full == sequential (w/3) (w-w/3) full)
+  IO.println "bit order, octets, buffer and field fusion passed"
+
 def main : IO Unit := do
   costs
   streaming
+  bitChecks
   oracleChecks

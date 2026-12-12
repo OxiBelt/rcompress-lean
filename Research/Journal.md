@@ -89,3 +89,16 @@ the 2/3 price model. [Derivation, evidence and handoff](MixedWaves.md).
 **Next.** Build independent bit-level refinements for fixed DEFLATE
 pricing and stateful Zstandard. Check whether the greedy parsing loss
 survives packing. Do not apply the direct selector to mixed costs.
+
+## 06 · Bitstream layers
+
+**Theorem.** Exact field readers, packing, arithmetic refill and adjacent
+field fusion preserve values and unread bits. Minimal refill has a
+seven-bit residual bound. Fusion preserves the total input-byte count.
+
+**Experiment.** Two independent container tools produced the same
+three-byte fixed payload for 0x41. See [the wire handoff](Bits.md).
+No complete codec conclusion follows from this packing check.
+
+**Next.** Connect actual literal/length and distance bit prices to the
+parse oracle, then connect repeats to the Zstandard sequence semantics.

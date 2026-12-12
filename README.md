@@ -8,6 +8,7 @@ while preserving every required observation of the codec.
 See the [replay handoff](Research/Replay.md) and the [exact parse oracle](Research/Oracle.md).
 The [copy and parsing study](Research/DistancePruning.md) covers vector schedules, exact distance pruning and counterexamples.
 The [mixed scheduling study](Research/MixedWaves.md) derives an exact two-mode optimizer and its break-even condition.
+The [bitstream handoff](Research/Bits.md) covers prefix fields, packing, bounded refill and field fusion.
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method
