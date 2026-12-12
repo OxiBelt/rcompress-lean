@@ -23,3 +23,18 @@ module and all its imports.
 
 **Next.** Specify copy semantics without reference to an implementation.
 Derive scalar replay and exact parsability before pruning any matches.
+
+## 02 · Formal models
+
+**Theorem.** The scalar decoder agrees in both directions with byte-position
+constraints and the bounded decoder refines them. Arbitrary token splitting
+preserves the result and first error. The credit invariant yields an exact
+successful work count and an upper bound including failure.
+See [the replay handoff](Replay.md) for scope and examples.
+
+**Rejected design.** Copying a single snapshot of the requested length
+would fail on self-overlap. A period-sized snapshot remains promising.
+The scalar evaluator is the independent baseline for this comparison.
+
+**Next.** Enumerate matches and parse paths without dominance pruning.
+Prove that no legal path is missed before using optimum values.

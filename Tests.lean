@@ -5,9 +5,43 @@ open RCompress
 def check (label : String) (ok : Bool) : IO Unit := do
   unless ok do throw <| IO.userError s!"failed {label}"
 
-def main : IO Unit := do
+def costs : IO Unit := do
   let a : Cost := ⟨10, 4, 2⟩
   let b : Cost := ⟨12, 2, 4⟩
   check "serial composition" (a.thenDo b == ⟨22, 6, 4⟩)
   check "incomparable costs" (decide (¬a.NoWorse b ∧ ¬b.NoWorse a))
   IO.println "cost checks passed"
+
+open RCompress.LZ
+
+def streaming : IO Unit := do
+  let p : Limits := ⟨4, 3, 258⟩
+  let h : Bytes := [9, 8, 1, 2]
+  let ts : List Token := [.copy 2 7, .lit 3, .copy 4 5]
+  let out : Bytes := [1,2,1,2,1,2,1,3,1,2,1,3,1]
+  check "overlap, literal and history boundary" (decode p h ts == some out)
+  let initial := start p h out.length
+  for i in [:ts.length + 1] do
+    let result := chain (feed p initial (ts.take i)) fun s =>
+      chain (feed p s []) fun s' => feed p s' (ts.drop i)
+    match result with
+    | .ok (actual, s) =>
+      check "token split" (actual == out && s == ⟨[2,1,3,1], 0⟩)
+    | .error e => throw <| IO.userError s!"unexpected fault {repr e}"
+  for t in [Token.copy 0 3, .copy 5 3, .copy 1 0, .copy 3 2, .copy 1 259] do
+    match advance p (start p (0 :: h) 300) t with
+    | .error .invalid => pure ()
+    | _ => throw <| IO.userError s!"accepted invalid {repr t}"
+  match feed p (start p h (out.length - 1)) ts with
+  | .error .outputLimit => pure ()
+  | _ => throw <| IO.userError "output limit"
+  match advance p initial (.copy 0 (2^48)) with
+  | .error .outputLimit => pure ()
+  | _ => throw <| IO.userError "limit precedence"
+  check "missing history" ((decode p [] [.copy 1 3]).isNone)
+  check "maximum length" (decode p [42] [.copy 1 258] == some (List.replicate 258 42))
+  IO.println "overlap, malformed tokens, bounds and token splits passed"
+
+def main : IO Unit := do
+  costs
+  streaming

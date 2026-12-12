@@ -11,7 +11,7 @@ row. Record differing interpretations separately from normative rules.
 |---|---|---|
 | [1951](https://www.rfc-editor.org/rfc/rfc1951.html) §§3.1–3.2.2 | Packing, bit order, canonical codes | Open |
 | 1951 §§3.2.3–3.2.4 | Blocks, termination, stored data | Open |
-| 1951 §3.2.5 | Lengths, distances and overlapping copies | Open |
+| 1951 §3.2.5 | Lengths, distances and overlapping copies | [Token semantics only](Replay.md), wire mapping open |
 | 1951 §§3.2.6–3.2.7 | Fixed and dynamic codes, tree repetitions, reserved symbols | Open |
 | 1951 §3.3 | Full legal range and compliance | Open |
 | [8878](https://www.rfc-editor.org/rfc/rfc8878.html) §§3.1–3.1.1.2 | Frames, checksums, window, block headers, raw and RLE blocks | Open |
