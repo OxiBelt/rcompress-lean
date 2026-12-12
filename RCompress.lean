@@ -232,3 +232,15 @@ import RCompress.Formats.Brotli.Resume.Ready
 import RCompress.Experiments.Interrupt
 import RCompress.Cost.BrotliRank
 import RCompress.Cost.Resume
+import RCompress.Formats.Brotli.Resume.Normal
+import RCompress.Formats.Brotli.Resume.Release
+import RCompress.Formats.Container.Channel
+import RCompress.Formats.Container.Connection
+import RCompress.Formats.Container.Execute
+import RCompress.Formats.Container.Archive
+import RCompress.Formats.Container.Roundtrip
+import RCompress.Algorithms.ContainerChoice
+import RCompress.Experiments.Archive
+import RCompress.Algorithms.ContainerBudget
+import RCompress.Formats.Brotli.Resume.Credit
+import RCompress.Formats.Container.Credit

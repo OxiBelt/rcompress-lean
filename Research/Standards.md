@@ -31,7 +31,7 @@ row. Record differing interpretations separately from normative rules.
 | [9841](https://www.rfc-editor.org/rfc/rfc9841.html) §§1–5 | Shared dictionaries, transforms, varints and dictionary stream | [Dictionary grammar, round trip and selection](SharedDictionary.md) |
 | 9841 §§6–7 | Large-window and shared compressed streams | [Window grammar](BrotliStreams.md), [shared copy dispatch](BrotliReplay.md). [Shared streams and crossing discrepancy](SharedDictionary.md), [split writer](SharedSplit.md). |
 | 9841 §§8.1–8.3 | Container, chunks, codec headers, flags and metadata | [Wire grammar and footer conflict](ContainerWire.md) |
-| 9841 §§8.4.1–8.4.12 | Ordering, resources, continuation, dictionary references, hashes, metadata repeats, directory and footer | [Syntax](ContainerWire.md), [order, directory and footer](ContainerLayout.md). [Explicit-key checksum](Highway.md). [Dictionary resolution and resource effects](ContainerSources.md). Whole-file execution open. |
+| 9841 §§8.4.1–8.4.12 | Ordering, resources, continuation, dictionary references, hashes, metadata repeats, directory and footer | [Syntax](ContainerWire.md), [order, directory and footer](ContainerLayout.md). [Explicit-key checksum](Highway.md). [Dictionary resolution and resource effects](ContainerSources.md). [Whole-file extraction, continuation and exact budget](ContainerExecution.md). Profile qualifications apply. |
 
 Use the RFC Editor records for
 [1952](https://www.rfc-editor.org/rfc/inline-errata/rfc1952.html),

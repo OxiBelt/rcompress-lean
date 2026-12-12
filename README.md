@@ -36,6 +36,7 @@ The [layout study](Research/ContainerLayout.md) proves resource ordering, direct
 The [HighwayHash study](Research/Highway.md) checks the frozen 256-bit profile and verifies speculative streaming updates.
 The [resource study](Research/ContainerSources.md) proves dictionary causality, multipart checksums and a minimal repeat-policy mask.
 The [resumption study](Research/BrotliResume.md) proves arbitrary byte-split invariance and the stability of partially available output.
+The [container execution study](Research/ContainerExecution.md) composes continued decoding, archive extraction and exact credit thresholds.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

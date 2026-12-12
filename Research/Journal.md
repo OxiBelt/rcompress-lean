@@ -503,3 +503,17 @@ passes under different delivery widths. [Scope and handoff](BrotliResume.md).
 **Next.** Carry checkpoints between keep-decoder chunks and enforce
 that declared cumulative output is available at each boundary. Compose
 with layout, source resolution, resource assembly and final validation.
+
+## 34 · Container execution
+
+**Theorem.** A closed chain of continued chunks recovers the whole
+Brotli output. Extraction has an exact budget-independent threshold.
+Preflight and progressive credit checks are equivalent. Compact,
+indexed raw and uniform compressed encoders recover their resources.
+
+**Experiment.** The 244-byte all-tag example requires 56 decoded
+bytes. The suite passed 144 interruption tests, 33 whole-corpus pairs
+and 11 dictionary repetitions. [Semantics and limitations](ContainerExecution.md).
+
+**Next.** Derive the earliest feasible input cut for a requested output
+prefix. Compare exact checkpoint search with replay from the beginning.

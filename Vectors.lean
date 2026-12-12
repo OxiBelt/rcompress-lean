@@ -35,6 +35,24 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       some (Brotli.Uniform.Tile.shortest (UInt8.ofNat b) n)
     else none
   | ["unbr-fast", limit] => Brotli.Uniform.fast (← Brotli.standard) (← limit.toNat?) xs
+  | ["box-best"] =>
+    if xs.length + 3 < 2^63 then some (Container.Store.encode {} xs) else none
+  | ["box-repeat", count] =>
+    let n ← count.toNat?
+    if 0 < xs.length ∧ xs.length ≤ 16777200 ∧ 2 ≤ n ∧ n ≤ 16777216 then
+      some (Experiments.Box.rawRepeat xs n)
+    else none
+  | ["box-annotated"] =>
+    let exampleKey := Highway.packet ((List.range 32).map UInt8.ofNat)
+    some (Container.Builder.emit {} (Experiments.Box.annotated exampleKey))
+  | ["unbox", limit] =>
+    let [result] ← Container.unpack {} (← Brotli.standard) (← limit.toNat?) xs | none
+    some result
+  | ["unbox-example", limit] =>
+    let exampleKey := Highway.packet ((List.range 32).map UInt8.ofNat)
+    let [result] ← Container.unpack {key := some exampleKey} (← Brotli.standard) (← limit.toNat?) xs
+      | none
+    some result
   | ["box-store"] =>
     if xs.length + 3 < 2^63 then some (Container.Store.compact {} xs) else none
   | ["box-indexed"] =>
