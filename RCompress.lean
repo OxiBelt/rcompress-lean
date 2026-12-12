@@ -4,3 +4,10 @@ import RCompress.Reference.Stream
 import RCompress.Oracle.Paths
 import RCompress.Oracle.Optimal
 import RCompress.Experiments.Binary
+import RCompress.Algorithms.Periodic
+import RCompress.Pipeline.Waves
+import RCompress.Algorithms.Records
+import RCompress.Algorithms.Pruning
+import RCompress.Algorithms.Match
+import RCompress.Algorithms.Scan
+import RCompress.Experiments.Failures

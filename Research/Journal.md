@@ -54,3 +54,23 @@ its lower bound. Counts are regression checks in `lake test`.
 **Next.** Derive a decoder-aware distance equivalence, compare its
 frontier with the oracle, and test its assumptions under variable prices
 and stateful coding.
+
+## 04 · Coupled copy and parse discovery
+
+**Theorem.** Both direct and periodic waves reproduce scalar replay.
+Ordered token prices permit exact pruning by strict wave minima.
+For lengths through 258 the cap is min(width,32), and 32 is attainable.
+A fused pass skips unhelpful comparisons while returning identical
+candidates. Cost-model definitions and proof references are in the
+[handoff](DistancePruning.md).
+
+**Negative results.** Nonmonotone prices or hidden repeat state invalidate
+unconditional substitution. Late mismatches still require a full scan.
+Both statements have formal witnesses or bounds.
+
+**Experiment.** At six widths, comparison against the exhaustive oracle
+found no missing frontier points. This is separate evidence from the
+frontier theorem and makes no CPU throughput claim.
+
+**Next.** Investigate mixed direct and gather schedules before fixing
+a cost interface for the DEFLATE and Zstandard refinements.

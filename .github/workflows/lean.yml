@@ -24,3 +24,5 @@ jobs:
           use-github-cache: 'false'
           leanchecker: 'true'
           leanchecker-args: '--fresh RCompress'
+      - name: Cross-check decoder schedules and parser frontiers
+        run: lake exe Discovery
