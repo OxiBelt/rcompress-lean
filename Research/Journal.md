@@ -102,3 +102,18 @@ No complete codec conclusion follows from this packing check.
 
 **Next.** Connect actual literal/length and distance bit prices to the
 parse oracle, then connect repeats to the Zstandard sequence semantics.
+
+## 07 · Fixed DEFLATE
+
+**Theorem.** The wire reader recognizes exactly one final fixed block
+under the stated strict length interpretation and output limit. The
+encoder minimizes serialized bytes within this class. The greedy
+counterexample survives bit packing, with nine bytes versus eight.
+
+**Experiment.** Exhaustive table entry tests and six bidirectional
+gzip payload cross-checks passed. The [handoff](Fixed.md) includes
+the exact bytes, bounds and unresolved multi-block obligations.
+
+**Next.** Decode Zstandard repeat offsets, separately model table and
+history state, and establish a frame-level executable path. Then grow
+the DEFLATE coverage to stored, dynamic and multi-block streams.

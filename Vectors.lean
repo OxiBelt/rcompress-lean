@@ -1,0 +1,23 @@
+import RCompress
+
+/-! Small-fixture bridge only. Read bytes from stdin, write bytes to stdout.
+    An unsupported stream or exhausted bound fails without returning data. -/
+open RCompress
+
+def runVector (args : List String) (xs : Bytes) : Option Bytes := do
+  match args with
+  | ["fixed-encode"] => some (Deflate.greedyFixed [] xs)
+  | ["fixed-optimal"] =>
+    if xs.length ≤ 12 then some (Deflate.optimalFixed [] xs) else none
+  | ["fixed-decode", limit] => Deflate.inflateFixed [] (← limit.toNat?) xs
+  | _ => none
+
+def main (args : List String) : IO UInt32 := do
+  let xs ← (← IO.getStdin).readBinToEnd
+  match runVector args xs.toList with
+  | none =>
+    IO.eprintln "Invalid command, invalid vector, unsupported scope or resource limit."
+    return 1
+  | some result =>
+    (← IO.getStdout).write ⟨result.toArray⟩
+    return 0

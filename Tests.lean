@@ -87,8 +87,51 @@ def bitChecks : IO Unit := do
         check "combined fields" (joined (w/3) (w-w/3) full == sequential (w/3) (w-w/3) full)
   IO.println "bit order, octets, buffer and field fusion passed"
 
+open RCompress.Deflate
+
+def fixedChecks : IO Unit := do
+  for s in [:288] do
+    check "fixed alphabet" (fixedRead (fixedWord s ++ [true,false]) == some (s,[true,false]))
+  for d in [1:32769] do
+    let bits := emit fixedLL fixedD (some (.copy d 258))
+    check "distance item" (readItem fixedLL fixedD (bits ++ [true]) ==
+      some (some (.copy d 258), [true]))
+  for n in [3:259] do
+    let t := Token.copy 32768 n
+    check "length item" (readItem fixedLL fixedD (emit fixedLL fixedD (some t)) ==
+      some (some t, []))
+  let invalid (fragment : Bits) := inflateFixed [] 1024
+    (pack (low 3 3 ++ fragment ++ fixedWord 256)) == none
+  for unused in [286,287] do
+    check "reserved length" ((readItem fixedLL fixedD (fixedWord unused ++ low 32 0)).isNone)
+  for unused in [30,31] do
+    check "reserved offset" ((readItem fixedLL fixedD
+      (fixedWord 257 ++ high 5 unused ++ low 13 0)).isNone)
+  check "outside length interval" (invalid (fixedWord 284 ++ low 5 31 ++ high 5 0))
+  check "unused extra pattern" ((readItem fixedLL fixedD
+    (fixedWord 284 ++ low 5 31 ++ high 5 0)).isNone)
+  check "initial copy" (invalid (fixedWord 257 ++ high 5 0))
+  check "fixed padding" (inflateFixed [] 0 [3,252] == some [])
+  check "extra byte" ((inflateFixed [] 0 [3,0,0]).isNone)
+  check "reserved block" ((inflateFixed [] 0 [7,0]).isNone)
+  check "limit" ((inflateFixed [] 8 (optimalFixed [] trap)).isNone)
+  let refABC : Bytes := [0x73,0x74,0x72,0x76,0x84,0x21,0x00]
+  let ref19 : Bytes := [0x4b,0x4c,0x4a,0x4e,0x49,0x4d,0x4b,0xcf,0xc8,0xcc,0xca,0xce,0xc9,0xcd,
+    0xcb,0x2f,0x28,0x2c,0x2a,0x4e,0x1c,0x15,0xa2,0x54,0x08,0x00]
+  check "gzip fixed payload" (inflateFixed [] 12 refABC == some "ABCABCABCABC".toUTF8.toList)
+  check "extra bits" (inflateFixed [] 342 ref19 ==
+    some (List.replicate 18 "abcdefghijklmnopqrs".toUTF8.toList).flatten)
+  check "empty and nonempty truncations" ((List.range ref19.length).all fun k =>
+    (inflateFixed [] 342 (ref19.take k)).isNone)
+  check "preset history" (inflateFixed (List.replicate 32768 42) 258
+    (serializeFixed [.copy 32768 258]) == some (List.replicate 258 42))
+  check "fixed literal set" (inflateFixed [] 256 (serializeFixed
+    ((List.range 256).map fun x => .lit (UInt8.ofNat x))) == some ((List.range 256).map UInt8.ofNat))
+  IO.println "fixed DEFLATE alphabet, 32768 distances, 256 lengths and negative cases passed"
+
 def main : IO Unit := do
   costs
   streaming
   bitChecks
+  fixedChecks
   oracleChecks

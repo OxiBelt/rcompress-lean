@@ -20,3 +20,10 @@ import RCompress.Core.Fields
 import RCompress.Core.Packing
 import RCompress.Core.Reservoir
 import RCompress.Pipeline.Fields
+import RCompress.Formats.Bands
+import RCompress.Formats.Deflate.Tables
+import RCompress.Formats.Deflate.Fixed
+import RCompress.Formats.Deflate.Item
+import RCompress.Formats.Deflate.Body
+import RCompress.Formats.Deflate.Single
+import RCompress.Experiments.Deflate
