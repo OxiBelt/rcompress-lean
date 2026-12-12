@@ -25,6 +25,9 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["fixed-encode"] => some (Deflate.greedyFixed [] xs)
   | ["fixed-optimal"] =>
     if xs.length ≤ 12 then some (Deflate.optimalFixed [] xs) else none
+  | ["mixed-blocks"] => some Experiments.MixedBlocks.raw
+  | ["stored"] => some (Deflate.store xs)
+  | ["inflate", limit] => Deflate.inflate (← limit.toNat?) xs
   | ["fixed-decode", limit] => Deflate.inflateFixed [] (← limit.toNat?) xs
   | _ => none
 

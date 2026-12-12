@@ -251,3 +251,16 @@ cross-boundary repeat. [Evidence](Dynamic.md).
 
 **Next.** Assemble all three DEFLATE block kinds with correct alignment,
 history and unused input, then connect the zlib and gzip containers.
+
+## 17 · Complete raw streams
+
+**Theorem.** Stored, fixed and dynamic blocks compose with preserved
+history. The fused reader eliminates token materialization, handles
+advertised window limits and returns the exact unused byte suffix.
+The stored fallback bounds expansion of size-based selection.
+
+**Experiment.** All 33 raw corpus vectors, mixed cross-block copies
+and large stored streams passed. [Proofs and interpretation](Deflate.md).
+
+**Next.** Model Adler-32 and CRC-32 as independent checksum
+recurrences. Prove refinements and compose the zlib and gzip wrappers.

@@ -372,6 +372,32 @@ def dynamicChecks : IO Unit := do
     List.length == some 13)
   IO.println "dynamic header costs, boundary repeat, count checks and termination passed"
 
+def blockChecks : IO Unit := do
+  let packed := MixedBlocks.raw
+  let src := MixedBlocks.plain
+  check "mixed DEFLATE" (inflate 12 packed == some src)
+  check "mixed limit" ((inflate 11 packed).isNone)
+  check "distance limit" ((Deflate.readStream .complete 3 [] 12 packed).isNone)
+  check "distance endpoint" ((Deflate.readStream .complete 4 [] 12 packed).isSome)
+  check "preserve container bytes" (Deflate.readStream .complete 32768 [] 12
+    (packed ++ [19,42,0]) == some (src,[19,42,0]))
+  check "strict raw suffix" ((inflate 12 (packed ++ [0])).isNone)
+  check "truncated blocks" ((List.range packed.length).all fun k =>
+    (inflate 12 (packed.take k)).isNone)
+  for xs in [([] : Bytes),[1],[7,0,0],[1,0,0,0,0],[1,2,0,253,255,1],[0,0,0,255,255]] do
+    check "invalid block" ((inflate 65536 xs).isNone)
+  for n in [0,1,255,256,65534,65535,65536,131070,131071] do
+    let xs : Bytes := List.replicate n 17
+    let raw := Deflate.store xs
+    check "stored sizes" (raw.length == n+5*max 1 ((n+65534)/65535))
+    check "multiple stored" (inflate n raw == some xs)
+  for s in [trap,([] : Bytes), MixedBlocks.plain] do
+    let ts := greedy limits [] s
+    let best := Deflate.select s ts
+    check "block selection" (inflate s.length best == some s &&
+      (Deflate.alternatives s ts).all (fun z => best.length ≤ z.length))
+  IO.println "DEFLATE block composition, stored boundaries and trailing bytes passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -385,4 +411,5 @@ def main : IO Unit := do
   decoderChecks
   bufferChecks
   dynamicChecks
+  blockChecks
   oracleChecks

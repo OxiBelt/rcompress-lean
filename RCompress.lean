@@ -96,3 +96,9 @@ import RCompress.Algorithms.HeaderDP
 import RCompress.Formats.Deflate.HeaderEncode
 import RCompress.Formats.Deflate.DynamicEncode
 import RCompress.Experiments.Headers
+import RCompress.Formats.Deflate.Fused
+import RCompress.Formats.Deflate.Stored
+import RCompress.Formats.Deflate.Blocks
+import RCompress.Formats.Deflate.Streams
+import RCompress.Formats.Deflate.Encode
+import RCompress.Experiments.MixedBlocks

@@ -71,3 +71,23 @@ done
 The [indexed replay handoff](IndexedHistory.md) explains the cost
 assumptions and remaining allocations. Both dictionary checks in the
 [decoder study](ZstdDecoder.md) were repeated after trimming.
+
+## DEFLATE
+
+The complete 11-member set passed for each of three GNU gzip 1.14
+levels. The harness removes only the ten-byte timestamp-free gzip
+header and eight-byte trailer. The Lean raw reader requires exact
+consumption.
+
+```bash
+set -euo pipefail
+for f in *.bin; do
+  for level in 1 6 9; do
+    gzip -n -"$level" -c < "$f" > "$f.$level.gz"
+    head -c -8 "$f.$level.gz" | tail -c +11 > "$f.$level.raw"
+    ../../.lake/build/bin/Vectors inflate 1100000 < "$f.$level.raw" | cmp - "$f"
+  done
+done
+../../.lake/build/bin/Vectors stored < kennedy.xls.bin |
+  ../../.lake/build/bin/Vectors inflate 1100000 | cmp - kennedy.xls.bin
+```
