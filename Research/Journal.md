@@ -651,3 +651,19 @@ workload plans include tradeoffs between size and decoder waves.
 
 **Next.** Investigate a quotient of the predefined reverse FSE states
 that preserves exact future bit costs. Keep sizing and emission separate.
+
+## 43 · Minimal cost states and delayed serialization
+
+**Theorem.** Twelve classes suffice for exact transition width totals.
+Five probe sequences distinguish every class, even on states reached
+by a single final sequence. A 303-entry pair of tables and the OF
+width rule support exact size predictions. Both deferred emission and
+a lower-bound rejection tree preserve complete frames.
+
+**Experiment.** All 6,624 predefined transitions and 198 full corpus
+frames passed. On single-proposal workloads the extra pass often loses.
+[Cost surfaces, reproducer and implementation notes](ZstdQuotient.md).
+
+**Next.** Study how a class difference can affect a long preceding
+string. Exact predictions may support stronger pruning than independent
+local price intervals.

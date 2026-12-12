@@ -1,6 +1,6 @@
 name = "rcompress-lean"
 version = "0.1.0"
-defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "HashVectors", "ExtractRFC", "Audit"]
+defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "HashVectors", "ExtractRFC", "Audit"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -88,3 +88,11 @@ root = "PriceStudy"
 [[lean_exe]]
 name = "ZstdStudy"
 root = "ZstdStudy"
+
+[[lean_exe]]
+name = "Machines"
+root = "Machines"
+
+[[lean_exe]]
+name = "PreviewStudy"
+root = "PreviewStudy"

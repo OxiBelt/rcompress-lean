@@ -12,6 +12,30 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["zstd-max","direct"] => some (Experiments.MaxSequences.frame false 43690)
   | ["zstd-max","priced"] => some (Experiments.MaxSequences.frame true 43690)
   | ["zstd-max","source"] => some (Experiments.MaxSequences.source 43690)
+  | ["zstd-screen",mode,width,depth] =>
+    let b ← width.toNat?
+    let d ← depth.toNat?
+    let slots := min 65536 (Zstd.Group.width b)
+    let plain := Zstd.Preview.Tree.leaf (Zstd.Group.greedy slots d)
+    let path := Zstd.Preview.Tree.leaf (Zstd.Estimate.source 258 slots d)
+    let plan ← match mode with
+      | "priced" => some plain
+      | "dp" => some path
+      | "portfolio" => some (Zstd.Preview.Tree.pair path plain)
+      | _ => none
+    some (Zstd.Preview.guardedFrame plan b xs)
+  | ["zstd-preview",mode,width,depth] =>
+    let b ← width.toNat?
+    let d ← depth.toNat?
+    let slots := min 65536 (Zstd.Group.width b)
+    let plain := Zstd.Preview.scheme (Zstd.Group.greedy slots d)
+    let path := Zstd.Preview.scheme (Zstd.Estimate.source 258 slots d)
+    let plan ← match mode with
+      | "priced" => some plain
+      | "dp" => some path
+      | "portfolio" => some (Zstd.Preview.combine path plain)
+      | _ => none
+    some (Zstd.Preview.frame plan b xs)
   | ["zstd-code",mode,width,depth] =>
     let b ← width.toNat?
     let d ← depth.toNat?

@@ -311,3 +311,10 @@ import RCompress.Algorithms.ZstdGraph
 import RCompress.Cost.ZstdGuarantee
 import RCompress.Experiments.PriceLoss
 import RCompress.Cost.ZstdNarrow
+import RCompress.Algorithms.ZstdQuotient
+import RCompress.Cost.ZstdQuotient
+import RCompress.Formats.Zstd.Sizing
+import RCompress.Pipeline.ZstdPreview
+import RCompress.Cost.ZstdSizing
+import RCompress.Pipeline.ZstdScreen
+import RCompress.Cost.Preview
