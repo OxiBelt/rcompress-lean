@@ -133,3 +133,18 @@ are charged. See the [derivation and caveats](RepeatStates.md).
 
 **Next.** Connect frame headers and block boundaries to the sequence
 model, then compare offset rewrites with serialized sequence streams.
+
+## 09 · Zstandard frames
+
+**Theorem.** The syntax parser handles variable-width fields, block
+boundaries, optional checksum fields, skippable frames and concatenation.
+The plain profile proves bounded decoding and byte-minimal choice
+between raw and RLE at fixed boundaries.
+
+**Experiment.** Zstandard 1.5.7 decoded all six Lean-generated frames.
+A compressed reference fixture is deliberately outside the plain
+decoder's scope. See [the framing handoff](ZstdFrames.md).
+
+**Next.** Develop entropy tables, reverse streams and compressed blocks.
+Carry the five-state result into the wire experiments with entropy state
+tracked separately. Verify checksum semantics in the frame pipeline.

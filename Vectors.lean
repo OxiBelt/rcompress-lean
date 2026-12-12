@@ -6,6 +6,8 @@ open RCompress
 
 def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   match args with
+  | ["zstd-plain"] => some (Zstd.encodePlain xs)
+  | ["unzstd-plain", limit] => Zstd.decodePlain Zstd.httpMax (← limit.toNat?) xs
   | ["fixed-encode"] => some (Deflate.greedyFixed [] xs)
   | ["fixed-optimal"] =>
     if xs.length ≤ 12 then some (Deflate.optimalFixed [] xs) else none

@@ -155,10 +155,46 @@ def zstdSequenceChecks : IO Unit := do
   check "five slots" ((DP.run Nat.log2 initial fiveWitness).labels.length == 5)
   IO.println "Zstandard sequence semantics, endpoint profiles and five-state repricing passed"
 
+def zstdFrameChecks : IO Unit := do
+  for n in [:256] do
+    let xs := magic ++ [UInt8.ofNat n] ++ List.replicate 13 0
+    match readHeader xs with
+    | some (h,_) =>
+      check "reserved header" (n / 8 % 2 == 0)
+      check "header checksum flag" (h.checksum == (n / 4 % 2 == 1))
+    | none => check "valid header" (n / 8 % 2 == 1)
+  check "HTTP window" (windowSize 104 == httpMax && windowSize 105 > httpMax)
+  let read := decodePlain httpMax
+  let ref : Bytes := magic ++ [0x20,1,9,0,0,65]
+  check "Zstd CLI literal" (read 1 ref == some [65])
+  check "unused header bit" (read 1 (magic ++ [0x30,1,9,0,0,65]) == some [65])
+  check "reserved block" ((read 1 (magic ++ [0x20,1,7,0,0])).isNone)
+  check "undersized window" ((read 2 (magic ++ [0x20,1,17,0,0,65,66])).isNone)
+  check "wrong content size" ((read 2 (magic ++ [0x20,2,9,0,0,65])).isNone)
+  check "missing last" ((read 1 (magic ++ [0x20,1,8,0,0,65])).isNone)
+  check "zero-size block" (read 0 (magic ++ [0x20,0,1,0,0]) == some [])
+  check "window rejection" ((read 1 (magic ++ [0,105,9,0,0,65])).isNone)
+  check "window endpoint" (read 1 (magic ++ [0,104,9,0,0,65]) == some [65])
+  for i in [:16] do
+    let skip := little 4 (0x184d2a50+i) ++ little 4 3 ++ [7,8,9]
+    check "skip" (read 2 (ref ++ skip ++ ref) == some [65,65])
+    check "skip truncated" ((read 2 (skip.take 10)).isNone)
+    check "total budget" ((read 1 (ref ++ skip ++ ref)).isNone)
+  let large : Bytes := List.replicate 262145 0
+  check "RLE multiblock" (read large.length (encodePlain large) == some large)
+  check "RLE truncation" ((read 262144 (encodePlain large)).isNone)
+  check "RLE encoded size" ((encodePlain large).length == 18)
+  let compressed : Bytes := magic ++ [0x20,0x12,0x6d,0,0,0x38,104,101,108,108,111,32,10,1,0,49,74,17]
+  check "compressed envelope" ((readFrame compressed).isSome && (read 18 compressed).isNone)
+  check "truncated frames" ((List.range compressed.length).all fun n =>
+    (readFrame (compressed.take n)).isNone)
+  IO.println "Zstandard frames, all descriptors, RLE, skips and HTTP boundaries passed"
+
 def main : IO Unit := do
   costs
   streaming
   bitChecks
   fixedChecks
   zstdSequenceChecks
+  zstdFrameChecks
   oracleChecks

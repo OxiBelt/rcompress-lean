@@ -34,3 +34,9 @@ import RCompress.Algorithms.RepeatSpace
 import RCompress.Algorithms.RepeatDP
 import RCompress.Formats.Zstd.Sequences
 import RCompress.Formats.Zstd.Rewrite
+import RCompress.Core.Bytes
+import RCompress.Formats.Zstd.Header
+import RCompress.Formats.Zstd.Block
+import RCompress.Formats.Zstd.Frames
+import RCompress.Formats.Zstd.Plain
+import RCompress.Formats.Zstd.PlainEncode
