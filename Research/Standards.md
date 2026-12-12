@@ -24,7 +24,7 @@ row. Record differing interpretations separately from normative rules.
 | [1950](https://www.rfc-editor.org/rfc/rfc1950.html) §§2.1–2.3 | Header, dictionary identifier, payload, Adler-32 and compliance | [Wrapper proofs](Wrappers.md) |
 | [1952](https://www.rfc-editor.org/rfc/rfc1952.html) §§2.1–2.3.1.2 | Members, fields, optional header CRC, flags and extras | [Wrapper proofs](Wrappers.md) |
 | 1952 §§2.3.1, 2.3.1.2 | Payload, CRC-32, ISIZE, member boundaries and compliance | [Wrapper proofs](Wrappers.md) |
-| [7932](https://www.rfc-editor.org/rfc/rfc7932.html) §§1.5–4 | Packing, prefix codes, insert/copy lengths and distances | Open |
+| [7932](https://www.rfc-editor.org/rfc/rfc7932.html) §§1.5–4 | Packing, prefix codes, insert/copy lengths and distances | [Prefix codes](BrotliCodes.md), command and distance integration open |
 | 7932 §§5–7 | Block types, context modeling and maps | Open |
 | 7932 §8 and appendices A–B | Static dictionary and transforms | Open |
 | 7932 §§9–10 | Headers, meta-blocks, metadata, decoding and termination | Open |

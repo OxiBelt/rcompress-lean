@@ -463,6 +463,32 @@ def wrapperChecks : IO Unit := do
     check "truncated zlib" ((Zlib.decode none 1 (z.take i)).isNone)
   IO.println "gzip members, metadata, CRC, zlib dictionaries and truncation passed"
 
+def brotliCodeChecks : IO Unit := do
+  let simpleInput (ids : List Nat) (shape : Bool) :=
+    low 2 1 ++ Brotli.simpleBits 7 ids shape
+  for (ids,skew) in [([4],false),([2,1],false),([6,0,2],false),([3,1,2,5],true),
+      ([4,0,1,2],false)] do
+    let bits := simpleInput ids skew
+    let some (code,[true]) := (Brotli.prefixCode 7).run (bits ++ [true]) |
+      throw <| IO.userError "simple code parse"
+    for id in ids do
+      check "simple code round trip" (code.symbol.run (code.word id ++ [false]) == some (id,[false]))
+  for ids in [[7],[0,0],[1,4,1],[3,4,2,3]] do
+    check "bad simple codes" (((Brotli.prefixCode 7).run (simpleInput ids false)).isNone)
+  let some (c,[false,true]) := (Brotli.prefixCode 256).run (Brotli.uniformHeader ++ [false,true]) |
+    throw <| IO.userError "uniform complex code"
+  for id in [:256] do
+    check "complex uniform alphabet" (c.symbol.run (high 8 id) == some (id,[]))
+  check "oversubscribed repetition" (((Brotli.prefixCode 255).run Brotli.uniformHeader).isNone)
+  for i in [:Brotli.uniformHeader.length] do
+    check "complex truncation" (((Brotli.prefixCode 256).run (Brotli.uniformHeader.take i)).isNone)
+  for r in [4,8] do
+    for n in [3:705] do
+      let digits := Brotli.digits r n
+      let total := digits.foldl (fun x y => r*(x-2)+3+y) 0
+      check "Brotli cumulative runs" (total == n && digits.all (fun x => x < r))
+  IO.println "Brotli singleton, permutations, complex prefix and repeat checks passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -479,4 +505,5 @@ def main : IO Unit := do
   blockChecks
   checksumChecks
   wrapperChecks
+  brotliCodeChecks
   oracleChecks

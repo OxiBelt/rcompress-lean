@@ -112,3 +112,8 @@ import RCompress.Formats.Gzip.Fields
 import RCompress.Formats.Gzip.Header
 import RCompress.Formats.Gzip.Member
 import RCompress.Experiments.Wrappers
+import RCompress.Core.Grammar
+import RCompress.Formats.Brotli.Code
+import RCompress.Formats.Brotli.Prefix
+import RCompress.Formats.Brotli.RunDigits
+import RCompress.Formats.Brotli.Bounds

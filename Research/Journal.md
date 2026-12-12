@@ -292,3 +292,15 @@ credit and suffix semantics are explicit.
 **Next.** Implement Brotli from the wire conventions, prefix codes
 and static dictionary through context-dependent commands. Then extend
 the model to Shared Brotli dictionaries, window sizes and framing.
+
+## 20 · Brotli prefix and repetition codes
+
+**Theorem.** Empty productions use a compositional language/reader
+equivalence. The prefix reader bounds active symbols. Cumulative run
+digits have a unique inverse and logarithmic digit count.
+
+**Experiment.** The 42-bit singleton-driven uniform code reads every
+literal and rejects an undersized alphabet. [Handoff](BrotliCodes.md).
+
+**Next.** Extract and check the normative dictionary and transformation
+data. Prove their reference bounds and model context selection.
