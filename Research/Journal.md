@@ -179,3 +179,18 @@ frames and produced the same 56 bytes. Of 15,360 controlled assignments,
 **Next.** Decode raw, RLE and Huffman literals, including transmitted
 weights and four streams. Assemble compressed blocks with their
 persistent tables, dictionaries and checksums.
+
+## 12 · Canonical layouts
+
+**Theorem.** Kraft capacity gives prefix freedom in either group order.
+Every hybrid lookup plan refines scalar parsing. The budgeted synthesis
+is optimal. Unit-cost probes admit a global simplification, while more
+expensive probes can favor subtree specialization.
+
+**Experiment.** All 510 small optimizations matched exhaustive search.
+The skewed example cost 124 units versus 132 scalar, and no uniform
+root choice could match it. See [the layout handoff](PrefixCodes.md).
+
+**Next.** Connect the longer-first alphabet to Zstandard weight and
+literal streams, then reuse shorter-first alphabets for DEFLATE and
+Brotli. Recheck singleton and incomplete-tree policies independently.

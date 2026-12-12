@@ -26,3 +26,5 @@ jobs:
           leanchecker-args: '--fresh RCompress'
       - name: Cross-check decoder schedules and parser frontiers
         run: lake exe Discovery
+      - name: Compare synthesized prefix plans with exhaustive enumeration
+        run: lake exe Layouts

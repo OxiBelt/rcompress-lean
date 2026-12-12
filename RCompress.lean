@@ -61,3 +61,12 @@ import RCompress.Algorithms.OffsetWire
 import RCompress.Formats.Zstd.SeqHeader
 import RCompress.Formats.Zstd.Section
 import RCompress.Experiments.OffsetWire
+import RCompress.Prefix.Trie
+import RCompress.Prefix.Kraft
+import RCompress.Prefix.Book
+import RCompress.Prefix.Counters
+import RCompress.Prefix.Lookup
+import RCompress.Prefix.Fixed
+import RCompress.Prefix.Synthesis
+import RCompress.Oracle.Layouts
+import RCompress.Prefix.Collapse

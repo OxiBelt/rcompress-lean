@@ -1,6 +1,6 @@
 name = "rcompress-lean"
 version = "0.1.0"
-defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Audit"]
+defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Audit"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -33,3 +33,7 @@ root = "Discovery"
 [[lean_exe]]
 name = "Vectors"
 root = "Vectors"
+
+[[lean_exe]]
+name = "Layouts"
+root = "Layouts"

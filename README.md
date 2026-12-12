@@ -14,6 +14,7 @@ The [Zstandard repeat study](Research/RepeatStates.md) proves an exact five-stat
 The [Zstandard framing study](Research/ZstdFrames.md) covers framing syntax, skips and raw/RLE round trips.
 The [FSE study](Research/FSE.md) proves transmitted frequency parsing, table construction and indexed inverse lookup.
 The [interleaved sequence study](Research/SequenceWire.md) connects five-state optimization to serialized bytes.
+The [prefix study](Research/PrefixCodes.md) proves both code orders, exact table planning and a specialization limit.
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method
@@ -28,6 +29,7 @@ lake build
 lake test
 lake exe Survey
 lake exe Discovery
+lake exe Layouts
 LEAN_NUM_THREADS=2 lake env leanchecker -v --fresh RCompress
 ```
 
