@@ -322,6 +322,31 @@ def decoderChecks : IO Unit := do
   check "dictionary truncation" ((readDictionary .rfc (dict.take 16)).isNone)
   IO.println "Zstandard checksums, dictionary parsing and composed frame execution passed"
 
+def runBlocks (engine : Context → Tracks → Bytes → Nat → List Block → Option (Bytes × Tracks))
+    (ctx : Context) (bs : List Block) : Option (Bytes × Repeats) :=
+  (engine ctx noTracks [] 35 bs).map fun (b,t) => (b,t.repeats)
+
+def bufferChecks : IO Unit := do
+  let qs := OffsetWire.exampleSeq 31 true
+  let c : Context := ⟨128,[],.rfc⟩
+  for k in [0,4,7,8,12,15,29,30,31,34,60,132,133,999] do
+    let pool := OffsetWire.seed
+    check "indexed replay equivalent" (execute c initial [] pool k qs ==
+      executeIndexed c initial [] pool k qs)
+  for d in [1,2,4,31,32,33,258,32768] do
+    let bytes := (List.range d).map UInt8.ofNat
+    let result := appendCopy bytes.toArray d 258
+    check "array overlap" (result.toList == bytes ++ periodic bytes d 258)
+  let first := (List.range 16).map UInt8.ofNat
+  let blocks : List Block := [⟨false,0,16,first⟩,⟨false,0,16,first⟩,
+    ⟨true,2,7,[0,1,84,0,0,0,1]⟩]
+  for rule in [WindowRule.rfc,.inclusive] do
+    let ctx : Context := ⟨16,[8,9,7],rule⟩
+    let actual : Option (Bytes × Repeats) := runBlocks boundedBlocks ctx blocks
+    let expected : Option (Bytes × Repeats) := some (first ++ first ++ [12,13,14],⟨4,1,8⟩)
+    check "capped block history" (runBlocks Zstd.blocks ctx blocks == actual && actual == expected)
+  IO.println "indexed overlap, replay and trimmed block history passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -333,4 +358,5 @@ def main : IO Unit := do
   seqChecks
   literalChecks
   decoderChecks
+  bufferChecks
   oracleChecks

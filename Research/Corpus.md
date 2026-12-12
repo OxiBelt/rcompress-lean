@@ -42,3 +42,32 @@ The model repeatedly computes history lengths, appends lists and
 traverses the source for each periodic lane. An indexed history with
 a proved relation to the list semantics is the next candidate. Retain
 these original outcomes even if a revised evaluator passes.
+
+## Indexed history qualification
+
+At the indexed-history milestone, all 11 level-three inputs were
+reused without regeneration. Each passed under the original limit.
+Levels 1, 9 and 19 were added. After the final window refinement, repeat
+all 44 checks and an additional 11 unknown-size, 16 KiB-window checks.
+All passed. The member sizes total 2,810,784 bytes per complete pass.
+
+```bash
+# Run from .research-cache/corpus with the members prepared above.
+set -euo pipefail
+for f in *.bin; do
+  for level in 1 3 9 19; do
+    if test "$level" != 3; then
+      zstd -q -"$level" -c "$f" > "$f.$level.zst"
+    fi
+    timeout 120 ../../.lake/build/bin/Vectors unzstd 1100000 \
+      < "$f.$level.zst" | cmp - "$f"
+  done
+  zstd -q --zstd=wlog=14 --no-content-size -3 -c "$f" > "$f.w14.zst"
+  timeout 120 ../../.lake/build/bin/Vectors unzstd 1100000 \
+    < "$f.w14.zst" | cmp - "$f"
+done
+```
+
+The [indexed replay handoff](IndexedHistory.md) explains the cost
+assumptions and remaining allocations. Both dictionary checks in the
+[decoder study](ZstdDecoder.md) were repeated after trimming.

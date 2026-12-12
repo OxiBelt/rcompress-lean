@@ -1,3 +1,4 @@
+import RCompress.Formats.Zstd.History
 import RCompress.Formats.Zstd.Dictionary
 import RCompress.Formats.Zstd.Checksum
 import RCompress.Formats.Zstd.PlainEncode
@@ -53,7 +54,7 @@ def decodeFrame (p : Policy) (k : Nat) : Frame → Option Bytes
   | .standard h bs cs => do
     if h.window ≤ p.maxWindow then
       let d ← chooseDictionary p h.dictionary
-      let (out,_) ← blocks (context p h d) d.tracks [] k bs
+      let (out,_) ← boundedBlocks (context p h d) d.tracks [] k bs
       if lengthOK h.content out.length ∧ check out h.checksum cs then some out else none
     else none
 
@@ -65,6 +66,7 @@ theorem frame_exact (p : Policy) : Bounded (decodeFrame p) (FrameOutput p) := by
     | skip => cases run; exact ⟨.skip .., Nat.zero_le _⟩
     | standard h bs cs =>
       rw [decodeFrame] at run
+      simp only [bounded_blocks_eq] at run
       split at run
       next win =>
         obtain ⟨d,dict,next⟩ := Option.bind_eq_some_iff.mp run
@@ -82,7 +84,7 @@ theorem frame_exact (p : Policy) : Bounded (decodeFrame p) (FrameOutput p) := by
     | skip => rfl
     | standard win dict result len sum =>
       have replay := blocks_exact.mpr ⟨result,le⟩
-      simp [decodeFrame,win,dict,replay,len,check_iff.mpr sum]
+      simp [decodeFrame,bounded_blocks_eq,win,dict,replay,len,check_iff.mpr sum]
 
 def Stream (p : Policy) (xs out : Bytes) : Prop :=
   xs ≠ [] ∧ ∃ fs, Series fs xs ∧ Joined (FrameOutput p) fs out

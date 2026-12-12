@@ -84,3 +84,6 @@ import RCompress.Formats.Zstd.Checksum
 import RCompress.Formats.Zstd.DecodeBlocks
 import RCompress.Formats.Zstd.Dictionary
 import RCompress.Formats.Zstd.Decoder
+import RCompress.Formats.Zstd.Indexed
+import RCompress.Algorithms.SourceCost
+import RCompress.Formats.Zstd.History

@@ -222,3 +222,18 @@ timed out under a fixed 120-second per-file cap. [Protocol](Corpus.md).
 
 **Next.** Prove indexed history refinement and rerun the identical
 full-member cases. Continue DEFLATE dynamic tables and block composition.
+
+## 15 · Indexed history
+
+**Theorem.** Array replay matches scalar and periodic replay. The
+indexed sequence executor and window-trimmed block executor preserve
+successes, failures and final tracks. The additional retained byte
+preserves the dictionary lifetime at the window boundary.
+
+**Experiment.** The five original timeouts now pass under the same
+limit. All 55 complete-member Zstandard vectors and both dictionary
+fixtures passed after trimming. [Handoff](IndexedHistory.md).
+
+**Next.** Extend DEFLATE to the dynamic header alphabet and its
+run-length coding, stored blocks, mixed block histories and container
+boundaries. Carry indexed execution into those studies.

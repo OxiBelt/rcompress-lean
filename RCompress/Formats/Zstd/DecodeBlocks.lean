@@ -1,3 +1,4 @@
+import RCompress.Formats.Zstd.Indexed
 import RCompress.Formats.Zstd.Literals
 import RCompress.Formats.Zstd.Section
 import RCompress.Formats.Zstd.Plain
@@ -26,7 +27,7 @@ def part (c : Context) (old : Tracks) (history : Bytes) (k : Nat) (b : Block) :
   if b.kind = 2 then
     let (pool,tree,rest) ← Literals.read old.tree cap b.payload
     let (seqs,tables) ← Seq.readSection old.tables rest
-    let (out,r) ← execute c old.repeats history pool cap seqs
+    let (out,r) ← executeIndexed c old.repeats history pool cap seqs
     return (out,⟨r,tree,tables⟩)
   else
     let out ← plainBlock cap b
@@ -39,7 +40,7 @@ theorem part_iff :
   constructor
   · intro got
     unfold part at got
-    simp only at got
+    simp only [indexed_eq] at got
     split at got
     next kind =>
       obtain ⟨⟨pool,tree,rest⟩,lit,more⟩ := Option.bind_eq_some_iff.mp got
@@ -66,7 +67,7 @@ theorem part_iff :
         rw [run.account] at admitted
         omega
       have first := (Literals.exact_read (xs := b.payload) (tail := z)).mpr ⟨earlier,a,lit,eq⟩
-      simp only [part,kind,↓reduceIte,first,Option.bind_eq_bind,Option.bind_some,Option.pure_def,
+      simp only [part,indexed_eq,kind,↓reduceIte,first,Option.bind_eq_bind,Option.bind_some,Option.pure_def,
         Seq.section_exact.mpr codes,run.complete admitted]
 
 inductive Decoded (c : Context) : Tracks → Bytes → List Block → Bytes → Tracks → Prop where

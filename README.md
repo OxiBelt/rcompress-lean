@@ -17,6 +17,7 @@ The [interleaved sequence study](Research/SequenceWire.md) connects five-state o
 The [prefix study](Research/PrefixCodes.md) proves both code orders, exact table planning and a specialization limit.
 The [literal-section study](Research/ZstdLiterals.md) verifies Zstandard tree descriptions and one- and four-stream coding.
 The [Zstandard decoder](Research/ZstdDecoder.md) composes frames, dictionaries, entropy decoding, history and checksums.
+The [indexed replay study](Research/IndexedHistory.md) replaces repeated list traversals and bounds retained block history.
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method
