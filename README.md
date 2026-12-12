@@ -12,6 +12,7 @@ The [bitstream handoff](Research/Bits.md) covers prefix fields, packing, bounded
 The [fixed DEFLATE handoff](Research/Fixed.md) includes a single-block optimality proof and gzip cross-checks.
 The [Zstandard repeat study](Research/RepeatStates.md) proves an exact five-state optimization for fixed parses.
 The [Zstandard framing study](Research/ZstdFrames.md) covers framing syntax, skips and raw/RLE round trips.
+The [FSE study](Research/FSE.md) proves transmitted frequency parsing, table construction and indexed inverse lookup.
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method

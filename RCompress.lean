@@ -40,3 +40,15 @@ import RCompress.Formats.Zstd.Block
 import RCompress.Formats.Zstd.Frames
 import RCompress.Formats.Zstd.Plain
 import RCompress.Formats.Zstd.PlainEncode
+import RCompress.Formats.Zstd.Reverse
+import RCompress.Formats.Zstd.FSE.Intervals
+import RCompress.Formats.Zstd.FSE.Table
+import RCompress.Formats.Zstd.FSE.Spread
+import RCompress.Formats.Zstd.FSE.Build
+import RCompress.Formats.Zstd.FSE.Appendix
+import RCompress.Formats.Zstd.FSE.Bounded
+import RCompress.Formats.Zstd.FSE.Counts
+import RCompress.Formats.Zstd.FSE.WriteCounts
+import RCompress.Formats.Zstd.FSE.Description
+import RCompress.Formats.Zstd.FSE.Allocation
+import RCompress.Formats.Zstd.FSE.Layout

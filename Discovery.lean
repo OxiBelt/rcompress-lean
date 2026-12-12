@@ -145,6 +145,25 @@ def offsets : IO Unit := do
           gap := max gap (first - opt)
     IO.println s!"{n},{cases.length},{raw},{total},{peak},{losses},{gap}"
 
+open RCompress.Zstd.FSE
+
+def indexSurvey : IO Unit := do
+  IO.println "table,states,symbols,problems,scan_predicate_tests,index_source_visits,index_positions"
+  for (name,t,alphabet) in [("LL", llTable,36),("ML",mlTable,53),("OF",ofTable,29)] do
+    let mut reads := 0
+    let mut storage := 0
+    for s in [:alphabet] do
+      unless t.checkLayout s do throw <| IO.userError s!"invalid layout {name} {s}"
+      let idx := t.compileOne s
+      storage := storage + idx.states.size
+      for y in [:t.cells.size] do
+        let some (x,bits) := idx.lookup y | throw <| IO.userError "missing transition"
+        reads := reads + x+1
+        unless t.linear s y == some (x,bits) && t.step x (bits ++ [true]) == some (s,y,[true]) do
+          throw <| IO.userError s!"inverse mismatch {name} {s} {y}"
+    let cases := t.cells.size * alphabet
+    IO.println s!"{name},{t.cells.size},{alphabet},{cases},{reads},{cases},{storage}"
+
 def main : IO Unit := do
   copies
   exact
@@ -152,3 +171,4 @@ def main : IO Unit := do
   mixedOracle
   mixedSurvey
   offsets
+  indexSurvey

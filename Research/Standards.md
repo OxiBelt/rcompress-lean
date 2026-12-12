@@ -17,9 +17,9 @@ row. Record differing interpretations separately from normative rules.
 | [8878](https://www.rfc-editor.org/rfc/rfc8878.html) §§3.1–3.1.1.2 | Frames, checksums, window, block headers, raw and RLE blocks | [Framing and plain blocks](ZstdFrames.md), checksum validation open |
 | 8878 §3.1.1.3 | Compressed blocks, literal modes and sequence coding | Open |
 | 8878 §§3.1.1.4–3.1.2 | Sequence execution, repeat offsets, skippable frames and concatenation | [Sequence semantics](RepeatStates.md), [framing and skips](ZstdFrames.md) |
-| 8878 §4.1 | Finite State Entropy tables, reverse bits and transitions | Open |
+| 8878 §4.1 | Finite State Entropy tables, reverse bits and transitions | [Description and layout proofs](FSE.md), interleaving open |
 | 8878 §4.2 | Huffman weights, tree construction and literal streams | Open |
-| 8878 §5 and appendix A | Dictionaries, offsets and predefined tables | Open |
+| 8878 §5 and appendix A | Dictionaries, offsets and predefined tables | [Predefined cells](FSE.md), dictionary parsing open |
 | [9659](https://www.rfc-editor.org/rfc/rfc9659.html) §§3, 5.1 | HTTP zstd window rules separate from general frames | [Window predicates and plain profile](ZstdFrames.md), full content coding open |
 | [1950](https://www.rfc-editor.org/rfc/rfc1950.html) §§2.1–2.3 | Header, dictionary identifier, payload, Adler-32 and compliance | Open |
 | [1952](https://www.rfc-editor.org/rfc/rfc1952.html) §§2.1–2.3.1.2 | Members, fields, optional header CRC, flags and extras | Open |

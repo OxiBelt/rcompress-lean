@@ -148,3 +148,18 @@ decoder's scope. See [the framing handoff](ZstdFrames.md).
 **Next.** Develop entropy tables, reverse streams and compressed blocks.
 Carry the five-state result into the wire experiments with entropy state
 tracked separately. Verify checksum semantics in the frame pipeline.
+
+## 10 · Finite State Entropy
+
+**Theorem.** Verified reverse-stream boundaries, truncated fields,
+frequency runs and distribution descriptions. The spread is a
+permutation with the specified symbol masses. A closed-form rank
+inverse agrees with linear lookup for all valid layouts.
+
+**Experiment.** All 160 default states match independent appendix
+fixtures. All 6,624 default symbol/successor pairs agreed. The
+[handoff](FSE.md) separates index setup and query costs.
+
+**Next.** Interleave the literal-length, offset and match-length
+machines. Check whether the repeat-pair extra-bit result survives FSE
+prices, initial states, end marker, byte rounding and headers.

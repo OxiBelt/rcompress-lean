@@ -190,6 +190,37 @@ def zstdFrameChecks : IO Unit := do
     (readFrame (compressed.take n)).isNone)
   IO.println "Zstandard frames, all descriptors, RLE, skips and HTTP boundaries passed"
 
+open RCompress.Zstd.FSE
+
+def fseChecks : IO Unit := do
+  for m in [1:514] do
+    for x in [:m+1] do
+      let suffix := [true,false,true]
+      check "bounded FSE field" (getBound m (putBound m x ++ suffix) == some (x,suffix))
+  for n in [:72] do
+    let data := high n 219
+    let raw := Reverse.finish data
+    check "reverse sentinel" (Reverse.read raw == some data)
+    check "last byte zero" ((Reverse.read (raw ++ [0])).isNone)
+  for (log,counts) in [(6,defaultLL),(5,defaultOF),(6,defaultML),
+      (5,[1] ++ List.replicate 26 0 ++ [-1,30]),(9,[510,1,-1]),(5,[-1,-1,30])] do
+    let d : Description := ⟨log,counts⟩
+    let bytes := d.bytes
+    check "transmitted frequencies" (readDescription 9 256 (bytes ++ [0,33]) == some (d,[0,33]))
+    check "table log" ((readDescription (log-1) 256 bytes).isNone)
+    check "alphabet cap" ((readDescription 9 (counts.length-1) bytes).isNone)
+    check "frequency truncation" ((List.range bytes.length).all fun n =>
+      (readDescription 9 256 (bytes.take n)).isNone)
+    let t := build log counts
+    for s in [:counts.length] do
+      if massAt counts s > 0 then
+        check "layout" (t.checkLayout s)
+        let index := t.compileOne s
+        for y in [:t.cells.size] do
+          check "table inverse" (t.linear s y == index.lookup y)
+  check "one symbol table" ((readDescription 9 256 (Description.mk 5 [32]).bytes).isNone)
+  IO.println "FSE truncated fields, counts, tables, inverse and sentinel checks passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -197,4 +228,5 @@ def main : IO Unit := do
   fixedChecks
   zstdSequenceChecks
   zstdFrameChecks
+  fseChecks
   oracleChecks
