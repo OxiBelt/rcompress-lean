@@ -318,3 +318,9 @@ import RCompress.Pipeline.ZstdPreview
 import RCompress.Cost.ZstdSizing
 import RCompress.Pipeline.ZstdScreen
 import RCompress.Cost.Preview
+import RCompress.Cost.FSEGap
+import RCompress.Cost.QuotientGap
+import RCompress.Cost.ZstdDominance
+import RCompress.Algorithms.ThreeLabels
+import RCompress.Experiments.ThreeWinners
+import RCompress.Cost.IndependentChoices

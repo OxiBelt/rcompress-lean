@@ -9,6 +9,17 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["unzstd", limit] => Zstd.decode Zstd.http (← limit.toNat?) xs
   | ["unzstd-inclusive", limit] =>
     Zstd.decode {Zstd.http with rule := .inclusive} (← limit.toNat?) xs
+  | ["zstd-cut",kind,variant] =>
+    let k ← match kind with
+      | "a" => some Experiments.ThreeWinners.Case.a
+      | "b" => some Experiments.ThreeWinners.Case.b
+      | "c" => some Experiments.ThreeWinners.Case.c
+      | _ => none
+    if variant == "source" then some k.source
+    else
+      let l ← variant.toNat?
+      if l ∈ Experiments.ThreeWinners.variants then some (Experiments.ThreeWinners.wire k l)
+      else none
   | ["zstd-max","direct"] => some (Experiments.MaxSequences.frame false 43690)
   | ["zstd-max","priced"] => some (Experiments.MaxSequences.frame true 43690)
   | ["zstd-max","source"] => some (Experiments.MaxSequences.source 43690)

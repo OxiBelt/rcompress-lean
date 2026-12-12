@@ -667,3 +667,20 @@ frames passed. On single-proposal workloads the extra pass often loses.
 **Next.** Study how a class difference can affect a long preceding
 string. Exact predictions may support stronger pruning than independent
 local price intervals.
+
+## 44 · One bit per FSE column, three surviving prices
+
+**Theorem.** Changing the starting state changes the whole update
+cost by at most one bit per certified column. For the predefined
+Zstandard tables the two indicators of class order give the exact
+maximum difference. At most three labels remain after pruning. With
+independent column choices one suffices.
+
+**Experiment.** 1,215,450 independent choices produced no three-way
+tradeoff. A shared cut does. Three prefixes each select a different
+unique frame-size winner in a common five-variant menu. All 15 complete
+frames passed both decoders.
+[Proof and witness table](FSEGap.md).
+
+**Next.** Use this dominance relation to price entire parsings with
+successor-dependent entropy costs. Keep header effects explicit.
