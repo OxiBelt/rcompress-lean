@@ -39,6 +39,7 @@ The [resumption study](Research/BrotliResume.md) proves arbitrary byte-split inv
 The [container execution study](Research/ContainerExecution.md) composes continued decoding, archive extraction and exact credit thresholds.
 The [cut study](Research/BrotliCuts.md) synthesizes the earliest legal output split with a bounded checkpoint search.
 The [indexed match study](Research/IndexedMatches.md) proves collision-safe candidate coverage and a whole-parse greedy work bound.
+The [bounded writer](Research/BoundedWriter.md) proves minimal drains and packed fixed DEFLATE emission at corpus scale.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

@@ -262,3 +262,11 @@ import RCompress.Algorithms.HashGreedy
 import RCompress.Cost.Greedy
 import RCompress.Cost.IndexedBill
 import RCompress.Experiments.Depth
+import RCompress.Core.Writer
+import RCompress.Pipeline.WriterGroups
+import RCompress.Pipeline.WriterFold
+import RCompress.Algorithms.DeflateBands
+import RCompress.Formats.Deflate.Fields
+import RCompress.Formats.Deflate.Packed
+import RCompress.Formats.Deflate.Wrapped
+import RCompress.Oracle.Writer

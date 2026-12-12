@@ -549,3 +549,18 @@ An 11-byte witness increases the fixed block by one byte. The full
 **Next.** Emit indexed parses at scale with a bounded bit writer.
 Use the same graph to replace greedy selection with certified dynamic
 programming and expose costs relevant to Zstandard.
+
+## 37 · Packed emission and exact drain scheduling
+
+**Theorem.** A 64-bit writer, with the active token kept indivisible,
+preserves packed fixed-block bytes and minimizes complete-byte drain
+calls. The length and offset alphabets admit a single arithmetic
+inverse apart from length 258.
+
+**Experiment.** The exhaustive planner checked 131,064 problems.
+All 44 corpus streams agreed with predicted sizes. Gzip and zlib
+cross-checks passed. [Cost boundary and handoff](BoundedWriter.md).
+
+**Next.** Replace greedy parsing with certified shortest paths over
+the indexed graph. Seek exact reductions in the number of candidate
+prices needed without discarding useful length endpoints.

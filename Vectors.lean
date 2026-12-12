@@ -22,6 +22,10 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     let b := Deflate.Dynamic.dense
     some (Wire.pack (Wire.low 3 5 ++ Deflate.Dynamic.denseHeader ++ Deflate.body b.ll b.dd ts))
   | ["cross-empty"] => some Experiments.Headers.emptyBlock
+  | ["indexed-fixed", depth] => some (Deflate.Packed.indexed 65536 (← depth.toNat?) [] xs)
+  | ["indexed-best", depth] => some (Deflate.Packed.tuned 65536 (← depth.toNat?) xs)
+  | ["indexed-gzip", depth] => some (Deflate.Packed.gzip 65536 (← depth.toNat?) xs)
+  | ["indexed-zlib", depth] => some (Deflate.Packed.zlib 65536 (← depth.toNat?) none xs)
   | ["fixed-encode"] => some (Deflate.greedyFixed [] xs)
   | ["fixed-optimal"] =>
     if xs.length ≤ 12 then some (Deflate.optimalFixed [] xs) else none
