@@ -74,3 +74,18 @@ frontier theorem and makes no CPU throughput claim.
 
 **Next.** Investigate mixed direct and gather schedules before fixing
 a cost interface for the DEFLATE and Zstandard refinements.
+
+## 05 · Mixed schedules
+
+**Theorem.** A gcd exchange gives an exact weighted optimizer for
+direct and indexed waves. The number of choices is independent of
+match length. A strict improvement family survives proof, while an
+explicit setup threshold rules out useful mixing under costly dispatch.
+
+**Experiment.** All 2,592 small comparison problems agreed with exhaustive
+tilings and scalar replay. A one-unit overhead eliminated most wins in
+the 2/3 price model. [Derivation, evidence and handoff](MixedWaves.md).
+
+**Next.** Build independent bit-level refinements for fixed DEFLATE
+pricing and stateful Zstandard. Check whether the greedy parsing loss
+survives packing. Do not apply the direct selector to mixed costs.

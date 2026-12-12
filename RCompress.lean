@@ -11,3 +11,8 @@ import RCompress.Algorithms.Pruning
 import RCompress.Algorithms.Match
 import RCompress.Algorithms.Scan
 import RCompress.Experiments.Failures
+import RCompress.Pipeline.Exchange
+import RCompress.Pipeline.Mixed
+import RCompress.Oracle.Tilings
+import RCompress.Algorithms.MixedPruning
+import RCompress.Pipeline.Setup

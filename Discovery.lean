@@ -64,7 +64,52 @@ def copies : IO Unit := do
         tests := tests + 1
   IO.println s!"checked {tests} direct and periodic schedules against scalar"
 
+open RCompress.LZ.Exchange
+
+def mixedOracle : IO Unit := do
+  let mut checked := 0
+  let mut problems := 0
+  for b in [1:9] do
+    for a in [1:b+1] do
+      let h := bytes a (· % 251)
+      for n in [:9] do
+        let schedules := allTilings a b n
+        checked := checked + schedules.length
+        let counts := schedules.map count
+        for (u,v) in [(0,0),(1,0),(0,1),(1,1),(1,2),(2,3),(3,7),(7,3)] do
+          problems := problems + 1
+          let ops := synthesize a b n u v
+          let got := work u v (count ops)
+          unless (counts.map (work u v)).min? == some got &&
+              execute h a ops == scalar h a n do
+            throw <| IO.userError s!"mixed oracle mismatch {a} {b} {n} {u} {v}"
+          for setup in [1,2,8] do
+            let tuned := render a b n (tune a b n u v setup)
+            let price := penalty u v setup
+            unless (counts.map price).min? == some (price (count tuned)) do
+              throw <| IO.userError s!"setup mismatch {a} {b} {n} {u} {v} {setup}"
+  IO.println s!"{checked} ordered tilings, {problems} mixed optimization problems passed"
+
+def mixedSurvey : IO Unit := do
+  IO.println "direct_price,indexed_price,width,cases,strict_wins,wins_after_one_extra_unit,max_saving"
+  for (u,v) in [(1,1),(1,2),(2,3),(3,7)] do
+    for w in widths do
+      let mut wins := 0
+      let mut robust := 0
+      let mut margin := 0
+      for d in [1:w+1] do
+        for n in [3:259] do
+          let fixed := min (rounds d n * u) (rounds w n * v)
+          let bestCost := mixWork w u v n d
+          unless bestCost ≤ fixed do throw <| IO.userError "invalid optimum"
+          if bestCost < fixed then wins := wins + 1
+          if bestCost + 1 < fixed then robust := robust + 1
+          margin := max margin (fixed - bestCost)
+      IO.println s!"{u},{v},{w},{256*w},{wins},{robust},{margin}"
+
 def main : IO Unit := do
   copies
   exact
   scans
+  mixedOracle
+  mixedSurvey
