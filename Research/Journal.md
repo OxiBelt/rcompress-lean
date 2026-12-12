@@ -363,3 +363,18 @@ streams passed reference decoding. [Findings and limits](BrotliStreams.md).
 **Next.** Investigate whether a repeated zero-bit command can avoid the
 insertion-width jumps. Verify an inverse decision procedure and a
 decoder specialization. Continue with the Shared Brotli extensions.
+
+## 25 · Inverting zero-bit commands
+
+**Theorem.** A singleton instruction's modular feasibility condition
+is necessary and sufficient on the wire. Search up to 12 periods for
+the minimum command count, or retain up to 12 price-aware witnesses for
+the exact tiled frontier. Exactly 2,796 legal lengths need the fallback.
+The speculative decoder agrees with the full grammar for every input.
+
+**Experiment.** The forward oracle matched all 360,360 lengths in one
+period. External decoding and the shortcut passed 35 boundary streams.
+[Derivation, negative cases, cost model and handoff](BrotliTiles.md).
+
+**Next.** Assemble the Shared Brotli dictionary, extension streams and
+container. Keep extension modes explicit at the byte interface.

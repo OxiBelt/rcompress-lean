@@ -28,3 +28,5 @@ jobs:
         run: lake exe Discovery
       - name: Compare synthesized prefix plans with exhaustive enumeration
         run: lake exe Layouts
+      - name: Check a full period of Brotli run lengths and per-price frontiers
+        run: lake exe Tiles

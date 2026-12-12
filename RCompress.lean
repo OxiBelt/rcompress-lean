@@ -143,3 +143,11 @@ import RCompress.Formats.Brotli.Aligned
 import RCompress.Formats.Brotli.Singleton
 import RCompress.Formats.Brotli.Fill
 import RCompress.Formats.Brotli.Choose
+import RCompress.Algorithms.BrotliTile
+import RCompress.Algorithms.TileReplay
+import RCompress.Algorithms.TileExact
+import RCompress.Algorithms.TileSearch
+import RCompress.Algorithms.TileGaps
+import RCompress.Algorithms.TileProbe
+import RCompress.Cost.BrotliTile
+import RCompress.Algorithms.TileCensus

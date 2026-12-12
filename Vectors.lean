@@ -27,6 +27,14 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     if xs.length ≤ 12 then some (Deflate.optimalFixed [] xs) else none
   | ["mixed-blocks"] => some Experiments.MixedBlocks.raw
   | ["stored"] => some (Deflate.store xs)
+  | ["br-best"] => some (Brotli.Uniform.choose Brotli.Uniform.Tile.shortest xs)
+  | ["br-tile", val, count] =>
+    let b ← val.toNat?
+    let n ← count.toNat?
+    if b < 256 ∧ 0 < n ∧ n ≤ 16777216 then
+      some (Brotli.Uniform.Tile.shortest (UInt8.ofNat b) n)
+    else none
+  | ["unbr-fast", limit] => Brotli.Uniform.fast (← Brotli.standard) (← limit.toNat?) xs
   | ["br-store"] => some (Brotli.directStore xs)
   | ["br"] => some (Brotli.Uniform.choose Brotli.Uniform.fill xs)
   | ["br-fill", val, count] =>

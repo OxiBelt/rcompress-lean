@@ -633,6 +633,34 @@ def streamBrotliChecks : IO Unit := do
     check "reject oversized before literal expansion" ((Brotli.decompress s (n-1) enc).isNone)
   IO.println "Brotli streams, bounds, alignment, metadata and writers passed"
 
+open Brotli.Uniform in
+def tileChecks : IO Unit := do
+  let some s := Brotli.standard | throw <| IO.userError "Brotli data"
+  for t in Tile.menu do
+    for n in [1:48] do
+      let enc := t.emit 87 n
+      let want := if t.fits n then some (List.replicate n 87) else none
+      check "exact tile acceptance" (Brotli.decompress s n enc == want)
+      check "exact recognition" ((probe enc).isSome == t.fits n)
+      check "shortcut" (fast s n enc == want)
+  for n in [1,2,7,14,17,18,256,2519,5038,5039,5040,65536,65537,1048576,1048577,16777216] do
+    for b in ([0,128,255] : Bytes) do
+      let enc := Tile.shortest b n
+      check "shortcut hit" (probe enc == some (b,n))
+      check "credit check" ((fast s (n-1) enc).isNone)
+      check "size" (enc.length ≤ (fill b n).length)
+      if n ≤ 65537 then
+        check "shortcut data" (fast s n enc == some (List.replicate n b))
+  for n in [1,14,256,5039] do
+    let wire := Tile.shortest 65 n
+    for i in [:wire.length] do
+      for k in [:8] do
+        let bad := wire.modify i (fun x => x ^^^ (1 <<< UInt8.ofNat k))
+        check "shortcut mutation" (fast s n bad == Brotli.decompress s n bad)
+  check "first gap" (Tile.best 5039 == none && (Tile.best 2519).isSome)
+  check "legal exceptions" (Tile.exceptions.length == 2796)
+  IO.println "Brotli exact tilings, speculative fill and mutations passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -654,4 +682,5 @@ def main : IO Unit := do
   commandChecks
   replayChecks
   streamBrotliChecks
+  tileChecks
   oracleChecks

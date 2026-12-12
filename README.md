@@ -27,6 +27,7 @@ The [static dictionary and context study](Research/BrotliDictionary.md) proves t
 The [Brotli command study](Research/BrotliCommands.md) covers length and distance inverses, switching and fused context maps.
 The [Brotli replay study](Research/BrotliReplay.md) verifies all copy sources and termination with empty transformed words.
 The [Brotli stream study](Research/BrotliStreams.md) verifies multi-block decoding and stored and singleton writers.
+The [Brotli tiling study](Research/BrotliTiles.md) proves a 12-period inverse, exact exceptions and a speculative whole-stream decoder.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
@@ -43,6 +44,7 @@ lake test
 lake exe Survey
 lake exe Discovery
 lake exe Layouts
+lake exe Tiles
 LEAN_NUM_THREADS=2 lake env leanchecker -v --fresh RCompress
 ```
 
