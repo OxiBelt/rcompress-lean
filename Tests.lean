@@ -425,6 +425,44 @@ def checksumChecks : IO Unit := do
   check "adaptive reductions" (costs.reverse == [23,24,24,24,24])
   IO.println "CRC lanes, Adler reduction policies and chunk composition passed"
 
+def changeByte (xs : Bytes) (i : Nat) := xs.set i ((xs[i]?.getD 0) ^^^ 1)
+
+def wrapperChecks : IO Unit := do
+  let z : Bytes := [0x78,0x5e,0x73,4,0,0,66,0,66]
+  let g : Bytes := [31,139,8,0,0,0,0,0,0,3,115,4,0,139,158,217,211,1,0,0,0]
+  check "zlib reference" (Zlib.decode none 1 z == some [65])
+  check "gzip reference" (Gzip.decode 1 g == some [65])
+  check "zlib trailing" (Zlib.read none 1 (z ++ [42,0]) == some ([65],[42,0]) &&
+    (Zlib.decode none 1 (z ++ [42,0])).isNone)
+  check "zlib FCHECK" ((Zlib.decode none 1 (changeByte z 1)).isNone)
+  check "zlib method" ((Zlib.decode none 1 (changeByte z 0)).isNone)
+  check "zlib Adler" ((Zlib.decode none 1 (changeByte z 8)).isNone)
+  check "dictionary" (Zlib.decode (some Wrappers.dictionary) 8 Wrappers.seeded == some Wrappers.message)
+  check "missing zlib dictionary" ((Zlib.decode none 8 Wrappers.seeded).isNone)
+  check "wrong dictionary" ((Zlib.decode (some [4,5,6,7,8]) 8 Wrappers.seeded).isNone)
+  for level in [:4] do
+    for preset in [true,false] do
+      let h := Zlib.Header.make level preset
+      check "zlib flags" (Zlib.Header.read (h.bytes ++ [7]) == some (h,[7]))
+  let g2 := Wrappers.extended trap
+  check "concatenation" (Gzip.decode 10 (g ++ g2) == some (65 :: trap))
+  check "gzip budget" ((Gzip.decode 9 (g ++ g2)).isNone)
+  check "gzip later corruption" ((Gzip.decode 10 (g ++ changeByte g2 (g2.length-8))).isNone)
+  check "bad ISIZE" ((Gzip.decode 1 (changeByte g 17)).isNone)
+  check "reserved flags" ((Gzip.decode 1 (g.set 3 32)).isNone)
+  check "bad header CRC" ((Gzip.decode 9 (changeByte g2 28)).isNone)
+  check "bad method" ((Gzip.decode 1 (g.set 2 7)).isNone)
+  check "absent member" ((Gzip.decode 0 []).isNone)
+  check "unterminated name" ((Gzip.terminated [42,1,19]).isNone)
+  check "extra subfield" (Gzip.readSubfield Wrappers.metadata.extra ==
+    some (Gzip.Subfield.mk 65 112 [1,2,3],[]))
+  check "reserved extra subfield" ((Gzip.readSubfield [65,0,0,0]).isNone)
+  for i in [:g2.length] do
+    check "truncated member" ((Gzip.decode 9 (g2.take i)).isNone)
+  for i in [:z.length] do
+    check "truncated zlib" ((Zlib.decode none 1 (z.take i)).isNone)
+  IO.println "gzip members, metadata, CRC, zlib dictionaries and truncation passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -440,4 +478,5 @@ def main : IO Unit := do
   dynamicChecks
   blockChecks
   checksumChecks
+  wrapperChecks
   oracleChecks

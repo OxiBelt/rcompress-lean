@@ -91,3 +91,25 @@ done
 ../../.lake/build/bin/Vectors stored < kennedy.xls.bin |
   ../../.lake/build/bin/Vectors inflate 1100000 | cmp - kennedy.xls.bin
 ```
+
+## zlib and gzip
+
+GNU gzip 1.14 and pigz 2.8 supplied 66 complete-member vectors in
+total. All 66 passed. Both external tools also decoded 11 Lean-generated
+streams each. The gzip outputs included every optional header flag.
+One concatenation of all eleven gzip members returned 2,810,784 bytes.
+
+```bash
+set -euo pipefail
+for f in *.bin; do
+  for level in 1 6 9; do
+    ../../.lake/build/bin/Vectors gunzip 1100000 < "$f.$level.gz" | cmp - "$f"
+    pigz -z -n -p 1 -"$level" -c < "$f" |
+      ../../.lake/build/bin/Vectors unzlib 1100000 | cmp - "$f"
+  done
+  ../../.lake/build/bin/Vectors zlib < "$f" | pigz -dc | cmp - "$f"
+  ../../.lake/build/bin/Vectors gzip-extra < "$f" | gzip -dc | cmp - "$f"
+done
+cat *.bin > all.can
+cat *.bin.6.gz | ../../.lake/build/bin/Vectors gunzip 2810784 | cmp - all.can
+```

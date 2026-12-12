@@ -107,3 +107,8 @@ import RCompress.Algorithms.AdlerBatch
 import RCompress.Checksum.CRC
 import RCompress.Algorithms.CRCLanes
 import RCompress.Cost.Adler
+import RCompress.Formats.Zlib
+import RCompress.Formats.Gzip.Fields
+import RCompress.Formats.Gzip.Header
+import RCompress.Formats.Gzip.Member
+import RCompress.Experiments.Wrappers

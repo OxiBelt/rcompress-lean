@@ -278,3 +278,17 @@ four other inputs. Both reference trailers match. [Handoff](Checksums.md).
 
 **Next.** Preserve zlib preset-dictionary and gzip optional-header
 semantics, verify content checks and enforce cumulative member limits.
+
+## 19 · zlib and gzip
+
+**Theorem.** Both wrappers have exact readers and verified round trips.
+Preset dictionary use, optional metadata, member resets, cumulative
+credit and suffix semantics are explicit.
+
+**Experiment.** All 66 external full-file vectors passed, as did
+22 reverse-direction checks and an 11-member gzip file.
+[Handoff](Wrappers.md).
+
+**Next.** Implement Brotli from the wire conventions, prefix codes
+and static dictionary through context-dependent commands. Then extend
+the model to Shared Brotli dictionaries, window sizes and framing.

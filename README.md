@@ -21,6 +21,7 @@ The [indexed replay study](Research/IndexedHistory.md) replaces repeated list tr
 The [dynamic DEFLATE study](Research/Dynamic.md) proves optimal run coding under an explicit codebook menu.
 The [DEFLATE stream study](Research/Deflate.md) composes stored and compressed blocks with exact suffix handling.
 The [checksum study](Research/Checksums.md) covers adaptive Adler reduction, CRC table construction and four independent lanes.
+The [zlib and gzip study](Research/Wrappers.md) covers optional fields, dictionaries, checksums and member concatenation.
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method

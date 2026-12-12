@@ -27,6 +27,11 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     if xs.length ≤ 12 then some (Deflate.optimalFixed [] xs) else none
   | ["mixed-blocks"] => some Experiments.MixedBlocks.raw
   | ["stored"] => some (Deflate.store xs)
+  | ["gzip"] => some (Gzip.encode xs)
+  | ["gzip-extra"] => some (Experiments.Wrappers.extended xs)
+  | ["gunzip", limit] => Gzip.decode (← limit.toNat?) xs
+  | ["zlib"] => some (Zlib.encode xs)
+  | ["unzlib", limit] => Zlib.decode none (← limit.toNat?) xs
   | ["inflate", limit] => Deflate.inflate (← limit.toNat?) xs
   | ["fixed-decode", limit] => Deflate.inflateFixed [] (← limit.toNat?) xs
   | _ => none
