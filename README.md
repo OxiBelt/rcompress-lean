@@ -43,6 +43,7 @@ The [bounded writer](Research/BoundedWriter.md) proves minimal drains and packed
 The [shortest-path study](Research/Shortest.md) certifies suffix prices and exact interval pruning.
 The [adaptive index](Research/AdaptiveIndex.md) proves a run-dependent split and reports exact chain counters and workload frontiers.
 The [Zstandard grouping study](Research/ZstdGroups.md) proves complete compressed-frame round trips and repeat repricing across block choices.
+The [forced-offset study](Research/ForcedOffsets.md) proves three byte-identical implementations and derives when each comparison schedule wins.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

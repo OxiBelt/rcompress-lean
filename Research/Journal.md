@@ -616,3 +616,20 @@ now a kernel-checked regression.
 **Next.** Eliminate forced repeat assignments and compare alternate
 prices for match selection. Preserve the full-frame guarantee when
 switching encoders.
+
+## 41 · Forced offsets, repeated destinations and slot scheduling
+
+**Theorem.** Detecting a unique offset does not imply a singleton
+output row. Preserving the exact multiplicity restores row equality.
+A five-slot scatter and two direct predicate masks preserve every
+encoded byte. For positive traces the preferred mask schedule reverses
+between equality charges one and three. There is an exact crossover
+at charge two.
+
+**Experiment.** 3,000 small traces include 405 forced cases with
+duplicated outputs. 99 complete corpus frame comparisons passed.
+The unmasked routed schedule loses on seven pairs in the one-unit
+comparison model. [Handoff and cost equations](ForcedOffsets.md).
+
+**Next.** Change the parse itself. Bound the approximation error of a
+price that is simple enough to support efficient match search.

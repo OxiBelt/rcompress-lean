@@ -10,6 +10,7 @@ import Checks.Writer
 import Checks.Shortest
 import Checks.Adaptive
 import Checks.Group
+import Checks.Aliases
 
 open RCompress
 
@@ -823,4 +824,5 @@ def main : IO Unit := do
   Checks.shortest
   Checks.adaptive
   Checks.groups
+  Checks.aliasSchedules
   oracleChecks

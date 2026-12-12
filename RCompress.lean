@@ -297,3 +297,9 @@ import RCompress.Formats.Zstd.GroupStream
 import RCompress.Experiments.MaxSequences
 import RCompress.Cost.Group
 import RCompress.Experiments.BlockSwitch
+import RCompress.Algorithms.ForcedOffset
+import RCompress.Algorithms.RepeatBins
+import RCompress.Algorithms.RepeatFast
+import RCompress.Cost.RepeatWork
+import RCompress.Algorithms.AliasMask
+import RCompress.Cost.AliasMask

@@ -19,6 +19,9 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     let e ← match mode with
       | "direct" => some (Zstd.Group.engine src false)
       | "priced" => some (Zstd.Group.engine src true)
+      | "routed" => some (Zstd.Group.routed src)
+      | "mask" => some (Zstd.Group.masked false src)
+      | "slots" => some (Zstd.Group.masked true src)
       | _ => none
     some (Zstd.Group.frame e b xs)
   | ["zstd-plain"] => some (Zstd.encodePlain xs)
