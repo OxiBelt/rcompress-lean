@@ -38,3 +38,19 @@ The scalar evaluator is the independent baseline for this comparison.
 
 **Next.** Enumerate matches and parse paths without dominance pruning.
 Prove that no legal path is missed before using optimum values.
+
+## 03 · Exact oracles
+
+**Theorem.** Exhaustive parsing is sound and complete for the LZ grammar.
+An arbitrary whole-stream price can be minimized. A separate all-pairs
+oracle computes the exact attainable frontier. Local longest matching
+is lossless but fails to minimize even a uniform copy price.
+
+**Experiment.** The 2,047 binary inputs through length ten yielded 14,801
+parse observations. Greedy lost on 102 words, with a maximum eight-bit
+gap. The [oracle handoff](Oracle.md) includes a kernel-checked witness and
+its lower bound. Counts are regression checks in `lake test`.
+
+**Next.** Derive a decoder-aware distance equivalence, compare its
+frontier with the oracle, and test its assumptions under variable prices
+and stateful coding.

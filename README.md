@@ -5,7 +5,7 @@ question is which choices can save bits, work, space or streaming delay
 while preserving every required observation of the codec.
 
 **Status.** The LZ reference layer proves bounded token replay.
-See the [replay handoff](Research/Replay.md). No complete
+See the [replay handoff](Research/Replay.md) and the [exact parse oracle](Research/Oracle.md).
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method
@@ -18,6 +18,7 @@ Install Elan. From the repository root, run the following commands.
 ```sh
 lake build
 lake test
+lake exe Survey
 LEAN_NUM_THREADS=2 lake env leanchecker -v --fresh RCompress
 ```
 

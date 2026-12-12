@@ -42,6 +42,30 @@ def streaming : IO Unit := do
   check "maximum length" (decode p [42] [.copy 1 258] == some (List.replicate 258 42))
   IO.println "overlap, malformed tokens, bounds and token splits passed"
 
+open RCompress.Experiments
+
+def oracleChecks : IO Unit := do
+  let cases := boundedWords 10
+  check "binary word coverage" (cases.length == 2047)
+  let mut losses := 0
+  let mut count := 0
+  for s in cases do
+    let all := enumerate small [] s
+    count := count + all.length
+    check "oracle agreement" (all.all fun ts => decode small [] ts == some s)
+    let bits := simpleBits (best small [] s simpleBits)
+    check "minimum" (all.all fun ts => bits ≤ simpleBits ts)
+    if gap s > 0 then losses := losses + 1
+  check "parse count" (count == 14801)
+  check "greedy losses" (losses == 102)
+  check "first greedy gap" (gap trap == 8)
+  let a : Cost := ⟨12, 1, 1⟩
+  let b : Cost := ⟨8, 4, 1⟩
+  let c : Cost := ⟨12, 4, 1⟩
+  check "frontier" (frontier [a, b, a, c] == [a,b])
+  IO.println s!"oracle passed {cases.length} words, {count} parses, {losses} greedy losses"
+
 def main : IO Unit := do
   costs
   streaming
+  oracleChecks
