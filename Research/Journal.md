@@ -487,3 +487,19 @@ and source, hash and assembly controls passed.
 **Next.** Compose the bank with uninterrupted and continued compressed
 streams. Check the declared output partition and decoder state before
 releasing any resource.
+
+## 33 · Resuming Brotli
+
+**Theorem.** Arbitrary delivery partitions yield exactly the original
+decoder's result. Partial literal offers agree with every accepted
+continuation. Validation before array mutation preserves checkpoints.
+A bounded counter rank gives a linear transition bound even with
+silent commands.
+
+**Experiment.** The 11-byte test exposes AB before the end of the
+command. The suite passed 614 partitions and both 44-vector corpus
+passes under different delivery widths. [Scope and handoff](BrotliResume.md).
+
+**Next.** Carry checkpoints between keep-decoder chunks and enforce
+that declared cumulative output is available at each boundary. Compose
+with layout, source resolution, resource assembly and final validation.

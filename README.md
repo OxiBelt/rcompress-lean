@@ -35,6 +35,7 @@ The [container syntax study](Research/ContainerWire.md) verifies the framing gra
 The [layout study](Research/ContainerLayout.md) proves resource ordering, directory correspondence, self-sizing footers and exact padding.
 The [HighwayHash study](Research/Highway.md) checks the frozen 256-bit profile and verifies speculative streaming updates.
 The [resource study](Research/ContainerSources.md) proves dictionary causality, multipart checksums and a minimal repeat-policy mask.
+The [resumption study](Research/BrotliResume.md) proves arbitrary byte-split invariance and the stability of partially available output.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

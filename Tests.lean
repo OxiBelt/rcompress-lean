@@ -2,6 +2,7 @@ import RCompress
 import Checks.Framing
 import Checks.Highway
 import Checks.Sources
+import Checks.Resume
 
 open RCompress
 
@@ -806,4 +807,5 @@ def main : IO Unit := do
   Checks.highway
   Checks.sourceChecks
   Checks.repeats
+  Checks.resume
   oracleChecks

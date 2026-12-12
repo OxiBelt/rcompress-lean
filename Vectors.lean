@@ -85,6 +85,13 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["br-window", bits] =>
     let n ← bits.toNat?
     if 10 ≤ n ∧ n ≤ 62 then some (Shared.windowStore ⟨n,true⟩ xs) else none
+  | ["unbr-chunks", limit, width] =>
+    let s ← Brotli.standard
+    Brotli.Resume.incremental s.context (Brotli.ordinary s) false (← width.toNat?) (← limit.toNat?) xs
+  | ["br-interrupt"] => some Experiments.Interrupt.five
+  | ["unbr-resume", limit] =>
+    let s ← Brotli.standard
+    Brotli.Resume.decode s.context (Brotli.ordinary s) false (← limit.toNat?) xs
   | ["unbr-indexed", limit] =>
     let s ← Brotli.standard
     Shared.Routing.decoder s.context (Brotli.ordinary s) false (← limit.toNat?) xs

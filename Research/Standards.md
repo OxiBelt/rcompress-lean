@@ -27,7 +27,7 @@ row. Record differing interpretations separately from normative rules.
 | [7932](https://www.rfc-editor.org/rfc/rfc7932.html) §§1.5–4 | Packing, prefix codes, insert/copy lengths and distances | [Prefix codes](BrotliCodes.md), [lengths and distances](BrotliCommands.md) |
 | 7932 §§5–7 | Block types, context modeling and maps | [Contexts](BrotliDictionary.md) and [maps](BrotliCommands.md) |
 | 7932 §8 and appendices A–B | Static dictionary and transforms | [Checked data and addressing bounds](BrotliDictionary.md) |
-| 7932 §§9–10 | Headers, meta-blocks, metadata, decoding and termination | [Stream equivalence and two writers](BrotliStreams.md) |
+| 7932 §§9–10 | Headers, meta-blocks, metadata, decoding and termination | [Stream equivalence and two writers](BrotliStreams.md), [resumption and work bound](BrotliResume.md) |
 | [9841](https://www.rfc-editor.org/rfc/rfc9841.html) §§1–5 | Shared dictionaries, transforms, varints and dictionary stream | [Dictionary grammar, round trip and selection](SharedDictionary.md) |
 | 9841 §§6–7 | Large-window and shared compressed streams | [Window grammar](BrotliStreams.md), [shared copy dispatch](BrotliReplay.md). [Shared streams and crossing discrepancy](SharedDictionary.md), [split writer](SharedSplit.md). |
 | 9841 §§8.1–8.3 | Container, chunks, codec headers, flags and metadata | [Wire grammar and footer conflict](ContainerWire.md) |
