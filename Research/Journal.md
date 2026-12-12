@@ -564,3 +564,18 @@ cross-checks passed. [Cost boundary and handoff](BoundedWriter.md).
 **Next.** Replace greedy parsing with certified shortest paths over
 the indexed graph. Seek exact reductions in the number of candidate
 prices needed without discarding useful length endpoints.
+
+## 38 · Certified suffix pricing
+
+**Theorem.** Local Bellman certificates imply global optimality at
+fixed graph depth. Nearest-distance intervals need at most 256 copy
+prices per DEFLATE position. Full depth minimizes the single fixed
+block over the entire grammar.
+
+**Experiment.** Exact enumeration passed on 2,047 binary words.
+Paired corpus results show that a smaller stream can have more decoder
+rounds. The initial full-depth ptt5 qualification timed out.
+[Proof scope and paired results](Shortest.md).
+
+**Next.** Investigate additional keys for dense match chains without
+changing the admissible optimum. Keep all failed attempts visible.

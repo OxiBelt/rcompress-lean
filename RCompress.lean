@@ -270,3 +270,11 @@ import RCompress.Formats.Deflate.Fields
 import RCompress.Formats.Deflate.Packed
 import RCompress.Formats.Deflate.Wrapped
 import RCompress.Oracle.Writer
+import RCompress.Spec.Bellman
+import RCompress.Algorithms.SuffixTable
+import RCompress.Formats.Deflate.Shortest
+import RCompress.Algorithms.TrimSpans
+import RCompress.Algorithms.Rising
+import RCompress.Algorithms.IntervalSolver
+import RCompress.Formats.Deflate.Interval
+import RCompress.Cost.SuffixTable
