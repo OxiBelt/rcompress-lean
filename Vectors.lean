@@ -35,6 +35,14 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       some (Brotli.Uniform.Tile.shortest (UInt8.ofNat b) n)
     else none
   | ["unbr-fast", limit] => Brotli.Uniform.fast (← Brotli.standard) (← limit.toNat?) xs
+  | ["box-cut", target, total] =>
+    let i ← target.toNat?
+    let n ← total.toNat?
+    if i ≤ n ∧ n < 2^63 ∧ xs.length+12 < 2^63 then
+      let s ← Brotli.standard
+      let out ← Brotli.Resume.incremental s.context (Brotli.ordinary s) false 0 n xs
+      if out.length = n then some (Container.Two.encode s {} xs i n) else none
+    else none
   | ["box-best"] =>
     if xs.length + 3 < 2^63 then some (Container.Store.encode {} xs) else none
   | ["box-repeat", count] =>

@@ -37,6 +37,7 @@ The [HighwayHash study](Research/Highway.md) checks the frozen 256-bit profile a
 The [resource study](Research/ContainerSources.md) proves dictionary causality, multipart checksums and a minimal repeat-policy mask.
 The [resumption study](Research/BrotliResume.md) proves arbitrary byte-split invariance and the stability of partially available output.
 The [container execution study](Research/ContainerExecution.md) composes continued decoding, archive extraction and exact credit thresholds.
+The [cut study](Research/BrotliCuts.md) synthesizes the earliest legal output split with a bounded checkpoint search.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

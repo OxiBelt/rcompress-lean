@@ -244,3 +244,10 @@ import RCompress.Experiments.Archive
 import RCompress.Algorithms.ContainerBudget
 import RCompress.Formats.Brotli.Resume.Credit
 import RCompress.Formats.Container.Credit
+import RCompress.Formats.Brotli.Resume.Monotone
+import RCompress.Algorithms.CutSearch
+import RCompress.Cost.CutSearch
+import RCompress.Algorithms.BrotliCut
+import RCompress.Formats.Container.Two
+import RCompress.Formats.Container.Earliest
+import RCompress.Cost.ReplayCuts

@@ -4,6 +4,7 @@ import Checks.Highway
 import Checks.Sources
 import Checks.Resume
 import Checks.Archive
+import Checks.Cuts
 
 open RCompress
 
@@ -810,4 +811,6 @@ def main : IO Unit := do
   Checks.repeats
   Checks.resume
   Checks.archive
+  Checks.cutSearch
+  Checks.cutCodec
   oracleChecks

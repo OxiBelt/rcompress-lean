@@ -517,3 +517,18 @@ and 11 dictionary repetitions. [Semantics and limitations](ContainerExecution.md
 
 **Next.** Derive the earliest feasible input cut for a requested output
 prefix. Compare exact checkpoint search with replay from the beginning.
+
+## 35 · Earliest continuation cut
+
+**Theorem.** A monotone prefix observation admits minimax Boolean
+search with at most one input length of cumulative byte deliveries.
+The threshold is necessary and sufficient for a two-chunk writer.
+
+**Experiment.** The search agreed with ascending enumeration on
+8,385 threshold instances and 297 real-grammar output requests.
+The half-output split passed all 44 full Brotli vectors.
+[Proof, traffic comparison and limits](BrotliCuts.md).
+
+**Next.** Replace exhaustive list-based parse construction with an
+indexed candidate generator and exact dynamic programming. Integrate
+compressed parses into DEFLATE and Zstandard and compare by workload.
