@@ -426,3 +426,18 @@ vectors. [Frontiers and handoff](SharedRouting.md).
 **Next.** Address RFC 9841 §8, including both readings of the footer
 flag, original header bytes, resource ordering, continuation state,
 dictionary references and optional checksums.
+
+## 29 · Shared Brotli container wire grammar
+
+**Theorem.** Counted byte grammars retain exact content headers.
+Framing syntax covers all chunk types and four codecs. Absolute
+addresses and lengths match the original file. The two published
+footer interpretations cannot both hold.
+
+**Experiment.** Complete byte-valued flag sweeps, metadata boundaries,
+reverse integer checks and 8,192 padding chunks passed.
+[Grammar and profiles](ContainerWire.md).
+
+**Next.** Validate layout separately from syntax. Track resource
+boundaries, direct and partial data, repeat metadata correspondence and
+directory references before accepting extracted output.

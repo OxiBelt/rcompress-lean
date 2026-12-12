@@ -1,4 +1,5 @@
 import RCompress
+import Checks.Framing
 
 open RCompress
 
@@ -797,4 +798,5 @@ def main : IO Unit := do
   sharedChecks
   splitChecks
   routeChecks
+  Checks.frameFields
   oracleChecks

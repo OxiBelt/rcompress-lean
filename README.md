@@ -31,6 +31,7 @@ The [Brotli tiling study](Research/BrotliTiles.md) proves a 12-period inverse, e
 The [Shared Brotli study](Research/SharedDictionary.md) covers dictionary files, large windows and a cross-decoder discrepancy.
 The [split-reference study](Research/SharedSplit.md) derives compatible repeats and exact two-command fusion costs.
 The [dictionary routing study](Research/SharedRouting.md) proves indexed context selection, size bounds and per-workload trade-offs.
+The [container syntax study](Research/ContainerWire.md) verifies the framing grammar and documents incompatible footer clauses.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

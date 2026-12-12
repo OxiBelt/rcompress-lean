@@ -184,3 +184,13 @@ import RCompress.Algorithms.SharedFocus
 import RCompress.Algorithms.SharedIndex
 import RCompress.Pipeline.SharedRouting
 import RCompress.Cost.SharedRouting
+import RCompress.Core.ByteStream
+import RCompress.Formats.Container.References
+import RCompress.Formats.Container.Codec
+import RCompress.Formats.Container.Header
+import RCompress.Formats.Container.Directory
+import RCompress.Formats.Container.Piece
+import RCompress.Formats.Container.Chunk
+import RCompress.Formats.Container.Frame
+import RCompress.Formats.Container.Metadata
+import RCompress.Experiments.Container

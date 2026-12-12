@@ -49,3 +49,6 @@ root = "Tiles"
 [[lean_exe]]
 name = "Routes"
 root = "Routes"
+
+[[lean_lib]]
+name = "Checks"
