@@ -472,3 +472,18 @@ message. [Key profile, work and latency assumptions](Highway.md).
 **Next.** Resolve internal and external dictionaries, preserve partial
 resources and validate hashes over their full contents. Keep continuation
 state separate from the resource boundaries.
+
+## 32 · Dictionary and resource resolution
+
+**Theorem.** Internal dictionary dependencies strictly decrease
+the offset. Resource assembly preserves full-checksum scope, hiding
+and logical volume. Global repeat-field selection admits an exact
+678-bit representation, minimal under the standalone membership contract.
+
+**Experiment.** All 16,384 pairs of seven-code subsets, all legal slots
+and source, hash and assembly controls passed.
+[Proof scope and handoff](ContainerSources.md).
+
+**Next.** Compose the bank with uninterrupted and continued compressed
+streams. Check the declared output partition and decoder state before
+releasing any resource.

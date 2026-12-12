@@ -209,3 +209,11 @@ import RCompress.Algorithms.HighwayHalf
 import RCompress.Pipeline.HighwayAhead
 import RCompress.Cost.Highway
 import RCompress.Formats.Container.Checksum
+import RCompress.Core.Related
+import RCompress.Formats.Container.Bank
+import RCompress.Formats.Container.Assembly
+import RCompress.Formats.Container.Collect
+import RCompress.Formats.Container.Repeats
+import RCompress.Formats.Container.Batch
+import RCompress.Algorithms.RepeatMask
+import RCompress.Algorithms.MaskCapacity

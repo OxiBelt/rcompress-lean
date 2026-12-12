@@ -34,6 +34,7 @@ The [dictionary routing study](Research/SharedRouting.md) proves indexed context
 The [container syntax study](Research/ContainerWire.md) verifies the framing grammar and documents incompatible footer clauses.
 The [layout study](Research/ContainerLayout.md) proves resource ordering, directory correspondence, self-sizing footers and exact padding.
 The [HighwayHash study](Research/Highway.md) checks the frozen 256-bit profile and verifies speculative streaming updates.
+The [resource study](Research/ContainerSources.md) proves dictionary causality, multipart checksums and a minimal repeat-policy mask.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
