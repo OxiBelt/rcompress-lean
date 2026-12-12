@@ -1,6 +1,6 @@
 name = "rcompress-lean"
 version = "0.1.0"
-defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "ExtractRFC", "Audit"]
+defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "ExtractRFC", "Audit"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -45,3 +45,7 @@ root = "ExtractRFC"
 [[lean_exe]]
 name = "Tiles"
 root = "Tiles"
+
+[[lean_exe]]
+name = "Routes"
+root = "Routes"

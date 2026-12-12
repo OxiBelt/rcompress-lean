@@ -30,6 +30,7 @@ The [Brotli stream study](Research/BrotliStreams.md) verifies multi-block decodi
 The [Brotli tiling study](Research/BrotliTiles.md) proves a 12-period inverse, exact exceptions and a speculative whole-stream decoder.
 The [Shared Brotli study](Research/SharedDictionary.md) covers dictionary files, large windows and a cross-decoder discrepancy.
 The [split-reference study](Research/SharedSplit.md) derives compatible repeats and exact two-command fusion costs.
+The [dictionary routing study](Research/SharedRouting.md) proves indexed context selection, size bounds and per-workload trade-offs.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
@@ -47,6 +48,7 @@ lake exe Survey
 lake exe Discovery
 lake exe Layouts
 lake exe Tiles
+lake exe Routes
 LEAN_NUM_THREADS=2 lake env leanchecker -v --fresh RCompress
 ```
 

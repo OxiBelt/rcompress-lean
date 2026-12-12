@@ -751,6 +751,27 @@ def splitChecks : IO Unit := do
   check "cache saves" ((raw .cacheTag 2048 2048).length < (raw .explicitTag 2048 2048).length)
   IO.println "Split and fused references, mode selection and one-byte exceptions passed"
 
+open Shared.Routing Experiments.SharedVectors in
+def routeChecks : IO Unit := do
+  let some s := Brotli.standard | throw <| IO.userError "Brotli data"
+  let source := custom.compile s
+  let table := build source.staticLists
+  check "routing footprint" (table.size == 28 && table.all (·.size == 3))
+  for c in [:64] do
+    let some order := source.order c | throw <| IO.userError "unresolved dictionary context"
+    for n in [4:32] do
+      let maxId := mass n order
+      for id in [0,1,2,3,4,5,6,7,8,9,10,maxId-1,maxId,maxId+1] do
+        check "shared route" (resolve source table n c id == Brotli.lookup n order id)
+  let routed := Shared.Routing.inflate s custom
+  for (d,k) in [(1,6),(2,6),(3,4),(5,4),(9,4),(11,4),(65536,4)] do
+    let word := Shared.One.emit k d 4
+    check "whole-stream indexed route" (routed k word == Shared.inflate s custom k word)
+    check "whole-stream indexed budget" ((routed (k-1) word).isNone)
+  let t := row 4 (List.replicate 6 uniformDictionary)
+  check "narrow search regression" ((focus 4 t 5 8).reads == 5 && (remap 4 t 5 8).reads == 4)
+  IO.println "Shared interval routing, context permutations and prepared decoder passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -775,4 +796,5 @@ def main : IO Unit := do
   tileChecks
   sharedChecks
   splitChecks
+  routeChecks
   oracleChecks

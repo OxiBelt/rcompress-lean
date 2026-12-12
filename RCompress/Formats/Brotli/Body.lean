@@ -31,12 +31,14 @@ theorem progress_iff {before after : Nat} {s next : Categories} {bs rest : Bits}
   unfold progress
   split <;> simp_all <;> grind
 
+abbrev Execute := History → Nat → Instruction → Option History
+
 /-- Compute size before handing over ownership. Keeping the old history
     alive until after the copy forces array sharing on every command. -/
-@[noinline] def handoff (before : Nat) (e : Environment) (h : History) (k : Nat) (op : Instruction) :=
-  (before, issue e h k op)
+@[noinline] def handoff (before : Nat) (exec : Execute) (h : History) (k : Nat) (op : Instruction) :=
+  (before, exec h k op)
 
-def run (e : Environment) (c : Coding) (s : Categories) (h : History) (k : Nat)
+def runWith (exec : Execute) (e : Environment) (c : Coding) (s : Categories) (h : History) (k : Nat)
     (bs : Bits) : Option (History × Bits) :=
   if k = 0 then if s.covered then some (h,bs) else none
   else
@@ -44,13 +46,13 @@ def run (e : Environment) (c : Coding) (s : Categories) (h : History) (k : Nat)
     | none => none
     | some (op,r) =>
       if op.sized then
-        let step := handoff h.bytes.size e h k op
+        let step := handoff h.bytes.size exec h k op
         let before := step.1
         match step.2 with
         | none => none
         | some next =>
           if progress before next.bytes.size s op.categories bs r then
-            run e c op.categories next (k - (next.bytes.size - before)) r
+            runWith exec e c op.categories next (k - (next.bytes.size - before)) r
           else none
       else none
 termination_by (k + bs.length,s.rank)
@@ -64,6 +66,8 @@ decreasing_by
   · have eq : k - (next.bytes.size - h.bytes.size) + r.length = k + bs.length := by omega
     rw [eq]
     exact Prod.Lex.right _ (by omega)
+
+def run (e : Environment) := runWith (issue e) e
 
 variable {e : Environment} {c : Coding} {s : Categories} {h result : History}
   {k : Nat} {bits rest : Bits}
@@ -79,7 +83,7 @@ theorem Body.size (spec : Body e c s h k result bits) :
 theorem run_sound (e : Environment) (c : Coding) (s : Categories) (h : History)
     (k : Nat) (bits : Bits) (ok : run e c s h k bits = some (result,rest)) :
     ∃ front, Body e c s h k result front ∧ bits = front ++ rest := by
-  rw [run] at ok
+  rw [run,runWith] at ok
   split at ok
   next zero =>
     subst k
@@ -121,13 +125,14 @@ decreasing_by assumption
 theorem Body.complete (spec : Body e c s h k result bits) (rest : Bits) :
     run e c s h k (bits ++ rest) = some (result,rest) := by
   induction spec with
-  | endBlock ok => rw [run];simp [ok]
+  | endBlock ok => rw [run,runWith];simp [ok]
   | @command s h k op a next finalState b pos cmd valid action limit _ ih =>
     have first := Grammar.run_append _ cmd (b ++ rest)
     have issued := (issue_iff (insertion_gate first).1).mpr ⟨action,limit⟩
     by_cases moves : progress h.bytes.size next.bytes.size s op.categories
         (a ++ (b ++ rest)) (b ++ rest) = true
-    · rw [List.append_assoc,run]
+    · unfold run at ih
+      rw [List.append_assoc,run,runWith]
       simp only [Nat.ne_of_gt pos,↓reduceIte]
       split
       next none => rw [first] at none; contradiction

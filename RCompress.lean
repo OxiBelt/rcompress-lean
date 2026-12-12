@@ -177,3 +177,10 @@ import RCompress.Cost.SharedPair
 import RCompress.Algorithms.Portable
 import RCompress.Formats.Shared.Padding
 import RCompress.Algorithms.SharedEncode
+import RCompress.Algorithms.SharedIntervals
+import RCompress.Algorithms.SharedRows
+import RCompress.Algorithms.SharedSeek
+import RCompress.Algorithms.SharedFocus
+import RCompress.Algorithms.SharedIndex
+import RCompress.Pipeline.SharedRouting
+import RCompress.Cost.SharedRouting

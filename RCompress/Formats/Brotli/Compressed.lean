@@ -6,10 +6,12 @@ open Wire
 def Compressed (e : Environment) (h : History) (n : Nat) (result : History) (bits : Bits) :=
   ∃ s c a b, (coding e.large).accepts (s,c) a ∧ Body e c s h n result b ∧ bits = a ++ b
 
-def compressed (e : Environment) (h : History) (n : Nat) (bits : Bits) :
+def compressedWith (exec : Execute) (e : Environment) (h : History) (n : Nat) (bits : Bits) :
     Option (History × Bits) := do
   let ((s,c),rest) ← (coding e.large).run bits
-  run e c s h n rest
+  runWith exec e c s h n rest
+
+def compressed (e : Environment) := compressedWith (issue e) e
 
 variable {e : Environment} {h result : History} {n : Nat} {bits rest : Bits}
 
@@ -22,7 +24,7 @@ theorem compressed_iff : compressed e h n bits = some (result,rest) ↔
     obtain ⟨b,last,rfl⟩ := run_iff.mp body
     exact ⟨_,⟨s,c,a,b,first,last,rfl⟩,(List.append_assoc ..).symm⟩
   · rintro ⟨_,⟨s,c,a,b,first,last,rfl⟩,rfl⟩
-    rw [compressed,List.append_assoc,Grammar.run_append _ first]
+    rw [compressed,compressedWith,List.append_assoc,Grammar.run_append _ first]
     exact last.complete rest
 
 theorem Compressed.size (ok : Compressed e h n result bits) :

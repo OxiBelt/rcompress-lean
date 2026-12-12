@@ -81,6 +81,9 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["br-window", bits] =>
     let n ← bits.toNat?
     if 10 ≤ n ∧ n ≤ 62 then some (Shared.windowStore ⟨n,true⟩ xs) else none
+  | ["unbr-indexed", limit] =>
+    let s ← Brotli.standard
+    Shared.Routing.decoder s.context (Brotli.ordinary s) false (← limit.toNat?) xs
   | ["unbr", limit] => Brotli.decompress (← Brotli.standard) (← limit.toNat?) xs
   | ["unbr-large", limit] =>
     let s ← Brotli.standard
@@ -97,6 +100,9 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
 def main (args : List String) : IO UInt32 := do
   let xs ← (← IO.getStdin).readBinToEnd
   let result ← match args with
+    | ["unbr-indexed-dict",path,limit] => do
+      let data := (← IO.FS.readBinFile path).toList
+      pure (do Shared.Routing.inflate (← Brotli.standard) (← Shared.File.read true data) (← limit.toNat?) xs.toList)
     | ["unbr-dict",kind,path,limit] => do
       let data := (← IO.FS.readBinFile path).toList
       let provided := match kind with

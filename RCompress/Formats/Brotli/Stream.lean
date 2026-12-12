@@ -8,12 +8,14 @@ inductive Sequence (e : Environment) : Nat → History → History → Bits → 
   | more {pos h mid out a b} : MetaBlock e pos h false mid a →
     Sequence e (pos+a.length) mid out b → Sequence e pos h out (a ++ b)
 
-def blocks (e : Environment) (pos : Nat) (h : History) (k : Nat) : Nat → Reader History
+def blocksWith (exec : Execute) (e : Environment) (pos : Nat) (h : History) (k : Nat) : Nat → Reader History
   | 0, _ => none
   | fuel+1, bits => do
-    let (last,next,r) ← readMeta e pos h k bits
+    let (last,next,r) ← readMetaWith exec e pos h k bits
     if last then return (next,r)
-    blocks e (pos + (bits.length-r.length)) next (k-(next.bytes.size-h.bytes.size)) fuel r
+    blocksWith exec e (pos + (bits.length-r.length)) next (k-(next.bytes.size-h.bytes.size)) fuel r
+
+def blocks (e : Environment) := blocksWith (issue e) e
 
 variable {e : Environment} {pos k fuel : Nat} {h result : History} {bits rest : Bits}
 
@@ -27,7 +29,7 @@ theorem blocks_sound (got : blocks e pos h k fuel bits = some (result,rest)) :
   induction fuel generalizing pos h k bits with
   | zero => contradiction
   | succ fuel ih =>
-    rw [blocks] at got
+    rw [blocks,blocksWith] at got
     obtain ⟨⟨last,mid,r⟩,first,more⟩ := Option.bind_eq_some_iff.mp got
     obtain ⟨bound,a,spec,rfl⟩ := meta_iff.mp first
     cases last with
@@ -51,7 +53,8 @@ theorem Sequence.read (spec : Sequence e pos h result bits)
     | zero => omega
     | succ f =>
       have first := (meta_iff (bits := a ++ rest) (rest := rest)).mpr ⟨budget,a,step,rfl⟩
-      rw [blocks,first]
+      unfold readMeta at first
+      rw [blocks,blocksWith,first]
       rfl
   | @more pos h mid out a b first tail ih =>
     have pos := first.progress
@@ -63,7 +66,8 @@ theorem Sequence.read (spec : Sequence e pos h result bits)
     | succ f =>
       have start := (meta_iff (bits := a ++ (b ++ rest)) (rest := b ++ rest)
         (k := k)).mpr ⟨by omega,a,first,rfl⟩
-      rw [List.append_assoc,blocks,start]
+      unfold readMeta at start
+      rw [List.append_assoc,blocks,blocksWith,start]
       simp only [Option.bind_eq_bind,Option.bind_some,Bool.false_eq_true,↓reduceIte,
         List.length_append,Nat.add_sub_cancel]
       exact ih (by omega) (by omega)
@@ -77,11 +81,14 @@ def Stream (ctx : ContextTables) (d : Sources) (shared : Bool) (xs out : Bytes) 
     Sequence (environment ctx d w) a.length {} h b ∧ out = h.bytes.toList ∧
     unpack xs = align (a ++ b)
 
-def decode (ctx : ContextTables) (d : Sources) (shared : Bool) (limit : Nat)
+def decodeWith (make : Environment → Execute) (ctx : ContextTables) (d : Sources) (shared : Bool) (limit : Nat)
     (xs : Bytes) : Option Bytes := do
   let (w,bs) ← (window shared).run (unpack xs)
-  let (h,rest) ← blocks (environment ctx d w) (8*xs.length-bs.length) {} limit bs.length bs
+  let e := environment ctx d w
+  let (h,rest) ← blocksWith (make e) e (8*xs.length-bs.length) {} limit bs.length bs
   if rest.length < 8 ∧ rest = List.replicate rest.length false then some h.bytes.toList else none
+
+def decode := decodeWith issue
 
 theorem decode_iff {ctx : ContextTables} {d : Sources} {shared : Bool} {xs out : Bytes} :
     decode ctx d shared k xs = some out ↔ out.length ≤ k ∧ Stream ctx d shared xs out := by
@@ -108,7 +115,7 @@ theorem decode_iff {ctx : ContextTables} {d : Sources} {shared : Bool} {xs out :
       rw [align,pad,← fill.2,List.append_assoc,← split,eq]
     next => contradiction
   · rintro ⟨le,w,a,b,state,wh,spec,rfl,eq⟩
-    rw [decode,eq,align,List.append_assoc]
+    rw [decode,decodeWith,eq,align,List.append_assoc]
     let pad := List.replicate (padding (a ++ b).length) false
     have count : 8*xs.length - (b ++ pad).length = a.length := by
       have size := congrArg List.length eq

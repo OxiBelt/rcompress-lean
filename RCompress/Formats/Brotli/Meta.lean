@@ -12,13 +12,15 @@ inductive Payload (e : Environment) (pos : Nat) (h : History) : Kind → History
   | commands {n result bits} : Compressed e h n result bits →
       Payload e pos h (.coded n) result bits
 
-def readPayload (e : Environment) (pos : Nat) (h : History) (kind : Kind)
+def readPayloadWith (exec : Execute) (e : Environment) (pos : Nat) (h : History) (kind : Kind)
     (bits : Bits) : Option (History × Bits) :=
   match kind with
   | .done => some (h,bits)
   | .metadata n => ((alignedLiteral pos n).run bits).map fun (_,r) => (h,r)
   | .raw n => ((alignedLiteral pos n).run bits).map fun (raw,r) => (h.put raw,r)
-  | .coded n => compressed e h n bits
+  | .coded n => compressedWith exec e h n bits
+
+def readPayload (e : Environment) := readPayloadWith (issue e) e
 
 variable {e : Environment} {pos k : Nat} {h result : History} {kind : Kind}
   {bits rest : Bits} {last : Bool}
@@ -45,7 +47,7 @@ theorem payload_iff : readPayload e pos h kind bits = some (result,rest) ↔
   · rintro ⟨_,data,rfl⟩
     cases data with
     | empty => rfl
-    | skip raw | literals raw => simp only [readPayload,Grammar.run_append _ raw,Option.map_some]
+    | skip raw | literals raw => simp only [readPayload,readPayloadWith,Grammar.run_append _ raw,Option.map_some]
     | commands spec => exact compressed_iff.mpr ⟨_,spec,rfl⟩
 
 inductive MetaBlock (e : Environment) (pos : Nat) (h : History) : Bool → History → Bits → Prop where
@@ -72,13 +74,15 @@ theorem MetaBlock.grows (spec : MetaBlock e pos h last result bits) :
   cases spec with
   | block _ p => rw [p.size]; omega
 
-def readMeta (e : Environment) (pos : Nat) (h : History) (k : Nat) (bs : Bits) :
+def readMetaWith (exec : Execute) (e : Environment) (pos : Nat) (h : History) (k : Nat) (bs : Bits) :
     Option (Bool × History × Bits) := do
   let (head,r) ← header.run bs
   if head.size ≤ k then
-    let (out,rest) ← readPayload e (pos+(bs.length-r.length)) h head.kind r
+    let (out,rest) ← readPayloadWith exec e (pos+(bs.length-r.length)) h head.kind r
     return (head.last,out,rest)
   else none
+
+def readMeta (e : Environment) := readMetaWith (issue e) e
 
 theorem meta_iff : readMeta e pos h k bits = some (last,result,rest) ↔
     result.bytes.size ≤ h.bytes.size+k ∧
@@ -101,7 +105,8 @@ theorem meta_iff : readMeta e pos h k bits = some (last,result,rest) ↔
       rw [p.size] at le
       have cap : head.size ≤ k := by omega
       have parse := (payload_iff (bits := b ++ rest) (rest := rest)).mpr ⟨_,p,rfl⟩
-      simp only [readMeta,List.append_assoc,Grammar.run_append _ hd,Option.bind_eq_bind,
+      unfold readPayload at parse
+      simp only [readMeta,readMetaWith,List.append_assoc,Grammar.run_append _ hd,Option.bind_eq_bind,
         Option.bind_some,cap,↓reduceIte,List.length_append,Nat.add_sub_cancel,parse,Option.pure_def]
 
 end RCompress.Brotli

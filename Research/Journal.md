@@ -410,3 +410,19 @@ additional external boundary cases. [Details and handoff](SharedSplit.md).
 **Next.** Index capacity intervals once per word length. Investigate
 whether a context permutation can be handled without materializing
 64 reordered lists. Follow with container and resource validation.
+
+## 28 · Context routing
+
+**Theorem.** Translating a preferred interval or splitting around
+it preserves the static dictionary semantics. The shared index needs
+at most 1,792 cells and eight logical cell reads per query. A prepared
+decoder is equivalent to the original whole-stream grammar.
+
+**Experiment.** The 218,304-query sweep found a five-read versus
+four-read counterexample. The favored layout changes with reuse and
+preference. The indexed decoder passed 44 complete Brotli and 22 shared
+vectors. [Frontiers and handoff](SharedRouting.md).
+
+**Next.** Address RFC 9841 §8, including both readings of the footer
+flag, original header bytes, resource ordering, continuation state,
+dictionary references and optional checksums.

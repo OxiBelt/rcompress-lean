@@ -30,3 +30,5 @@ jobs:
         run: lake exe Layouts
       - name: Check a full period of Brotli run lengths and per-price frontiers
         run: lake exe Tiles
+      - name: Compare dictionary routing with linear lookup and private rows
+        run: lake exe Routes
