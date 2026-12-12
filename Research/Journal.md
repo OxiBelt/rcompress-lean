@@ -209,3 +209,16 @@ and the external decoder. [Details](ZstdLiterals.md).
 **Next.** Assemble stateful block execution, frame checksums and
 dictionaries. Exercise actual reference frames containing new and
 reused tables in addition to the synthetic fixtures.
+
+## 14 · Frame composition
+
+**Theorem.** Raw, RLE and compressed blocks compose under complete
+frame state. Checksum grouping has split invariance. Formatted dictionary
+parsing preserves entropy tables and repeat history. [Scope](ZstdDecoder.md).
+
+**Experiment.** Raw and formatted dictionary vectors passed. All 44
+Canterbury prefixes decoded correctly. Six full members passed and five
+timed out under a fixed 120-second per-file cap. [Protocol](Corpus.md).
+
+**Next.** Prove indexed history refinement and rerun the identical
+full-member cases. Continue DEFLATE dynamic tables and block composition.

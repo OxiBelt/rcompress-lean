@@ -16,6 +16,7 @@ The [FSE study](Research/FSE.md) proves transmitted frequency parsing, table con
 The [interleaved sequence study](Research/SequenceWire.md) connects five-state optimization to serialized bytes.
 The [prefix study](Research/PrefixCodes.md) proves both code orders, exact table planning and a specialization limit.
 The [literal-section study](Research/ZstdLiterals.md) verifies Zstandard tree descriptions and one- and four-stream coding.
+The [Zstandard decoder](Research/ZstdDecoder.md) composes frames, dictionaries, entropy decoding, history and checksums.
 wire codec is claimed. See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
 results. The [program](Research/Program.md) explains the research method

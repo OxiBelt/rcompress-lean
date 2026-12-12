@@ -80,3 +80,7 @@ import RCompress.Formats.Zstd.Literals
 import RCompress.Formats.Zstd.Huffman.DualEncode
 import RCompress.Formats.Zstd.LiteralEncode
 import RCompress.Experiments.Weights
+import RCompress.Formats.Zstd.Checksum
+import RCompress.Formats.Zstd.DecodeBlocks
+import RCompress.Formats.Zstd.Dictionary
+import RCompress.Formats.Zstd.Decoder

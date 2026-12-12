@@ -284,6 +284,44 @@ def literalChecks : IO Unit := do
         (Literals.read (some book) 8 (repeated.take i)).isNone)
   IO.println "Zstandard literal headers, dual-state weights and one/four streams passed"
 
+def decoderChecks : IO Unit := do
+  for (n,crc) in [(0,1373170073),(1,3674548072),(3,2108656804),(4,1559420596),
+      (8,3403357115),(16,371489842),(31,770377786),(32,1885547765),(33,589364065),
+      (64,1203251737),(258,2250517443),(4096,853064667)] do
+    check "Zstandard content checksum" (XXH.checksum (List.replicate n 0) == crc)
+  let sample := (List.range 99).map UInt8.ofNat
+  for i in [:100] do
+    let partialHash := XXH.feed XXH.start (sample.take i)
+    check "striped checksum" (XXH.result (XXH.feed partialHash (sample.drop i)) == XXH.hash sample)
+  let hello : Bytes := magic ++ [0x20,0x12,0x6d,0,0,0x38,104,101,108,108,111,32,10,1,0,49,74,17]
+  let out := "hello hello hello\n".toUTF8.toList
+  check "compressed frame" (Zstd.decode http 18 hello == some out)
+  check "cumulative limit" ((Zstd.decode http 35 (hello ++ hello)).isNone)
+  check "multiple frames" (Zstd.decode http 36 (hello ++ hello) == some (out ++ out))
+  for pair in [true,false] do
+    let some raw := OffsetWire.frame 12 pair | throw <| IO.userError "missing frame"
+    check "offset witness" (Zstd.decode http 56 raw == (OffsetWire.output 12 pair).map Prod.fst)
+  for direct in [true,false] do
+    for four in [true,false] do
+      let some raw := Weights.demo direct four | throw <| IO.userError "missing weights"
+      check "Huffman frame" (Zstd.decode http 8 raw == some Weights.sample)
+  let checkFrame : Bytes := magic ++ [0x24,12,97,0,0] ++ "ABCABCABCABC".toUTF8.toList
+  check "frame checksum" (Zstd.decode http 12 (checkFrame ++ [204,19,153,115]) ==
+    some "ABCABCABCABC".toUTF8.toList)
+  check "bad checksum" ((Zstd.decode http 12 (checkFrame ++ [205,19,153,115])).isNone)
+  check "missing checksum" ((Zstd.decode http 12 checkFrame).isNone)
+  check "missing dictionary" ((Zstd.decode http 1 (magic ++ [33,7,1,9,0,0,65])).isNone)
+  check "raw dictionary minimum" ((rawDictionary [0,1,2,3,4,5,6]).isNone)
+  check "public dictionary ids" (!permittedId {http with publicUse := true} 7 &&
+    permittedId {http with publicUse := true} 42839)
+  let dict := little 4 0xec30a437 ++ little 4 42839 ++ Weights.exampleHeader ++
+    (Description.mk 5 defaultOF).bytes ++ (Description.mk 6 defaultML).bytes ++
+    (Description.mk 6 defaultLL).bytes ++ little 4 1 ++ little 4 4 ++ little 4 8 ++
+    Weights.sample
+  check "formatted dictionary" ((readDictionary .rfc dict).map Dictionary.content == some Weights.sample)
+  check "dictionary truncation" ((readDictionary .rfc (dict.take 16)).isNone)
+  IO.println "Zstandard checksums, dictionary parsing and composed frame execution passed"
+
 def main : IO Unit := do
   costs
   streaming
@@ -294,4 +332,5 @@ def main : IO Unit := do
   fseChecks
   seqChecks
   literalChecks
+  decoderChecks
   oracleChecks

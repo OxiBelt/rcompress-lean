@@ -6,6 +6,9 @@ open RCompress
 
 def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   match args with
+  | ["unzstd", limit] => Zstd.decode Zstd.http (← limit.toNat?) xs
+  | ["unzstd-inclusive", limit] =>
+    Zstd.decode {Zstd.http with rule := .inclusive} (← limit.toNat?) xs
   | ["zstd-plain"] => some (Zstd.encodePlain xs)
   | ["unzstd-plain", limit] => Zstd.decodePlain Zstd.httpMax (← limit.toNat?) xs
   | ["weights", mode, lanes] =>
@@ -22,7 +25,18 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
 
 def main (args : List String) : IO UInt32 := do
   let xs ← (← IO.getStdin).readBinToEnd
-  match runVector args xs.toList with
+  let result ← match args with
+    | ["unzstd-dict",kind,path,limit] => do
+      let data := (← IO.FS.readBinFile path).toList
+      let provided := match kind with
+        | "raw" => Zstd.rawDictionary data
+        | "formatted" => Zstd.readDictionary .rfc data
+        | _ => none
+      let some d := provided | throw <| IO.userError "Invalid reference dictionary"
+      let policy : Zstd.Policy := { Zstd.http with dictionary := fun _ => some d }
+      pure (limit.toNat?.bind fun k => Zstd.decode policy k xs.toList)
+    | _ => pure (runVector args xs.toList)
+  match result with
   | none =>
     IO.eprintln "Invalid command, invalid vector, unsupported scope or resource limit."
     return 1
