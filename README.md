@@ -79,6 +79,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Phase dominance](Research/PhaseFrontier.md) prunes that exact search without changing frame sizes.
 [Three-source replay](Research/ZstdSources.md) handles dictionary crossings, proves exact sequence-history sufficiency and verifies bulk ring commits.
 [Byte-driven events](Research/ByteDriver.md) preserve arbitrary packet cuts and establish the minimum skippable-frame countdown state.
+[Incremental Zstandard](Research/ZstdStream.md) proves packet and pull equivalence, bounded release and the exact expansion envelope.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

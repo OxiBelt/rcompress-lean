@@ -662,3 +662,16 @@ import RCompress.Cost.SkipLower
 import RCompress.Formats.Zstd.HeaderScan
 import RCompress.Formats.Zstd.OpeningScan
 import RCompress.Formats.Zstd.BlockScan
+import RCompress.Formats.Zstd.ZstdDriver
+import RCompress.Formats.Zstd.StreamClose
+import RCompress.Formats.Zstd.StreamStep
+import RCompress.Formats.Zstd.StreamBody
+import RCompress.Formats.Zstd.StreamFrame
+import RCompress.Formats.Zstd.StreamSeries
+import RCompress.Cost.DriverCredit
+import RCompress.Cost.TrackBounds
+import RCompress.Cost.Resident
+import RCompress.Core.PullDriver
+import RCompress.Cost.StreamStorage
+import RCompress.Cost.ZstdExpansion
+import RCompress.Cost.ZstdExtremal

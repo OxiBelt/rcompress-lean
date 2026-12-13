@@ -54,3 +54,5 @@ jobs:
         run: lake exe ScheduleStudy --oracle
       - name: Compare sparse FSE with integer table enumeration
         run: lake exe SparseStudy --oracle
+      - name: Check Zstandard incremental delivery
+        run: lake exe ZstdStreamStudy | cmp - Research/Data/ZstdStreamFixture.csv

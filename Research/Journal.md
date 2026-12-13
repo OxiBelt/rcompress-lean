@@ -1214,3 +1214,19 @@ length field, full block, truncations and packet splits passed.
 
 **Next.** Prove the Zstandard frame composition with checksums,
 dictionaries, concatenation, output limits and arbitrary packet cuts.
+
+## 77 · Prove complete incremental Zstandard series and tight expansion
+
+**Theorem.** Both packet and pull drivers agree with the whole-series
+decoder for every input, policy and budget. Pulls release at most
+131,072 bytes. The largest output of a series of length n is
+131,072 times the integer quotient of n minus six by four, attained
+under the HTTP cap for every length from eight onward.
+
+**Experiment.** All 6,599 packet partitions, 80 delivery and failure
+cases, 176 reference file comparisons, dictionary and concatenation
+trials passed. External Zstandard CLI decoded all twenty maximum-output
+fixtures through 27 bytes. [Scope, handoff and logs](ZstdStream.md).
+
+**Next.** Investigate a general compressed Brotli encoder and
+bound live state for both ordinary and shared streams.

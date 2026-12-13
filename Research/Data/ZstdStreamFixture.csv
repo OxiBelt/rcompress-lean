@@ -1,0 +1,10 @@
+input,mode,packet,compressed,output,packets,releases,first_at,largest,peak_pending,peak_ring
+good,fixture,1,20,131075,20,2,12,131072,3,3
+good,fixture,17,20,131075,2,2,12,131072,1,3
+good,fixture,4096,20,131075,1,2,12,131072,0,3
+known,fixture,1,24,131075,24,2,16,131072,3,3
+known,fixture,17,24,131075,2,2,16,131072,1,3
+known,fixture,4096,24,131075,1,2,16,131072,0,3
+skip,fixture,1,10008,0,10008,0,0,0,3,0
+skip,fixture,17,10008,0,589,0,0,0,0,0
+skip,fixture,4096,10008,0,3,0,0,0,0,0

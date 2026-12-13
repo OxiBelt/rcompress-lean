@@ -47,6 +47,7 @@ import Checks.SparseFSE
 import Checks.Phase
 import Checks.ZstdSources
 import Checks.ByteDriver
+import Checks.ZstdStream
 
 open RCompress
 
@@ -897,4 +898,5 @@ def main : IO Unit := do
   Checks.phasePruning
   Checks.sourceChecksZstd
   Checks.byteDriver
+  Checks.zstdStream
   oracleChecks

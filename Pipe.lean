@@ -80,9 +80,53 @@ def members (size : USize) (budget : Nat) : IO UInt32 := do
       s := next
   return 1
 
+def zstandard (policy : Zstd.Policy) (size : USize) (budget : Nat) : IO UInt32 := do
+  let source ← IO.getStdin
+  let sink ← IO.getStdout
+  let p := Zstd.Incremental.machine policy
+  let mut state := Zstd.Incremental.initial budget
+  let mut pending : Bytes := []
+  repeat
+    if pending.isEmpty then
+      let bytes ← source.read size
+      if bytes.isEmpty then
+        if p.atEnd state then return 0
+        return ← failWith 5 "Empty file or incomplete Zstandard frame."
+      pending := bytes.toList
+    let some (s,out,r) := p.pull state pending
+      | return ← failWith 9 "Invalid Zstandard frame, unavailable dictionary or policy limit."
+    state := s
+    pending := r
+    unless out.isEmpty do
+      sink.write ⟨out.toArray⟩
+      sink.flush
+  return 1
+
+def zstdPipe (base : Zstd.Policy) (size : USize) (args : List String) : IO UInt32 := do
+  let bad := failWith 1 "Expected OUTPUT_LIMIT [window MAX_WINDOW] [raw|formatted DICTIONARY]."
+  let value::more := args | return ← bad
+  let some limit := value.toNat? | return ← bad
+  let (win,rest) ← match more with
+    | "window"::w::xs => do
+      let some cap := w.toNat? | return ← bad
+      pure (cap,xs)
+    | xs => pure (base.maxWindow,xs)
+  let policy := {base with maxWindow := win}
+  match rest with
+  | [] => zstandard policy size limit
+  | [kind,file] =>
+    let bytes := (← IO.FS.readBinFile file).toList
+    let dict ← match kind with
+      | "raw" => pure (Zstd.rawDictionary bytes)
+      | "formatted" => pure (Zstd.readDictionary base.rule bytes)
+      | _ => return ← bad
+    let some d := dict | return ← failWith 7 "Invalid Zstandard dictionary."
+    zstandard {policy with dictionary := fun _ => some d} size limit
+  | _ => bad
+
 def main (args : List String) : IO UInt32 := do
   let usage := failWith 1
-    "Usage  Pipe deflate INPUT_BYTES REFILL_BYTES OUTPUT_LIMIT | gzip[-member] INPUT_BYTES OUTPUT_LIMIT | zlib INPUT_BYTES OUTPUT_LIMIT [PRESET_PATH]"
+    "Usage  Pipe deflate INPUT_BYTES REFILL_BYTES OUTPUT_LIMIT | gzip[-member] INPUT_BYTES OUTPUT_LIMIT | zlib INPUT_BYTES OUTPUT_LIMIT [PRESET_PATH] | zstd[-inclusive] INPUT_BYTES OUTPUT_LIMIT [window MAX_WINDOW] [raw|formatted PATH]"
   let format::bytes::other := args | return ← usage
   let some n := bytes.toNat? | return ← usage
   if n == 0 || n.toUSize.toNat != n then return ← usage
@@ -92,6 +136,8 @@ def main (args : List String) : IO UInt32 := do
     let some width := cap.toNat? | return ← usage
     let some budget := k.toNat? | return ← usage
     raw size width budget
+  | "zstd",args => zstdPipe Zstd.http size args
+  | "zstd-inclusive",args => zstdPipe {Zstd.http with rule := .inclusive} size args
   | "gzip",[k] =>
     let some budget := k.toNat? | return ← usage
     members size budget
