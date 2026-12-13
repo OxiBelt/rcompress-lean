@@ -96,3 +96,5 @@ jobs:
           lake exe PhraseStudy --oracle
           lake exe PhraseStudy --vectors .lake/phrase-vectors
           lake exe PhraseStudy --frontier Research/Data/Phrases.csv | cmp - Research/Data/PhraseFrontiers.csv
+      - name: Exhaust recent-distance selectors and reachable history shapes
+        run: lake exe CacheStudy --oracle

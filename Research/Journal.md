@@ -1420,3 +1420,19 @@ in one matched comparison. [Proof, evidence and handoff](BrotliPhrases.md).
 
 **Next.** Derive and optimize the bounded state space of recent-distance
 aliases, including at repeated equal distances.
+
+## 88 · Bound the entire recent-distance state space on a fixed parse
+
+**Proof.** At most eight histories are reachable per prefix. A single
+20-byte witness requires all eight for explicit continuation queries.
+The exact live subset needs one of 24 identifiers and updates from
+one equality bit. Six spellings suffice for a real copy, 40 for the
+unexecuted terminal copy. Both bounds are sharp.
+
+**Experiment.** All 49,152 selector checks and 2,047 short history
+patterns passed. The first-alias policy saved 96,197 bytes over
+11 files but four grew. Across all 66 fixed parses, 29 grew.
+[Derivation, counterexamples and implementation notes](BrotliRecent.md).
+
+**Next.** Minimize suffix cost jointly over the eight states and
+compare against exhaustive scheduling and local choices.

@@ -817,3 +817,16 @@ import RCompress.Pipeline.PacketFold
 import RCompress.Formats.Brotli.PhraseEncode
 import RCompress.Cost.PacketCharge
 import RCompress.Cost.PhraseEnvelope
+import RCompress.Algorithms.RecentSlots
+import RCompress.Spec.RecentReach
+import RCompress.Experiments.RecentSharp
+import RCompress.Algorithms.SlotProfile
+import RCompress.Spec.LiveHistories
+import RCompress.Cost.HistoryPeak
+import RCompress.Cost.CacheMinimal
+import RCompress.Algorithms.AliasBand
+import RCompress.Algorithms.CopyMenu
+import RCompress.Algorithms.TailMenu
+import RCompress.Algorithms.RecentPolicy
+import RCompress.Algorithms.SlotTable
+import RCompress.Cost.CacheWork

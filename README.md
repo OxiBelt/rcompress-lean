@@ -90,6 +90,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Unused Brotli leaves](Research/BrotliHoles.md) proves a real byte book must activate an unobserved symbol and studies bounded support extension.
 [Header price bounds](Research/BrotliDual.md) uses a verified Kraft relaxation to skip searches while preserving every selected byte.
 [Indexed Brotli encoding](Research/BrotliPhrases.md) verifies arbitrary local LZ parses, three trained books, all ordinary distance settings and bounded packet emission.
+[Brotli recent-distance scheduling](Research/BrotliRecent.md) proves an eight-history bound, 24 reachable subsets and six spellings per real copy.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

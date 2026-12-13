@@ -29,6 +29,17 @@ def brotliPhrases : IO Unit := do
         let some raw := compress src selected input | throw <| IO.userError "missing packet stream"
         verify "coded reconstruction" (decompress codec input.length raw == some input &&
           decompress codec (input.length-1) raw == none)
+  let ps := Encode.Cache.path
+  let mode := Config.mk 3 15
+  let packets := nearest mode {} ps
+  let some book := train .sweep mode packets | throw <| IO.userError "schedule"
+  let bytes := Packed.write 16 mode 20 book.books packets
+  verify "eight reachable states" ((Encode.Cache.row ((Encode.Cache.initial {}).scan ps).allowed).selected.length == 8)
+  verify "schedule output" (decompress codec 20 bytes == some (List.replicate 20 65))
+  for m in [0,1,7,8,9,10,11,12,17,18,25,26,33,34,255,65536] do
+    let final := tailMenu (List.replicate m 42)
+    let one := final.all fun p => p.distance.isNone
+    verify "ignored terminal copy" (one && final.length == (if m < 10 then 40 else 24))
   IO.println "Brotli indexed packets, recent aliases and three trained books passed"
 
 end Checks
