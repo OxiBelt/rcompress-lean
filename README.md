@@ -56,6 +56,7 @@ The [joint header study](Research/JointHeader.md) proves the minimum over all co
 The [zero-run study](Research/ZeroGrid.md) reduces that search to short-command tables with four cost terms per run.
 The [refitting study](Research/HeaderRefit.md) proves descent and compares alternative seeds with the complete-tree oracle.
 The [data repricing study](Research/Reprice.md) optimizes supported paths under arbitrary learned fees and compares full streams with a joint body oracle.
+The [price ordering study](Research/PriceOrder.md) defers match verification and skips sorting certified prefixes with identical output.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

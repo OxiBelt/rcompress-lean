@@ -119,6 +119,13 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "probe" => some (Deflate.Describe.Refit.enhanced 8)
       | _ => none
     some (Deflate.Describe.raw coder ts)
+  | ["fee-order",mode,depth] =>
+    let method : Deflate.Reprice.Method ← match mode with
+      | "eager" => some .eager
+      | "deferred" => some .deferred
+      | "guided" => some .guided
+      | _ => none
+    some (method.compress 65536 (← depth.toNat?) [.explore 8,.strict,.strict] [] xs)
   | ["reprice",mode,depth] =>
     let d ← depth.toNat?
     let actions : List Deflate.Reprice.Policy ← match mode with

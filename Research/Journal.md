@@ -832,3 +832,20 @@ optima. In 49 stress cases a cheaper body loses on the full block.
 **Next.** Try moving the distance ordering before prefix comparison.
 The current solver scans every candidate even if one cheap match
 has already priced all lengths.
+
+## 54 · Order sources before byte comparisons
+
+**Theorem.** A stable sort commutes with a partial map preserving
+the price key. A 30-flag suffix-minimum table certifies when the
+hash-chain prefix is already in price order. Both refinements
+preserve ties, parses and complete bytes.
+
+**Experiment.** The first strict pass drops from 778,523,805 to
+97,900,278 modeled byte-pair tests. Guidance shrinks the candidate
+lists going to sort at the expense of flag probes. The preferred
+schedule depends on the cost weights and workload.
+[Thresholds, failures and data](PriceOrder.md).
+
+**Next.** Compress runs of identical length prices inside the
+remaining intervals. Account for the cost of maintaining online
+suffix minima even on inputs with few matches.

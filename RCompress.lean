@@ -404,3 +404,9 @@ import RCompress.Formats.Deflate.DynamicPass
 import RCompress.Experiments.PriceTrap
 import RCompress.Oracle.DynamicBody
 import RCompress.Cost.Reprice
+import RCompress.Core.StableFilter
+import RCompress.Algorithms.Deferred
+import RCompress.Algorithms.Shortcut
+import RCompress.Algorithms.FareMarks
+import RCompress.Pipeline.OrderEngine
+import RCompress.Cost.SortCharges

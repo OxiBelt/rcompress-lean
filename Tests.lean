@@ -23,6 +23,7 @@ import Checks.Joint
 import Checks.ZeroGrid
 import Checks.Refit
 import Checks.Reprice
+import Checks.FeeOrder
 
 open RCompress
 
@@ -849,4 +850,5 @@ def main : IO Unit := do
   Checks.zeroGrid
   Checks.refit
   Checks.reprice
+  Checks.feeOrder
   oracleChecks
