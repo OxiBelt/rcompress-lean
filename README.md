@@ -120,6 +120,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Transposed CRC tables](Research/CRCLayout.md) remove the residue index and prove a byte-budget selector.
 [Adler-32 copy updates](Research/AdlerCopy.md) prove bounded arithmetic, prefix removal and zlib preset emission.
 [Adaptive prefix probes](Research/PrefixProbes.md) establish tight information bounds for two legal copies.
+[Endpoint recovery](Research/EndpointRecovery.md) proves the sharp CRC and Adler widths, table schedules and probe trade-offs.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

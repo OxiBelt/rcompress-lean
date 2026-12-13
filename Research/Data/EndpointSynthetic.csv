@@ -1,0 +1,7 @@
+workload,length,tokens,copies,zero_remainder,baseline_reads,crc_reads,adler_reads,crc3,crc4,crc5,crc6,crc7,adler1,parallel2,parallel3,parallel4
+period-1,4099,17,16,16,33,33,33,0,0,0,0,0,0,0,0,0
+period-2,4099,18,16,15,35,34,34,1,0,0,0,0,1,1,0,0
+period-3,4099,19,16,15,36,35,36,0,1,0,0,0,0,0,1,0
+period-4,4099,20,16,0,52,36,52,0,0,1,15,0,0,0,0,16
+period-5,4099,21,16,0,53,53,53,0,0,0,0,0,0,0,0,0
+period-17,4099,33,16,0,65,65,65,0,0,0,0,0,0,0,0,0

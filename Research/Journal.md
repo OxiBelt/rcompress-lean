@@ -1968,3 +1968,19 @@ from four concrete histories per checksum.
 **Next.** Look for ways to reconstruct missing interior states
 for periods short enough to be represented by their checksum
 differences.
+
+## 118 · Buy a missing prefix observation with local work
+
+**Proof.** For every period through four bytes in CRC or two
+in Adler, the endpoint states recover all interior prefixes.
+Both thresholds are sharp. The serial CRC table and an
+independent-lane expansion agree. A sorted price rule gives
+the complete independent-recovery frontier.
+
+**Evidence.** All 396288 cuts and 19531 subset problems
+agreed. The corpus saved just 385 CRC state probes and 58
+Adler probes among 1096209 baseline reads. The four-byte
+synthetic period benefits more. [Methods and costs](EndpointRecovery.md).
+
+**Next.** Compile the actual dependency closure for a final
+checksum and characterize workloads that force dense plans.

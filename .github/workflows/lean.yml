@@ -365,3 +365,7 @@ jobs:
       - name: Compare exact adaptive prefix probe depths and read witnesses
         run: |
           lake exe ProbeStudy | cmp - Research/Data/PrefixProbes.csv
+      - name: Check endpoint recovery and independent CRC lanes against prefix states
+        run: |
+          lake exe EndpointStudy --oracle | grep '396288 interior cuts, 65536 byte inverses, 19531 selection problems'
+          lake exe EndpointStudy | cmp - Research/Data/EndpointSynthetic.csv
