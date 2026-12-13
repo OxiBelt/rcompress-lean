@@ -53,6 +53,7 @@ import Checks.BrotliBooks
 import Checks.TrainingBrotli
 import Checks.BrotliPhrases
 import Checks.RollingHistory
+import Checks.RollingSplits
 
 open RCompress
 
@@ -909,4 +910,5 @@ def main : IO Unit := do
   Checks.trainingBrotli
   Checks.brotliPhrases
   Checks.rollingHistory
+  Checks.rollingSplits
   oracleChecks

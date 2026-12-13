@@ -122,3 +122,17 @@ jobs:
         run: |
           lake exe RotationStudy --oracle
           lake exe RotationStudy --examples | cmp - Research/Data/RotationCases.csv
+      - name: Exercise Brotli streaming, remembered history and serialized dictionaries
+        run: |
+          lake exe RollingStudy --samples | cmp - Research/Data/RollingSamples.csv
+          lake exe RollingStudy --vectors .lake/echo
+          lake exe RollingStudy --dict .lake/custom
+          p=.lake/build/bin/Pipe
+          for f in .lake/echo/*.br
+          do
+            "$p" br 4096 524256 < "$f" | cmp - "${f%.br}.bin"
+          done
+          for f in .lake/custom/*.br
+          do
+            "$p" br-shared 1 6 serialized .lake/custom/custom.dict < "$f" | cmp - "${f%.br}.bin"
+          done

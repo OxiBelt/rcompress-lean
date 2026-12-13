@@ -1544,3 +1544,21 @@ benefited. None improved under the DEFLATE limits on these parses.
 
 **Next.** Carry the growing state through the complete Brotli
 transition system, with arbitrary input partitions and output drains.
+
+## 95 · Drain ordinary and Shared Brotli checkpoints
+
+**Proof.** Every rolling transition matches the earlier stage and
+preserves exact unread bits. The decoder accepts exactly the
+budgeted language for arbitrary chunks. Previews agree with
+successful continuations. After n delivered arbitrary bytes an
+ordinary stream can require at least 8n bits of retained information,
+for all 2 ≤ n ≤ window size. The ring then contains n cells.
+
+**Evidence.** All 3,930 partition tests, 44 reference files, 55
+prefix streams and 24 shared fixtures passed the driver. Nine
+echo streams passed independent decoding. One-byte reads of a
+2 KiB stored block reoffered more than 16 million bits. One copy
+gave a 1 MiB pending output. [Evidence and limits](BrotliRolling.md).
+
+**Next.** Eliminate raw and metadata retries, bound input held
+between calls and limit output delivered per pull.

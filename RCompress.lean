@@ -907,3 +907,13 @@ import RCompress.Pipeline.Refresh
 import RCompress.Cost.CycleGate
 import RCompress.Pipeline.GuardRefresh
 import RCompress.Algorithms.CycleReplayToken
+import RCompress.Formats.Brotli.RollingState
+import RCompress.Formats.Brotli.RollingRead
+import RCompress.Formats.Brotli.RollingPump
+import RCompress.Formats.Brotli.RollingFeed
+import RCompress.Pipeline.RollingAdvance
+import RCompress.Pipeline.RollingFast
+import RCompress.Pipeline.RollingPreview
+import RCompress.Formats.Brotli.EchoWire
+import RCompress.Cost.EchoLower
+import RCompress.Spec.EchoCut
