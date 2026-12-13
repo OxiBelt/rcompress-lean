@@ -125,6 +125,20 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       (Deflate.Split.Trap.option (.plain Deflate.Split.Trap.mid)))
   | ["phase","fixed"] => some (Deflate.Split.serialize
       (Deflate.Split.Trap.option (Deflate.Split.Trap.literal Deflate.Split.Trap.mid)))
+  | ["shared-cuts",mode,format,width,span,depth] =>
+    let d ← depth.toNat?
+    let w ← width.toNat?
+    let k ← span.toNat?
+    let actions : List Deflate.Reprice.Policy ← match mode with
+      | "base" => some []
+      | "strict" => some [.strict]
+      | "mixed" => some [.explore 8,.strict,.strict]
+      | _ => none
+    match format with
+    | "deflate" => some (Deflate.Split.Shared.compress 65536 d w k actions [] xs)
+    | "gzip" => some (Deflate.Split.Shared.gzip 65536 d w k actions xs)
+    | "zlib" => some (Deflate.Split.Shared.zlib 65536 d w k actions none xs)
+    | _ => none
   | ["blocks",mode,format,width,span,depth] =>
     let d ← depth.toNat?
     let w ← width.toNat?

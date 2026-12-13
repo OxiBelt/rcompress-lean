@@ -897,3 +897,20 @@ input. [Objectives, exhaustive checks and handoff](BlockCuts.md).
 **Next.** Share the index and one suffix solve per endpoint.
 The end of an interval changes permitted lengths. The beginning
 need only select which suffix to follow if history is preserved.
+
+## 58 · Share one index and a suffix table per endpoint
+
+**Theorem.** Restricting a uniformly optimal menu to whole
+successors keeps it optimal. Stable clipping and rebasing preserve
+ties. The fresh and shared solvers yield identical paths, trained
+book proposals, cut graphs, labels and bytes for every policy list.
+
+**Experiment.** At 8,192-byte cuts and span four the Canterbury
+parser-row count falls from 141,518,422 to 43,079,371 while indexed
+positions fall from 70,759,211 to 2,810,784. Two simultaneous
+suffix tables may be needed.
+[Proof chain and tradeoffs](SharedSuffix.md).
+
+**Next.** Address the other side of the stream. A bounded
+incremental wire decoder should agree with the independent
+whole-stream grammar for arbitrary transport splits.

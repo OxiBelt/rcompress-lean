@@ -1,6 +1,6 @@
 name = "rcompress-lean"
 version = "0.1.0"
-defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "RefitStudy", "RepriceStudy", "SortStudy", "RangeStudy", "DemandStudy", "BlockStudy", "HashVectors", "ExtractRFC", "Audit"]
+defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "RefitStudy", "RepriceStudy", "SortStudy", "RangeStudy", "DemandStudy", "BlockStudy", "ReuseStudy", "HashVectors", "ExtractRFC", "Audit"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -156,3 +156,7 @@ root = "DemandStudy"
 [[lean_exe]]
 name = "BlockStudy"
 root = "BlockStudy"
+
+[[lean_exe]]
+name = "ReuseStudy"
+root = "ReuseStudy"

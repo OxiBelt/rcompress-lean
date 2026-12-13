@@ -27,6 +27,7 @@ import Checks.FeeOrder
 import Checks.RangeMinima
 import Checks.Demand
 import Checks.Partitions
+import Checks.SharedSuffix
 
 open RCompress
 
@@ -857,4 +858,5 @@ def main : IO Unit := do
   Checks.rangeMinima
   Checks.demand
   Checks.partitions
+  Checks.sharedSuffix
   oracleChecks
