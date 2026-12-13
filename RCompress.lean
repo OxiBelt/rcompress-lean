@@ -357,3 +357,10 @@ import RCompress.Prefix.PackedRank
 import RCompress.Prefix.OmitTop
 import RCompress.Oracle.LengthVectors
 import RCompress.Cost.PackageMerge
+import RCompress.Prefix.Sparse
+import RCompress.Prefix.Histogram
+import RCompress.Formats.Deflate.Events
+import RCompress.Formats.Deflate.Trained
+import RCompress.Formats.Deflate.TrainedFields
+import RCompress.Formats.Deflate.TrainedWriter
+import RCompress.Formats.Deflate.TrainedFrames

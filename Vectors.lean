@@ -106,6 +106,21 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["repeat-old"] => Experiments.OffsetWire.frame 12 false
   | ["repeat-new"] => Experiments.OffsetWire.frame 12 true
   | ["repeat-source"] => (Experiments.OffsetWire.output 12 false).map Prod.fst
+  | ["trained",format,depth] =>
+    let p := Deflate.Training.shortest 65536 (← depth.toNat?)
+    match format with
+    | "deflate" => some (Deflate.Training.compress p [] xs)
+    | "gzip" => some (Deflate.Training.gzip p xs)
+    | "zlib" => some (Deflate.Training.zlib p none xs)
+    | _ => none
+  | ["dynamic-learn",mode,depth] =>
+    let d ← depth.toNat?
+    let ts ← match mode with
+      | "greedy" => some (LZ.Graph.encode Deflate.limits 65536 d [] xs)
+      | "dp" => some (Deflate.Shortest.tokens (Deflate.Shortest.fast [] xs 65536 d))
+      | "literals" => some (xs.map LZ.Token.lit)
+      | _ => none
+    some (Deflate.Training.raw ts)
   | ["dynamic-encode"] =>
     let ts := LZ.greedy Deflate.limits [] xs
     let b := Deflate.Dynamic.dense

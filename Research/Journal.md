@@ -735,3 +735,21 @@ leaves gaps on 426 tested cases.
 
 **Next.** Select the support from observed symbols and connect the
 result to complete compressed DEFLATE blocks and their wrappers.
+
+## 48 · Trained DEFLATE alphabets
+
+**Theorem.** Projecting to positive histograms preserves competitor
+cost and capacity. The sparse trainer minimizes the transmitted body
+for a fixed path. A 55-bit writer suffices for all valid fields. The
+selector minimizes complete bytes against fixed and stored alternatives,
+with both wrapper round trips.
+
+**Experiment.** The supported-alphabet sweep checked 36,099 feasible
+alternatives. Fixed-price paths took 891,524 bytes with fixed codes
+and 706,786 with trained dynamic codes. The dynamic empty block still
+costs 14 bytes.
+[Bounds and per-workload evidence](DynamicBooks.md).
+
+**Next.** Optimize tree-description cost and avoid redundant header
+work. The independent header grammar and previous complete-block
+results are the baselines.

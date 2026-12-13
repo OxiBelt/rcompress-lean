@@ -50,6 +50,7 @@ The [FSE gap study](Research/FSEGap.md) proves an exact continuation bound and a
 The [exact entropy parser](Research/ZstdExact.md) minimizes sequence bits and bounds the residual header cost against the wire oracle.
 The [staged match study](Research/ZstdStaging.md) proves how to share pricing across literal counts with at most four pending records.
 The [length-limited coding study](Research/PackageMerge.md) proves weighted optimality and reconstructs complete canonical widths from packed merge decisions.
+The [dynamic block study](Research/DynamicBooks.md) trains optimal sparse payload trees and selects complete DEFLATE, gzip and zlib streams.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
