@@ -1210,3 +1210,14 @@ import RCompress.Algorithms.Demand.DemandRun
 import RCompress.Algorithms.Demand.DemandSeals
 import RCompress.Algorithms.Demand.DemandBoth
 import RCompress.Cost.DemandPairCost
+import RCompress.Experiments.HazardTrace
+import RCompress.Experiments.HazardSmall
+import RCompress.Experiments.HazardFamily
+import RCompress.Algorithms.Demand.CleanCells
+import RCompress.Cost.CleanProof
+import RCompress.Cost.HazardLower
+import RCompress.Algorithms.Demand.Batches
+import RCompress.Algorithms.Demand.BankBatch
+import RCompress.Algorithms.Demand.GroupRun
+import RCompress.Cost.StageBudget
+import RCompress.Cost.BatchMinimum

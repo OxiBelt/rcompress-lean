@@ -2017,3 +2017,19 @@ trailers. [Interpreter and scope](ChecksumExecution.md).
 **Next.** Determine which direct stores interfere on smaller
 rings. Compare with reading a whole token before committing
 its results.
+
+## 121 · Find the last safe write boundary
+
+**Proof.** Immediate descending writes need W+L+1 slots
+to avoid the two specified address conflicts for all
+DEFLATE-style plans. A staged schedule needs W+1 slots
+and a bounded list of temporary results. Both preserve
+every validated summary at their proved capacities.
+
+**Evidence.** All 506844 address comparisons matched.
+All 144 small models failed the undersized checksum test.
+The smallest detailed example uses two legal copy tokens.
+[Witness, contracts and replay](ChecksumHazards.md).
+
+**Next.** Reorder the cuts and keep the shared source value
+in one temporary state. Determine the exact read count.

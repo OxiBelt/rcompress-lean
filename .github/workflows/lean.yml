@@ -377,3 +377,7 @@ jobs:
         run: |
           lake exe DuoStudy --oracle | grep '1188 ring traces, 7 long histories, 5 invalid streams'
           lake exe DuoStudy | cmp - Research/Data/DuoSynthetic.csv
+      - name: Verify ring conflicts and deferred checksum writes
+        run: |
+          lake exe HazardStudy --oracle | grep '506844 placement comparisons, 144 wrong small rings across 144 models'
+          lake exe HazardStudy --examples | cmp - Research/Data/ChecksumHazards.csv

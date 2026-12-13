@@ -123,6 +123,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Endpoint recovery](Research/EndpointRecovery.md) proves the sharp CRC and Adler widths, table schedules and probe trade-offs.
 [Sparse checksum planning](Research/ChecksumDemand.md) derives the least dependency set and an exact dense family.
 [Compressed-domain execution](Research/ChecksumExecution.md) proves circular storage, preset removal and joint CRC/Adler evaluation.
+[Checksum ring conflicts](Research/ChecksumHazards.md) proves exact capacity thresholds and deferred commits.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
