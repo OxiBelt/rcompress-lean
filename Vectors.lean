@@ -87,6 +87,8 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "greedy" => some (Zstd.Group.greedy (min 65536 (Zstd.Group.width b)) d)
       | "dp" => some (Zstd.Estimate.source 258 (min 65536 (Zstd.Group.width b)) d)
       | _ => none
+    if mode == "accelerated" then return Zstd.Schedule.global src b xs
+    if mode == "guarded" then return (Zstd.Schedule.guarded src b xs).1
     let lib ← match mode with
       | "trained" => some Zstd.Schedule.trained
       | "pair" | "local" => some Zstd.Schedule.pair

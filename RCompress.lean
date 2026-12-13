@@ -587,3 +587,11 @@ import RCompress.Formats.Zstd.ScheduleRow
 import RCompress.Formats.Zstd.ScheduleFrame
 import RCompress.Cost.ScheduleBound
 import RCompress.Algorithms.ScheduledMenus
+import RCompress.Algorithms.RetentionBudget
+import RCompress.Algorithms.RetentionScan
+import RCompress.Algorithms.CutIndex
+import RCompress.Algorithms.CutSchedule
+import RCompress.Cost.RetentionFloor
+import RCompress.Formats.Zstd.CutFrame
+import RCompress.Cost.CacheCredit
+import RCompress.Formats.Zstd.AdaptiveSchedule

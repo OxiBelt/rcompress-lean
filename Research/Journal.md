@@ -1097,3 +1097,19 @@ was 3,076 bytes. Zstandard CLI 1.5.7 decoded eight short witnesses,
 **Next.** Avoid repeated suffix pricing through admissible lower bounds
 and reuse of common-book results. Require identical decisions including
 ties, since future state depends on them.
+
+## 70 · Bound suffix prices and select a cache key
+
+**Theorem.** Inclusive continuation ceilings, admissible hold prices
+and a cached book preserve the entire optimal trace. A credit test on
+matching menu entries guarantees at most the original number of
+hold-price calls including the cache recurrence.
+
+**Experiment.** The 66 workload comparisons went from 238,432 to
+44,629 calls without any per-workload increase. The guard loses
+retrospective frontier status once the extra menu probes count.
+Twenty full frame pairs were byte-identical for both accelerated
+variants. [Proofs, limits and reproduction](SuffixCeilings.md).
+
+**Next.** Use the stream preview's bit phases to write reversed
+Huffman streams while traversing the source symbols forwards.

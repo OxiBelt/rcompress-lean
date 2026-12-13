@@ -72,6 +72,7 @@ The [six-table Zstandard weight encoder](Research/WeightBank.md) achieves a tigh
 [Trained literal sections](Research/LiteralTrees.md) integrate tree reuse with arbitrary block-local Zstandard parsers and bound local wire regret.
 The [exchange study](Research/TreeExchange.md) reduces up to 759 moves to 30 slots, then finds a two-block reversal.
 [Optimal tree scheduling](Research/TreeSchedule.md) prices future reuse and verifies the chosen plan against complete legal schedules.
+[Bounded suffix queries](Research/SuffixCeilings.md) preserve those frame bytes and certify a cache choice with no excess hold-price calls.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
