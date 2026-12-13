@@ -753,3 +753,17 @@ costs 14 bytes.
 **Next.** Optimize tree-description cost and avoid redundant header
 work. The independent header grammar and previous complete-block
 results are the baselines.
+
+## 49 · Cut the run graph at actual changes
+
+**Theorem.** Every valid header plan splits at a change of width.
+An exact command catalogue preserves optimal sizes and failures for
+any supplied tree menu. A nonzero run depends on two prices, zero
+on four.
+
+**Experiment.** Eleven complete files matched the reference bytes.
+The empty example still needs 26,628 generated choices per tree.
+[Run decomposition, catalogue costs and proof links](HeaderRuns.md).
+
+**Next.** Optimize the code-length alphabet and run plan jointly,
+including the cost of trailing fields and the seven-bit tree limit.

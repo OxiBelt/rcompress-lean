@@ -364,3 +364,12 @@ import RCompress.Formats.Deflate.Trained
 import RCompress.Formats.Deflate.TrainedFields
 import RCompress.Formats.Deflate.TrainedWriter
 import RCompress.Formats.Deflate.TrainedFrames
+import RCompress.Spec.HeaderRuns
+import RCompress.Spec.HeaderSplit
+import RCompress.Algorithms.HeaderCandidates
+import RCompress.Algorithms.HeaderPiece
+import RCompress.Algorithms.HeaderPieces
+import RCompress.Formats.Deflate.Quote
+import RCompress.Formats.Deflate.Descriptions
+import RCompress.Cost.HeaderRuns
+import RCompress.Cost.HeaderColumns

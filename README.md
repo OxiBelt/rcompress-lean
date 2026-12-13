@@ -51,6 +51,7 @@ The [exact entropy parser](Research/ZstdExact.md) minimizes sequence bits and bo
 The [staged match study](Research/ZstdStaging.md) proves how to share pricing across literal counts with at most four pending records.
 The [length-limited coding study](Research/PackageMerge.md) proves weighted optimality and reconstructs complete canonical widths from packed merge decisions.
 The [dynamic block study](Research/DynamicBooks.md) trains optimal sparse payload trees and selects complete DEFLATE, gzip and zlib streams.
+The [header run study](Research/HeaderRuns.md) preserves every menu minimum while reducing the command catalogue.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

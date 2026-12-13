@@ -106,6 +106,14 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["repeat-old"] => Experiments.OffsetWire.frame 12 false
   | ["repeat-new"] => Experiments.OffsetWire.frame 12 true
   | ["repeat-source"] => (Experiments.OffsetWire.output 12 false).map Prod.fst
+  | ["header",variant,depth] =>
+    let p := Deflate.Training.shortest 65536 (← depth.toNat?)
+    let ts := p.tokens [] xs
+    let coder ← match variant with
+      | "base" => some Deflate.Describe.baseline
+      | "runs" => some Deflate.Describe.standard
+      | _ => none
+    some (Deflate.Describe.raw coder ts)
   | ["trained",format,depth] =>
     let p := Deflate.Training.shortest 65536 (← depth.toNat?)
     match format with

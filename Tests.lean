@@ -18,6 +18,7 @@ import Checks.BitPath
 import Checks.Staging
 import Checks.Books
 import Checks.Training
+import Checks.HeaderRuns
 
 open RCompress
 
@@ -839,4 +840,5 @@ def main : IO Unit := do
   Checks.staging
   Checks.books
   Checks.training
+  Checks.headerRuns
   oracleChecks
