@@ -945,3 +945,19 @@ that it returned to the caller. [Proofs and data](Refills.md).
 
 **Next.** Connect stored blocks, partially received tree descriptions,
 code-width runs and multi-block streams to the same transition budget.
+
+## 61 · Translate complete DEFLATE syntax to bounded transitions
+
+**Theorem.** Wire traces agree with the independent stored,
+fixed, dynamic and stream relations and preserve exact suffixes.
+Both tree policies fit the reservoir. The maximum dynamic header
+occupies 2,297 bits, or 2,283 with at most 30 distance entries.
+
+**Experiment.** Both maxima are attained by empty streams.
+GNU gzip and pigz accept the 30-entry case and reject the 32-entry
+one despite the two extra zero widths. All 77 corpus comparisons
+passed. [Proof chain, vectors and reproduction](DeflateMachine.md).
+
+**Next.** Fuse token delivery with the ring. Keep history errors,
+syntax errors and exhausted output credit distinguishable while
+preserving results and unread bytes for every packet split.

@@ -119,6 +119,10 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "probe" => some (Deflate.Describe.Refit.enhanced 8)
       | _ => none
     some (Deflate.Describe.raw coder ts)
+  | ["large-header","32"] => some (Deflate.Live.Large.block true)
+  | ["large-header","30"] => some (Deflate.Live.Large.block false)
+  | ["inflate-live",cap,limit] =>
+    Deflate.Live.decode (← cap.toNat?) (← limit.toNat?) xs
   | ["distribution",name] => Experiments.Shifts.generated name
   | ["phase","input"] => some Deflate.Split.Trap.input
   | ["phase","stored"] => some (Deflate.Split.serialize

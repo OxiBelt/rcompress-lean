@@ -30,6 +30,7 @@ import Checks.Partitions
 import Checks.SharedSuffix
 import Checks.Rings
 import Checks.Refills
+import Checks.Live
 
 open RCompress
 
@@ -863,4 +864,5 @@ def main : IO Unit := do
   Checks.sharedSuffix
   Checks.rings
   Checks.refills
+  Checks.liveParser
   oracleChecks

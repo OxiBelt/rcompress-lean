@@ -63,6 +63,7 @@ The [DEFLATE cut optimizer](Research/BlockCuts.md) minimizes the absolute end po
 The [shared suffix study](Research/SharedSuffix.md) proves equal bytes with one input index and one shared fixed pass per end cut.
 The [rolling history study](Research/RollingHistory.md) proves deferred ring updates, a single copy-source switch and packet invariance.
 The [refill optimizer](Research/Refills.md) proves minimum calls, bounded read-ahead and exact suffixes in a 64-bit model.
+The [DEFLATE state machine](Research/DeflateMachine.md) covers all block types and proves tight dynamic-header limits.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

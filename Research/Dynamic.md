@@ -88,3 +88,7 @@ block. `Vectors cross-empty` emits the cross-boundary example. Use the
 [gzip payload comparison](Fixed.md#reproduction) with those commands.
 The dense alphabet is a coverage baseline. Its overhead can dominate
 short inputs, so compare stored and fixed blocks before choosing one.
+
+## Extremal descriptions
+
+The [incremental parser](DeflateMachine.md) proves a 2,297-bit maximum and records a difference with the external readers when 32 distance lengths are declared.
