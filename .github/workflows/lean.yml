@@ -56,3 +56,7 @@ jobs:
         run: lake exe SparseStudy --oracle
       - name: Check Zstandard incremental delivery
         run: lake exe ZstdStreamStudy | cmp - Research/Data/ZstdStreamFixture.csv
+      - name: Verify Brotli run minimization
+        run: |
+          lake exe RunStudy --oracle
+          lake exe RunStudy --grid | cmp - Research/Data/RunGrid.csv

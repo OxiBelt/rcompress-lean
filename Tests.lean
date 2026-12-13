@@ -48,6 +48,7 @@ import Checks.Phase
 import Checks.ZstdSources
 import Checks.ByteDriver
 import Checks.ZstdStream
+import Checks.BrotliRuns
 
 open RCompress
 
@@ -899,4 +900,5 @@ def main : IO Unit := do
   Checks.sourceChecksZstd
   Checks.byteDriver
   Checks.zstdStream
+  Checks.brotliRuns
   oracleChecks

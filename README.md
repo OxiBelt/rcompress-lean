@@ -80,6 +80,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Three-source replay](Research/ZstdSources.md) handles dictionary crossings, proves exact sequence-history sufficiency and verifies bulk ring commits.
 [Byte-driven events](Research/ByteDriver.md) preserve arbitrary packet cuts and establish the minimum skippable-frame countdown state.
 [Incremental Zstandard](Research/ZstdStream.md) proves packet and pull equivalence, bounded release and the exact expansion envelope.
+[Brotli width runs](Research/BrotliRuns.md) gives an exact one-comparison price rule, a seven-bit greedy bound and a minimum 28-bit flat byte code.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

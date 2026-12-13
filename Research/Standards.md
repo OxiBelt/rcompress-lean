@@ -24,7 +24,7 @@ row. Record differing interpretations separately from normative rules.
 | [1950](https://www.rfc-editor.org/rfc/rfc1950.html) §§2.1–2.3 | Header, dictionary identifier, payload, Adler-32 and compliance | [Wrapper proofs](Wrappers.md), [incremental header scanning](HeaderScans.md), [minimal opening states](ZlibMinimum.md), [streaming](StreamingWrappers.md) |
 | [1952](https://www.rfc-editor.org/rfc/rfc1952.html) §§2.1–2.3.1.2 | Members, fields, optional header CRC, flags and extras | [Wrapper proofs](Wrappers.md), [incremental optional fields](HeaderScans.md), [streaming](StreamingWrappers.md) |
 | 1952 §§2.3.1, 2.3.1.2 | Payload, CRC-32, ISIZE, member boundaries and compliance | [Wrapper proofs](Wrappers.md), [arbitrary splits](StreamingWrappers.md) |
-| [7932](https://www.rfc-editor.org/rfc/rfc7932.html) §§1.5–4 | Packing, prefix codes, insert/copy lengths and distances | [Prefix codes](BrotliCodes.md), [lengths and distances](BrotliCommands.md) |
+| [7932](https://www.rfc-editor.org/rfc/rfc7932.html) §§1.5–4 | Packing, prefix codes, insert/copy lengths and distances | [Prefix codes](BrotliCodes.md), [exact run spelling and flat codes](BrotliRuns.md), [lengths and distances](BrotliCommands.md) |
 | 7932 §§5–7 | Block types, context modeling and maps | [Contexts](BrotliDictionary.md) and [maps](BrotliCommands.md) |
 | 7932 §8 and appendices A–B | Static dictionary and transforms | [Checked data and addressing bounds](BrotliDictionary.md) |
 | 7932 §§9–10 | Headers, meta-blocks, metadata, decoding and termination | [Stream equivalence and two writers](BrotliStreams.md), [resumption and work bound](BrotliResume.md) |

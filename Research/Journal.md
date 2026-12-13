@@ -1230,3 +1230,25 @@ fixtures through 27 bytes. [Scope, handoff and logs](ZstdStream.md).
 
 **Next.** Investigate a general compressed Brotli encoder and
 bound live state for both ordinary and shared streams.
+
+## 78 · Price entire repeat chains and minimize a flat Brotli alphabet
+
+**Question.** Can the encoder pool separated repeats despite the
+replacement semantics of adjacent repeats? Is a one-symbol auxiliary
+alphabet best when there is only one observed command?
+
+**Proof.** Three candidates cover every mixture with nonnegative bit
+prices and optional missing symbols. At positive regular prices a single
+marginal comparison suffices outside one exceptional case. Always filling
+the free suffix with repeats loses at most seven bits per run. The
+bound is sharp. Inverting arbitrary accepted flat byte books proves
+a minimum of 28 bits. Four unobserved symbols are useful fillers.
+
+**Check.** 2,087 complete short scripts, 1,911 exhaustive price problems,
+165,816 full-range comparisons with a forward unbounded knapsack and
+84,600 comparisons with the threshold rule passed. All three complete
+streams decoded through both Lean and the Brotli reference tool.
+[Reproduction, limits and handoff](BrotliRuns.md).
+
+**Next.** Couple run prices across different widths through one shared
+auxiliary alphabet, including unused entries and implicit fields.
