@@ -96,6 +96,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Repeated-distance runs](Research/BrotliBursts.md) shares four costs across eight starting histories and proves a sharp five-copy threshold for candidate queries.
 [Six ticket comparisons](Research/BrotliTickets.md) proves a sharp decision bound, a shared four-or-five-symbol table and a three-copy threshold.
 [Growing Brotli history](Research/BrotliHistory.md) covers arbitrary copy pulls, a tight eviction lower bound and the complete capacity versus call-count frontier.
+[Optimal ring rotation](Research/RingRotation.md) derives the minimum data-independent writes after any local or external copy and checks actual cyclic arrays.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

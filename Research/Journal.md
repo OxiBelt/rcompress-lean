@@ -1527,3 +1527,20 @@ sets. [Proofs, divergent fixtures and read traffic](BrotliHistory.md).
 
 **Next.** Derive the least amount of final state to rewrite when
 a complete copy has already been delivered from an immutable source.
+
+## 94 · Minimize history writes over every ring cursor
+
+**Proof.** Two candidate rotations suffice to minimize cell writes
+on a full ring. The source-position lower bound holds for arbitrary
+byte data. Two strips attain it, including zero writes at equal
+distance. An exact ordinary-copy admission test needs no division.
+The array implementation refines scalar replay for complete token
+lists and supports external sources after shared copies.
+
+**Evidence.** All 399,600 cursor checks agreed. A synthetic grid
+cut 320,725 stores to 164,694. Only 376 of 2,674,412 corpus copies
+benefited. None improved under the DEFLATE limits on these parses.
+[Costs, exact formulas and counterexamples](RingRotation.md).
+
+**Next.** Carry the growing state through the complete Brotli
+transition system, with arbitrary input partitions and output drains.

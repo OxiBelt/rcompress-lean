@@ -118,3 +118,7 @@ jobs:
           lake exe HistoryStudy --oracle
           lake exe HistoryStudy --curves | cmp - Research/Data/History.csv
           lake exe HistoryStudy --vectors .lake/history-vectors
+      - name: Compare ring update plans with all relative cursor positions
+        run: |
+          lake exe RotationStudy --oracle
+          lake exe RotationStudy --examples | cmp - Research/Data/RotationCases.csv

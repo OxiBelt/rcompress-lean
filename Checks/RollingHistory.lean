@@ -40,6 +40,19 @@ def rollingHistory : IO Unit := do
     let got := Link.result Eviction.win z.toArray h k (2*k)
     verify "future discarded" (retain 1008 (h++z) == Eviction.suffix k++z &&
       got == h++z++a)
+  let requests := [Token.lit 14, .copy 1 9, .copy 4 17, .copy 8 24, .copy 7 6, .copy 4 11,
+    .copy 3 7, .copy 32 33, .lit 53, .copy 31 18]
+  for w in [0,1,7,8,9,31,32,33,65536] do
+    let p := Limits.mk w 2 64
+    for h in [[],[1,2,3],(List.range 70).map UInt8.ofNat] do
+      for tail in [[],[Token.copy 0 2],[.copy 1 0],[.copy 1 65],[.copy (w+1) 2]] do
+        let ts := requests.filter (fun x => match x with
+          | .copy d _ => d ≤ w
+          | .lit _ => true) ++ tail
+        let run := Rotate.replay p h ts
+        verify "rotating replay" (run.map (fun z => z.1.toList) == LZ.decode p h ts)
+        if let some (output,ring) := run then
+          verify "end window" (ring.retained == retain w (h ++ output.toList))
   IO.println "shared dictionary spill, cyclic reads, empty quotas and 62-bit sparse history passed"
 
 end Checks
