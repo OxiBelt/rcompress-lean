@@ -1201,3 +1201,12 @@ import RCompress.Cost.DemandDrift
 import RCompress.Cost.DemandRegion
 import RCompress.Cost.DemandVolume
 import RCompress.Cost.DemandExact
+import RCompress.Algorithms.Demand.FetchBank
+import RCompress.Algorithms.Demand.BankFold
+import RCompress.Algorithms.Demand.BankPlan
+import RCompress.Algorithms.Demand.Wheel
+import RCompress.Algorithms.Demand.BankWarm
+import RCompress.Algorithms.Demand.DemandRun
+import RCompress.Algorithms.Demand.DemandSeals
+import RCompress.Algorithms.Demand.DemandBoth
+import RCompress.Cost.DemandPairCost

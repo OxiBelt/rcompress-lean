@@ -2001,3 +2001,19 @@ jobs but 3344354 reads. At length 258, changing distance
 
 **Next.** Execute the sparse plan against bounded circular
 storage and compare separate and paired checksum passes.
+
+## 120 · Execute checksum plans without a regenerated buffer
+
+**Proof.** A ring with W+L+1 slots preserves all the states
+of the direct-write schedule. Summaries agree with byte
+expansion, including presets, output limits and the two
+digest origins. Fusion preserves every standalone result.
+
+**Evidence.** Across the 11 corpus files, 2406488 jobs
+became 1203506 joint jobs at the price of 524 additional
+CRC evaluations. All 22 digest fields matched external
+trailers. [Interpreter and scope](ChecksumExecution.md).
+
+**Next.** Determine which direct stores interfere on smaller
+rings. Compare with reading a whole token before committing
+its results.

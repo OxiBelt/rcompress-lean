@@ -122,6 +122,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Adaptive prefix probes](Research/PrefixProbes.md) establish tight information bounds for two legal copies.
 [Endpoint recovery](Research/EndpointRecovery.md) proves the sharp CRC and Adler widths, table schedules and probe trade-offs.
 [Sparse checksum planning](Research/ChecksumDemand.md) derives the least dependency set and an exact dense family.
+[Compressed-domain execution](Research/ChecksumExecution.md) proves circular storage, preset removal and joint CRC/Adler evaluation.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

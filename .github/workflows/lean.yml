@@ -373,3 +373,7 @@ jobs:
         run: |
           lake exe ClosureStudy --oracle | grep '568 token shapes, 97542 exact closures, 6 refusals'
           lake exe ClosureStudy | cmp - Research/Data/ClosureSynthetic.csv
+      - name: Verify sparse CRC and Adler execution, shared jobs and circular histories
+        run: |
+          lake exe DuoStudy --oracle | grep '1188 ring traces, 7 long histories, 5 invalid streams'
+          lake exe DuoStudy | cmp - Research/Data/DuoSynthetic.csv
