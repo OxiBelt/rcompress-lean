@@ -334,3 +334,10 @@ import RCompress.Cost.ZstdExact
 import RCompress.Algorithms.LiteralHorizon
 import RCompress.Cost.ZstdRows
 import RCompress.Experiments.HeaderThreshold
+import RCompress.Algorithms.ZstdStage
+import RCompress.Algorithms.ZstdStagedRow
+import RCompress.Algorithms.ZstdStagedTable
+import RCompress.Formats.Zstd.StagedSource
+import RCompress.Cost.StagedLabels
+import RCompress.Cost.StagedWork
+import RCompress.Experiments.StageTie

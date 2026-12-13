@@ -15,6 +15,7 @@ import Checks.ZstdPrice
 import Checks.Preview
 import Checks.Gaps
 import Checks.BitPath
+import Checks.Staging
 
 open RCompress
 
@@ -833,4 +834,5 @@ def main : IO Unit := do
   Checks.previews
   Checks.gaps
   Checks.bitPaths
+  Checks.staging
   oracleChecks

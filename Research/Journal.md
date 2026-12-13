@@ -702,3 +702,20 @@ repricing. The repeat-coded kennedy.xls result got 588 bytes larger.
 
 **Next.** Share match pricing across different preceding literal counts
 without losing the dominance guarantee or the final-sequence exception.
+
+## 46 · Separate the literal column from match pricing
+
+**Theorem.** Four pending records per position suffice to share ML
+and OF work over all allowable preceding literal counts. Releasing them
+preserves the whole set of complete price labels at every position.
+The pricing bound replaces the product of U and L by a sum.
+
+**Experiment.** Every position of every member passed the set-equality
+check. The largest real rows attain both bounds. Eight of eleven
+explicit frames changed bytes despite equal lengths. After alias
+optimization one member regressed and two improved by one byte.
+[Charges, table invariants and tie regression](ZstdStaging.md).
+
+**Next.** Derive and check a length-limited entropy optimizer for
+data-adaptive dynamic blocks. Charge the tree descriptions as well as
+the coded payload.

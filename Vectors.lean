@@ -17,6 +17,18 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "priced" => some (Zstd.Group.masked true src)
       | _ => none
     some (Zstd.Group.frame algo b xs)
+  | ["zstd-staged",mode,width,depth,literalLimit,matchLimit] =>
+    let b ← width.toNat?
+    let k ← matchLimit.toNat?
+    let slots := min 65536 (Zstd.Group.width b)
+    let d ← depth.toNat?
+    let src ← if literalLimit == "auto" then some (Zstd.BitPath.Stage.guided k slots d)
+      else literalLimit.toNat?.map fun l => Zstd.BitPath.Stage.source l k slots d
+    let algo ← match mode with
+      | "direct" => some (Zstd.Group.engine src false)
+      | "priced" => some (Zstd.Group.masked true src)
+      | _ => none
+    some (Zstd.Group.frame algo b xs)
   | ["zstd-exact",mode,width,depth,literalLimit,matchLimit] =>
     let b ← width.toNat?
     let k ← matchLimit.toNat?
