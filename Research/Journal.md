@@ -1827,3 +1827,23 @@ across 2,475 pairs of cuts. Both dictionary controls and all
 **Next.** Construct general formatted dictionaries and certify
 their interaction with repeat values and the serialization of
 the metadata itself.
+
+## 110 · Make dictionary spellings constructive
+
+**Proof.** The writer checks its parameters and round-trips the
+intended dictionary. A separate coverage theorem accounts for
+every spelling in the grammar. Under the total-size repeat
+rule, 96 bytes can be valid while a 94-byte spelling of
+identical tables fails. A dual-state credit bound proves a
+six-byte minimum for Huffman descriptions reaching symbol
+254 or 255. The compact full byte-alphabet dictionary saves
+34 bytes with the same sequence tables.
+
+**Evidence.** The five-byte oracle gives maxima of 187 and
+253 explicit weights at the two logs. All six tree frames
+passed reference decoding. Forty streams generated with the
+two dictionary families passed the Lean packet reader.
+[Proofs, profiles and replay](DictionaryWriter.md).
+
+**Next.** Emit and certify dictionary-referencing frames,
+including entropy reuse and history crossings.

@@ -1,0 +1,13 @@
+name,content,id,wire,rfc,inclusive
+short-8,8,43013,97,true,true
+ordinary-8,8,43013,131,true,true
+short-9,9,43013,98,true,true
+ordinary-9,9,43013,132,true,true
+short-64,64,43013,153,true,true
+ordinary-64,64,43013,187,true,true
+short-256,256,43013,345,true,true
+ordinary-256,256,43013,379,true,true
+short-2048,2048,43013,2137,true,true
+ordinary-2048,2048,43013,2171,true,true
+larger,8,43013,96,true,false
+smaller,8,43013,94,false,false

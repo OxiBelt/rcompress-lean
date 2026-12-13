@@ -1102,3 +1102,14 @@ import RCompress.Pipeline.ZstdStep
 import RCompress.Pipeline.ZstdReportPacket
 import RCompress.Pipeline.ZstdReportPull
 import RCompress.Spec.ZstdCauses
+import RCompress.Formats.Zstd.Dict.DictFormat
+import RCompress.Formats.Zstd.Dict.DictSchema
+import RCompress.Formats.Zstd.Dict.DictBudget
+import RCompress.Formats.Zstd.Dict.DictDefault
+import RCompress.Formats.Zstd.Dict.DictReopen
+import RCompress.Experiments.DictCounter
+import RCompress.Cost.ZeroDrop
+import RCompress.Cost.StrandBound
+import RCompress.Experiments.FlatMinimum
+import RCompress.Formats.Zstd.Dict.DictFlat
+import RCompress.Experiments.ShortWeight

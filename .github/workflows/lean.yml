@@ -303,3 +303,12 @@ jobs:
           done < Research/Data/Reports.csv
           "$p" zstd-inclusive 1 1027 < .lake/diagnostic/atwindow.zst > .lake/report.ok
           test "$(wc -c < .lake/report.ok)" -eq 1027
+      - name: Check dictionary spelling choices and shortest full-span Huffman books
+        run: |
+          lake exe DictStudy --oracle | cmp - Research/Data/DictionaryBound.csv
+          lake exe DictStudy --vectors .lake/dictionary-pairs | cmp - Research/Data/DictionaryCases.csv
+          lake exe DictStudy --trees .lake/short-trees
+          for f in .lake/short-trees/*.zst
+          do
+            .lake/build/bin/Pipe zstd 1 128 < "$f" | cmp - "${f%.zst}.bin"
+          done

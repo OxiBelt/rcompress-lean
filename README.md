@@ -112,6 +112,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Packed FSE reads](Research/PackedCounts.md) keeps untouched suffixes in byte form and proves when four continuation groups can be consumed with one byte test.
 [Zstandard zero-run scheduling](Research/RunScheduling.md) proves exact offline and deterministic online bounds and eliminates repeated failed byte probes.
 [Typed Zstandard diagnostics](Research/ZstdDiagnostics.md) preserves output, rejected inputs and the first fault under arbitrary packetization.
+[Formatted Zstandard dictionaries](Research/DictionaryWriter.md) proves serialization, a size-coupling counterexample and the six-byte minimum for Huffman trees with at least 255 positions.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
