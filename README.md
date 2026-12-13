@@ -105,6 +105,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Bounded pending input](Research/BrotliInput.md) proves when a paused Brotli decoder can reject all futures and reaches the final bit of the largest headers.
 [Staged Brotli coding headers](Research/BrotliStaged.md) proves a strict saving in aggregate retained input for sufficiently deep cuts and limits tree-sized retries.
 [Adaptive field cuts](Research/BrotliFields.md) bounds stalled coding input to 23 bits and proves how to minimize a dispatch bound under a chosen read limit.
+[Brotli header continuations](Research/BrotliCheckpoints.md) integrates field cuts into the full decoder, with at most 222 unread bits at the 24-bit setting and a proved retry budget.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

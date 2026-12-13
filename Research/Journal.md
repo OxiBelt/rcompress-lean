@@ -1692,3 +1692,25 @@ reads. See [frontiers and limits](BrotliFields.md).
 
 **Next.** Combine whole-header attempts and field continuations
 with rolling replay, proving agreement at the full stream boundary.
+
+## 103 · Stay on the direct path until the first stall
+
+**Proof.** A successful coding-header resume leaves fewer bits
+than the newly supplied packet. This pays for the next
+speculative attempt. Across any stream, including invalid input,
+the charge for re-submitting a whole stalled prefix is at most
+the input bit length. The complete staged decoder agrees with
+the bounded reference under arbitrary packetization. At field
+budget 24 it retains at most 222 input bits across packets and
+the ready output still respects the quota.
+
+**Evidence.** All 44 Canterbury streams decoded through the
+one-byte pipe. Over 24,067 coding pauses, just 122 bits were
+submitted to the second reader at handoff. At 4,096 bytes
+there was a single handoff costing 32,740 bits. Late cuts
+can be more expensive than early ones. See the
+[work accounting, frontiers and replay](BrotliCheckpoints.md).
+
+**Next.** Reconcile the completed format surfaces with the
+standards and errata. Investigate remaining delivery, optional
+feature and interoperability gaps.

@@ -203,3 +203,30 @@ jobs:
           lake exe FineStudy --oracle | cmp - Research/Data/FinePrices.csv
           lake exe FineStudy --quick | grep '24564 bitwise prefixes, 128 bitwise complete controls'
           lake exe FineStudy --profiles | cmp - Research/Data/Fine.csv
+      - name: Check staged decoding, retry charges and one-byte Brotli input
+        run: |
+          lake exe CheckpointStudy --oracle | grep '131072 tiny splits, 768 mixed cases'
+          lake exe CheckpointStudy --profiles | cmp - Research/Data/CheckpointCuts.csv
+          p=.lake/build/bin/Pipe
+          for key in small large
+          do
+            if test "$key" = small
+            then mode=br
+            else mode=br-shared
+            fi
+            base=".lake/offsets/$key-cut"
+            "$p" "$mode" 1 50770 staged 17 24 < "$base.br" | cmp - "$base.bin"
+            if "$p" "$mode" 257 50770 staged 17 24 < "$base.bad" > .lake/invalid-field
+            then exit 1
+            else test "$?" -eq 9
+            fi
+          done
+          if "$p" br 17 1 staged 1 23 < /dev/null > .lake/invalid-size
+          then exit 1
+          else test "$?" -eq 1
+          fi
+          for f in .lake/custom/*.br
+          do
+            "$p" br-shared 1 6 staged 2 24 serialized .lake/custom/custom.dict < "$f" | cmp - "${f%.br}.bin"
+          done
+          lake exe CheckpointStudy --rank Research/Data/CheckpointCuts.csv Research/Data/Checkpoints.csv | cmp - Research/Data/CheckpointFrontiers.csv

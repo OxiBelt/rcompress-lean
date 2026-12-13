@@ -1025,3 +1025,14 @@ import RCompress.Formats.Brotli.Staged.FineMethod
 import RCompress.Formats.Brotli.Staged.Policy
 import RCompress.Formats.Brotli.Staged.MixMethod
 import RCompress.Formats.Brotli.Staged.MixRead
+import RCompress.Spec.HeaderTransition
+import RCompress.Pipeline.HeaderPause
+import RCompress.Pipeline.HeaderConvert
+import RCompress.Pipeline.HeaderPacket
+import RCompress.Cost.HeaderSpace
+import RCompress.Cost.SuffixFlow
+import RCompress.Cost.SuffixStop
+import RCompress.Cost.HeaderCharge
+import RCompress.Cost.RetryCost
+import RCompress.Cost.ScanCharge
+import RCompress.Cost.ScanBudget

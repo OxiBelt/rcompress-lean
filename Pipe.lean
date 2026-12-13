@@ -153,9 +153,9 @@ def limitedStep (limit quota : Nat) (old : Cursor) (xs : Bytes) : IO (Option Cur
   return none
 
 open Brotli in
-def microStep {limit : Nat} (quota : Nat) (old : Micro.Cursor limit) (xs : Bytes) :
+def microStep {limit : Nat} (quota : Nat) (first : Micro.Cursor limit) :
     IO (Option (Micro.Cursor limit)) := do
-  let mut current := Micro.beginPacket old xs
+  let mut current := first
   repeat
     match Micro.Capped.poll quota current with
     | .failed => return none
@@ -169,22 +169,30 @@ def microStep {limit : Nat} (quota : Nat) (old : Micro.Cursor limit) (xs : Bytes
 
 open Brotli in
 def microPipe (std : Standard) (dict : Sources) (ext : Bool)
-    (size : USize) (limit quota : Nat) : IO UInt32 := do
+    (size : USize) (limit quota w : Nat) : IO UInt32 := do
   let source ← IO.getStdin
-  let mut state := Micro.initial std.context dict ext limit
+  let mut state := Micro.Split.initial std.context dict ext limit
   repeat
     let input ← source.read size
     if input.isEmpty then
-      if state.eof then return 0
+      if Micro.Split.final state then return 0
       return ← failWith 9 "Incomplete or invalid Brotli stream, or output limit exceeded."
-    let some next ← microStep quota state input.toList
-      | return ← failWith 9 "Invalid Brotli payload."
-    state := next
+    match Micro.Split.dispatch w state input.toList with
+    | .fail => return ← failWith 9 "Invalid Brotli coding header."
+    | .wait d => state := .staged d
+    | .active cursor =>
+      let some next ← microStep quota cursor
+        | return ← failWith 9 "Invalid Brotli payload."
+      if w == 0 then state := .plain next
+      else
+        let some ready := Micro.Split.convert w next
+          | return ← failWith 9 "Invalid Brotli coding header."
+        state := ready
   return 1
 
 def brotli (std : Brotli.Standard) (dict : Brotli.Sources) (ext : Bool)
-    (size : USize) (limit : Nat) (eager micro : Bool) (quota : Nat) : IO UInt32 := do
-  if micro then return ← microPipe std dict ext size limit quota
+    (size : USize) (limit : Nat) (eager micro : Bool) (quota w : Nat) : IO UInt32 := do
+  if micro then return ← microPipe std dict ext size limit quota w
   let source ← IO.getStdin
   let sink ← IO.getStdout
   let mut state := Brotli.Rolling.start std.context dict ext
@@ -208,20 +216,25 @@ def brotli (std : Brotli.Standard) (dict : Brotli.Sources) (ext : Bool)
   return 1
 
 def brotliPipe (size : USize) (ext : Bool) (args : List String) : IO UInt32 := do
-  let bad := failWith 1 "Expected OUTPUT_LIMIT [eager|quota BYTES|literal BYTES], optionally raw|serialized PATH for Shared Brotli."
+  let bad := failWith 1 "Expected OUTPUT_LIMIT [eager|quota BYTES|literal BYTES|staged BYTES FIELD_BITS], optionally raw|serialized PATH for Shared Brotli."
   let value::more := args | return ← bad
   let some limit := value.toNat? | return ← bad
-  let (eager,micro,quota,more) ← match more with
-    | "eager" :: rest => pure (true,false,0,rest)
+  let (eager,micro,quota,w,more) ← match more with
+    | "eager" :: rest => pure (true,false,0,0,rest)
+    | "staged" :: n :: bits :: rest => do
+      let some q := n.toNat? | return ← bad
+      let some w := bits.toNat? | return ← bad
+      if q == 0 || w < 24 then return ← bad
+      pure (true,true,q,w,rest)
     | mode :: n :: rest => do
-      if mode != "quota" && mode != "literal" then pure (false,false,0,more) else
+      if mode != "quota" && mode != "literal" then pure (false,false,0,0,more) else
         let some q := n.toNat? | return ← bad
         if q == 0 then return ← bad
-        pure (true,mode == "literal",q,rest)
-    | other => pure (false,false,0,other)
+        pure (true,mode == "literal",q,0,rest)
+    | other => pure (false,false,0,0,other)
   let some std := Brotli.standard | return ← failWith 7 "Built-in dictionary validation failed."
   match more with
-  | [] => brotli std (Brotli.ordinary std) ext size limit eager micro quota
+  | [] => brotli std (Brotli.ordinary std) ext size limit eager micro quota w
   | [kind,path] =>
     unless ext && (kind == "raw" || kind == "serialized") do return ← bad
     let xs := (← IO.FS.readBinFile path).toList
@@ -229,12 +242,12 @@ def brotliPipe (size : USize) (ext : Bool) (args : List String) : IO UInt32 := d
         if xs.length ≤ Shared.maxPrefix true then some (Shared.File.mk xs {}) else none
       else Shared.File.read true xs
     let some d := file | return ← failWith 7 "Invalid Shared Brotli dictionary."
-    brotli std (d.compile std) ext size limit eager micro quota
+    brotli std (d.compile std) ext size limit eager micro quota w
   | _ => bad
 
 def main (args : List String) : IO UInt32 := do
   let usage := failWith 1
-    "Usage  Pipe deflate INPUT_BYTES REFILL_BYTES OUTPUT_LIMIT | gzip[-member] INPUT_BYTES OUTPUT_LIMIT | zlib INPUT_BYTES OUTPUT_LIMIT [PRESET_PATH] | zstd[-inclusive] INPUT_BYTES OUTPUT_LIMIT [window MAX_WINDOW] [raw|formatted PATH] | br INPUT_BYTES OUTPUT_LIMIT [eager|quota BYTES|literal BYTES] | br-shared INPUT_BYTES OUTPUT_LIMIT [eager|quota BYTES|literal BYTES] [raw|serialized PATH]"
+    "Usage  Pipe deflate INPUT_BYTES REFILL_BYTES OUTPUT_LIMIT | gzip[-member] INPUT_BYTES OUTPUT_LIMIT | zlib INPUT_BYTES OUTPUT_LIMIT [PRESET_PATH] | zstd[-inclusive] INPUT_BYTES OUTPUT_LIMIT [window MAX_WINDOW] [raw|formatted PATH] | br INPUT_BYTES OUTPUT_LIMIT [eager|quota BYTES|literal BYTES|staged BYTES FIELD_BITS] | br-shared INPUT_BYTES OUTPUT_LIMIT [eager|quota BYTES|literal BYTES|staged BYTES FIELD_BITS] [raw|serialized PATH]"
   let format::bytes::other := args | return ← usage
   let some n := bytes.toNat? | return ← usage
   if n == 0 || n.toUSize.toNat != n then return ← usage
