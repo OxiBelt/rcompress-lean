@@ -1772,3 +1772,22 @@ to 4,097. [Proofs, controls and separate frontiers](LiveTables.md).
 **Next.** Stop expanding and repacking the entire unread byte
 suffix just to read one frequency description. Prove a packed
 reader including the variable-width threshold and zero groups.
+
+## 107 · Leave the next section in byte form
+
+**Proof.** A minimal-refill bit cursor reads arbitrary Zstandard
+sequence count tables. A guarded FF skip consumes four consecutive
+zero-run groups while preserving the buffered bits. The condition
+is necessary and sufficient for this transition. Three iteration
+entries are saved per skip. Complete reads preserve the exact
+table, success or failure and the byte suffix.
+
+**Evidence.** The 907 transmitted tables account for 12,172
+description bytes out of 5,887,241 bytes supplied across calls.
+Only eight full skips fired in these corpus runs. On an extreme
+synthetic description they save 393,195 loop entries.
+[Proofs, replay and qualification](PackedCounts.md).
+
+**Next.** Test whether a failed FF check excludes every later
+full skip in the same run. Seek a provably optimal schedule
+for the two available read widths.

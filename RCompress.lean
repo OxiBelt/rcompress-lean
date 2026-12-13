@@ -1071,3 +1071,15 @@ import RCompress.Formats.Zstd.FSE.LiveWalk
 import RCompress.Formats.Zstd.FSE.LiveBuild
 import RCompress.Formats.Zstd.FSE.LiveRead
 import RCompress.Cost.LiveCost
+import RCompress.Core.FieldCursor
+import RCompress.Formats.Zstd.FSE.PackedBound
+import RCompress.Formats.Zstd.FSE.ZeroFields
+import RCompress.Formats.Zstd.FSE.WholeOnes
+import RCompress.Formats.Zstd.FSE.ExactBurst
+import RCompress.Formats.Zstd.FSE.PackedCounts
+import RCompress.Formats.Zstd.FSE.PackedComplete
+import RCompress.Formats.Zstd.FSE.PackedTable
+import RCompress.Formats.Zstd.FSE.PackedBridge
+import RCompress.Cost.BurstBound
+import RCompress.Cost.FieldPath
+import RCompress.Cost.BurstBill

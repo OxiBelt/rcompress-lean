@@ -1,6 +1,6 @@
 import RCompress.Formats.Zstd.Encode
 import RCompress.Cost.PositionLimit
-import RCompress.Formats.Zstd.FSE.LiveRead
+import RCompress.Formats.Zstd.FSE.PackedBridge
 
 namespace RCompress.Zstd.Seq
 open Wire FSE
@@ -135,18 +135,19 @@ inductive ColumnSpec (config : Column) (prior : Option Table) : Nat → Table �
     ColumnSpec config prior 2 (build d.log d.weights) bs
   | keep {t} : prior = some t → ColumnSpec config prior 3 t []
 
-/-- Compact storage for the offset column. The other alphabets
-    already have small fixed bounds. -/
+/-- Only the proof compares a length-derived bound. The executable
+    advances directly through the consumed input prefix. -/
 def Column.transmitted (col : Column) (xs : Bytes) : Option (Table × Bytes) :=
-  if col.symbols.isNone then Compact.readTable col.logMax (col.fuel xs) xs
-  else (readDescription col.logMax (col.fuel xs) xs).map fun (d,r) => (build d.log d.weights,r)
+  FSE.Fields.readTable col.logMax col.symbols xs
 
 theorem Column.transmitted_eq (col : Column) (xs : Bytes) :
     col.transmitted xs = (do
       let (d,r) ← readDescription col.logMax (col.fuel xs) xs
       return (build d.log d.weights,r)) := by
-  rw [transmitted,Compact.equal]
-  split <;> cases readDescription col.logMax _ xs <;> rfl
+  have same : col.symbols.getD (symbolBudget xs.length) = col.fuel xs := by
+    unfold fuel;cases col.symbols <;> rfl
+  rw [transmitted,FSE.Fields.exact,same,Compact.equal]
+  cases readDescription col.logMax _ xs <;> rfl
 
 def readColumn (col : Column) (prior : Option Table) (mode : Nat) (xs : Bytes) :
     Option (Table × Bytes) :=

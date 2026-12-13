@@ -271,3 +271,7 @@ jobs:
         run: |
           lake exe LiveStudy --oracle | grep '11655 distributions, 1074 of 65536 two-byte headers, peak 5, 174096 intervals'
           lake exe LiveStudy --examples | cmp - Research/Data/LiveCases.csv
+      - name: Validate packed frequency reads and phase-preserving zero skips
+        run: |
+          lake exe CountStudy --oracle | grep '65280 cursor heads, 8 full groups, 652800 threshold cases, 1074 of 65536 headers'
+          lake exe CountStudy --examples | cmp - Research/Data/CountCases.csv
