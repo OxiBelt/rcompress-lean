@@ -1254,3 +1254,15 @@ import RCompress.Formats.Deflate.BindTrace
 import RCompress.Formats.Deflate.BindOptions
 import RCompress.Formats.Deflate.BindIssue
 import RCompress.Formats.Deflate.BindReceive
+import RCompress.Algorithms.TripleResidue
+import RCompress.Cost.ResidualCap
+import RCompress.Algorithms.AdlerSpot
+import RCompress.Algorithms.AdlerOmit
+import RCompress.Cost.TripleSpan
+import RCompress.Cost.OddSpan
+import RCompress.Algorithms.OctetInverse
+import RCompress.Algorithms.OctetLift
+import RCompress.Cost.SideCapacity
+import RCompress.Algorithms.AdlerPattern
+import RCompress.Algorithms.PatternProof
+import RCompress.Cost.OctetWidth

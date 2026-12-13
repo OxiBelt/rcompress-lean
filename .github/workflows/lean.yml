@@ -403,3 +403,7 @@ jobs:
           do
             .lake/build/bin/Pipe zlib 3 258 "${f%.zz}.dict" < "$f" | cmp - "${f%.zz}.bin"
           done
+      - name: Classify invertible three-byte omissions from Adler identifiers
+        run: |
+          lake exe OmitStudy --oracle | grep '32385 short spans, 128 odd offsets, 8388608 recovered triples'
+          lake exe OmitStudy --vectors | cmp - Research/Data/AdlerOmissions.csv

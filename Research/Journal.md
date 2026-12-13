@@ -2114,3 +2114,20 @@ of reconstructed dictionaries. [Proof and accounting](ZlibRebind.md).
 **Next.** Quantify information already disclosed by the
 transmitted dictionary identifier under an explicitly
 different model.
+
+## 127 · Recover three missing values from the dictionary identifier
+
+**Proof.** An Adler identifier and a fixed-width value list
+can save at most three whole bytes in the specified model.
+A recoverable triple needs a span of at least 257 bytes.
+At that span the middle index must have odd relative offset.
+Both the specialized byte extraction and general inverse are
+exact on all supported values.
+
+**Evidence.** An independent difference search confirmed
+the placement classification. The special case agreed over
+all 16777216 triples. The general case passed 8388608 further
+tests. [Derivation, assumptions and replay](AdlerOmissions.md).
+
+**Next.** Select eligible positions directly from the token
+parse and quantify the net savings on actual dictionaries.
