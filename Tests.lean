@@ -24,6 +24,7 @@ import Checks.ZeroGrid
 import Checks.Refit
 import Checks.Reprice
 import Checks.FeeOrder
+import Checks.RangeMinima
 
 open RCompress
 
@@ -851,4 +852,5 @@ def main : IO Unit := do
   Checks.refit
   Checks.reprice
   Checks.feeOrder
+  Checks.rangeMinima
   oracleChecks

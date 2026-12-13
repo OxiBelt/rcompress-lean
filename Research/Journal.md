@@ -849,3 +849,18 @@ schedule depends on the cost weights and workload.
 **Next.** Compress runs of identical length prices inside the
 remaining intervals. Account for the cost of maintaining online
 suffix minima even on inputs with few matches.
+
+## 55 · Query aligned minima over constant length prices
+
+**Theorem.** A bounded rolling array and one partial group preserve
+every suffix answer and every serialized byte. Complete groups
+replace B score comparisons with one. The maintenance cost and
+per-run credit are exact.
+
+**Experiment.** Fixed prices at width 4 reduce modeled score
+comparisons from 50,360,044 to 24,162,862 across Canterbury. Two
+trained workloads prefer direct scans over every experimental width.
+[Queries, bounds and per-input frontiers](RangeMinima.md).
+
+**Next.** Build minima only when requested. Compare the cost of
+a first miss with the scalar scan it replaces.

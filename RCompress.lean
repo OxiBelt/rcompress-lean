@@ -410,3 +410,12 @@ import RCompress.Algorithms.Shortcut
 import RCompress.Algorithms.FareMarks
 import RCompress.Pipeline.OrderEngine
 import RCompress.Cost.SortCharges
+import RCompress.Core.MinGroup
+import RCompress.Core.Rolling
+import RCompress.Core.MinLayout
+import RCompress.Algorithms.GroupScan
+import RCompress.Core.FeeRuns
+import RCompress.Algorithms.SegmentScan
+import RCompress.Algorithms.RangeTable
+import RCompress.Formats.Deflate.FastDeflate
+import RCompress.Cost.RangeCost

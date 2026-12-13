@@ -57,6 +57,7 @@ The [zero-run study](Research/ZeroGrid.md) reduces that search to short-command 
 The [refitting study](Research/HeaderRefit.md) proves descent and compares alternative seeds with the complete-tree oracle.
 The [data repricing study](Research/Reprice.md) optimizes supported paths under arbitrary learned fees and compares full streams with a joint body oracle.
 The [price ordering study](Research/PriceOrder.md) defers match verification and skips sorting certified prefixes with identical output.
+The [range-minimum study](Research/RangeMinima.md) preserves full path tables with bounded aligned groups and exact query costs.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
