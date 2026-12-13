@@ -1226,3 +1226,10 @@ import RCompress.Algorithms.Demand.ForwardFold
 import RCompress.Algorithms.Demand.ForwardBank
 import RCompress.Algorithms.Demand.ForwardRoute
 import RCompress.Cost.ForwardPrice
+import RCompress.Formats.Deflate.InspectTokens
+import RCompress.Formats.Deflate.InspectBoth
+import RCompress.Formats.Deflate.InspectGzip
+import RCompress.Formats.Deflate.InspectZlib
+import RCompress.Formats.Deflate.InspectConcat
+import RCompress.Formats.Deflate.InspectReplies
+import RCompress.Formats.Deflate.InspectMany

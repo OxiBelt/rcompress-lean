@@ -125,6 +125,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Compressed-domain execution](Research/ChecksumExecution.md) proves circular storage, preset removal and joint CRC/Adler evaluation.
 [Checksum ring conflicts](Research/ChecksumHazards.md) proves exact capacity thresholds and deferred commits.
 [Ascending checksum cuts](Research/ChecksumOrder.md) protect a small ring with one saved value and prove exact read savings.
+[Compressed input inspection](Research/Inspect.md) proves raw and wrapper summary equivalence and exact payload preservation.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

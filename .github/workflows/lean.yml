@@ -385,3 +385,6 @@ jobs:
         run: |
           lake exe AscendStudy --stress | grep '511 ascending cases, 849 fallback cases, 10 full windows'
           lake exe AscendStudy | cmp - Research/Data/AscendSynthetic.csv
+      - name: Compare compressed inspection with DEFLATE and wrapper checksums
+        run: |
+          lake exe InspectStudy --oracle | grep '96 block/header combinations, 64 paddings, 17 members, 5 presets'

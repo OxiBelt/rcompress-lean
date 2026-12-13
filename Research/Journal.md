@@ -2048,3 +2048,18 @@ Canterbury. [Schedule proof and profiles](ChecksumOrder.md).
 
 **Next.** Connect compressed-domain summaries to raw DEFLATE
 bytes, wrapper headers and checksum trailers.
+
+## 123 · Inspect compressed input without expanding its contents
+
+**Proof.** Token-derived summaries give exactly the same
+length and checksums as full decoding. The payload view
+preserves unused bits and suffixes. A concatenation rule
+covers gzip member series with independent resets.
+
+**Evidence.** All 99 reference streams, 66 flag fixtures,
+the optional-member file and the full corpus chain agreed.
+All 64 spellings of the empty fixed block retained their
+original bytes. [Scope, costs and reproduction](Inspect.md).
+
+**Next.** Characterize the precise history and window
+requirements of a fixed parse for context changes.
