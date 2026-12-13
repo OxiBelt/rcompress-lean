@@ -45,6 +45,7 @@ import Checks.Forward
 import Checks.FieldLayouts
 import Checks.SparseFSE
 import Checks.Phase
+import Checks.ZstdSources
 
 open RCompress
 
@@ -893,4 +894,5 @@ def main : IO Unit := do
   Checks.fieldLayouts
   Checks.sparseFSE
   Checks.phasePruning
+  Checks.sourceChecksZstd
   oracleChecks

@@ -77,6 +77,7 @@ The [forward literal writer](Research/ForwardLiterals.md) verifies descending ou
 [Packed literal tables](Research/PackedNumerals.md) classify all 1,269 reachable fields and prove tight coding bounds.
 The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman weights over two accuracy levels and gives a one-byte approximation.
 [Phase dominance](Research/PhaseFrontier.md) prunes that exact search without changing frame sizes.
+[Three-source replay](Research/ZstdSources.md) handles dictionary crossings, proves exact sequence-history sufficiency and verifies bulk ring commits.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

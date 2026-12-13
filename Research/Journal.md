@@ -1182,3 +1182,20 @@ overflows the size field. [Evidence and handoff](PhaseFrontier.md).
 
 **Next.** Stream Zstandard block execution, checksums, dictionary
 transitions and frame parsing while bounding retained data.
+
+## 75 · Split copies across the dictionary, ring and current output
+
+**Theorem.** At fixed output length and context the required suffix
+exactly characterizes sequence-continuation behavior. Three source
+intervals reproduce scalar copying. Growing history and at most two
+contiguous cyclic updates preserve the entire ring state. The new
+frame replay function equals the original decoder under every policy.
+
+**Experiment.** All 44 external and 22 grouped profile checks plus
+two dictionary vectors passed. There were 612 three-source crossings
+in 18,504 trials and 53,280 additional entire ring state comparisons.
+[Work model and exact scope](ZstdSources.md).
+
+**Next.** Replace whole-series parsing with an incremental frame and
+block scanner. Carry the checksum and position through block commits,
+and discard skippable metadata without storing it.

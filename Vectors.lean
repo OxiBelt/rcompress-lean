@@ -7,6 +7,9 @@ open RCompress
 def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   match args with
   | ["unzstd", limit] => Zstd.decode Zstd.http (← limit.toNat?) xs
+  | ["unzstd-ring", limit] => Zstd.SplitReplay.decode Zstd.http (← limit.toNat?) xs
+  | ["unzstd-ring-inclusive", limit] =>
+    Zstd.SplitReplay.decode {Zstd.http with rule := .inclusive} (← limit.toNat?) xs
   | ["unzstd-inclusive", limit] =>
     Zstd.decode {Zstd.http with rule := .inclusive} (← limit.toNat?) xs
   | ["zstd-estimate",mode,width,depth,matchLimit] =>
@@ -392,7 +395,7 @@ def main (args : List String) : IO UInt32 := do
         | "serialized" => Shared.File.read true data
         | _ => none
       pure (do Shared.inflate (← Brotli.standard) (← provided) (← limit.toNat?) xs.toList)
-    | ["unzstd-dict",kind,path,limit] => do
+    | ["unzstd-dict",kind,path,limit] | ["unzstd-ring-dict",kind,path,limit] => do
       let data := (← IO.FS.readBinFile path).toList
       let provided := match kind with
         | "raw" => Zstd.rawDictionary data
@@ -400,7 +403,8 @@ def main (args : List String) : IO UInt32 := do
         | _ => none
       let some d := provided | throw <| IO.userError "Invalid reference dictionary"
       let policy : Zstd.Policy := { Zstd.http with dictionary := fun _ => some d }
-      pure (limit.toNat?.bind fun k => Zstd.decode policy k xs.toList)
+      let decoder := if args.head? == some "unzstd-ring-dict" then Zstd.SplitReplay.decode else Zstd.decode
+      pure (limit.toNat?.bind fun k => decoder policy k xs.toList)
     | _ => pure (runVector args xs.toList)
   match result with
   | none =>

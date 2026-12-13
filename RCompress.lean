@@ -643,3 +643,13 @@ import RCompress.Algorithms.PrunedChoice
 import RCompress.Cost.PhaseFrame
 import RCompress.Cost.FrontierWork
 import RCompress.Experiments.PhaseWitness
+import RCompress.Algorithms.TapeFront
+import RCompress.Cost.ZstdReach
+import RCompress.Cost.ZstdDistinguish
+import RCompress.Algorithms.SplitReplay
+import RCompress.Core.GrowingRing
+import RCompress.Formats.Zstd.RingPart
+import RCompress.Formats.Zstd.RingDecode
+import RCompress.Cost.GrowthCost
+import RCompress.Core.RingPlace
+import RCompress.Core.RingBulk
