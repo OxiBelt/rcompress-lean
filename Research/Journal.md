@@ -1672,3 +1672,23 @@ profiles reach their bit and successful-read bounds. See
 **Next.** Split prefix descriptions themselves and trade
 continuation overhead against the smaller suffix. Then join
 these readers to the packet and output protocols.
+
+## 102 · Choose the unit of input replay
+
+**Proof.** Splitting within trees reduces the largest elementary
+read to 24 bits. A new width loop charges each repeat against
+remaining positions before recursing. Omitting that check admits
+three widths into one position. Among 128 static choices, the
+selector minimizes an explicit bound on completed reads at any
+feasible read limit.
+
+**Evidence.** Both maximum headers can pause with 23 bits saved
+by the field reader. All 1,370,368 profile, budget and policy
+combinations agreed with a separate oracle. On the extended
+header with 1,024-bit packets, saving 6,898 bits over all pauses
+required 549,917 completed reads. Tree-level dispatch saved
+5,435,251 bits over the same pauses with only 18,190 completed
+reads. See [frontiers and limits](BrotliFields.md).
+
+**Next.** Combine whole-header attempts and field continuations
+with rolling replay, proving agreement at the full stream boundary.

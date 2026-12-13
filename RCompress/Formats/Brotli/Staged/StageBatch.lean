@@ -19,14 +19,13 @@ theorem groupOK (physical : p.Physical)
   rw [Nat.one_mul] at all
   exact all.congr (distribute _ _ _)
 
-theorem finish {α : Type} (physical : p.Physical)
-    (pos : 0 < p.cutoff 63) (valid : p.cutoff 63 ≤ Limit.maximum flag)
-    (small : p.alphabet ≤ 1128) (result : List Code → α) :
-    Models (width flag) n
-      (do let xs ← bookset p n; pure (result xs))
+theorem finish {α : Type} {w k : Nat} {prog : Plan (List Code)}
+    (model : Models w k prog (guarded p n)) (result : List Code → α) :
+    Models w k
+      (do let xs ← prog; pure (result xs))
       (do let xs ← Grammar.many (prefixCode p.alphabet) n
           if xs.all (distanceBookOK p) then return result xs else Grammar.reject) := by
-  have model := (groupOK (n := n) physical pos valid small).bind (m := 0)
+  have model := model.bind (m := 0)
     (f := fun xs => pure (result xs)) (h := fun xs => pure (result xs))
     (fun _ _ _ => pure_ok _)
   rw [Nat.zero_add] at model

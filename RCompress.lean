@@ -1013,3 +1013,15 @@ import RCompress.Formats.Brotli.Staged.StageMaps
 import RCompress.Formats.Brotli.Staged.StageBatch
 import RCompress.Formats.Brotli.Staged.StageCoding
 import RCompress.Cost.StageSavings
+import RCompress.Core.StageMonotone
+import RCompress.Formats.Brotli.Staged.Assembly
+import RCompress.Formats.Brotli.Staged.TightLengths
+import RCompress.Formats.Brotli.Staged.FineLengths
+import RCompress.Formats.Brotli.Staged.FineFields
+import RCompress.Formats.Brotli.Staged.FinePrefix
+import RCompress.Formats.Brotli.Staged.FineRuns
+import RCompress.Formats.Brotli.Staged.FineSwitch
+import RCompress.Formats.Brotli.Staged.FineMethod
+import RCompress.Formats.Brotli.Staged.Policy
+import RCompress.Formats.Brotli.Staged.MixMethod
+import RCompress.Formats.Brotli.Staged.MixRead

@@ -1,4 +1,5 @@
 import RCompress.Core.StageRepeat
+import RCompress.Core.StageMonotone
 import RCompress.Cost.PeakDelay
 
 namespace RCompress.Brotli.Staged
@@ -30,34 +31,43 @@ theorem floor (flag : Bool) : 3592 ≤ width flag := by
 theorem single {g : Grammar (Val .book)} (ok : g.Bounded (width flag)) :
     Models (width flag) 1 (ask .book g) g := read_ok ok
 
+theorem atomic (pos : 0 < n) (hi : n ≤ 2048) :
+    Models (Limit.allowance n) 1 (ask .book (prefixCode n)) (prefixCode n) :=
+  read_ok (Limit.prefixBound hi pos)
+
 theorem book (pos : 0 < n) (hi : n ≤ 704) :
     Models (width flag) 1 (ask .book (prefixCode n)) (prefixCode n) := by
-  apply single
-  intro c xs got
-  have le := Limit.prefixBound (by omega) pos c xs got
-  unfold Limit.allowance at le
-  have := floor flag;omega
+  apply (atomic pos (by omega)).widen
+  have := floor flag;unfold Limit.allowance;omega
 
 theorem grouped (pos : 0 < n) (hi : n ≤ 704) (count : Nat) :
     Models (width flag) count (repeated (ask .book (prefixCode n)) [] count)
       (Grammar.many (prefixCode n) count) := by
   simpa only [Nat.one_mul] using (book (flag := flag) pos hi).many count
 
-theorem few :
-    Models (width flag) 1 (ask .nat small) small := by
+theorem fewBound :
+    Models 11 1 (ask .nat small) small := by
   apply read_ok
   intro v xs accepted
   have := Limit.few (Grammar.run_append _ accepted [])
-  have := floor flag
   simp only [List.append_nil,List.length_nil] at *;omega
 
-theorem cat :
-    Models (width flag) 1 (ask .category category) category := by
+theorem few :
+    Models (width flag) 1 (ask .nat small) small := by
+  apply (fewBound).widen
+  have := floor flag;omega
+
+theorem catBound :
+    Models 1614 1 (ask .category category) category := by
   apply read_ok
   intro v xs accepted
   have := (Limit.categoryRead (Grammar.run_append _ accepted [])).1
-  have := floor flag
   simp only [List.append_nil,List.length_nil,Limit.categoryBits,Limit.allowance] at *;omega
+
+theorem cat :
+    Models (width flag) 1 (ask .category category) category := by
+  apply (catBound).widen
+  have := floor flag;omega
 
 theorem field (w : Nat) (hi : w ≤ 4) :
     Models (width flag) 1 (ask .nat (Grammar.field w)) (Grammar.field w) := by
@@ -67,21 +77,26 @@ theorem field (w : Nat) (hi : w ≤ 4) :
   have := floor flag
   simp only [List.append_nil,List.length_nil] at *;omega
 
-theorem modes (ok : n ≤ 256) :
-    Models (width flag) 1 (ask .modes (Grammar.fields 2 n)) (Grammar.fields 2 n) := by
+theorem modesBound (ok : n ≤ 256) :
+    Models 512 1 (ask .modes (Grammar.fields 2 n)) (Grammar.fields 2 n) := by
   apply read_ok
   intro v xs accepted
   obtain ⟨len,_,eq⟩ := readFields_iff.mp (Grammar.run_append _ accepted [])
   have size := congrArg List.length eq
   rw [List.length_append,List.length_append,putFields_len,len] at size
+  omega
+
+theorem modes (ok : n ≤ 256) :
+    Models (width flag) 1 (ask .modes (Grammar.fields 2 n)) (Grammar.fields 2 n) := by
+  apply (modesBound ok).widen
   have := floor flag;omega
 
-theorem distances {p : Distances} (physical : p.Physical)
+theorem distancesBound {p : Distances} (physical : p.Physical)
     (pos : 0 < p.cutoff 63) (valid : p.cutoff 63 ≤ Limit.maximum flag)
     (small : p.alphabet ≤ 1128) :
-    Models (width flag) 1 (ask .book (checked (prefixCode p.alphabet) (distanceBookOK p)))
+    Models (Limit.allowance (Limit.maximum flag)) 1 (ask .book (checked (prefixCode p.alphabet) (distanceBookOK p)))
       (checked (prefixCode p.alphabet) (distanceBookOK p)) := by
-  apply single
+  apply read_ok
   intro c xs accepted
   have hit := Grammar.run_append _ accepted []
   rw [checked_run] at hit
@@ -93,7 +108,15 @@ theorem distances {p : Distances} (physical : p.Physical)
       (distanceBook_sound (prefix_limited got) good active)
     have cost := Limit.bounded (by omega) (p.in_alphabet 63) pos got lim
     rw [List.append_nil,List.length_nil] at cost
-    unfold width Limit.allowance;unfold Limit.allowance at cost;omega
+    unfold Limit.allowance;unfold Limit.allowance at cost;omega
   next => contradiction
+
+theorem distances {p : Distances} (physical : p.Physical)
+    (pos : 0 < p.cutoff 63) (valid : p.cutoff 63 ≤ Limit.maximum flag)
+    (small : p.alphabet ≤ 1128) :
+    Models (width flag) 1 (ask .book (checked (prefixCode p.alphabet) (distanceBookOK p)))
+      (checked (prefixCode p.alphabet) (distanceBookOK p)) := by
+  apply (distancesBound physical pos valid small).widen
+  unfold width Limit.allowance;omega
 
 end RCompress.Brotli.Staged

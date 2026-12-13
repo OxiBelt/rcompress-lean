@@ -5,15 +5,14 @@ open Wire Wire.Script
 
 variable {n m : Nat} {flag : Bool} {c : Code}
 
-theorem runAtom (short : Limit.Short c 15) (maxRun : m ≤ 16) :
-    Models (width flag) 1 (ask .run (mapRun c m)) (mapRun c m) := by
+theorem runAtomBound (short : Limit.Short c 15) (maxRun : m ≤ 16) :
+    Models 31 1 (ask .run (mapRun c m)) (mapRun c m) := by
   apply read_ok
   intro pair xs accepted
   have ok := Grammar.run_append _ accepted []
   rw [mapRun,Grammar.run_bind] at ok
   obtain ⟨⟨v,r⟩,head,more⟩ := Option.bind_eq_some_iff.mp ok
   have := Limit.word short head
-  have := floor flag
   rw [List.append_nil] at *
   dsimp only at more;split at more
   · cases more;simp only [List.length_nil] at *;omega
@@ -24,13 +23,19 @@ theorem runAtom (short : Limit.Short c 15) (maxRun : m ≤ 16) :
     cases eq;simp only [List.length_nil] at *;omega
   · cases more;simp only [List.length_nil] at *;omega
 
-def gather (code : Code) (rle n : Nat) (rev : List (Nat × Nat)) : Plan (List (Nat × Nat)) := do
+theorem runAtom (short : Limit.Short c 15) (maxRun : m ≤ 16) :
+    Models (width flag) 1 (ask .run (mapRun c m)) (mapRun c m) :=
+  (runAtomBound short maxRun).widen (by have := floor flag;omega)
+
+def span (piece : Plan (Nat × Nat)) (n : Nat) (rev : List (Nat × Nat)) : Plan (List (Nat × Nat)) := do
   if n = 0 then return rev.reverse
-  let (v,k) ← ask .run (mapRun code rle)
-  if 0 < k ∧ k ≤ n then gather code rle (n-k) ((v,k)::rev)
+  let (v,k) ← piece
+  if 0 < k ∧ k ≤ n then span piece (n-k) ((v,k)::rev)
   else .bad
 termination_by n
 decreasing_by omega
+
+def gather (c : Code) (m n : Nat) := span (ask .run (mapRun c m)) n
 
 def keepRuns (code : Code) (rle n : Nat) (rev : List (Nat × Nat)) (z : Nat × Nat) :
     Grammar (List (Nat × Nat)) :=
@@ -51,11 +56,13 @@ theorem unfoldRuns (nz : n ≠ 0) (rev : List (Nat × Nat)) (bs : Bits) :
       rfl
     · rfl
 
-theorem gather_ok (short : Limit.Short c 15) (maxRun : m ≤ 16) (rev : List (Nat × Nat)) :
-    Models (width flag) n (gather c m n rev) (prepend rev (mapRuns c m n)) := by
+variable {w price : Nat} {piece : Plan (Nat × Nat)}
+
+theorem span_ok (ok : Models w price piece (mapRun c m)) (rev : List (Nat × Nat)) :
+    Models w (price*n) (span piece n rev) (prepend rev (mapRuns c m n)) := by
   induction n using Nat.strongRecOn generalizing rev with
   | ind n ih =>
-    rw [gather];split
+    rw [span];split
     next zero =>
       subst n
       refine ⟨trivial,fun bs => ?_⟩
@@ -63,20 +70,24 @@ theorem gather_ok (short : Limit.Short c 15) (maxRun : m ≤ 16) (rev : List (Na
         Option.bind_some,List.append_nil];rfl
     next nz =>
       apply Models.congr (g := mapRun c m >>= keepRuns c m n rev) _ (unfoldRuns nz rev)
-      apply Models.weaken (k := n-1+1) _ (by omega)
-      apply (runAtom short maxRun).bind (m := n-1)
+      rw [show price*n = price*(n-1)+price by rw [← Nat.mul_succ,show (n-1).succ = n from by omega]]
+      apply ok.bind
       rintro ⟨v,k⟩ _ _
       dsimp only [keepRuns];split
-      · exact (ih (n-k) (by omega) ((v,k)::rev)).weaken (by omega)
+      · exact (ih (n-k) (by omega) ((v,k)::rev)).weaken (Nat.mul_le_mul_left _ (by omega))
       · exact bad_ok
 
-theorem runs_ok (short : Limit.Short c 15) (maxRun : m ≤ 16) :
-    Models (width flag) n (gather c m n []) (mapRuns c m n) := by
-  apply (gather_ok short maxRun []).congr
+theorem records (ok : Models w price piece (mapRun c m)) :
+    Models w (price*n) (span piece n []) (mapRuns c m n) := by
+  apply (span_ok ok []).congr
   intro bs
   simp only [prepend,Grammar.run_bind,List.reverse_nil,List.nil_append,Grammar.run_pure]
   cases (mapRuns c m n).run bs with
   | none => rfl
   | some p => cases p;rfl
+
+theorem runs_ok (short : Limit.Short c 15) (maxRun : m ≤ 16) :
+    Models (width flag) n (gather c m n []) (mapRuns c m n) := by
+  simpa only [Nat.one_mul,gather] using (records (n := n) (runAtom (flag := flag) short maxRun))
 
 end RCompress.Brotli.Staged

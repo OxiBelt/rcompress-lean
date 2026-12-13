@@ -198,3 +198,8 @@ jobs:
         run: |
           lake exe ScriptStudy --oracle | grep '1398102 short partitions, 512 split headers'
           lake exe ScriptStudy --profiles | cmp - Research/Data/Script.csv
+      - name: Enumerate Brotli read schedules and verify 24-bit field cuts
+        run: |
+          lake exe FineStudy --oracle | cmp - Research/Data/FinePrices.csv
+          lake exe FineStudy --quick | grep '24564 bitwise prefixes, 128 bitwise complete controls'
+          lake exe FineStudy --profiles | cmp - Research/Data/Fine.csv
