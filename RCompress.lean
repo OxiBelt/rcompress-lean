@@ -756,3 +756,14 @@ import RCompress.Cost.LiteralWidth
 import RCompress.Formats.Brotli.FlatLiteral
 import RCompress.Pipeline.InsertPack
 import RCompress.Algorithms.FlatPass
+import RCompress.Formats.Brotli.TrainBook
+import RCompress.Cost.BookFloor
+import RCompress.Cost.TrainRegret
+import RCompress.Algorithms.DepthBank
+import RCompress.Algorithms.PriceGate
+import RCompress.Algorithms.DepthSelect
+import RCompress.Formats.Brotli.LiteralTrain
+import RCompress.Prefix.LeafBound
+import RCompress.Oracle.TrainingRows
+import RCompress.Oracle.TotalHeader
+import RCompress.Oracle.HeaderCache

@@ -307,6 +307,11 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     if xs.length + 3 < 2^63 then some (Container.Store.compact {} xs) else none
   | ["box-indexed"] =>
     if xs.length + 54 < 2^63 then some (Container.Store.complete {} xs) else none
+  | ["br-learn"] =>
+    if Brotli.Write.fits xs then some (Brotli.Write.Train.writeBlock .payload xs) else none
+  | ["br-depth"] =>
+    if Brotli.Write.fits xs then some (Brotli.Write.Train.writeBlock .sweep xs) else none
+  | ["br-adaptive"] => some (Brotli.Write.Train.adaptive xs)
   | ["br-flat"] =>
     if Brotli.Write.fits xs then some (Brotli.Write.Flat.run xs) else none
   | ["br-flat-auto"] => some (Brotli.Write.Flat.storedOrFlat xs)

@@ -1344,3 +1344,23 @@ The selected form occupied 2,660,301 bytes. [Proofs and reproduction](BrotliFlat
 
 **Next.** Train a main alphabet from arbitrary literal histograms and
 study where payload optimization loses after charging the entire header.
+
+## 84 · Compare trained literal trees with a global cost oracle
+
+**Proof.** Depth-15 training minimizes active word cost. Header plus
+payload loses by at most the emitted header length less a universal
+floor. Searching every trained depth with deduplication and price
+cutoffs is exact in that candidate family. A second search enumerates
+all complete main trees, including unobserved leaves, and is globally
+optimal for the combined objective through alphabet size 256.
+Only the small end of that proof is computationally tractable here.
+
+**Evidence.** The experiment priced 2,741,949 cached alternatives on
+5,456 small histograms and compared the uncached algorithm on 82.
+Of 1,754 payload losses, 1,215 survived depth selection. Every such
+case used an additional leaf in the global solution. All three
+literal modes passed Lean and external file comparisons. [Reproduction,
+tradeoffs and proof map](BrotliTraining.md).
+
+**Next.** Determine when giving unused main symbols a codeword is necessary on an actual byte alphabet and test bounded
+strategies for choosing them.

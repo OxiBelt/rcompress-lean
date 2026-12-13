@@ -50,6 +50,7 @@ import Checks.ByteDriver
 import Checks.ZstdStream
 import Checks.BrotliRuns
 import Checks.BrotliBooks
+import Checks.TrainingBrotli
 
 open RCompress
 
@@ -903,4 +904,5 @@ def main : IO Unit := do
   Checks.zstdStream
   Checks.brotliRuns
   Checks.brotliBooks
+  Checks.trainingBrotli
   oracleChecks

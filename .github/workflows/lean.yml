@@ -80,3 +80,8 @@ jobs:
           lake exe FlatStudy --sizes | cmp - Research/Data/FlatSizes.csv
           lake exe FlatStudy --oracle
           lake exe FlatStudy --vectors .lake/flat-vectors
+      - name: Compare prefix training with the exact main-alphabet oracle
+        run: |
+          lake exe TrainStudy --small > .lake/tiny-training.csv
+          awk -F, 'NR == 1 || $1 <= 5' Research/Data/TrainOracle.csv | cmp - .lake/tiny-training.csv
+          lake exe TrainStudy --vectors .lake/trained-vectors

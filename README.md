@@ -86,6 +86,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Collapsed width decoding](Research/BrotliCollapse.md) eliminates singleton command loops and replaces the implied trie with a fixed field.
 [Large-window distance limits](Research/BrotliCutoff.md) fuses symbol validation with book parsing and defines the optional narrower decoder profile.
 [Flat Brotli literals](Research/BrotliFlat.md) derives every flat header minimum and verifies a general final-insertion writer with bounded bit packing.
+[Brotli literal training](Research/BrotliTraining.md) proves payload optimality, prices depth alternatives and supplies an exact header-plus-payload oracle.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
