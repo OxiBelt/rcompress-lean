@@ -1596,3 +1596,21 @@ a full ready array even at quota 64.
 
 **Next.** Separate literal insertion and reference parsing, with
 incremental contexts and retained input bounds.
+
+## 98 · Cut inside positive insertions and stored bytes
+
+**Proof.** Enter a residual command after consuming its tag,
+consume one context-dependent literal at a time and resume the
+reference only when the insertion is complete. Positive insertions
+can finish with a zero-output reference. A three-component
+measure proves termination. Every successful or rejected stream
+has the same final observation under arbitrary partitions.
+The ready array is bounded by the positive output quota.
+
+**Evidence.** Both decoders recovered a 16 MiB singleton
+insertion. On the 65,536-byte example at quota 64, ready storage
+fell to 64 bytes. The 44 file comparisons showed fewer aggregate
+writes and some per-stream regressions. [Proof and limits](BrotliLiterals.md).
+
+**Next.** Bound compressed input at pauses, including partial
+coding headers and streams with no valid continuation.

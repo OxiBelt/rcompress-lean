@@ -1,4 +1,5 @@
 import RCompress.Cost.RawSpace
+import RCompress.Pipeline.MicroStream
 import RCompress.Formats.Brotli.MetadataEcho
 import RCompress.Formats.Brotli.Builtin
 import RCompress.Experiments.Interrupt
@@ -43,7 +44,8 @@ def oracle (std : Standard) : IO Unit := do
         for i in cuts do
           let parts := [altered.take i,[],altered.drop i]
           let done := parts.foldl (eagerSend cap) (some ⟨#[],start std.context src false⟩)
-          unless finalRaw done == want do throw <| IO.userError s!"split {i}"
+          let also := Micro.run std.context src false cap (i%7+1) parts
+          unless finalRaw done == want && also == want do throw <| IO.userError s!"split {i}"
           if want.isSome then accepted := accepted+1
           if done.isNone then rejected := rejected+1
           if let some x := done then

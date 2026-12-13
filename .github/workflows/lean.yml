@@ -159,3 +159,16 @@ jobs:
           else test "$?" -eq 9
           fi
           test ! -s .lake/denied
+      - name: Interrupt literal insertions and stored output at quota boundaries
+        run: |
+          lake exe QuotaStudy --literal-samples | cmp - Research/Data/LiteralPullSamples.csv
+          lake exe QuotaStudy --single .lake/long-literals
+          p=.lake/build/bin/Pipe
+          for f in .lake/long-literals/*.br
+          do
+            "$p" br 1 16777216 literal 4096 < "$f" | cmp - "${f%.br}.bin"
+          done
+          for f in .lake/meta-cuts/*.br
+          do
+            "$p" br 4096 124 literal 7 < "$f" | cmp - "${f%.br}.bin"
+          done

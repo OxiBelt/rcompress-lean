@@ -29,6 +29,7 @@ def rotatingCase (std : Standard) (src : Sources) (ext : Bool) (xs : Bytes) (cap
       verify "final" (result == want && eagerAll std.context src ext cap parts == want)
       let q := (i+j)%5+1
       verify "quota" (Quota.decode std.context src ext cap q parts == want)
+      verify "insertion cuts" (Micro.run std.context src ext cap q parts == want)
       if let some actual := want then
         let count := Quota.total cap q ⟨#[],start std.context src ext⟩ parts
         verify "write bounds" (actual.length ≤ q*count &&

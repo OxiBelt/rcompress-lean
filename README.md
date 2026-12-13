@@ -100,6 +100,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Rolling Brotli decoding](Research/BrotliRolling.md) verifies every input partition with growing history, previews and byte-cut lower bounds for ordinary streams.
 [Eager Brotli payload delivery](Research/BrotliRaw.md) proves safe byte cuts for raw and metadata blocks, avoiding quadratic input retries.
 [Brotli output quotas](Research/BrotliQuota.md) defers validated copies, proves the write limit and bounds output fragmentation over arbitrary input partitions.
+[Interruptible Brotli insertions](Research/BrotliLiterals.md) carries literal contexts through every pause and caps the ready output array at the chosen quota.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
