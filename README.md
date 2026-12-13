@@ -93,6 +93,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Brotli recent-distance scheduling](Research/BrotliRecent.md) proves an eight-history bound, 24 reachable subsets and six spellings per real copy.
 [Optimal fixed-book schedules](Research/BrotliSchedule.md) gives an exact recent-distance optimizer, a byte-level counterexample to greedy selection and monotone repricing.
 [Early packet release](Research/BrotliRegions.md) proves safe history boundaries, sharp dispatch bounds and a family forcing late decisions on actual Brotli wires.
+[Repeated-distance runs](Research/BrotliBursts.md) shares four costs across eight starting histories and proves a sharp five-copy threshold for candidate queries.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

@@ -56,6 +56,16 @@ def brotliPhrases : IO Unit := do
       let n := Late.size k
       verify "delayed reference" (decompress codec n wire == some (Late.repeated n) &&
         decompress codec (n-1) wire == none && (unpack wire)[(Late.shared k).length]? == some b)
+  for k in [4,5,17] do
+    let ps := Optimal.Burst.segment 4 (Optimal.Burst.Work.sample k)
+    let xs := Late.repeated (4+70*k)
+    let some initial := train .sweep mode (nearest mode {} ps) | throw <| IO.userError "repeated"
+    let some full := Optimal.usingEngine Optimal.backward mode initial ps | throw <| IO.userError "table"
+    for limit in [1,5,9] do
+      let some x := Optimal.usingEngine (Optimal.Burst.engine limit) mode initial ps
+        | throw <| IO.userError "hybrid"
+      verify "run summary" (x.price 16 xs.length == full.price 16 xs.length &&
+        decompress codec xs.length (x.put 16 xs.length) == some xs)
   IO.println "Brotli indexed packets, recent aliases and three trained books passed"
 
 end Checks

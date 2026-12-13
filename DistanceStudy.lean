@@ -1,3 +1,4 @@
+import RCompress.Algorithms.BurstLoop
 import RCompress.Cost.OnlineProof
 import RCompress.Experiments.PushWitness
 open RCompress Wire Brotli Brotli.Encode
@@ -72,12 +73,65 @@ def oracle : IO Unit := do
               let ps := convert ds long ++ tail
               let cases := enumerate mode p {} ps
               let got := (run mode p {} ps).map Answer.amount
-              unless got == cases.min? && (online mode p {} ps).map Answer.amount == got do
+              unless got == cases.min? && (online mode p {} ps).map Answer.amount == got &&
+                  ((Burst.engine 1).eval mode p {} ps).map Answer.amount == got do
                 throw <| IO.userError s!"cost disagreement {ds} {scheme} {long} {got} {cases.min?}"
               problems := problems+1
               paths := paths+cases.length
               if cases.isEmpty then rejected := rejected+1
   IO.println s!"{problems} schedules, {paths} legal paths, {rejected} infeasible"
+
+/-- All paths reaching the same actual tuple have the same suffix
+    options. Retain their multiplicity and minimum prefix amount. -/
+structure Cell where
+  state : Recent
+  cost : Nat
+  paths : Nat
+
+def addPath (x : Cell) : List Cell → List Cell
+  | [] => [x]
+  | y::ys =>
+    if x.state == y.state then ⟨y.state,min x.cost y.cost,x.paths+y.paths⟩::ys
+    else y::addPath x ys
+
+def exact (m : Config) (p : Rates) (r : Recent) (ps : List Phrase) := Id.run do
+  let mut row := [Cell.mk r 0 1]
+  for q in ps do
+    let mut next := []
+    for x in row do
+      for (t,cost) in edges m p x.state q do
+        next := addPath ⟨t,x.cost+cost,x.paths⟩ next
+    row := next
+  return ((row.map Cell.cost).min?,(row.map Cell.paths).sum)
+
+def bursts : IO Unit := do
+  let mut cases := 0
+  let mut paths := 0
+  let mut rejected := 0
+  let mut ties := 0
+  let histories : List Recent := [{},⟨4,4,4,4⟩,⟨4,3,11,4⟩,⟨4,6,4,11⟩,⟨700,696,701,702⟩]
+  for mode in [Config.mk 0 0,Config.mk 1 15,Config.mk 2 5,Config.mk 3 15] do
+    for scheme in [:6] do
+      let p := prices scheme
+      for r in histories do
+        for n in [0,1,2,3,4,5,6,7,8,17,33] do
+          for pattern in [:3] do
+            let ps := (List.range n).map fun j =>
+              let long := pattern == 1 || (pattern == 2 && j%3 == 2)
+              Phrase.back (List.replicate (if long then 11 else j%5) 65) r.last
+                (if long then 100+j else 2+j%7)
+            let ps := ps ++ [.back [] r.third 3,.back [9] (r.last+1) 7,.tail [7]]
+            let (cost,num) := exact mode p r ps
+            let plain := run mode p r ps
+            let fast := (Burst.engine 1).eval mode p r ps
+            let test := (Burst.engine 5).eval mode p r ps
+            unless [plain,fast,test].all (fun x => x.map Answer.amount == cost) do
+              throw <| IO.userError s!"burst {repr mode} {scheme} {repr r} {n} {pattern} {cost}"
+            if plain != fast then ties := ties+1
+            cases := cases+1
+            paths := paths+num
+            if num == 0 then rejected := rejected+1
+  IO.println s!"{cases} run problems, {paths} paths, {rejected} infeasible, {ties} changed minima"
 
 def put (dir : System.FilePath) : IO Unit := do
   IO.FS.createDirAll dir
@@ -186,6 +240,7 @@ def main (args : List String) : IO Unit := do
   match args with
   | ["--vectors",dir] => Pricing.put dir
   | ["--oracle"] => Pricing.oracle
+  | ["--bursts"] => Pricing.bursts
   | ["--frontier",file] => Pricing.frontier file
   | [path] => Pricing.file path
-  | _ => throw <| IO.userError "DistanceStudy --vectors DIR | --oracle | --frontier CSV | file"
+  | _ => throw <| IO.userError "DistanceStudy --vectors DIR | --oracle | --bursts | --frontier CSV | file"

@@ -1473,3 +1473,22 @@ vectors and 11 files passed external decoding.
 **Next.** Compress the computation for many successive copies at
 the same distance. Such runs can keep the boundary open indefinitely
 in the abstract schedule model.
+
+## 91 · Factor an entire run by its clipped number of pushes
+
+**Proof.** Separate per-position prices from the nonzero distance
+ticket. Charge repeated pushes after three at the saturated price.
+Only four costs are needed to handle all eight entering histories.
+Any cutoff preserves optimality even with unavailable words. Five
+repeated requests save at least eleven candidate queries. Each
+additional request saves at least twelve more. A valid family
+attains this bound. Four copies can lose one query.
+
+**Evidence.** Both solvers agreed on 3,960 new forward-oracle
+problems. Limit five reduced queries in 21 of 66 corpus parses
+and tied the rest. Always factoring increased queries in 58,
+despite an aggregate saving. Extra transitions and restoration
+bounds appear separately on the [per-parse frontiers](BrotliBursts.md).
+
+**Next.** Replace the eight separate ticket searches with shared
+prices for the few distinct nonzero distance symbols.

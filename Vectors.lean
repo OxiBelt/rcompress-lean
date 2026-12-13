@@ -311,6 +311,10 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     Brotli.Encode.compress (Brotli.Encode.greedy 22 4 65536 8)
       (Brotli.Encode.Optimal.iterate .sweep (← limit.toNat?)
         (Brotli.Encode.trainedWith .sweep (Brotli.Encode.recentPolicy 22 {}))) xs
+  | ["br-bursts",floor] =>
+    Brotli.Encode.compress (Brotli.Encode.greedy 22 4 65536 8)
+      (Brotli.Encode.Optimal.pipeline (Brotli.Encode.Optimal.Burst.engine (← floor.toNat?))
+        (Brotli.Encode.trainedWith .sweep (Brotli.Encode.recentPolicy 22 {}))) xs
   | ["br-regions"] =>
     Brotli.Encode.compress (Brotli.Encode.greedy 22 4 65536 8)
       (Brotli.Encode.Optimal.pipeline Brotli.Encode.Optimal.regions
