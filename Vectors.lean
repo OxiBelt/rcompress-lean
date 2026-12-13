@@ -321,6 +321,12 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     let s ← Brotli.standard
     Brotli.decode s.context (Brotli.ordinary s) true (← limit.toNat?) xs
   | ["gzip"] => some (Gzip.encode xs)
+  | ["gzip-fields",flags,size] =>
+    if size ∈ ["large","short"] then
+      some (Experiments.OptionalHeaders.packet (← flags.toNat?) (size == "large") xs)
+    else none
+  | ["gzip-skip"] => (Wire.Scanner.finish
+      (Gzip.Skip.Compact.feed Gzip.Skip.Compact.start xs)).map Prod.snd
   | ["gzip-extra"] => some (Experiments.Wrappers.extended xs)
   | ["gunzip", limit] => Gzip.decode (← limit.toNat?) xs
   | ["zlib"] => some (Zlib.encode xs)

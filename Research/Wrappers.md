@@ -63,3 +63,7 @@ length and the reference materializes their bytes. Parsing each remaining
 byte suffix through the bit-list helper repeatedly traverses that suffix
 for long concatenations. Future implementation work should use cursors
 and bounded incremental state, with exact suffix and checksum invariants.
+
+## Streaming follow-up
+
+[HeaderScans](HeaderScans.md) proves bounded readers for zlib setup and gzip metadata skipping, including a reversible gzip checkpoint.

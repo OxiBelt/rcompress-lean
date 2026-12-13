@@ -976,3 +976,19 @@ largest output per call. [Preamble, proofs and frontier](WireReplay.md).
 
 **Next.** Stream the wrapper headers and integrity trailers.
 Check provisional output, preset negotiation and concatenated members.
+
+## 63 · Erase obsolete wrapper fields
+
+**Theorem.** Fixed, counted, terminated and dependent byte scanners
+compose across packet boundaries. Both gzip scanners consume exactly
+the original header and leave its suffix. The declared checkpoint
+types need 137 and 57 bits respectively. The compact rank is reversible.
+
+**Experiment.** All 64 flag and length variants passed GNU gzip,
+pigz and suffix checks. At one-byte cuts on the largest header,
+both numeric encodings attain their full widths.
+[Proofs, vectors and interpretation](HeaderScans.md).
+
+**Next.** Remove redundant data from zlib dictionary validation
+and seek a behavioral lower bound, with an explicit observation
+interface and a fixed preset environment.
