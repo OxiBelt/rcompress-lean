@@ -1121,3 +1121,15 @@ import RCompress.Formats.Zstd.Dict.DictCopy
 import RCompress.Formats.Zstd.Dict.DictEcho
 import RCompress.Formats.Zstd.Dict.DictRequest
 import RCompress.Formats.Zstd.Dict.DictInsert
+import RCompress.Cost.PhaseCache
+import RCompress.Cost.PinTrace
+import RCompress.Cost.PinBudget
+import RCompress.Cost.PinTraffic
+import RCompress.Cost.PinFront
+import RCompress.Pipeline.StridePhases
+import RCompress.Formats.Zstd.XXH.StripeWords
+import RCompress.Formats.Zstd.XXH.StripeMemo
+import RCompress.Formats.Zstd.XXH.StripeTail
+import RCompress.Formats.Zstd.XXH.StripeCost
+import RCompress.Formats.Zstd.Dict.EchoHash
+import RCompress.Cost.RecentTrace

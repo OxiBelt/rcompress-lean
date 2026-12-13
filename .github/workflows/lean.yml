@@ -324,3 +324,8 @@ jobs:
               .lake/build/bin/Pipe "$profile" 1 131072 formatted "${f%.zst}.dict" < "$f" | cmp - "${f%.zst}.bin"
             done
           done
+      - name: Compare cyclic word sharing with the offline cache oracle and paired frames
+        run: |
+          lake exe StripeStudy --oracle | grep '868 offline traces, 287 strict gains over LRU, 65112 short hashes'
+          lake exe StripeStudy --frames .lake/echo-pairs | grep '64 frame comparisons, 7 refusals'
+          lake exe StripeStudy --frontier | cmp - Research/Data/StripeFrontiers.csv

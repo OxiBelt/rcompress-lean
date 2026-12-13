@@ -1865,3 +1865,22 @@ the frame window and both forms of Huffman table reuse.
 **Next.** Can a checksummed command also avoid building the
 expanded target? Find the exact benefit of retaining a bounded
 number of aligned words.
+
+## 112 · Hash directly from dictionary phases
+
+**Proof.** The two word schedules equal the byte-stream XXH64
+for every positive distance. Precomputing the first useful
+phases attains the exact cache frontier even against offline
+eviction. Prepaid hits are charged once. The whole checksummed
+frame equals the paired reference emitter.
+
+**Evidence.** The independent subset oracle agreed on all 868
+problems. Short checksum comparisons passed in 65112 cases.
+All 64 full-frame comparisons matched. At distance 17, keeping
+17 words reduces modeled source reads for 131072 bytes to
+136 bytes. Word probes and mixes remain.
+[Proof, assumptions and frontiers](PeriodicHash.md).
+
+**Next.** Exploit checksum linearity in gzip and zlib. Determine
+whether processing a copy can avoid even the per-word loop
+under a suitable prefix state representation.
