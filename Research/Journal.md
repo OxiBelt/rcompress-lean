@@ -813,3 +813,22 @@ missed the optimum despite price stability.
 **Next.** Apply the same distinction between commands and prices to
 the data payload. Distance order alone can be unsafe under a learned
 Huffman tree.
+
+## 53 · Reprice data and retain complete proposals
+
+**Theorem.** Ordering intervals by the learned distance fee preserves
+the shortest path even when a farther copy is cheaper. A known
+supported path and the 15n+1 exclusion price certify the frozen
+optimum. Every accepted step is nonincreasing in block bits. A joint
+body oracle and a conservative bound separate parse and codebook
+quality from the cost of their description.
+
+**Experiment.** Three strict passes shrink the Canterbury total by
+9,426 bytes while increasing direct 16-lane waves by 59,764. One
+strict pass with refitting still misses 1,445 of 4,095 small body
+optima. In 49 stress cases a cheaper body loses on the full block.
+[Derivations, per-workload frontiers and protocol](Reprice.md).
+
+**Next.** Try moving the distance ordering before prefix comparison.
+The current solver scans every candidate even if one cheap match
+has already priced all lengths.

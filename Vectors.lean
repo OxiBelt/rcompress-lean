@@ -119,6 +119,20 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "probe" => some (Deflate.Describe.Refit.enhanced 8)
       | _ => none
     some (Deflate.Describe.raw coder ts)
+  | ["reprice",mode,depth] =>
+    let d ← depth.toNat?
+    let actions : List Deflate.Reprice.Policy ← match mode with
+      | "seed" => some []
+      | "strict" => some [.strict]
+      | "strict3" => some (List.replicate 3 .strict)
+      | "explore" => some [.explore 8]
+      | "mixed" | "best" | "gzip" | "zlib" => some [.explore 8,.strict,.strict]
+      | _ => none
+    match mode with
+    | "best" => some (Deflate.Reprice.compress 65536 d actions [] xs)
+    | "gzip" => some (Deflate.Reprice.gzip 65536 d actions xs)
+    | "zlib" => some (Deflate.Reprice.zlib 65536 d actions none xs)
+    | _ => some (Deflate.Reprice.raw 65536 d actions [] xs)
   | ["trained",format,depth] =>
     let p := Deflate.Training.shortest 65536 (← depth.toNat?)
     match format with

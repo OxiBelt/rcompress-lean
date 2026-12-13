@@ -396,3 +396,11 @@ import RCompress.Formats.Deflate.Refit
 import RCompress.Algorithms.HeaderProbe
 import RCompress.Formats.Deflate.Probe
 import RCompress.Cost.HeaderRefit
+import RCompress.Algorithms.PriceSpans
+import RCompress.Cost.DynamicFees
+import RCompress.Algorithms.DynamicPaths
+import RCompress.Pipeline.DeflateReprice
+import RCompress.Formats.Deflate.DynamicPass
+import RCompress.Experiments.PriceTrap
+import RCompress.Oracle.DynamicBody
+import RCompress.Cost.Reprice

@@ -55,6 +55,7 @@ The [header run study](Research/HeaderRuns.md) preserves every menu minimum whil
 The [joint header study](Research/JointHeader.md) proves the minimum over all complete code-length alphabets for a fixed pair of data books.
 The [zero-run study](Research/ZeroGrid.md) reduces that search to short-command tables with four cost terms per run.
 The [refitting study](Research/HeaderRefit.md) proves descent and compares alternative seeds with the complete-tree oracle.
+The [data repricing study](Research/Reprice.md) optimizes supported paths under arbitrary learned fees and compares full streams with a joint body oracle.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
