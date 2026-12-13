@@ -1,5 +1,6 @@
 import RCompress.Formats.Brotli.Distance
 import RCompress.Formats.Brotli.Bounds
+import RCompress.Formats.Brotli.FastPrefix
 
 namespace RCompress.Brotli
 open Wire

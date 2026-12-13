@@ -66,3 +66,7 @@ jobs:
           lake exe AuxStudy --synthetic | cmp - Research/Data/AuxFixtures.csv
       - name: Compare shared tables and command price tradeoffs
         run: lake exe FactorStudy --examples | cmp - Research/Data/FactorExamples.csv
+      - name: Compare collapsed and scalar Brotli width decoding
+        run: |
+          lake exe CollapseStudy --oracle
+          lake exe CollapseStudy --vectors .lake/singleton-vectors

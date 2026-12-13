@@ -719,3 +719,10 @@ import RCompress.Cost.FactorWork
 import RCompress.Cost.RunPenalty
 import RCompress.Formats.Brotli.Rebalance
 import RCompress.Algorithms.FixedAux
+import RCompress.Spec.SingleShape
+import RCompress.Spec.SingleDigits
+import RCompress.Algorithms.FlatTable
+import RCompress.Formats.Brotli.SingleReader
+import RCompress.Formats.Brotli.FastPrefix
+import RCompress.Cost.CollapseWork
+import RCompress.Experiments.CollapsePeak

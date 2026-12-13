@@ -1291,3 +1291,20 @@ spending any bits. The fixed preset was on every corpus frontier.
 **Next.** The 32-bit singleton control can decode 1,024 widths with
 no payload bits. Eliminate the commands themselves and test whether
 the tradeoff survives.
+
+## 81 · Decode singleton width books by the Kraft equation
+
+**Result.** Positive direct symbols imply a fixed-width field,
+tag 16 has one eight-bit spelling and zero-only cases cannot
+succeed. Replacing the loop and trie preserves every parse, including
+rejection and remaining bits. The 1,024-width upper bound is attained
+at the prefix layer. The earlier one-unit-per-command model overstates
+the cost of this particular form after the refinement.
+
+**Checks.** Both parsers agreed on all 2,450 singleton cases, 8,905
+truncations and 1,533 tag payloads. All 45 generated streams and
+88 complete-file comparisons passed. [Proof and vectors](BrotliCollapse.md).
+
+**Next.** Check the 1,024-symbol peak through the large-window distance
+rules, including the optional narrower decoder limit. Derive exact
+flat description lengths at the other depths.

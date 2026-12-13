@@ -83,6 +83,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Brotli width runs](Research/BrotliRuns.md) gives an exact one-comparison price rule, a seven-bit greedy bound and a minimum 28-bit flat byte code.
 [Minimum Brotli prefix headers](Research/BrotliBooks.md) jointly optimizes repeat spelling, auxiliary code lengths, skips and simple syntax.
 [Shared auxiliary tables](Research/BrotliFactors.md) reduces the exact prefix search and prices wire size against width-decoder work.
+[Collapsed width decoding](Research/BrotliCollapse.md) eliminates singleton command loops and replaces the implied trie with a fixed field.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
