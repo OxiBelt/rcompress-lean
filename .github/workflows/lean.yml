@@ -70,3 +70,8 @@ jobs:
         run: |
           lake exe CollapseStudy --oracle
           lake exe CollapseStudy --vectors .lake/singleton-vectors
+      - name: Verify the large-window distance limits and profile exclusions
+        run: |
+          lake exe CutoffStudy --oracle
+          lake exe CutoffStudy --profiles | cmp - Research/Data/DistanceProfiles.csv
+          lake exe CutoffStudy --compare Research/Data/DistanceCLI.csv | grep 'differences full 245, narrow 12, whole bands 0'

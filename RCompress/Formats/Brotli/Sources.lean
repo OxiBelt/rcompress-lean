@@ -1,4 +1,4 @@
-import RCompress.Formats.Brotli.Maps
+import RCompress.Formats.Brotli.BoundCoding
 import RCompress.Algorithms.Indexed
 
 namespace RCompress.Brotli

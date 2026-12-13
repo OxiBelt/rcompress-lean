@@ -1308,3 +1308,22 @@ truncations and 1,533 tag payloads. All 45 generated streams and
 **Next.** Check the 1,024-symbol peak through the large-window distance
 rules, including the optional narrower decoder limit. Derive exact
 flat description lengths at the other depths.
+
+## 82 · Validate distance support during Shared Brotli book parsing
+
+**Result.** A closed formula replaces per-symbol maximum-distance
+checks. Simple identifiers retain the declared bit width. Complex
+codes enforce the active limit at the point of expansion. The fused
+header accepts exactly the original grammar. A narrow decoder adds
+the optional window and maximum-distance constraints, with a complete
+packet-invariant semantics. Ordinary Brotli results are identical.
+
+**Evidence.** 94,112 symbol cases, 800 complete fixtures and 10,620
+packet cuts passed. The 1,024-symbol distance book is attainable in a
+14-byte stream. The CLI disagreed with the narrow profile on 12
+fixtures, all in one partial postfix group. The exact 11-byte witness
+and the conservative whole-group hypothesis are preserved separately.
+[Derivation, external evidence and handoff](BrotliCutoff.md).
+
+**Next.** Resolve the flat main-alphabet optimum at every depth and
+use the prefix results in a trained Brotli payload writer.

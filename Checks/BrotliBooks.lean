@@ -29,6 +29,12 @@ def brotliBooks : IO Unit := do
   header 256 (List.replicate 256 8) 28
   header 1128 (List.replicate 1024 10) 32
   header 1128 (List.replicate 1112 0 ++ List.range' 1 15 ++ [15]) 130
+  let some model := Brotli.standard | throw <| IO.userError "Brotli dictionary"
+  let label := Narrow.classify model.context (ordinary model) 1
+  verify "full profile only" (label (Peak.sample 30 15 10) == .outside [65])
+  verify "partial postfix boundary" (label Peak.witness == .decoded [65])
+  verify "window exclusion" (label (Peak.sample 31 0 6) == .outside [65])
+  verify "bad distance book" (label (Peak.sample 30 10 10) == .refused)
   IO.println "Brotli complete header search, fillers, both simple trees and all truncations passed"
 
 end Checks

@@ -364,6 +364,9 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     let s ← Brotli.standard
     Shared.Routing.decoder s.context (Brotli.ordinary s) false (← limit.toNat?) xs
   | ["unbr", limit] => Brotli.decompress (← Brotli.standard) (← limit.toNat?) xs
+  | ["unbr-narrow", limit] =>
+    let s ← Brotli.standard
+    Brotli.Narrow.decode s.context (Brotli.ordinary s) true (← limit.toNat?) xs
   | ["unbr-large", limit] =>
     let s ← Brotli.standard
     Brotli.decode s.context (Brotli.ordinary s) true (← limit.toNat?) xs
