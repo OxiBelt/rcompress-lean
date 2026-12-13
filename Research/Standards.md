@@ -10,7 +10,7 @@ row. Record differing interpretations separately from normative rules.
 | Standard and clauses | Obligation | Evidence |
 |---|---|---|
 | [1951](https://www.rfc-editor.org/rfc/rfc1951.html) §§3.1–3.2.2 | Packing, bit order, canonical codes | [Packing](Bits.md) and [canonical construction](PrefixCodes.md) |
-| 1951 §§3.2.3–3.2.4 | Blocks, termination, stored data | [Stream and stored proofs](Deflate.md) |
+| 1951 §§3.2.3–3.2.4 | Blocks, termination, stored data | [Stream and stored proofs](Deflate.md), [mixed block optimization](BlockCuts.md) |
 | 1951 §3.2.5 | Lengths, distances and overlapping copies | [Token semantics](Replay.md) and [strict band mapping](Fixed.md) |
 | 1951 §§3.2.6–3.2.7 | Fixed and dynamic codes, tree repetitions, reserved symbols | [Fixed](Fixed.md) and [dynamic trees](Dynamic.md), [trained block writer](DynamicBooks.md), [learned path prices](Reprice.md) |
 | 1951 §3.3 | Full legal range and compliance | [Profile-qualified stream proofs](Deflate.md) |

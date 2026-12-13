@@ -39,7 +39,8 @@ uses bounded-width integer fields and stops at the first end marker.
 The evaluator materializes the input bit list, one block's produced
 bytes, and whole returned output. Its position and fuel calculations
 traverse lists. It does not yet prove a constant-space transport parser
-or a global optimization over all block partitions.
+or a global optimization over all block partitions. The [cut solver](BlockCuts.md)
+optimizes a specified finite graph of mixed block choices.
 
 ## Checks
 

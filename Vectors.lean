@@ -119,6 +119,27 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "probe" => some (Deflate.Describe.Refit.enhanced 8)
       | _ => none
     some (Deflate.Describe.raw coder ts)
+  | ["distribution",name] => Experiments.Shifts.generated name
+  | ["phase","input"] => some Deflate.Split.Trap.input
+  | ["phase","stored"] => some (Deflate.Split.serialize
+      (Deflate.Split.Trap.option (.plain Deflate.Split.Trap.mid)))
+  | ["phase","fixed"] => some (Deflate.Split.serialize
+      (Deflate.Split.Trap.option (Deflate.Split.Trap.literal Deflate.Split.Trap.mid)))
+  | ["blocks",mode,format,width,span,depth] =>
+    let d ← depth.toNat?
+    let w ← width.toNat?
+    let k ← span.toNat?
+    let m ← match mode with
+      | "greedy" => some (Deflate.Split.once (Deflate.Training.greedy 65536 d) Deflate.Reprice.coder)
+      | "base" => some (Deflate.Split.learned 65536 d [])
+      | "strict" => some (Deflate.Split.learned 65536 d [.strict])
+      | "mixed" => some (Deflate.Split.learned 65536 d [.explore 8,.strict,.strict])
+      | _ => none
+    match format with
+    | "deflate" => some (Deflate.Split.compress m w k [] xs)
+    | "gzip" => some (Deflate.Split.gzip m w k xs)
+    | "zlib" => some (Deflate.Split.zlib m w k none xs)
+    | _ => none
   | ["range",mode,depth,width] =>
     let w ← width.toNat?
     let d ← depth.toNat?

@@ -59,6 +59,7 @@ The [data repricing study](Research/Reprice.md) optimizes supported paths under 
 The [price ordering study](Research/PriceOrder.md) defers match verification and skips sorting certified prefixes with identical output.
 The [range-minimum study](Research/RangeMinima.md) preserves full path tables with bounded aligned groups and exact query costs.
 The [on-demand study](Research/DemandMinima.md) proves a one-sided cache-hit test, a fill bound and a comparison threshold.
+The [DEFLATE cut optimizer](Research/BlockCuts.md) minimizes the absolute end position on a finite grid while carrying history across blocks.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

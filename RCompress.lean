@@ -427,3 +427,14 @@ import RCompress.Algorithms.DemandTable
 import RCompress.Core.SeenKeys
 import RCompress.Cost.DemandCost
 import RCompress.Cost.DemandMeter
+import RCompress.Spec.CutGraph
+import RCompress.Algorithms.CutTable
+import RCompress.Formats.Deflate.Piece
+import RCompress.Formats.Deflate.PieceWriter
+import RCompress.Formats.Deflate.Assembly
+import RCompress.Algorithms.CutGrid
+import RCompress.Formats.Deflate.BlockGraph
+import RCompress.Formats.Deflate.BlockChoices
+import RCompress.Cost.SplitCost
+import RCompress.Experiments.PhaseTrap
+import RCompress.Experiments.Shifts

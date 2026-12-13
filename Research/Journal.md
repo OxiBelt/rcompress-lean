@@ -881,3 +881,19 @@ maintenance wins the comparison objective on most other files.
 **Next.** Move from a single block to exact block selection on a
 bounded cut graph. Include position-dependent stored padding,
 presets and history that survives a block boundary.
+
+## 57 · Preserve absolute position across block choices
+
+**Theorem.** Monotone end positions permit a single label per cut,
+even with stored padding. The optimizer minimizes bits over the
+proposals and preserves the direct single-block bound. A concrete
+middle block that is shorter in isolation produces a longer stream.
+
+**Experiment.** At 8,192-byte cuts and span four the strict Canterbury
+total falls by 360 bytes while indexing 70,759,211 positions.
+The changing-alphabet generator saves 6,946 bytes on a 65,536-byte
+input. [Objectives, exhaustive checks and handoff](BlockCuts.md).
+
+**Next.** Share the index and one suffix solve per endpoint.
+The end of an interval changes permitted lengths. The beginning
+need only select which suffix to follow if history is preserved.
