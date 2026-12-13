@@ -42,6 +42,7 @@ import Checks.Exchange
 import Checks.Schedule
 import Checks.Ceilings
 import Checks.Forward
+import Checks.FieldLayouts
 
 open RCompress
 
@@ -887,4 +888,5 @@ def main : IO Unit := do
   Checks.schedules
   Checks.ceilings
   Checks.forwardLanes
+  Checks.fieldLayouts
   oracleChecks

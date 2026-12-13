@@ -606,3 +606,15 @@ import RCompress.Core.SliceSink
 import RCompress.Prefix.ByteNumerals
 import RCompress.Core.ByteSink
 import RCompress.Pipeline.ByteLanes
+import RCompress.Prefix.HighRanks
+import RCompress.Formats.Zstd.Huffman.FieldRange
+import RCompress.Formats.Zstd.Huffman.FieldWitness
+import RCompress.Formats.Zstd.Huffman.FieldOrdinal
+import RCompress.Formats.Zstd.Huffman.RankFields
+import RCompress.Algorithms.RankLookup
+import RCompress.Algorithms.RankTable
+import RCompress.Algorithms.FieldWindow
+import RCompress.Cost.BookLayouts
+import RCompress.Cost.SparseIDs
+import RCompress.Algorithms.PackedIDs
+import RCompress.Algorithms.FieldPlan

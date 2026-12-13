@@ -1131,3 +1131,19 @@ than eight bits with maximum numeral 207.
 
 **Next.** Characterize the exact set of reachable width and numeral
 pairs, then compare context-free and per-book table layouts.
+
+## 72 · Determine the exact alphabet of literal table entries
+
+**Theorem.** There are 1,269 possible width and value pairs across
+serialized literal books. Eleven independent bits are necessary and
+sufficient. With a shared directory the exact identifier width for
+each book follows from its active count and presence of unused entries.
+Selecting among three layouts costs at most 278 payload bytes, attained.
+
+**Experiment.** All 88 one- and four-stream witness frames agreed
+across layouts and decoded in Lean and Zstandard CLI. Sparse books
+often save storage at a substantial increase in logical loads.
+[Proofs, cost assumptions and lookup comparisons](PackedNumerals.md).
+
+**Next.** Optimize FSE weight descriptions over sparse distributions
+while accounting for independent alignment of header and transitions.
