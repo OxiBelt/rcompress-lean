@@ -78,6 +78,7 @@ The [forward literal writer](Research/ForwardLiterals.md) verifies descending ou
 The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman weights over two accuracy levels and gives a one-byte approximation.
 [Phase dominance](Research/PhaseFrontier.md) prunes that exact search without changing frame sizes.
 [Three-source replay](Research/ZstdSources.md) handles dictionary crossings, proves exact sequence-history sufficiency and verifies bulk ring commits.
+[Byte-driven events](Research/ByteDriver.md) preserve arbitrary packet cuts and establish the minimum skippable-frame countdown state.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

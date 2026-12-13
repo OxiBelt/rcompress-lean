@@ -1199,3 +1199,18 @@ in 18,504 trials and 53,280 additional entire ring state comparisons.
 **Next.** Replace whole-series parsing with an incremental frame and
 block scanner. Carry the checksum and position through block commits,
 and discard skippable metadata without storing it.
+
+## 76 · Separate byte events from packet boundaries
+
+**Theorem.** Positive-length event readers compose under arbitrary
+packet cuts. Pulling the first nonempty output preserves the exact
+suffix and guarantees progress. A Zstandard length-and-skip reader
+requires exactly 4,311,810,304 pending states, so 33 bits are necessary
+and sufficient under the specified interface.
+
+**Experiment.** All 256 descriptors, sixteen skippable magics, largest
+length field, full block, truncations and packet splits passed.
+[Scanner evidence, lower bound and checkpoints](ByteDriver.md).
+
+**Next.** Prove the Zstandard frame composition with checksums,
+dictionaries, concatenation, output limits and arbitrary packet cuts.

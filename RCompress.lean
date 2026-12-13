@@ -653,3 +653,12 @@ import RCompress.Formats.Zstd.RingDecode
 import RCompress.Cost.GrowthCost
 import RCompress.Core.RingPlace
 import RCompress.Core.RingBulk
+import RCompress.Core.ByteDriver
+import RCompress.Core.DriverPackets
+import RCompress.Core.Pocket
+import RCompress.Core.Promotion
+import RCompress.Formats.Zstd.SkipCount
+import RCompress.Cost.SkipLower
+import RCompress.Formats.Zstd.HeaderScan
+import RCompress.Formats.Zstd.OpeningScan
+import RCompress.Formats.Zstd.BlockScan
