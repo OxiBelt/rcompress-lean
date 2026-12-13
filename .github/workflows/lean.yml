@@ -348,3 +348,17 @@ jobs:
           lake exe RankStudy --selection | grep '771 threshold checks'
           lake exe RankStudy --compare | grep '176 layouts, 231426 paid cells, 3285810 table comparisons'
           lake exe RankStudy --frontier | cmp - Research/Data/RankFrontiers.csv
+      - name: Compare symbolic zlib copies, prefix resets and bounded word reductions
+        run: |
+          lake exe AdlerStudy --oracle | grep '67338 prefix cuts, 16 extended copies, 655360 reductions'
+          lake exe AdlerStudy --vectors .lake/adler-copies | cmp - Research/Data/AdlerCopies.csv
+          for f in .lake/adler-copies/*.zz
+          do
+            key=${f%.zz}
+            if test -f "$key.dict"
+            then
+              .lake/build/bin/Pipe zlib 3 66000 "$key.dict" < "$f" | cmp - "$key.bin"
+            else
+              .lake/build/bin/Pipe zlib 257 66000 < "$f" | cmp - "$key.bin"
+            fi
+          done

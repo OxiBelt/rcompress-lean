@@ -118,6 +118,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Symbolic CRC updates](Research/CRCCopy.md) replace a whole backward reference by three prefix states and one coefficient application.
 [Reversible coefficient checkpoints](Research/CRCCheckpoints.md) minimize stored words under an XOR budget.
 [Transposed CRC tables](Research/CRCLayout.md) remove the residue index and prove a byte-budget selector.
+[Adler-32 copy updates](Research/AdlerCopy.md) prove bounded arithmetic, prefix removal and zlib preset emission.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

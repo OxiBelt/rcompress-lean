@@ -1157,3 +1157,13 @@ import RCompress.Cost.RankBudget
 import RCompress.Algorithms.RankAddress
 import RCompress.Algorithms.RankStore
 import RCompress.Algorithms.RankChoice
+import RCompress.Algorithms.AdlerGrowth
+import RCompress.Algorithms.AdlerDelta
+import RCompress.Cost.AdlerWeight
+import RCompress.Cost.AdlerLive
+import RCompress.Algorithms.AdlerFold
+import RCompress.Algorithms.AdlerWord
+import RCompress.Algorithms.AdlerQuick
+import RCompress.Algorithms.AdlerReset
+import RCompress.Formats.Zlib.ZlibSeal
+import RCompress.Formats.Zlib.ZlibCopy

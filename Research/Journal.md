@@ -1936,3 +1936,19 @@ uses 6974 bytes including 102 index bytes.
 
 **Next.** Derive and check modular updates for Adler-32 and
 compose them with zlib dictionary initialization.
+
+## 116 · Derive Adler-32 copy updates and reset a preset prefix
+
+**Proof.** The byte recurrence reduces to three prefix states
+and a triangular cross term. A genuine DEFLATE copy allows a
+single 16-bit fold and correction. Arbitrary reduced states
+can require two folds. The ordinary and preset writers prove
+exact byte prices and success at sufficient quota.
+
+**Evidence.** The copy loop checked 67338 cuts and 16 longer
+cases. The word loop compared 655360 reductions. All 20
+streams passed external decoding and trailer comparisons.
+[Derivation and reproduction](AdlerCopy.md).
+
+**Next.** Determine how many prefix probes are essential,
+including adaptive selection of the positions.
