@@ -1,4 +1,4 @@
-import RCompress.Formats.Zstd.FSE.WholeOnes
+import RCompress.Formats.Zstd.FSE.RunSweep
 import RCompress.Formats.Zstd.FSE.LiveTable
 
 namespace RCompress.Zstd.FSE.Fields

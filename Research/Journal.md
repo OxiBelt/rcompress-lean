@@ -1791,3 +1791,21 @@ synthetic description they save 393,195 loop entries.
 **Next.** Test whether a failed FF check excludes every later
 full skip in the same run. Seek a provably optimal schedule
 for the two available read widths.
+
+## 108 · Pay for the decision to switch readers
+
+**Proof.** Eligible whole bytes form an initial segment. The
+first failed eligibility check rules out later skips in this
+run. All feasible read-count pairs have a closed form.
+Two endpoints suffice at constant prices. Under sequential
+revelation, a threshold chosen from two neighbors has the
+best deterministic worst-case excess-cost ratio.
+
+**Evidence.** All 3,600 small schedules and 65,520 deterministic
+policy prefixes agree. On 1,597 corpus zero runs the one-sweep
+reader preserves all eight full skips while reducing residual
+tests from 1,831 to 1,597. [Models and limits](RunScheduling.md).
+
+**Next.** Address the Zstandard parameter-diagnostic requirement
+and distinguish unsupported parameters from syntax failures
+without changing the accepted byte streams.

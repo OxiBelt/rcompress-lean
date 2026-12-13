@@ -1,3 +1,4 @@
+import RCompress.Cost.RunTight
 import RCompress.Cost.BurstBill
 import RCompress.Cost.FieldPath
 import RCompress.Cost.BlockAlphabet
@@ -49,6 +50,9 @@ structure Bill where
   tests : Nat := 0
   pairs : Nat := 0
   bursts : Nat := 0
+  runs : Nat := 0
+  probes : Nat := 0
+  initial : Nat := 0
 
 def header := "source,level,column,tables,suppliedBytes,descriptionBytes,unreadBytes,active,checks,scalarIterations,packedIterations,fullSkips,scalarFront,packedFront"
 
@@ -58,6 +62,14 @@ def Bill.row (s : Bill) (file level role : String) : String :=
   let scalar := !(beats used s.tests s.pairs 0)
   let packed := !(beats s.pairs 0 used s.tests)
   s!"{file},{level},{role},{s.columns},{s.offered},{s.charged},{s.offered-s.charged},{s.active},{s.tests},{s.pairs},{used},{s.bursts},{scalar},{packed}"
+
+def compareHeader := "source,level,column,runs,scalarIterations,fastIterations,fullSkips,oldConditionTests,sweepConditionTests,oldByteTests,sweepByteTests,scalarFront,oldFront,sweepFront"
+
+def Bill.sweepRow (s : Bill) (file level role : String) : String :=
+  let used := s.pairs-3*s.bursts
+  let fast := s.bursts > 0 || s.tests == 0
+  let old := fast && s.tests == s.runs && s.probes == s.initial
+  s!"{file},{level},{role},{s.runs},{s.pairs},{used},{s.bursts},{s.tests},{s.runs},{s.probes},{s.initial},true,{old},{fast}"
 
 /-- Run the actual field readers while counting continuation checks. -/
 def meter (xs : Bytes) (acc : Bill) : IO (FieldCursor × Bill) := do
@@ -69,10 +81,13 @@ def meter (xs : Bytes) (acc : Bill) : IO (FieldCursor × Bill) := do
     let some (x,r) := Fields.bound (mass+1) c | throw <| IO.userError "mass"
     c := r
     if x == 1 then
+      let origin := c
+      let mut probes := 0
       let mut flag := 0
       let mut full := 0
       repeat
         flag := flag+1
+        if c.word.data+1 == 2^c.word.size && !c.rest.isEmpty then probes := probes+1
         if let some next := burst c then
           c := next
           full := full+1
@@ -80,7 +95,18 @@ def meter (xs : Bytes) (acc : Bill) : IO (FieldCursor × Bill) := do
           let some (z,t) := c.read 2 | throw <| IO.userError "zero run"
           c := t
           if z < 3 then break
-      bill := {bill with tests := bill.tests+flag,pairs := bill.pairs+flag+3*full,bursts := bill.bursts+full}
+      let (n,remainder) := prefixBytes origin
+      let looked := if origin.word.data+1 == 2^origin.word.size && !remainder.rest.isEmpty then 1 else 0
+      let some (_,endAt) := skipOnce 0 origin | throw <| IO.userError "prefix sweep"
+      unless full == n && probes ≥ n+looked && flag ≥ full+1 && endAt.word == c.word &&
+          endAt.rest == c.rest do throw <| IO.userError "sweep"
+      bill := {bill with
+        tests := bill.tests+flag
+        pairs := bill.pairs+flag+3*full
+        bursts := bill.bursts+full
+        probes := bill.probes+probes
+        initial := bill.initial+n+looked
+        runs := bill.runs+1}
     else
       mass := mass-(frequency x).natAbs
       bill := {bill with active := bill.active+1}
@@ -106,7 +132,7 @@ def examples : IO Unit := do
       unless r == tail && s.charged == n && s.active == 2 do throw <| IO.userError "mismatch"
       IO.println (s.row s!"span-{n}" (toString suffix) "OF")
 
-def profile (file level : String) : IO Unit := do
+def profile (file level : String) (report : Bool) : IO Unit := do
   let word := (← IO.FS.readBinFile (file++"."++level++".zst")).toList
   let some frames := readSeries (word.length/8) word | throw <| IO.userError "frames"
   let mut stats : Seq.Triple Bill := ⟨{},{},{}⟩
@@ -128,7 +154,7 @@ def profile (file level : String) : IO Unit := do
       stats := ⟨ls,os,ms⟩
       prev := some ⟨ll,ofc,ml⟩
   for (name,row) in [("LL",stats.ll),("ML",stats.ml),("OF",stats.off)] do
-    IO.println (row.row file level name)
+    IO.println (if report then row.sweepRow file level name else row.row file level name)
 
 
 end CountStudy
@@ -137,7 +163,10 @@ def main (args : List String) : IO Unit := do
   match args with
   | ["--oracle"] => CountStudy.oracle
   | ["--examples"] => CountStudy.examples
+  | ["--sweep",file] =>
+    IO.println CountStudy.compareHeader
+    for level in ["1","3","9","19","w14"] do CountStudy.profile file level true
   | [file] =>
     IO.println CountStudy.header
-    for level in ["1","3","9","19","w14"] do CountStudy.profile file level
-  | _ => throw <| IO.userError "CountStudy --oracle | --examples | FILE"
+    for level in ["1","3","9","19","w14"] do CountStudy.profile file level false
+  | _ => throw <| IO.userError "CountStudy --oracle | --examples | --sweep FILE | FILE"

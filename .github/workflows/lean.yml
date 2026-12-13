@@ -275,3 +275,7 @@ jobs:
         run: |
           lake exe CountStudy --oracle | grep '65280 cursor heads, 8 full groups, 652800 threshold cases, 1074 of 65536 headers'
           lake exe CountStudy --examples | cmp - Research/Data/CountCases.csv
+      - name: Verify full-byte scheduling and the online threshold against exhaustive decisions
+        run: |
+          lake exe SweepStudy --oracle | grep '65520 deterministic policy prefixes'
+          lake exe SweepStudy --report | cmp - Research/Data/SweepPrices.csv

@@ -1083,3 +1083,13 @@ import RCompress.Formats.Zstd.FSE.PackedBridge
 import RCompress.Cost.BurstBound
 import RCompress.Cost.FieldPath
 import RCompress.Cost.BurstBill
+import RCompress.Cost.RunPrefix
+import RCompress.Cost.PairOrByte
+import RCompress.Cost.RunMenu
+import RCompress.Cost.UnknownRuns
+import RCompress.Cost.RentThreshold
+import RCompress.Cost.RunAdversary
+import RCompress.Formats.Zstd.FSE.RunSweep
+import RCompress.Formats.Zstd.FSE.RunDelay
+import RCompress.Cost.RunPrice
+import RCompress.Cost.RunTight

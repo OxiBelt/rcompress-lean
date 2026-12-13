@@ -110,6 +110,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Zstandard offset alphabets](Research/OffsetSpan.md) lifts the code-31 restriction, proves a sharp description bound and attains the maximum in a complete stream.
 [Compact FSE construction](Research/LiveTables.md) removes dense zero positions and replaces per-state normalization by a proved endpoint recurrence.
 [Packed FSE reads](Research/PackedCounts.md) keeps untouched suffixes in byte form and proves when four continuation groups can be consumed with one byte test.
+[Zstandard zero-run scheduling](Research/RunScheduling.md) proves exact offline and deterministic online bounds and eliminates repeated failed byte probes.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
