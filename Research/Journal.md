@@ -961,3 +961,18 @@ passed. [Proof chain, vectors and reproduction](DeflateMachine.md).
 **Next.** Fuse token delivery with the ring. Keep history errors,
 syntax errors and exhausted output credit distinguishable while
 preserving results and unread bytes for every packet split.
+
+## 62 · Fuse wire and replay and prove a sharp packet bound
+
+**Theorem.** Packed parsing and replay compose across arbitrary
+packet schedules with the same first error. A valid checkpoint
+can emit at most 1,032 bytes per arriving octet. The proof excludes
+a one-byte gap through a prefix-code argument. A reachable dynamic
+body attains the bound for every packet length.
+
+**Experiment.** All 77 pipe comparisons and 3,702 three-way
+splits passed. Larger input packets reduce calls but increase the
+largest output per call. [Preamble, proofs and frontier](WireReplay.md).
+
+**Next.** Stream the wrapper headers and integrity trailers.
+Check provisional output, preset negotiation and concatenated members.

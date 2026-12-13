@@ -121,6 +121,7 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     some (Deflate.Describe.raw coder ts)
   | ["large-header","32"] => some (Deflate.Live.Large.block true)
   | ["large-header","30"] => some (Deflate.Live.Large.block false)
+  | ["peak-packet",length] => some (Deflate.Streaming.Peak.raw (← length.toNat?))
   | ["inflate-live",cap,limit] =>
     Deflate.Live.decode (← cap.toNat?) (← limit.toNat?) xs
   | ["distribution",name] => Experiments.Shifts.generated name

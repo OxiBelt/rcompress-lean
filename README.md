@@ -64,6 +64,7 @@ The [shared suffix study](Research/SharedSuffix.md) proves equal bytes with one 
 The [rolling history study](Research/RollingHistory.md) proves deferred ring updates, a single copy-source switch and packet invariance.
 The [refill optimizer](Research/Refills.md) proves minimum calls, bounded read-ahead and exact suffixes in a 64-bit model.
 The [DEFLATE state machine](Research/DeflateMachine.md) covers all block types and proves tight dynamic-header limits.
+The [fused wire decoder](Research/WireReplay.md) preserves first failures across chunks and proves a sharp 1,032-byte output bound per incoming byte.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

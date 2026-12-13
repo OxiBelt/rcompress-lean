@@ -498,3 +498,16 @@ import RCompress.Formats.Deflate.LiveRead
 import RCompress.Cost.LiveBounds
 import RCompress.Cost.HeaderCeiling
 import RCompress.Experiments.LargeHeader
+import RCompress.Pipeline.ReplayBridge
+import RCompress.Pipeline.FuseDrive
+import RCompress.Pipeline.Transport
+import RCompress.Pipeline.Port
+import RCompress.Pipeline.WirePackets
+import RCompress.Formats.Deflate.PacketDecoder
+import RCompress.Cost.PortBounds
+import RCompress.Cost.ShortCodes
+import RCompress.Cost.Inflation
+import RCompress.Cost.PacketCap
+import RCompress.Formats.Deflate.Suspend
+import RCompress.Experiments.FourCopies
+import RCompress.Experiments.ReachPeak
