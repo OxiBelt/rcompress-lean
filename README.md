@@ -71,6 +71,7 @@ The [streaming wrappers](Research/StreamingWrappers.md) preserve integrity, suff
 The [six-table Zstandard weight encoder](Research/WeightBank.md) achieves a tight 108-byte worst case among complete positive accuracy-five dyadic tables.
 [Trained literal sections](Research/LiteralTrees.md) integrate tree reuse with arbitrary block-local Zstandard parsers and bound local wire regret.
 The [exchange study](Research/TreeExchange.md) reduces up to 759 moves to 30 slots, then finds a two-block reversal.
+[Optimal tree scheduling](Research/TreeSchedule.md) prices future reuse and verifies the chosen plan against complete legal schedules.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

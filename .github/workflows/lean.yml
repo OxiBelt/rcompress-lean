@@ -50,3 +50,5 @@ jobs:
         run: |
           lake exe ExchangeStudy --oracle | cmp - Research/Data/ExchangeOracle.csv
           lake exe ExchangeStudy --frontier Research/Data/Exchange.csv | cmp - Research/Data/ExchangeFrontiers.csv
+      - name: Replay all short tree schedules
+        run: lake exe ScheduleStudy --oracle

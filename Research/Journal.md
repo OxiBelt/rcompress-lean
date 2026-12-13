@@ -1078,3 +1078,22 @@ frame from 61 to 64 bytes, confirmed with Zstandard CLI 1.5.7.
 **Next.** Use exact scheduling over replacement choices to price
 the effect of keeping a tree across future blocks. Isolate the book
 state by using block-local parses and explicit offsets.
+
+## 69 · Price replacement over a whole fixed partition
+
+**Theorem.** For prescribed block-local parses, explicit offsets and
+finite menus, suffix pricing recovers a minimum legal frame under
+both distance profiles. Each reset is priced independently of the
+incoming tree. At most two installations per block require at most
+the square of the block count in eager hold-price queries.
+
+**Experiment.** All 4,906 paths on 216 small inputs decoded. In nine
+cases the optimum paid more on block one. A global extra option won
+on 15 of 66 larger workloads. The largest gain over the two-entry menu
+was 3,076 bytes. Zstandard CLI 1.5.7 decoded eight short witnesses,
+72 corpus frames and six highlighted large outputs.
+[Schedule, proof boundary and data](TreeSchedule.md).
+
+**Next.** Avoid repeated suffix pricing through admissible lower bounds
+and reuse of common-book results. Require identical decisions including
+ties, since future state depends on them.

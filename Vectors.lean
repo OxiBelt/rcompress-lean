@@ -79,6 +79,23 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "portfolio" => some (Zstd.Preview.combine path plain)
       | _ => none
     some (Zstd.Preview.frame plan b xs)
+  | ["zstd-schedule",parser,mode,width,depth] =>
+    let b ← width.toNat?
+    let d ← depth.toNat?
+    let src ← match parser with
+      | "identity" => some Zstd.Group.identity
+      | "greedy" => some (Zstd.Group.greedy (min 65536 (Zstd.Group.width b)) d)
+      | "dp" => some (Zstd.Estimate.source 258 (min 65536 (Zstd.Group.width b)) d)
+      | _ => none
+    let lib ← match mode with
+      | "trained" => some Zstd.Schedule.trained
+      | "pair" | "local" => some Zstd.Schedule.pair
+      | "global" => some (Zstd.Schedule.augmented xs)
+      | _ => none
+    if mode == "local" then
+      let rows := Zstd.Schedule.prepare lib src b xs
+      some (Zstd.Schedule.render (Retention.quick rows none))
+    else some (Zstd.Schedule.frame lib src b xs)
   | ["zstd-code",mode,width,depth] =>
     let b ← width.toNat?
     let d ← depth.toNat?

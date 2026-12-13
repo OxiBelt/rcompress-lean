@@ -579,3 +579,11 @@ import RCompress.Algorithms.ExchangeSet
 import RCompress.Cost.ExchangeFilter
 import RCompress.Algorithms.ExchangeEngine
 import RCompress.Algorithms.ExchangeGate
+import RCompress.Spec.Retention
+import RCompress.Algorithms.RetentionDP
+import RCompress.Cost.RetentionWork
+import RCompress.Formats.Zstd.ScheduleSeeds
+import RCompress.Formats.Zstd.ScheduleRow
+import RCompress.Formats.Zstd.ScheduleFrame
+import RCompress.Cost.ScheduleBound
+import RCompress.Algorithms.ScheduledMenus
