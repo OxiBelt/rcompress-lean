@@ -39,7 +39,9 @@ def oracle : IO Unit := do
         let near := FSE.Sparse.train false d events
         let total := (exact.map (FSE.Sparse.Label.price d)).getD 128
         let approx := (near.map (FSE.Sparse.Label.price d)).getD 128
-        unless total == least && total ≤ approx && approx ≤ total + 1 do
+        let reduced := FSE.Sparse.Frontier.best d events
+        let pruned := (reduced.map (FSE.Sparse.Label.price d)).getD 128
+        unless pruned == least && total == least && total ≤ approx && approx ≤ total + 1 do
           throw <| IO.userError s!"oracle {d}, {ws} {least} {total} {approx}"
         if approx > total then misses := misses+1
         tests := tests+1

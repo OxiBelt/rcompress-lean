@@ -76,6 +76,7 @@ The [exchange study](Research/TreeExchange.md) reduces up to 759 moves to 30 slo
 The [forward literal writer](Research/ForwardLiterals.md) verifies descending output, eight-bit numerals and four independent lanes.
 [Packed literal tables](Research/PackedNumerals.md) classify all 1,269 reachable fields and prove tight coding bounds.
 The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman weights over two accuracy levels and gives a one-byte approximation.
+[Phase dominance](Research/PhaseFrontier.md) prunes that exact search without changing frame sizes.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

@@ -109,6 +109,12 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "mask" => some (Zstd.Group.masked false src)
       | "slots" => some (Zstd.Group.masked true src)
       | "trees" => some (Zstd.Group.withTrees Zstd.Literals.trained src)
+      | "pruned" => some (Zstd.Group.withTrees Zstd.FSE.Sparse.Frontier.scheme src)
+      | "pruned-only" =>
+        some (Zstd.Group.withTrees Zstd.FSE.Sparse.Frontier.scheme Zstd.Group.identity)
+      | "pruned-dp" =>
+        some (Zstd.Group.withTrees Zstd.FSE.Sparse.Frontier.scheme
+          (Zstd.Estimate.source 258 (min 65536 (Zstd.Group.width b)) d))
       | "sparse" => some (Zstd.Group.withTrees (Zstd.FSE.Sparse.scheme true) src)
       | "sparse-near" => some (Zstd.Group.withTrees (Zstd.FSE.Sparse.scheme false) src)
       | "sparse-only" => some (Zstd.Group.withTrees (Zstd.FSE.Sparse.scheme true) Zstd.Group.identity)

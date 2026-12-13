@@ -633,3 +633,13 @@ import RCompress.Algorithms.WeightChoice
 import RCompress.Cost.WeightOptimum
 import RCompress.Cost.SparseWork
 import RCompress.Algorithms.SparsePolicy
+import RCompress.Cost.ParetoPhase
+import RCompress.Algorithms.PhaseFrontier
+import RCompress.Algorithms.PhaseArray
+import RCompress.Cost.MassScreen
+import RCompress.Algorithms.PhaseDP
+import RCompress.Algorithms.FastPhase
+import RCompress.Algorithms.PrunedChoice
+import RCompress.Cost.PhaseFrame
+import RCompress.Cost.FrontierWork
+import RCompress.Experiments.PhaseWitness

@@ -44,6 +44,7 @@ import Checks.Ceilings
 import Checks.Forward
 import Checks.FieldLayouts
 import Checks.SparseFSE
+import Checks.Phase
 
 open RCompress
 
@@ -891,4 +892,5 @@ def main : IO Unit := do
   Checks.forwardLanes
   Checks.fieldLayouts
   Checks.sparseFSE
+  Checks.phasePruning
   oracleChecks

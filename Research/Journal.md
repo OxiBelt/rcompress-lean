@@ -1165,3 +1165,20 @@ All 44 corpus frames passed the external Zstandard CLI comparison.
 **Next.** Derive a test for dominance across both future alignments.
 Compare exact pruning with both row sizes before applying it to
 frame generation.
+
+## 74 · Retain only useful alignment alternatives
+
+**Theorem.** A constant-size test exactly characterizes dominance for
+two independent continuation alignments. Mass screening and at most
+eight mutually incomparable entries per group preserve the minimum
+frame length. The pruned table never needs more extension attempts
+than its full exact counterpart on any suffix.
+
+**Experiment.** The 84-book suite dropped from 3,863,126 to 713,580
+attempts with 831,760 dominance comparisons. All 33 frames agreed
+in size and decoded externally. An observed eight-way group has
+a proved set of wire-valid completions and a separate family that
+overflows the size field. [Evidence and handoff](PhaseFrontier.md).
+
+**Next.** Stream Zstandard block execution, checksums, dictionary
+transitions and frame parsing while bounding retained data.
