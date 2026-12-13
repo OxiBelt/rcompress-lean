@@ -312,3 +312,15 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 1 128 < "$f" | cmp - "${f%.zst}.bin"
           done
+      - name: Verify dictionary-backed sequences, table reuse and frame identity
+        run: |
+          lake exe EchoStudy --oracle | grep '131070 match lengths'
+          lake exe EchoStudy --vectors .lake/echo-pairs | cmp - Research/Data/EchoPairs.csv
+          cmp .lake/echo-pairs/content-0.zst .lake/echo-pairs/content-1.zst
+          for f in .lake/echo-pairs/*.zst
+          do
+            for profile in zstd zstd-inclusive
+            do
+              .lake/build/bin/Pipe "$profile" 1 131072 formatted "${f%.zst}.dict" < "$f" | cmp - "${f%.zst}.bin"
+            done
+          done

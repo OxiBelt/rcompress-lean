@@ -1847,3 +1847,21 @@ two dictionary families passed the Lean packet reader.
 
 **Next.** Emit and certify dictionary-referencing frames,
 including entropy reuse and history crossings.
+
+## 111 · Factor a dictionary-backed frame into a symbolic command
+
+**Proof.** A successful frame and dictionary pair round-trips under
+arbitrary packet cuts. For the empty-pool one-match family the
+writer succeeds exactly on the stated field and history bounds.
+The command without checksum has no source argument. One frame
+can mean 256 different strings under the same numerical ID.
+
+**Evidence.** Exhaustive parsing of 131070 lengths agreed with the
+frame size formula. Both Lean window policies and the reference
+CLI recovered all 26 fixtures, including a distance larger than
+the frame window and both forms of Huffman table reuse.
+[Construction, limits and handoff](DictionaryFrames.md).
+
+**Next.** Can a checksummed command also avoid building the
+expanded target? Find the exact benefit of retaining a bounded
+number of aligned words.

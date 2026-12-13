@@ -1113,3 +1113,11 @@ import RCompress.Cost.StrandBound
 import RCompress.Experiments.FlatMinimum
 import RCompress.Formats.Zstd.Dict.DictFlat
 import RCompress.Experiments.ShortWeight
+import RCompress.Formats.Zstd.Dict.DictId
+import RCompress.Formats.Zstd.Dict.DictEnvelope
+import RCompress.Formats.Zstd.Dict.DictRepeat
+import RCompress.Formats.Zstd.Dict.DictEmit
+import RCompress.Formats.Zstd.Dict.DictCopy
+import RCompress.Formats.Zstd.Dict.DictEcho
+import RCompress.Formats.Zstd.Dict.DictRequest
+import RCompress.Formats.Zstd.Dict.DictInsert

@@ -113,6 +113,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Zstandard zero-run scheduling](Research/RunScheduling.md) proves exact offline and deterministic online bounds and eliminates repeated failed byte probes.
 [Typed Zstandard diagnostics](Research/ZstdDiagnostics.md) preserves output, rejected inputs and the first fault under arbitrary packetization.
 [Formatted Zstandard dictionaries](Research/DictionaryWriter.md) proves serialization, a size-coupling counterexample and the six-byte minimum for Huffman trees with at least 255 positions.
+[Dictionary-backed frames](Research/DictionaryFrames.md) reuse all sequence tables and certify periodic regeneration.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
