@@ -64,3 +64,5 @@ jobs:
         run: |
           lake exe AuxStudy --oracle
           lake exe AuxStudy --synthetic | cmp - Research/Data/AuxFixtures.csv
+      - name: Compare shared tables and command price tradeoffs
+        run: lake exe FactorStudy --examples | cmp - Research/Data/FactorExamples.csv

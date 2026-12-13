@@ -709,3 +709,13 @@ import RCompress.Spec.TinyOrders
 import RCompress.Formats.Brotli.TinyWriter
 import RCompress.Formats.Brotli.OptimalBook
 import RCompress.Cost.AuxWork
+import RCompress.Algorithms.AuxIsolate
+import RCompress.Algorithms.AuxFamily
+import RCompress.Algorithms.AuxFactor
+import RCompress.Algorithms.FactorOffers
+import RCompress.Formats.Brotli.FactorWriter
+import RCompress.Algorithms.AuxOverlay
+import RCompress.Cost.FactorWork
+import RCompress.Cost.RunPenalty
+import RCompress.Formats.Brotli.Rebalance
+import RCompress.Algorithms.FixedAux

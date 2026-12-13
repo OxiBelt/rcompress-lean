@@ -5,12 +5,15 @@ open RCompress Brotli Wire PrefixCode
 
 private def header (n : Nat) (ws : List Nat) (price : Nat) : IO Unit := do
   let some out := Run.describe n ws | throw <| IO.userError "Brotli missing code"
+  let some reduced := Run.Aux.Factor.header n ws | throw <| IO.userError "factored code"
+  verify "factored bit optimum" (reduced.length == out.length)
+  let some (alt,[]) := (prefixCode n).run reduced | throw <| IO.userError "reduced acceptance"
   let suffix := [true,false,false,true]
   let some (c,rest) := (prefixCode n).run (out ++ suffix) | throw <| IO.userError "Brotli prefix"
   verify s!"Brotli header size {n} {ws.length} emitted {out.length}" (out.length == price && rest == suffix)
   for i in [:n] do
     let code := word .shorterFirst ws i
-    verify "word equality" (c.word i == code)
+    verify "word equality" (c.word i == code && alt.word i == code)
     if width ws i > 0 then
       verify "symbol consumption" (c.symbol.run (code ++ suffix) == some (i,suffix))
   for cut in [:out.length] do

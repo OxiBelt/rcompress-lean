@@ -1273,3 +1273,21 @@ to a general exclusion. [Study and implementation notes](BrotliBooks.md).
 
 **Next.** Share the parts of the dynamic program that cannot observe
 the price of the zero repeat. Preserve the complete bit optimum.
+
+## 80 · Isolate zero-repeat pricing and preserve a whole-header optimum
+
+**Theorem.** Share the right suffix across six zero-repeat prices,
+resolve three dependent columns and merge by capacity. The remaining
+columns cannot observe the lost price index. The same complete
+prefix theorem holds, with 32,274 transition attempts in place of
+128,304. The affine model separately charges merging and price queries.
+
+**Experiment.** All 2,490 short optima and all 186 corpus header sizes
+agree. Five shared choices changed the bits. Repricing ties within
+the chosen book eliminated 64 width commands on 17 chunks without
+spending any bits. The fixed preset was on every corpus frontier.
+[Proof map, workload results and handoff](BrotliFactors.md).
+
+**Next.** The 32-bit singleton control can decode 1,024 widths with
+no payload bits. Eliminate the commands themselves and test whether
+the tradeoff survives.

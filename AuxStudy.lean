@@ -106,6 +106,9 @@ def check (size : Nat) : IO Unit := do
         let target := min reference (small.getD reference)
         let proposed := Run.describe limit ws
         let some out := proposed | throw <| IO.userError "empty selection"
+        let some alt := Aux.Factor.header limit ws | throw <| IO.userError "no shared solution"
+        if alt.length != target then throw <| IO.userError "shared price mismatch"
+        probe limit ws alt
         if out.length != target then throw <| IO.userError s!"wire optimum {ws} {target} {out.length}"
         if let some s := small then
           if s < reference then simple := simple+1
