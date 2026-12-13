@@ -1233,3 +1233,13 @@ import RCompress.Formats.Deflate.InspectZlib
 import RCompress.Formats.Deflate.InspectConcat
 import RCompress.Formats.Deflate.InspectReplies
 import RCompress.Formats.Deflate.InspectMany
+import RCompress.Algorithms.Credit.SpanSummary
+import RCompress.Algorithms.Credit.SpanValid
+import RCompress.Algorithms.Credit.SpanTransfer
+import RCompress.Algorithms.Credit.SpanWitness
+import RCompress.Algorithms.Credit.SpanTouch
+import RCompress.Algorithms.Credit.SpanAgree
+import RCompress.Algorithms.Credit.SpanIndex
+import RCompress.Algorithms.Credit.SpanCapsule
+import RCompress.Cost.SpanMinimum
+import RCompress.Algorithms.Credit.SpanStop

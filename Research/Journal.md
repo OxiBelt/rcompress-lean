@@ -2063,3 +2063,20 @@ original bytes. [Scope, costs and reproduction](Inspect.md).
 
 **Next.** Characterize the precise history and window
 requirements of a fixed parse for context changes.
+
+## 124 · Distinguish history length from the bytes a parse observes
+
+**Proof.** The three scalar requirements compose in order.
+Two valid executions give the same output exactly when all
+touched dictionary bytes agree. For m touched positions,
+8m bits are necessary and sufficient under the fixed-parse
+model. A bounded scan can stop at the window.
+
+**Evidence.** The binary oracle tested 22651 histories and
+1286 parses. On the corpus split experiment the minimum
+contiguous suffixes totaled 223572 bytes and the distinct
+values totaled 37230. [Protocol and bounds](HistoryCredit.md).
+
+**Next.** Use the history criterion to change wrappers and
+select the smallest valid advertised window without changing
+the compressed payload.

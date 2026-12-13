@@ -388,3 +388,7 @@ jobs:
       - name: Compare compressed inspection with DEFLATE and wrapper checksums
         run: |
           lake exe InspectStudy --oracle | grep '96 block/header combinations, 64 paddings, 17 members, 5 presets'
+      - name: Compare minimum history values with binary outputs and exact address traces
+        run: |
+          lake exe CreditStudy --oracle | grep '1286 parses, 22651 histories, 7716 window checks'
+          lake exe CreditStudy | cmp - Research/Data/SeedSynthetic.csv

@@ -126,6 +126,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Checksum ring conflicts](Research/ChecksumHazards.md) proves exact capacity thresholds and deferred commits.
 [Ascending checksum cuts](Research/ChecksumOrder.md) protect a small ring with one saved value and prove exact read savings.
 [Compressed input inspection](Research/Inspect.md) proves raw and wrapper summary equivalence and exact payload preservation.
+[Minimum parse history](Research/HistoryCredit.md) proves exact resource summaries and an optimal sparse representation.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
