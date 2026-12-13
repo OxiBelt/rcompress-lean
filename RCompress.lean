@@ -1036,3 +1036,14 @@ import RCompress.Cost.HeaderCharge
 import RCompress.Cost.RetryCost
 import RCompress.Cost.ScanCharge
 import RCompress.Cost.ScanBudget
+import RCompress.Spec.CorrectedStates
+import RCompress.Spec.Apollo
+import RCompress.Cost.LaneCost
+import RCompress.Experiments.SixLiterals
+import RCompress.Spec.ChainOccurrence
+import RCompress.Cost.ChainMinimum
+import RCompress.Experiments.ChainWitness
+import RCompress.Experiments.ChainStream
+import RCompress.Experiments.ChainControls
+import RCompress.Experiments.ControlStreams
+import RCompress.Formats.Zstd.HTTPGate

@@ -1,0 +1,18 @@
+rfc	eid	status	section	type	submitted
+RFC1951	7764	Reported	3.2.5	Technical	2024-01-15
+RFC1951	8429	Reported	3.2.7	Technical	2025-05-25
+RFC1952	7517	Verified	2.3.1.1	Editorial	2023-05-16
+RFC7932	5948	Verified	3.5	Editorial	2019-12-28
+RFC7932	6977	Reported	9.3	Technical	2022-05-21
+RFC8878	6441	Verified	Appendix A	Technical	2021-02-25
+RFC8878	6442	Verified	3.1.1.5	Technical	2021-02-25
+RFC8878	7297	Verified	3.1.1.3.1.1	Technical	2023-01-03
+RFC8878	7567	Reported	3.1.1.3.1	Technical	2023-07-20
+RFC8878	8085	Reported	3.1.1.5	Technical	2024-08-19
+RFC8878	8195	Reported	4.2.2	Technical	2024-12-02
+RFC8878	8668	Reported	3.1.1.3.1.4	Technical	2025-12-03
+RFC8878	9223	Held for Document Update	3.1.1.1.3	Technical	2026-10-15
+RFC8878	9227	Rejected	3.1.1.3.2.1	Technical	2026-10-15
+RFC8878	9228	Held for Document Update	3	Technical	2026-10-16
+RFC8878	9266	Held for Document Update	5	Technical	2026-11-05
+RFC8878	9267	Held for Document Update	3.1.1.3.2.1	Technical	2026-11-05

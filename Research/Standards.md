@@ -33,6 +33,35 @@ row. Record differing interpretations separately from normative rules.
 | 9841 §§8.1–8.3 | Container, chunks, codec headers, flags and metadata | [Wire grammar and footer conflict](ContainerWire.md) |
 | 9841 §§8.4.1–8.4.12 | Ordering, resources, continuation, dictionary references, hashes, metadata repeats, directory and footer | [Syntax](ContainerWire.md), [order, directory and footer](ContainerLayout.md). [Explicit-key checksum](Highway.md). [Dictionary resolution and resource effects](ContainerSources.md). [Whole-file extraction, continuation and exact budget](ContainerExecution.md). Profile qualifications apply. |
 
+## Corrections and remaining coverage
+
+The [verified errata audit](VerifiedErrata.md) covers all five
+verified corrections in the [recorded RFC Editor snapshot](Data/Errata.tsv).
+It links the 8 MiB profile to arbitrary packetizations of a
+full Zstandard series. Recheck the registry on future audits.
+
+Keep the following qualifications visible in any claim of coverage.
+
+- DEFLATE has explicit tree-completeness and length-code
+  interpretations. The broad relation and the wrapper profile
+  are different claims. Audit the optional fields and incomplete
+  alphabets separately when comparing external implementations.
+- The Zstandard code-31 offset limit is a decoder choice in
+  the original sequence study. General offset coding, diagnostic
+  specificity for unsupported parameters and assumptions on
+  out-of-band dictionaries require separate evidence.
+- The Brotli distance comparison is qualified by active range.
+  Shared crossing behavior varies across implementations.
+  The RFC 9841 main-format and ordering footer rules conflict.
+  The container uses an explicit convention and caller-supplied
+  checksum key. No external container interoperability has
+  been established.
+- The section numbers cover codec semantics, not application
+  behavior such as resource filenames, delivery of dictionary
+  files or HTTP negotiation. Validity proofs cover the stated
+  data and resources. No claim about the performance or
+  safety of a native port follows from the Lean models.
+
 Use the RFC Editor records for
 [1952](https://www.rfc-editor.org/rfc/inline-errata/rfc1952.html),
 [8878](https://www.rfc-editor.org/rfc/inline-errata/rfc8878.html) and

@@ -230,3 +230,26 @@ jobs:
             "$p" br-shared 1 6 staged 2 24 serialized .lake/custom/custom.dict < "$f" | cmp - "${f%.br}.bin"
           done
           lake exe CheckpointStudy --rank Research/Data/CheckpointCuts.csv Research/Data/Checkpoints.csv | cmp - Research/Data/CheckpointFrontiers.csv
+      - name: Replay the verified errata and HTTP window boundary
+        run: |
+          lake exe ErrataStudy --oracle | grep '105 HTTP windows, 112 FSE transitions, 9 offset rows, 1734 headers, 1008 rejected, 934 positions'
+          lake exe ErrataStudy --vectors .lake/errata | cmp - Research/Data/ErrataVectors.csv
+          p=.lake/build/bin/Pipe
+          for f in .lake/errata/*.gz
+          do
+            "$p" gzip 1 2 < "$f" | cmp - "${f%.gz}.bin"
+          done
+          for f in .lake/errata/*.br
+          do
+            "$p" br-shared 1 1 staged 1 24 < "$f" | cmp - "${f%.br}.bin"
+          done
+          for f in .lake/errata/*.zst
+          do
+            "$p" zstd 1 64 window 9437184 < "$f" | cmp - "${f%.zst}.bin"
+          done
+          "$p" zstd 1 0 < .lake/errata/window104.zst | cmp - .lake/errata/window104.bin
+          if "$p" zstd 1 0 < .lake/errata/window105.zst > .lake/over-http
+          then exit 1
+          else test "$?" -eq 9
+          fi
+          test ! -s .lake/over-http

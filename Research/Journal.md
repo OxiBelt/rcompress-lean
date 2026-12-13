@@ -1714,3 +1714,24 @@ can be more expensive than early ones. See the
 **Next.** Reconcile the completed format surfaces with the
 standards and errata. Investigate remaining delivery, optional
 feature and interoperability gaps.
+
+## 104 · Verified errata as executable tests
+
+**Proof.** All five verified corrections in the seven-RFC
+snapshot are covered. The maximum Brotli repeat chains coexist
+exactly from 934 explicit positions, with a complete Shared
+Brotli witness. The Zstandard four-lane payload minimum is
+10 bytes with reuse or 12 with a new tree. For HTTP the
+window-byte test ends at 104, and restrictions commute with
+arbitrary packetization.
+
+**Evidence.** Of 1,734 size-header tests, 1,008 were rejected.
+All 112 corrected FSE state-zero edges passed. The final example
+cell in Table 18 conflicts with the update rule despite the
+penultimate fix. Independent CLIs accepted 23 of 24 generated
+streams. The extended distance witness is the sole rejection.
+[Snapshot, derivations, cases and handoff](VerifiedErrata.md).
+
+**Next.** Remove the implementation limit of 31 on transmitted
+Zstandard offset codes. Derive parser credit from finite input
+and then address the cost of long zero-support spans.
