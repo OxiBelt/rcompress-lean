@@ -15,10 +15,10 @@ row. Record differing interpretations separately from normative rules.
 | 1951 §§3.2.6–3.2.7 | Fixed and dynamic codes, tree repetitions, reserved symbols | [Fixed](Fixed.md) and [dynamic trees](Dynamic.md), [trained block writer](DynamicBooks.md), [learned path prices](Reprice.md) |
 | 1951 §3.3 | Full legal range and compliance | [Profile-qualified stream proofs](Deflate.md), [machine agreement and the 32-width case](DeflateMachine.md), [packet invariance and tight bounds](WireReplay.md) |
 | [8878](https://www.rfc-editor.org/rfc/rfc8878.html) §§3.1–3.1.1.2 | Frames, checksums, window, block headers, raw and RLE blocks | [Framing and plain blocks](ZstdFrames.md), [checksum and assembly](ZstdDecoder.md) |
-| 8878 §3.1.1.3 | Compressed blocks, literal modes and sequence coding | [Sequences](SequenceWire.md), [literals](ZstdLiterals.md), [block assembly](ZstdDecoder.md), [full compressed-frame writer](ZstdGroups.md) |
+| 8878 §3.1.1.3 | Compressed blocks, literal modes and sequence coding | [Sequences](SequenceWire.md), [literals](ZstdLiterals.md), [block assembly](ZstdDecoder.md), [full compressed-frame writer](ZstdGroups.md), [all literal modes](LiteralTrees.md) |
 | 8878 §§3.1.1.4–3.1.2 | Sequence execution, repeat offsets, skippable frames and concatenation | [Sequence semantics](RepeatStates.md), [framing and skips](ZstdFrames.md) |
 | 8878 §4.1 | Finite State Entropy tables, reverse bits and transitions | [Description and layout proofs](FSE.md), [interleaving](SequenceWire.md) |
-| 8878 §4.2 | Huffman weights, tree construction and literal streams | [Literal section proofs](ZstdLiterals.md) |
+| 8878 §4.2 | Huffman weights, tree construction and literal streams | [Literal section proofs](ZstdLiterals.md), [minimax weights](WeightBank.md), [tree training and reuse](LiteralTrees.md) |
 | 8878 §5 and appendix A | Dictionaries, offsets and predefined tables | [Predefined cells](FSE.md), [dictionary parsing](ZstdDecoder.md) |
 | [9659](https://www.rfc-editor.org/rfc/rfc9659.html) §§3, 5.1 | HTTP zstd window rules separate from general frames | [Window predicates and plain profile](ZstdFrames.md), [composed profile](ZstdDecoder.md) |
 | [1950](https://www.rfc-editor.org/rfc/rfc1950.html) §§2.1–2.3 | Header, dictionary identifier, payload, Adler-32 and compliance | [Wrapper proofs](Wrappers.md), [incremental header scanning](HeaderScans.md), [minimal opening states](ZlibMinimum.md), [streaming](StreamingWrappers.md) |

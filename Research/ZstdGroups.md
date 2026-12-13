@@ -6,8 +6,9 @@ This implementation connects the [bounded match parser](IndexedMatches.md),
 frame with a 128 KiB window, no dictionary, checksum or content size.
 It uses raw, RLE and compressed blocks. Compressed blocks have raw or
 RLE literals and predefined sequence tables. The proof covers both
-window interpretations and satisfies the HTTP window bound. Other
-literal and table modes remain separate research surfaces.
+window interpretations and satisfies the HTTP window bound. The later
+[trained literal engine](LiteralTrees.md) extends this interface to all
+literal modes. Other sequence table modes remain separate research surfaces.
 
 ## A parser-independent contract
 

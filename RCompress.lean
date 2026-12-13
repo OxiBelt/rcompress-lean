@@ -561,3 +561,12 @@ import RCompress.Algorithms.CapacityBank
 import RCompress.Cost.CapacityLimit
 import RCompress.Formats.Zstd.Huffman.BankWire
 import RCompress.Experiments.Bank
+import RCompress.Formats.Zstd.Huffman.FullWeights
+import RCompress.Formats.Zstd.Huffman.TreeTraining
+import RCompress.Cost.StreamBudget
+import RCompress.Algorithms.LiteralPreview
+import RCompress.Algorithms.LiteralOffer
+import RCompress.Algorithms.AdaptiveLiterals
+import RCompress.Cost.LiteralCanonical
+import RCompress.Cost.LiteralRegret
+import RCompress.Formats.Zstd.LiteralEngine

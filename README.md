@@ -69,6 +69,7 @@ The [wrapper header study](Research/HeaderScans.md) checks bounded gzip metadata
 The [zlib opening study](Research/ZlibMinimum.md) proves minimum state counts and verifies five equivalent FCHECK tests.
 The [streaming wrappers](Research/StreamingWrappers.md) preserve integrity, suffixes and cumulative gzip member budgets across packets.
 The [six-table Zstandard weight encoder](Research/WeightBank.md) achieves a tight 108-byte worst case among complete positive accuracy-five dyadic tables.
+[Trained literal sections](Research/LiteralTrees.md) integrate tree reuse with arbitrary block-local Zstandard parsers and bound local wire regret.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

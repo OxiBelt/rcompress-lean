@@ -44,3 +44,5 @@ jobs:
         run: lake exe BookStudy --oracle
       - name: Reproduce FSE table search and weight budget witnesses
         run: lake exe BankStudy
+      - name: Compare complete four-symbol literal trees
+        run: lake exe LiteralStudy --quick

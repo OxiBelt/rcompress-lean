@@ -1040,3 +1040,23 @@ in transition bits that costs an extra byte with training.
 **Next.** Construct Zstandard literal trees directly from sparse
 histograms. Prove that their final leaf is recoverable and compare
 single and four streams with the raw, RLE and reuse alternatives.
+
+## 67 · Compare complete literal sections with trained payloads
+
+**Theorem.** A sparse package-merge tree is serializable and minimizes
+the payload bits of the observed literals. A single layout suffices
+for size selection. Against any legal section at the same input and
+incoming tree, the byte gap is at most 106 below 1,024 literals and
+109 otherwise. The independent grammar includes header alternatives.
+Whole-frame round trips cover every block-local parser and both
+window interpretations.
+
+**Experiment.** Four-symbol enumeration found 6,816 one-byte section
+losses among 3,100,672 cases. A single swap at one of three terminal
+indices recovered 6,774 of them. The other 42 require a change in
+shape. Lean and Zstandard CLI decoded 36 combinations of workloads,
+block sizes and parsing modes. [Data and handoff](LiteralTrees.md).
+
+**Next.** Certify which exchanges need consideration once the final
+two FSE states and omitted leaf have been removed from the histogram.
+Use the exact stream phases to avoid materializing reversed bit lists.
