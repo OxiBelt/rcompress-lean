@@ -1,0 +1,5 @@
+input,parser,block,pools,literals,stored,trained,exchange,trials,scored,groups,priced,skipped,wins,max_gain,fits
+stress,independent,128,64,8192,8320,5654,5646,923,923,280,270,0,8,1,64
+stress,independent,1023,64,65472,65600,31447,31444,642,642,158,141,0,3,1,64
+stress,independent,1024,64,65536,65664,32046,32037,647,647,159,142,0,8,2,64
+stress,independent,2048,64,131072,131200,61613,61608,649,649,158,108,0,5,1,64

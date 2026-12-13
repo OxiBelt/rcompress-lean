@@ -38,6 +38,7 @@ import Checks.Integrity
 import Checks.Members
 import Checks.Bank
 import Checks.LiteralTrees
+import Checks.Exchange
 
 open RCompress
 
@@ -879,4 +880,5 @@ def main : IO Unit := do
   Checks.members
   Checks.banks
   Checks.trees
+  Checks.exchanges
   oracleChecks

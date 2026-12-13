@@ -46,3 +46,7 @@ jobs:
         run: lake exe BankStudy
       - name: Compare complete four-symbol literal trees
         run: lake exe LiteralStudy --quick
+      - name: Compare grouped exchanges against complete rescoring
+        run: |
+          lake exe ExchangeStudy --oracle | cmp - Research/Data/ExchangeOracle.csv
+          lake exe ExchangeStudy --frontier Research/Data/Exchange.csv | cmp - Research/Data/ExchangeFrontiers.csv

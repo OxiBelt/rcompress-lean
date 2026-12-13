@@ -1060,3 +1060,21 @@ block sizes and parsing modes. [Data and handoff](LiteralTrees.md).
 **Next.** Certify which exchanges need consideration once the final
 two FSE states and omitted leaf have been removed from the histogram.
 Use the exact stream phases to avoid materializing reversed bit lists.
+
+## 68 · Group terminal exchanges and test cross-block effects
+
+**Theorem.** Exact lane repricing and a 30-slot reduction match full
+rescoring of all active charged-to-terminal exchanges with different
+widths. A single exchange saves at most three bytes on one stream,
+six on four streams. A whole-search skip preserves the offer.
+
+**Experiment.** Across the 66 Canterbury cases there were 56,112
+additional tree prices after filtering 912,290 possible moves. The
+987 bytes saved across 12,564 independently priced pools make the work
+tradeoff material. A local one-byte win increased an actual two-block
+frame from 61 to 64 bytes, confirmed with Zstandard CLI 1.5.7.
+[Proof map, tradeoffs and vectors](TreeExchange.md).
+
+**Next.** Use exact scheduling over replacement choices to price
+the effect of keeping a tree across future blocks. Isolate the book
+state by using block-local parses and explicit offsets.

@@ -90,6 +90,9 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "mask" => some (Zstd.Group.masked false src)
       | "slots" => some (Zstd.Group.masked true src)
       | "trees" => some (Zstd.Group.withTrees Zstd.Literals.trained src)
+      | "exchange" => some (Zstd.Group.withTrees Zstd.Huffman.Exchange.guarded src)
+      | "exchange-only" =>
+        some (Zstd.Group.withTrees Zstd.Huffman.Exchange.guarded Zstd.Group.identity)
       | "trees-only" => some (Zstd.Group.withTrees Zstd.Literals.trained Zstd.Group.identity)
       | "trees-dp" =>
         some (Zstd.Group.withTrees Zstd.Literals.trained

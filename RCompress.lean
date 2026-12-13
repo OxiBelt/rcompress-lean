@@ -570,3 +570,12 @@ import RCompress.Algorithms.AdaptiveLiterals
 import RCompress.Cost.LiteralCanonical
 import RCompress.Cost.LiteralRegret
 import RCompress.Formats.Zstd.LiteralEngine
+import RCompress.Algorithms.Exchange
+import RCompress.Cost.ExchangePrice
+import RCompress.Cost.ExchangeClass
+import RCompress.Algorithms.LaneDeltas
+import RCompress.Algorithms.Buckets
+import RCompress.Algorithms.ExchangeSet
+import RCompress.Cost.ExchangeFilter
+import RCompress.Algorithms.ExchangeEngine
+import RCompress.Algorithms.ExchangeGate
