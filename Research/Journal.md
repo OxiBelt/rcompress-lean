@@ -1579,3 +1579,20 @@ at the price of 2,048 output calls. [Proof and study](BrotliRaw.md).
 
 **Next.** Separate committed command effects from their delivery,
 so a large copy can be pulled under a smaller output quota.
+
+## 97 · Interrupt output without interrupting validation
+
+**Proof.** Periodic copies can be delivered under any positive
+quota before the final ring refresh. The mixed loop preserves
+complete stream acceptance, progress and final output. With P
+input deliveries and N output bytes, the number T of nonempty
+writes at quota q satisfies N ≤ qT and (q+1)T ≤ 2N + P(q−1).
+
+**Evidence.** The 16 MiB stress word passed at quota 4,096 and
+failed one byte below budget without output. All 132 ordinary
+corpus rows passed. A 65,536-byte literal insertion still required
+a full ready array even at quota 64.
+[Scenarios, limits and handoff](BrotliQuota.md).
+
+**Next.** Separate literal insertion and reference parsing, with
+incremental contexts and retained input bounds.

@@ -99,6 +99,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Optimal ring rotation](Research/RingRotation.md) derives the minimum data-independent writes after any local or external copy and checks actual cyclic arrays.
 [Rolling Brotli decoding](Research/BrotliRolling.md) verifies every input partition with growing history, previews and byte-cut lower bounds for ordinary streams.
 [Eager Brotli payload delivery](Research/BrotliRaw.md) proves safe byte cuts for raw and metadata blocks, avoiding quadratic input retries.
+[Brotli output quotas](Research/BrotliQuota.md) defers validated copies, proves the write limit and bounds output fragmentation over arbitrary input partitions.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

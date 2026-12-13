@@ -27,6 +27,12 @@ def rotatingCase (std : Standard) (src : Sources) (ext : Bool) (xs : Bytes) (cap
           current.state.stored.tape.base.cells.size == min current.state.window data.size)
       let result := if current.finish then some data.toList else none
       verify "final" (result == want && eagerAll std.context src ext cap parts == want)
+      let q := (i+j)%5+1
+      verify "quota" (Quota.decode std.context src ext cap q parts == want)
+      if let some actual := want then
+        let count := Quota.total cap q ⟨#[],start std.context src ext⟩ parts
+        verify "write bounds" (actual.length ≤ q*count &&
+          (q+1)*count ≤ 2*actual.length + parts.length*(q-1))
       cases := cases+1
   return cases
 
