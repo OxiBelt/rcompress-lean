@@ -75,6 +75,7 @@ The [exchange study](Research/TreeExchange.md) reduces up to 759 moves to 30 slo
 [Bounded suffix queries](Research/SuffixCeilings.md) preserve those frame bytes and certify a cache choice with no excess hold-price calls.
 The [forward literal writer](Research/ForwardLiterals.md) verifies descending output, eight-bit numerals and four independent lanes.
 [Packed literal tables](Research/PackedNumerals.md) classify all 1,269 reachable fields and prove tight coding bounds.
+The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman weights over two accuracy levels and gives a one-byte approximation.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

@@ -43,6 +43,7 @@ import Checks.Schedule
 import Checks.Ceilings
 import Checks.Forward
 import Checks.FieldLayouts
+import Checks.SparseFSE
 
 open RCompress
 
@@ -889,4 +890,5 @@ def main : IO Unit := do
   Checks.ceilings
   Checks.forwardLanes
   Checks.fieldLayouts
+  Checks.sparseFSE
   oracleChecks

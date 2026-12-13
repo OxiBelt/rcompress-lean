@@ -52,3 +52,5 @@ jobs:
           lake exe ExchangeStudy --frontier Research/Data/Exchange.csv | cmp - Research/Data/ExchangeFrontiers.csv
       - name: Replay all short tree schedules
         run: lake exe ScheduleStudy --oracle
+      - name: Compare sparse FSE with integer table enumeration
+        run: lake exe SparseStudy --oracle

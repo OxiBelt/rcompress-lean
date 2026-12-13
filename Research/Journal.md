@@ -1147,3 +1147,21 @@ often save storage at a substantial increase in logical loads.
 
 **Next.** Optimize FSE weight descriptions over sparse distributions
 while accounting for independent alignment of header and transitions.
+
+## 73 · Optimize sparse dyadic counts including both alignments
+
+**Theorem.** Backward search over required symbols and normalized
+counts gives the shortest legal weight description among direct and
+dyadic FSE competitors, including log six, holes, negative units,
+alternate end states and count padding. A single label per mass and
+zero-run state is within one byte.
+
+**Experiment.** An independent integer-table oracle agreed on all
+672 small problems. The exact search reduced 84 real descriptions
+from 5,216 to 4,778 bytes, seven bytes below the cheaper search.
+All 44 corpus frames passed the external Zstandard CLI comparison.
+[Optimality, bounds, data and counterexample](SparseFSE.md).
+
+**Next.** Derive a test for dominance across both future alignments.
+Compare exact pruning with both row sizes before applying it to
+frame generation.
