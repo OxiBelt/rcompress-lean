@@ -176,3 +176,21 @@ jobs:
         run: |
           lake exe CeilingStudy --oracle
           lake exe CeilingStudy --parse | cmp - Research/Data/PeakHeaders.csv
+      - name: Test Brotli pending input limits at the last bit
+        run: |
+          lake exe InputStudy --oracle | grep '99 accepted, 34532 early failures'
+          lake exe InputStudy --cuts .lake/offsets | cmp - Research/Data/BrotliInput.csv
+          p=.lake/build/bin/Pipe
+          for key in small large
+          do
+            if test "$key" = small
+            then mode=br width=277396
+            else mode=br-shared width=363158
+            fi
+            base=".lake/offsets/$key-cut"
+            "$p" "$mode" "$width" 50770 literal 17 < "$base.br" | cmp - "$base.bin"
+            if "$p" "$mode" 400000 50770 literal 17 < "$base.bad" > .lake/bad-coding
+            then exit 1
+            else test "$?" -eq 9
+            fi
+          done

@@ -102,6 +102,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Brotli output quotas](Research/BrotliQuota.md) defers validated copies, proves the write limit and bounds output fragmentation over arbitrary input partitions.
 [Interruptible Brotli insertions](Research/BrotliLiterals.md) carries literal contexts through every pause and caps the ready output array at the chosen quota.
 [Sharp Brotli header limits](Research/BrotliHeaderLimit.md) proves maximum bit consumption for three profiles and constructs complete streams that attain each bound.
+[Bounded pending input](Research/BrotliInput.md) proves when a paused Brotli decoder can reject all futures and reaches the final bit of the largest headers.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

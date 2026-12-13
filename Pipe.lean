@@ -157,7 +157,7 @@ def microStep {limit : Nat} (quota : Nat) (old : Micro.Cursor limit) (xs : Bytes
     IO (Option (Micro.Cursor limit)) := do
   let mut current := Micro.beginPacket old xs
   repeat
-    match Micro.poll quota current with
+    match Micro.Capped.poll quota current with
     | .failed => return none
     | .parked c =>
       sendPieces (Micro.finalPart c.node) quota

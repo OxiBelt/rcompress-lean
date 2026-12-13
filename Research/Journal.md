@@ -1633,3 +1633,21 @@ cutoff. [Proof, construction, replay and scope](BrotliHeaderLimit.md).
 
 **Next.** Derive bit ceilings for unfinished commands and apply
 rejection only when no continuation can produce a valid stream.
+
+## 100 · Refuse permanently stalled Brotli input
+
+**Proof.** Every successful extension of a normalized pause is
+short of its state-specific limit. The guarded pull loop preserves
+the decoder result on every partition. At packet boundaries a
+retained suffix has at most 222 bits outside coding headers.
+Inside them the ordinary and extended limits are 2,219,073 and
+2,905,153 retained bits. Valid two-block examples reach these
+limits at byte cuts in the reference machine.
+
+**Evidence.** On 131,072 two-byte trials the guard failed early
+34,532 times. All acceptances and rejections matched the independent
+decoder. Both shifted maxima resumed from one missing bit in the
+coding header. See [proofs, replay and handoff](BrotliInput.md).
+
+**Next.** Preserve intermediate parses within a coding header.
+Whole-header retention bounds still admit repeated large reads.
