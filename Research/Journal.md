@@ -2080,3 +2080,20 @@ values totaled 37230. [Protocol and bounds](HistoryCredit.md).
 **Next.** Use the history criterion to change wrappers and
 select the smallest valid advertised window without changing
 the compressed payload.
+
+## 125 · Convert wrappers with one tokenization
+
+**Proof.** Conversion preserves raw bytes and regenerated
+output and agrees with the two-scan reference on failures.
+Any actual positive history requirement excludes unchanged
+conversion to gzip. The chosen zlib window is minimal among
+valid contexts for that payload.
+
+**Evidence.** All 58 converted reference and boundary outputs
+matched external decoding. The oracle compared 384 pairs
+and rejected 672 damaged or non-single inputs.
+[Handoff and replay](WrapperTransfer.md).
+
+**Next.** Rebind zlib dictionaries to the values actually
+used by a parse and validate delivery through an ordinary
+decoder.

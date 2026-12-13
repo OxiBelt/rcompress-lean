@@ -392,3 +392,7 @@ jobs:
         run: |
           lake exe CreditStudy --oracle | grep '1286 parses, 22651 histories, 7716 window checks'
           lake exe CreditStudy | cmp - Research/Data/SeedSynthetic.csv
+      - name: Compare exact wrapper transfer and minimum zlib widths
+        run: |
+          lake exe RepackStudy --oracle | grep '384 bidirectional pairs, 672 corrupted or non-single inputs'
+          lake exe RepackStudy .lake/repack | cmp - Research/Data/RepackWindows.csv

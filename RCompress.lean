@@ -1243,3 +1243,10 @@ import RCompress.Algorithms.Credit.SpanIndex
 import RCompress.Algorithms.Credit.SpanCapsule
 import RCompress.Cost.SpanMinimum
 import RCompress.Algorithms.Credit.SpanStop
+import RCompress.Formats.Deflate.CreditWire
+import RCompress.Formats.Deflate.WindowChoice
+import RCompress.Formats.Deflate.Repack
+import RCompress.Formats.Deflate.RepackExact
+import RCompress.Formats.Deflate.RepackOne
+import RCompress.Formats.Deflate.RepackFuse
+import RCompress.Formats.Deflate.RepackLimits
