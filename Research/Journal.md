@@ -1327,3 +1327,20 @@ and the conservative whole-group hypothesis are preserved separately.
 
 **Next.** Resolve the flat main-alphabet optimum at every depth and
 use the prefix results in a trained Brotli payload writer.
+
+## 83 · Derive every flat alphabet price and optimize a literal block
+
+**Proof.** Closed-form constructions attain the global bit minima
+for all flat canonical codes at depths 1 through 15. The maximum is
+32 bits. The writer compares the header and literal payload jointly.
+Seven-bit data are cheaper to emit at eight bits through three bytes.
+A general final insertion round-trips with any accepted literal book
+covering its symbols. Its bounded emitter equals list packing.
+
+**Experiment.** The 4,096-case sweep found 192 bit wins and 64 byte
+wins over minimum eligible depth. Both flat and stored-or-flat modes
+passed all whole corpus files through Lean and the reference codec.
+The selected form occupied 2,660,301 bytes. [Proofs and reproduction](BrotliFlat.md).
+
+**Next.** Train a main alphabet from arbitrary literal histograms and
+study where payload optimization loses after charging the entire header.

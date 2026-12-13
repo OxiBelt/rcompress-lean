@@ -75,3 +75,8 @@ jobs:
           lake exe CutoffStudy --oracle
           lake exe CutoffStudy --profiles | cmp - Research/Data/DistanceProfiles.csv
           lake exe CutoffStudy --compare Research/Data/DistanceCLI.csv | grep 'differences full 245, narrow 12, whole bands 0'
+      - name: Check flat Brotli alphabets and complete insertion choices
+        run: |
+          lake exe FlatStudy --sizes | cmp - Research/Data/FlatSizes.csv
+          lake exe FlatStudy --oracle
+          lake exe FlatStudy --vectors .lake/flat-vectors

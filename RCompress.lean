@@ -743,3 +743,16 @@ import RCompress.Experiments.CutoffPeak
 import RCompress.Cost.CutoffWork
 import RCompress.Experiments.DistanceFringe
 import RCompress.Cost.WholeBands
+import RCompress.Cost.FlatFee
+import RCompress.Cost.FlatSpan
+import RCompress.Cost.FlatMinimum
+import RCompress.Formats.Brotli.FlatDirect
+import RCompress.Formats.Brotli.FlatTiny
+import RCompress.Cost.UniformOptimum
+import RCompress.Algorithms.FlatDispatch
+import RCompress.Formats.Brotli.InsertBook
+import RCompress.Formats.Brotli.InsertBlock
+import RCompress.Cost.LiteralWidth
+import RCompress.Formats.Brotli.FlatLiteral
+import RCompress.Pipeline.InsertPack
+import RCompress.Algorithms.FlatPass

@@ -35,6 +35,15 @@ def brotliBooks : IO Unit := do
   verify "partial postfix boundary" (label Peak.witness == .decoded [65])
   verify "window exclusion" (label (Peak.sample 31 0 6) == .outside [65])
   verify "bad distance book" (label (Peak.sample 30 10 10) == .refused)
+  for xs in [[],[0],[1],[64],[127,126,125],[64,64,64,64],List.range 256 |>.map UInt8.ofNat] do
+    let auto := Write.Flat.storedOrFlat xs
+    verify "flat automatic" (decompress model xs.length auto == some xs &&
+      auto.length ≤ storedSize xs.length)
+    if !xs.isEmpty then
+      let out := Write.Flat.run xs
+      verify "flat buffered" (out == Write.Flat.encode xs && decompress model xs.length out == some xs)
+  verify "flat crossover" ((Write.Flat.inspect [64]).width == 8 &&
+    (Write.Flat.inspect [64,0,0,0]).width == 7)
   IO.println "Brotli complete header search, fillers, both simple trees and all truncations passed"
 
 end Checks
