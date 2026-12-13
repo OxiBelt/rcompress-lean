@@ -34,3 +34,11 @@ jobs:
         run: lake exe Routes
       - name: Cross-check indexed match graphs and search-depth examples
         run: lake exe Matches
+      - name: Check entropy costs, state classes and continuation bounds
+        run: |
+          lake exe Machines
+          lake exe Gaps
+          lake exe PriceStudy 9
+          lake exe BitStudy 9
+      - name: Compare length-limited codebooks with exhaustive choices
+        run: lake exe BookStudy --oracle

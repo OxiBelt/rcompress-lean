@@ -719,3 +719,19 @@ optimization one member regressed and two improved by one byte.
 **Next.** Derive and check a length-limited entropy optimizer for
 data-adaptive dynamic blocks. Charge the tree descriptions as well as
 the coded payload.
+
+## 47 · Length-limited entropy codes
+
+**Theorem.** Binary package selection is optimal even against
+overfilled alternatives. A secondary price guarantees saturation with
+zero weights. The resulting counts are nested. A linear width scan
+and elimination of the final merge preserve every output width.
+
+**Experiment.** The exhaustive solver compared 1,059,824 feasible
+alternatives. Omitting the top row reduces the mask ceiling for the
+286-symbol alphabet from 972 to 900 bytes. The unadjusted algorithm
+leaves gaps on 426 tested cases.
+[Proof chain and handoff](PackageMerge.md).
+
+**Next.** Select the support from observed symbols and connect the
+result to complete compressed DEFLATE blocks and their wrappers.
