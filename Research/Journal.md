@@ -864,3 +864,20 @@ trained workloads prefer direct scans over every experimental width.
 
 **Next.** Build minima only when requested. Compare the cost of
 a first miss with the scalar scan it replaces.
+
+## 56 · Fill only requested groups
+
+**Theorem.** One upper-bound comparison against the winning suffix
+position suffices to detect a hit. Fills correspond to first requests.
+On the same requests, demand needs no more score comparisons than
+either scalar or rolling. Charging one comparison for the guard
+makes width two exactly as expensive as scalar plus one per miss.
+
+**Experiment.** Trained plrabn12.txt at width five uses 192 fills
+for 2,252 requests and beats scalar even with guards. Continuous
+maintenance wins the comparison objective on most other files.
+[Ledger, frontiers and handoff](DemandMinima.md).
+
+**Next.** Move from a single block to exact block selection on a
+bounded cut graph. Include position-dependent stored padding,
+presets and history that survives a block boundary.

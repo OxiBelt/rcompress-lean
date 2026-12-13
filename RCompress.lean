@@ -419,3 +419,11 @@ import RCompress.Algorithms.SegmentScan
 import RCompress.Algorithms.RangeTable
 import RCompress.Formats.Deflate.FastDeflate
 import RCompress.Cost.RangeCost
+import RCompress.Core.Demand
+import RCompress.Core.Seen
+import RCompress.Algorithms.DemandSweep
+import RCompress.Algorithms.DemandScan
+import RCompress.Algorithms.DemandTable
+import RCompress.Core.SeenKeys
+import RCompress.Cost.DemandCost
+import RCompress.Cost.DemandMeter

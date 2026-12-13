@@ -1,4 +1,4 @@
-import RCompress.Algorithms.RangeTable
+import RCompress.Algorithms.DemandTable
 import RCompress.Pipeline.OrderEngine
 
 namespace RCompress.LZ.Bellman.Kernel
@@ -38,36 +38,51 @@ def fixed (t : Task h xs) (order : t.graph.Ordered) :=
   Kernel.fixed t.graph fixedPrice order (by rw [t.profile];exact fixed_ordered)
     (t.profile.symm ▸ Shortest.separate)
 
-def start (t : Task h xs) (order : t.graph.Ordered) (width : Nat) : State t :=
-  let k := fixed t order
-  let ts := k.tokens width h.length
-  learn t coder ts (Bellman.route (k.proved width) _)
+inductive Mode
+  | rolling | demand
+  deriving Repr, DecidableEq
 
-theorem start_eq (t : Task h xs) (order : t.graph.Ordered) (width : Nat) :
-    start t order width = t.start order coder := by
+def Mode.choose {g : Graph} {p : Price} (m : Mode) (k : Kernel g p) (width i : Nat) :=
+  match m with
+  | .rolling => k.tokens width i
+  | .demand => k.path width i
+
+theorem Mode.same {g : Graph} {p : Price} (m : Mode) (k : Kernel g p) (width i : Nat) :
+    m.choose k width i = parse k.original i := by
+  cases m
+  · exact k.same ..
+  · exact k.path_eq ..
+
+def start (m : Mode) (t : Task h xs) (order : t.graph.Ordered) (width : Nat) : State t :=
+  let k := fixed t order
+  let ts := m.choose k width h.length
+  learn t coder ts (by dsimp only [ts];rw [m.same];exact parse_valid ..)
+
+theorem start_eq (m : Mode) (t : Task h xs) (order : t.graph.Ordered) (width : Nat) :
+    start m t order width = t.start order coder := by
   have stable (u v) (a : t.route u) (b : t.route v) (e : u = v) :
       learn t coder u a = learn t coder v b := by subst u;rfl
-  exact stable _ _ _ _ ((fixed t order).same width h.length)
+  exact stable _ _ _ _ (m.same (fixed t order) width h.length)
 
-def fixedRaw (slots depth width : Nat) (h xs : Bytes) :=
+def fixedRaw (slots depth width : Nat) (h xs : Bytes) (m : Mode := .rolling) :=
   let t := indexed h xs slots depth
   let k := fixed t (Graph.order limits _ slots depth)
-  Packed.block 64 (k.tokens width h.length)
+  Packed.block 64 (m.choose k width h.length)
 
-theorem fixed_eq (slots depth width : Nat) (h xs : Bytes) :
-    fixedRaw slots depth width h xs = Shortest.write (Shortest.fast h xs slots depth) :=
+theorem fixed_eq (slots depth width : Nat) (h xs : Bytes) (m : Mode := .rolling) :
+    fixedRaw slots depth width h xs m = Shortest.write (Shortest.fast h xs slots depth) :=
   congrArg (Packed.block 64)
-    ((fixed (indexed h xs slots depth) (Graph.order limits _ slots depth)).same width h.length)
+    (m.same (fixed (indexed h xs slots depth) (Graph.order limits _ slots depth)) width h.length)
 
-@[noinline] def translated (g : Graph) (ls ds : Array Nat) (z : Nat)
+@[noinline] def translated (mode : Mode) (g : Graph) (ls ds : Array Nat) (z : Nat)
     (parts : Separate g.limits (price ls ds z)) (rows : Nat → List Span)
     (same : rows = g.ranked parts.distanceCost) (width i : Nat) :=
-  (Kernel.orderedRows g (price ls ds z) parts rows same).tokens width i
+  mode.choose (Kernel.orderedRows g (price ls ds z) parts rows same) width i
 
-def path (t : Task h xs) (order : t.graph.Ordered) (width : Nat) (b : Books) (z : Nat) :=
+def path (mode : Mode) (t : Task h xs) (order : t.graph.Ordered) (width : Nat) (b : Books) (z : Nat) :=
   let ds := b.distances.toArray
   let m := Method.guided
-  translated t.graph b.literals.toArray ds z (t.profile.symm ▸ separate b z)
+  translated mode t.graph b.literals.toArray ds z (t.profile.symm ▸ separate b z)
     (m.rows t.graph ds z (m.prepare ds z)) (by
       rw [m.rows_eq t order]
       cases t with
@@ -78,31 +93,33 @@ def path (t : Task h xs) (order : t.graph.Ordered) (width : Nat) (b : Books) (z 
           dsimp only at same ⊢
           subst l;rfl) width h.length
 
-theorem path_eq (t : Task h xs) (order : t.graph.Ordered) (width : Nat) :
-    path t order width = t.path := by
+theorem path_eq (mode : Mode) (t : Task h xs) (order : t.graph.Ordered) (width : Nat) :
+    path mode t order width = t.path := by
   funext b z
-  rw [path,translated,Kernel.same,Kernel.ordered_eq];rfl
+  rw [path,translated,Mode.same,Kernel.ordered_eq];rfl
 
-def final (t : Task h xs) (order : t.graph.Ordered) (width : Nat) (actions : List Policy) :=
-  let initial := start t order width
+def final (m : Mode) (t : Task h xs) (order : t.graph.Ordered) (width : Nat) (actions : List Policy) :=
+  let initial := start m t order width
   let candidate := actions.foldl
-    (stepWith t (path t order width) (path_eq t order width)) initial
+    (stepWith t (path m t order width) (path_eq m t order width)) initial
   initial.pick candidate
 
-theorem final_eq (t : Task h xs) (order : t.graph.Ordered) (width : Nat) (actions : List Policy) :
-    final t order width actions = output t (t.start order coder) actions := by
+theorem final_eq (m : Mode) (t : Task h xs) (order : t.graph.Ordered) (width : Nat) (actions : List Policy) :
+    final m t order width actions = output t (t.start order coder) actions := by
   rw [final,start_eq,stepWith_eq];rfl
 
-def compress (slots depth width : Nat) (actions : List Policy) (h xs : Bytes) :=
+def compress (slots depth width : Nat) (actions : List Policy) (h xs : Bytes) (m : Mode := .rolling) :=
   let t := indexed h xs slots depth
-  final t (Graph.order limits _ slots depth) width actions
+  final m t (Graph.order limits _ slots depth) width actions
 
-theorem identical (slots depth width : Nat) (actions : List Policy) (h xs : Bytes) :
-    compress slots depth width actions h xs = Reprice.compress slots depth actions h xs :=
-  final_eq (indexed h xs slots depth) (Graph.order limits _ slots depth) width actions
+theorem identical (slots depth width : Nat) (actions : List Policy) (h xs : Bytes)
+    (m : Mode := .rolling) :
+    compress slots depth width actions h xs m = Reprice.compress slots depth actions h xs :=
+  final_eq m (indexed h xs slots depth) (Graph.order limits _ slots depth) width actions
 
 theorem roundtrip (slots depth width : Nat) (actions : List Policy) {limit : Nat}
-    (fit : xs.length ≤ limit) : inflate limit (compress slots depth width actions [] xs) = some xs := by
-  rw [identical];exact inflate_ok _ _ _ fit
+    (fit : xs.length ≤ limit) (m : Mode := .rolling) :
+    inflate limit (compress slots depth width actions [] xs m) = some xs := by
+  rw [identical _ _ _ _ _ _ m];exact inflate_ok _ _ _ fit
 
 end RCompress.Deflate.Reprice.Range

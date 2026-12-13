@@ -58,6 +58,7 @@ The [refitting study](Research/HeaderRefit.md) proves descent and compares alter
 The [data repricing study](Research/Reprice.md) optimizes supported paths under arbitrary learned fees and compares full streams with a joint body oracle.
 The [price ordering study](Research/PriceOrder.md) defers match verification and skips sorting certified prefixes with identical output.
 The [range-minimum study](Research/RangeMinima.md) preserves full path tables with bounded aligned groups and exact query costs.
+The [on-demand study](Research/DemandMinima.md) proves a one-sided cache-hit test, a fill bound and a comparison threshold.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

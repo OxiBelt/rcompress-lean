@@ -124,6 +124,8 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     let d ← depth.toNat?
     match mode with
     | "fixed" => some (Deflate.Reprice.Range.fixedRaw 65536 d w [] xs)
+    | "demand-fixed" => some (Deflate.Reprice.Range.fixedRaw 65536 d w [] xs .demand)
+    | "demand-mixed" => some (Deflate.Reprice.Range.compress 65536 d w [.explore 8,.strict,.strict] [] xs .demand)
     | "mixed" => some (Deflate.Reprice.Range.compress 65536 d w [.explore 8,.strict,.strict] [] xs)
     | _ => none
   | ["fee-order",mode,depth] =>

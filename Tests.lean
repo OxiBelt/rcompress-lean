@@ -25,6 +25,7 @@ import Checks.Refit
 import Checks.Reprice
 import Checks.FeeOrder
 import Checks.RangeMinima
+import Checks.Demand
 
 open RCompress
 
@@ -853,4 +854,5 @@ def main : IO Unit := do
   Checks.reprice
   Checks.feeOrder
   Checks.rangeMinima
+  Checks.demand
   oracleChecks
