@@ -782,3 +782,17 @@ oracle enumerated 36,864 assignments.
 
 **Next.** Factor the repeated work for long runs of zero. Compare
 exact and bounded refitting strategies with this oracle.
+
+## 51 · Eliminate the long-run price dimension
+
+**Theorem.** Removing all code-18 commands leaves an interval of
+possible residual lengths. At most three long commands need to be
+considered. Shared tables and the short-run bypass preserve the
+entire joint optimum, including tied fields and their emitted bytes.
+
+**Experiment.** 33,056 comparisons passed. The unconditional grid
+regressed in two of eleven cases. A proved closed form bypasses both.
+[Candidate counts, storage and negative evidence](ZeroGrid.md).
+
+**Next.** Relate a cheaper command-driven refit to this oracle and
+measure the remaining gap.

@@ -381,3 +381,11 @@ import RCompress.Algorithms.HeaderTable
 import RCompress.Algorithms.HeaderAll
 import RCompress.Formats.Deflate.JointHeader
 import RCompress.Cost.JointHeader
+import RCompress.Algorithms.ZeroPlans
+import RCompress.Algorithms.ZeroCache
+import RCompress.Algorithms.ZeroInterval
+import RCompress.Algorithms.ZeroPrices
+import RCompress.Algorithms.ZeroGrid
+import RCompress.Algorithms.ZeroTiny
+import RCompress.Formats.Deflate.ZeroHeader
+import RCompress.Cost.ZeroGrid

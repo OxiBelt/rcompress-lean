@@ -1,0 +1,12 @@
+input,zero_runs,longest,feasible_capacity,direct_choices,setup_choices,interval_reads,evaluated_terms,cached_sum,peak_terms,bits,frontier,isolated,closed_form_queries
+alice29.txt.bin,15,133,3636,34618356,881664,0,65595,947259,1159,625,direct+cached,false,0
+asyoulik.txt.bin,15,131,3636,34403832,867840,0,68383,936223,1209,591,direct+cached,false,0
+cp.html.bin,10,125,3660,31472340,821760,0,48914,870674,858,584,direct+cached,false,0
+fields.c.bin,11,130,3660,33800100,854016,0,51239,905255,900,524,direct+cached,false,0
+grammar.lsp.bin,14,129,3684,33715968,851968,0,61614,913582,1075,514,direct+cached,false,0
+kennedy.xls.bin,1,1,3636,3636,1024,0,3149,4173,56,659,direct,true,3636
+lcet10.txt.bin,9,133,3636,34840152,873472,0,45005,918477,795,616,direct+cached,false,0
+plrabn12.txt.bin,16,133,3636,34512912,878592,0,67472,946064,1194,627,direct+cached,false,0
+ptt5.bin,38,16,3636,1127160,112640,0,128810,241450,2283,1081,direct+cached,false,0
+sum.bin,2,1,3660,7320,1536,0,6346,7882,112,971,direct,true,3660
+xargs.1.bin,19,130,3684,34124892,859136,0,77599,936735,1355,493,direct+cached,false,0

@@ -20,6 +20,7 @@ import Checks.Books
 import Checks.Training
 import Checks.HeaderRuns
 import Checks.Joint
+import Checks.ZeroGrid
 
 open RCompress
 
@@ -843,4 +844,5 @@ def main : IO Unit := do
   Checks.training
   Checks.headerRuns
   Checks.joint
+  Checks.zeroGrid
   oracleChecks
