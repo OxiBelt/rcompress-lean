@@ -307,6 +307,8 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     if xs.length + 3 < 2^63 then some (Container.Store.compact {} xs) else none
   | ["box-indexed"] =>
     if xs.length + 54 < 2^63 then some (Container.Store.complete {} xs) else none
+  | ["br-gaps",limit] =>
+    some (Brotli.Write.Train.Extension.encode (← limit.toNat?) xs)
   | ["br-learn"] =>
     if Brotli.Write.fits xs then some (Brotli.Write.Train.writeBlock .payload xs) else none
   | ["br-depth"] =>

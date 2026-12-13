@@ -1364,3 +1364,24 @@ tradeoffs and proof map](BrotliTraining.md).
 
 **Next.** Determine when giving unused main symbols a codeword is necessary on an actual byte alphabet and test bounded
 strategies for choosing them.
+
+## 85 · Prove an extra main symbol necessary and solve a threshold family
+
+**Theorem.** In one final insertion for bytes 01 02 03 04 05 05, the
+best description plus literal data costs 33 bits. Every optimum
+activates byte zero. Omitting it costs at least 38 bits. Both bounds
+are attained and the difference survives rounding to bytes. The
+stored control still wins outside this model.
+
+**Search.** Permit zero-weight forced leaves. Close gaps up to each
+observed size and train all feasible depths. Twenty-one positive
+thresholds suffice for any 256-slot histogram, a sharp bound. The
+result is exact within this family and cannot lose to depth selection.
+
+**Evidence.** All 1,215 previous misses disappeared on the original
+5,456 small histograms. The same strategy gained only 23 bytes on
+178 corpus chunks, while the number of priced headers rose from
+659 to 5,596. [Proof, negative results and per-workload frontiers](BrotliHoles.md).
+
+**Next.** Try a stronger relaxation of the header cost to avoid
+unnecessary table construction without sacrificing a bit.

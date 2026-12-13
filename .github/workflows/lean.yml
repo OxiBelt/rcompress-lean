@@ -85,3 +85,5 @@ jobs:
           lake exe TrainStudy --small > .lake/tiny-training.csv
           awk -F, 'NR == 1 || $1 <= 5' Research/Data/TrainOracle.csv | cmp - .lake/tiny-training.csv
           lake exe TrainStudy --vectors .lake/trained-vectors
+      - name: Check forced leaves and gap thresholds
+        run: lake exe SupportStudy --vectors .lake/support-vectors

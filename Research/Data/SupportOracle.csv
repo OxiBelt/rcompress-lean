@@ -1,0 +1,6 @@
+alphabet,cases,originalMisses,additionalWins,remainingMisses,remainingBits,worst
+2,16,0,0,0,0,0
+3,64,0,0,0,0,0
+4,256,0,0,0,0,0
+5,1024,0,0,0,0,0
+6,4096,1215,1215,0,0,0

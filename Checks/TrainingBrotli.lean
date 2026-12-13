@@ -19,6 +19,11 @@ def trainingBrotli : IO Unit := do
   let some b := Oracle.exact 6 events | throw <| IO.userError "small oracle"
   verify "six position counterexample" (a.total == 39 && b.total == 33 &&
     b.data == 15 && b.book.bits.length == 18)
+  let e := Extension.result 21 Hole.data
+  verify "byte alphabet witness" (e.total == 33 && e.data == 15 && !(e.book.word 0).isEmpty)
+  verify "insertion and stored sizes" ((packed e.book Hole.data).length == 12 &&
+    (Extension.encode 21 Hole.data).length == 10)
+  verify "threshold cap" ((PrefixCode.PM.Gaps.thresholds PrefixCode.PM.Gaps.peaks).length == 21)
   IO.println "Brotli learned books, adaptive blocks and the six-position counterexample passed"
 
 end Checks
