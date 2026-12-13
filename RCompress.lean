@@ -1250,3 +1250,7 @@ import RCompress.Formats.Deflate.RepackExact
 import RCompress.Formats.Deflate.RepackOne
 import RCompress.Formats.Deflate.RepackFuse
 import RCompress.Formats.Deflate.RepackLimits
+import RCompress.Formats.Deflate.BindTrace
+import RCompress.Formats.Deflate.BindOptions
+import RCompress.Formats.Deflate.BindIssue
+import RCompress.Formats.Deflate.BindReceive

@@ -2097,3 +2097,20 @@ and rejected 672 damaged or non-single inputs.
 **Next.** Rebind zlib dictionaries to the values actually
 used by a parse and validate delivery through an ordinary
 decoder.
+
+## 126 · Deliver a sparse preset alongside standard zlib
+
+**Proof.** The sender verifies the original input, preserves
+the payload and issues a matching identifier for the newly
+selected dictionary. The receiver infers positions from the
+tokens and runs ordinary zlib decoding. Output and credit
+requirements are preserved.
+
+**Evidence.** All 23 external comparisons passed. The 11
+reference workloads kept 352696 compressed bytes while
+using 43291 bytes of separate values for 219170 bytes
+of reconstructed dictionaries. [Proof and accounting](ZlibRebind.md).
+
+**Next.** Quantify information already disclosed by the
+transmitted dictionary identifier under an explicitly
+different model.

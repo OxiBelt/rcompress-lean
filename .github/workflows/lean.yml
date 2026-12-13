@@ -396,3 +396,10 @@ jobs:
         run: |
           lake exe RepackStudy --oracle | grep '384 bidirectional pairs, 672 corrupted or non-single inputs'
           lake exe RepackStudy .lake/repack | cmp - Research/Data/RepackWindows.csv
+      - name: Rebuild sparse zlib preset values and validate standard decoding
+        run: |
+          lake exe BindStudy .lake/rebound | cmp - Research/Data/BindVectors.csv
+          for f in .lake/rebound/*.zz
+          do
+            .lake/build/bin/Pipe zlib 3 258 "${f%.zz}.dict" < "$f" | cmp - "${f%.zz}.bin"
+          done

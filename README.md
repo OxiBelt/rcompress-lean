@@ -128,6 +128,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Compressed input inspection](Research/Inspect.md) proves raw and wrapper summary equivalence and exact payload preservation.
 [Minimum parse history](Research/HistoryCredit.md) proves exact resource summaries and an optimal sparse representation.
 [Wrapper transfer](Research/WrapperTransfer.md) preserves exact raw payloads and chooses the minimum zlib window.
+[Zlib dictionary rebinding](Research/ZlibRebind.md) reconstructs a valid preset from a separate sparse value list.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
