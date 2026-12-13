@@ -338,3 +338,8 @@ jobs:
           do
             .lake/build/bin/Pipe gzip 257 66000 < "$f" | cmp - "${f%.gz}.bin"
           done
+      - name: Validate reversible CRC checkpoint placement and minimum storage frontiers
+        run: |
+          lake exe PivotStudy --oracle | grep '47952 interval problems, 5103 subset comparisons'
+          lake exe PivotStudy --check | grep '2923140 matrix queries, 44 profiles'
+          lake exe PivotStudy --frontier | cmp - Research/Data/PivotFrontiers.csv

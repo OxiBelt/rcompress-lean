@@ -1144,3 +1144,10 @@ import RCompress.Algorithms.CRCLadder
 import RCompress.Cost.CRCCost
 import RCompress.Cost.CRCEnvelope
 import RCompress.Formats.Gzip.SymbolicCopy
+import RCompress.Cost.PivotCover
+import RCompress.Algorithms.CRCWalk
+import RCompress.Algorithms.CRCGrid
+import RCompress.Algorithms.CRCSelect
+import RCompress.Algorithms.CRCMatrix
+import RCompress.Cost.PivotWords
+import RCompress.Algorithms.PivotBisect

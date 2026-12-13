@@ -1902,3 +1902,21 @@ decoded all ten members and independently matched their CRCs.
 
 **Next.** Use reversible progressions of coefficients to reduce
 the table footprint at a fixed worst-case query cost.
+
+## 114 · Traverse coefficient progressions in either direction
+
+**Proof.** Each residue class is a prefix XOR sequence. An
+anchor can serve bounded intervals on either side. Coverage
+gives an exact minimum storage formula. A bisection chooses
+the best peak XOR budget within a slot limit. Lookup and
+fallback preserve the prefix-state law.
+
+**Evidence.** The interval DP and the exhaustive subset oracle
+agreed on their full test domains. All 2923140 matrix queries
+passed. At four extra XORs, bidirectional lookup needs
+1459 extra coefficients. Earlier anchors alone need 1909. The common table has 259 entries.
+[Proof, profiles and replay](CRCCheckpoints.md).
+
+**Next.** Reduce metadata and the cost of capacity selection by
+transposing the anchor arrays. Include the directory in the
+selector's byte budget.
