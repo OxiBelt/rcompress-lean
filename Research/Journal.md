@@ -1436,3 +1436,20 @@ patterns passed. The first-alias policy saved 96,197 bytes over
 
 **Next.** Minimize suffix cost jointly over the eight states and
 compare against exhaustive scheduling and local choices.
+
+## 89 · Optimize all Brotli distance spellings at frozen prices
+
+**Proof.** Two passes suffice to compute a globally minimum cost for
+a fixed parse, configuration and three prefix headers. Every legal
+rival is covered, including unexecuted terminal copies. Spending
+one extra bit to push distance four in the witness saves two at
+distance eleven. The packed minimum falls from 16 bytes to 15.
+Guarded re-training preserves validity and never increases price.
+
+**Evidence.** All 2,940 oracle problems agreed. The 11-file recent
+seed occupied 691,366 bytes, one frozen pass 691,291 and guarded
+alternation 691,245. Independent re-training grew 18 of 281 trial
+results. [Details, fixture and frontiers](BrotliSchedule.md).
+
+**Next.** Investigate smaller scheduling regions, the cost of
+long chains of identical distances and reusing computed prices.

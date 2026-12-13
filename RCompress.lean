@@ -830,3 +830,13 @@ import RCompress.Algorithms.TailMenu
 import RCompress.Algorithms.RecentPolicy
 import RCompress.Algorithms.SlotTable
 import RCompress.Cost.CacheWork
+import RCompress.Spec.Tariff
+import RCompress.Algorithms.RecentStep
+import RCompress.Algorithms.RecentFold
+import RCompress.Cost.FrozenCost
+import RCompress.Algorithms.Freeze
+import RCompress.Cost.FrozenPlans
+import RCompress.Cost.FrozenOptimum
+import RCompress.Algorithms.Alternation
+import RCompress.Spec.SendCheck
+import RCompress.Experiments.PushWitness

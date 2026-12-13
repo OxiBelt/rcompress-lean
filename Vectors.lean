@@ -307,6 +307,14 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
     if xs.length + 3 < 2^63 then some (Container.Store.compact {} xs) else none
   | ["box-indexed"] =>
     if xs.length + 54 < 2^63 then some (Container.Store.complete {} xs) else none
+  | ["br-passes",limit] =>
+    Brotli.Encode.compress (Brotli.Encode.greedy 22 4 65536 8)
+      (Brotli.Encode.Optimal.iterate .sweep (← limit.toNat?)
+        (Brotli.Encode.trainedWith .sweep (Brotli.Encode.recentPolicy 22 {}))) xs
+  | ["br-frozen"] =>
+    Brotli.Encode.compress (Brotli.Encode.greedy 22 4 65536 8)
+      (Brotli.Encode.Optimal.improve
+        (Brotli.Encode.trainedWith .sweep (Brotli.Encode.recentPolicy 22 {}))) xs
   | ["br-recent"] =>
     Brotli.Encode.compress (Brotli.Encode.greedy 22 4 65536 8)
       (Brotli.Encode.trainedWith .sweep (Brotli.Encode.recentPolicy 22 {})) xs

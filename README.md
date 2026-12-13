@@ -91,6 +91,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Header price bounds](Research/BrotliDual.md) uses a verified Kraft relaxation to skip searches while preserving every selected byte.
 [Indexed Brotli encoding](Research/BrotliPhrases.md) verifies arbitrary local LZ parses, three trained books, all ordinary distance settings and bounded packet emission.
 [Brotli recent-distance scheduling](Research/BrotliRecent.md) proves an eight-history bound, 24 reachable subsets and six spellings per real copy.
+[Optimal fixed-book schedules](Research/BrotliSchedule.md) gives an exact recent-distance optimizer, a byte-level counterexample to greedy selection and monotone repricing.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

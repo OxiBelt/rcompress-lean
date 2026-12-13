@@ -40,6 +40,16 @@ def brotliPhrases : IO Unit := do
     let final := tailMenu (List.replicate m 42)
     let one := final.all fun p => p.distance.isNone
     verify "ignored terminal copy" (one && final.length == (if m < 10 then 40 else 24))
+  for wire in [Surprise.localBits,Surprise.savedBits] do
+    verify "push versus hold witness" (decompress codec 14 wire == some Surprise.source)
+  let seeds := [baseline 16 .sweep mode,trainedWith .sweep (recentPolicy 16 mode)]
+  for initial in seeds do
+    let input := xs ++ [75,76,77] ++ xs ++ xs
+    let some raw := compress src initial input | throw <| IO.userError "seed"
+    let some frozen := compress src (Optimal.improve initial) input | throw <| IO.userError "fixed"
+    let some again := compress src (Optimal.iterate .sweep 3 initial) input | throw <| IO.userError "multi"
+    verify "fixed and refitted" (again.length ≤ frozen.length && frozen.length ≤ raw.length &&
+      decompress codec input.length again == some input && decompress codec input.length frozen == some input)
   IO.println "Brotli indexed packets, recent aliases and three trained books passed"
 
 end Checks

@@ -98,3 +98,7 @@ jobs:
           lake exe PhraseStudy --frontier Research/Data/Phrases.csv | cmp - Research/Data/PhraseFrontiers.csv
       - name: Exhaust recent-distance selectors and reachable history shapes
         run: lake exe CacheStudy --oracle
+      - name: Verify complete distance schedules against tag enumeration
+        run: |
+          lake exe DistanceStudy --oracle
+          lake exe DistanceStudy --frontier Research/Data/DistanceSchedule.csv | cmp - Research/Data/DistanceFrontier.csv
