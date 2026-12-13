@@ -24,6 +24,11 @@ def trainingBrotli : IO Unit := do
   verify "insertion and stored sizes" ((packed e.book Hole.data).length == 12 &&
     (Extension.encode 21 Hole.data).length == 10)
   verify "threshold cap" ((PrefixCode.PM.Gaps.thresholds PrefixCode.PM.Gaps.peaks).length == 21)
+  for data in [Hole.data,[0,0,3,7,18,45,60,255,255],List.replicate 100 45,[]] do
+    for budget in [0,1,21] do
+      let expected := Extension.encode budget data
+      for mode in [Run.Dual.Mode.once,.peak,.target] do
+        verify "dual wire identity" (Prune.encode mode budget data == expected)
   IO.println "Brotli learned books, adaptive blocks and the six-position counterexample passed"
 
 end Checks

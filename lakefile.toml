@@ -1,6 +1,6 @@
 name = "rcompress-lean"
 version = "0.1.0"
-defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "RefitStudy", "RepriceStudy", "SortStudy", "RangeStudy", "DemandStudy", "BlockStudy", "ReuseStudy", "ReplayStudy", "RefillStudy", "Pipe", "WireStudy", "HeaderScanStudy", "FlagStudy", "BankStudy", "LiteralStudy", "ExchangeStudy", "ScheduleStudy", "CutStudy", "ForwardStudy", "FieldStudy", "SparseStudy", "PhaseStudy", "SourceStudy", "ZstdStreamStudy", "RunStudy", "AuxStudy", "FactorStudy", "CollapseStudy", "CutoffStudy", "FlatStudy", "TrainStudy", "SupportStudy", "HashVectors", "ExtractRFC", "Audit"]
+defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "RefitStudy", "RepriceStudy", "SortStudy", "RangeStudy", "DemandStudy", "BlockStudy", "ReuseStudy", "ReplayStudy", "RefillStudy", "Pipe", "WireStudy", "HeaderScanStudy", "FlagStudy", "BankStudy", "LiteralStudy", "ExchangeStudy", "ScheduleStudy", "CutStudy", "ForwardStudy", "FieldStudy", "SparseStudy", "PhaseStudy", "SourceStudy", "ZstdStreamStudy", "RunStudy", "AuxStudy", "FactorStudy", "CollapseStudy", "CutoffStudy", "FlatStudy", "TrainStudy", "SupportStudy", "DualStudy", "HashVectors", "ExtractRFC", "Audit"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -260,3 +260,7 @@ root = "TrainStudy"
 [[lean_exe]]
 name = "SupportStudy"
 root = "SupportStudy"
+
+[[lean_exe]]
+name = "DualStudy"
+root = "DualStudy"

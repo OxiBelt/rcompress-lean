@@ -1385,3 +1385,20 @@ result is exact within this family and cannot lose to depth selection.
 
 **Next.** Try a stronger relaxation of the header cost to avoid
 unnecessary table construction without sacrificing a bit.
+
+## 86 · Screen expensive header searches by pricing Kraft capacity
+
+**Proof.** Relax the shared code-space equality by a nonnegative
+price per slot. A binary search maximizes the rounded lower bound.
+An integer cutting procedure answers the threshold question without
+requiring the maximum itself. All variants produce exactly the
+same selected entry and output bytes as the unscreened gap search.
+
+**Experiment.** On the 178 chunks, exact header builds fell from
+5,596 to 436. Full maximization and targeted search made the same
+5,160 cuts in 48,329 and 5,947 price trials respectively. One
+probe made 5,138 cuts. [Per-budget frontiers, proofs and limitations](BrotliDual.md).
+
+**Next.** Move beyond literal-only blocks. Connect verified LZ
+parses to command grouping, explicit and recent distances, and the
+trained prefix writer.

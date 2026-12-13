@@ -87,3 +87,7 @@ jobs:
           lake exe TrainStudy --vectors .lake/trained-vectors
       - name: Check forced leaves and gap thresholds
         run: lake exe SupportStudy --vectors .lake/support-vectors
+      - name: Replay header price searches and their per-budget frontiers
+        run: |
+          lake exe DualStudy --oracle
+          lake exe DualStudy --frontier Research/Data/Support.csv Research/Data/Dual.csv | cmp - Research/Data/DualFrontier.csv
