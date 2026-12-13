@@ -992,3 +992,17 @@ both numeric encodings attain their full widths.
 **Next.** Remove redundant data from zlib dictionary validation
 and seek a behavioral lower bound, with an explicit observation
 interface and a fixed preset environment.
+
+## 64 · Minimize the zlib opening automaton
+
+**Theorem.** Returning the window exponent, preset decision and
+exact suffix needs 41 pending states with a supplied dictionary
+and nine without. Both bounds are attained. FCHECK can be tested
+by two comparisons or a 20-byte inverse table. Two configurations
+each have two valid check values.
+
+**Experiment.** Reference zlib 1.3.2 decoded all 66 streams.
+[Distinguishing prefixes, pricing of storage and repro](ZlibMinimum.md).
+
+**Next.** Combine the opening readers with packetized payload
+decoding and incremental integrity checks over output alone.

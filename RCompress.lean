@@ -527,3 +527,13 @@ import RCompress.Core.ShelfNumber
 import RCompress.Formats.Gzip.HeaderNumber
 import RCompress.Formats.Gzip.HeaderCheckpoint
 import RCompress.Experiments.OptionalHeaders
+import RCompress.Core.Residuals
+import RCompress.Formats.Zlib.DirectId
+import RCompress.Formats.Zlib.DirectHeader
+import RCompress.Formats.Zlib.Continuation
+import RCompress.Formats.Zlib.ZlibMinimum
+import RCompress.Formats.Zlib.Bare
+import RCompress.Formats.Zlib.FoldedFlags
+import RCompress.Formats.Zlib.FlagAliases
+import RCompress.Experiments.FlagVectors
+import RCompress.Formats.Zlib.ZlibCodes

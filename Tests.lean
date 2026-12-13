@@ -33,6 +33,7 @@ import Checks.Refills
 import Checks.Live
 import Checks.WireReplay
 import Checks.Scans
+import Checks.ZlibStates
 
 open RCompress
 
@@ -869,4 +870,5 @@ def main : IO Unit := do
   Checks.liveParser
   Checks.wireReplay
   Checks.scans
+  Checks.zlibStates
   oracleChecks
