@@ -1221,3 +1221,8 @@ import RCompress.Algorithms.Demand.BankBatch
 import RCompress.Algorithms.Demand.GroupRun
 import RCompress.Cost.StageBudget
 import RCompress.Cost.BatchMinimum
+import RCompress.Algorithms.Demand.ForwardCuts
+import RCompress.Algorithms.Demand.ForwardFold
+import RCompress.Algorithms.Demand.ForwardBank
+import RCompress.Algorithms.Demand.ForwardRoute
+import RCompress.Cost.ForwardPrice

@@ -2033,3 +2033,18 @@ The smallest detailed example uses two legal copy tokens.
 
 **Next.** Reorder the cuts and keep the shared source value
 in one temporary state. Determine the exact read count.
+
+## 122 · Save a source checksum and reverse local cut order
+
+**Proof.** Ascending cuts protect the remaining live inputs
+when 2L ≤ W+1. One saved source state suffices. The executor
+agrees with validated direct execution and selects deferred
+writes otherwise. The ring reads saved are jobs minus tokens.
+
+**Evidence.** All 1360 small-window cases and ten full
+windows passed. At recovery width zero, holding one state
+per token removes 750717 of 3344354 modeled ring reads on
+Canterbury. [Schedule proof and profiles](ChecksumOrder.md).
+
+**Next.** Connect compressed-domain summaries to raw DEFLATE
+bytes, wrapper headers and checksum trailers.
