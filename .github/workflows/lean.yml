@@ -113,3 +113,8 @@ jobs:
           lake exe TicketStudy --oracle
           lake exe TicketStudy --search | cmp - Research/Data/TicketSearch.csv
           lake exe TicketStudy --vectors .lake/ticket-vectors
+      - name: Verify growing history, arbitrary pull quotas and dictionary crossings
+        run: |
+          lake exe HistoryStudy --oracle
+          lake exe HistoryStudy --curves | cmp - Research/Data/History.csv
+          lake exe HistoryStudy --vectors .lake/history-vectors

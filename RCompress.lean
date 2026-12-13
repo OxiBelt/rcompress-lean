@@ -877,3 +877,17 @@ import RCompress.Algorithms.TicketEngine
 import RCompress.Cost.TicketDepth
 import RCompress.Cost.TicketSet
 import RCompress.Cost.TicketWork
+import RCompress.Core.TapeReach
+import RCompress.Pipeline.BrotliTape
+import RCompress.Pipeline.BrotliTransfer
+import RCompress.Spec.SharedPeriod
+import RCompress.Algorithms.PeriodicSource
+import RCompress.Pipeline.PeriodicEffect
+import RCompress.Algorithms.PhasePull
+import RCompress.Spec.PullSchedule
+import RCompress.Formats.Shared.Backfill
+import RCompress.Cost.Evicted
+import RCompress.Cost.PhaseReads
+import RCompress.Cost.PullFrontier
+import RCompress.Algorithms.PullGrid
+import RCompress.Cost.QuotaExact

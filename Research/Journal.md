@@ -1510,3 +1510,20 @@ counterexample still applies. [Derivation and frontiers](BrotliTickets.md).
 
 **Next.** Investigate the output retained by the Brotli decoder
 and the work repeated when partial productions arrive.
+
+## 93 · Separate byte delivery from dictionary and ring updates
+
+**Proof.** A copy crossing the Shared Brotli dictionary boundary
+is periodic over the selected dictionary suffix followed by the
+original chronological window. Any quota sequence has an exact
+output and cursor. Overwriting k old bytes at the first cut can
+require 8k bits of additional state. All 8,191 buffer/call
+tradeoffs at the largest block size follow from a general theorem.
+
+**Evidence.** The oracles checked 72,810 copies, 218,430 pulls and
+40,425 capacity pairs. The external CLI accepted all nine controls
+and rejected all nine crossing streams, while Lean decoded both
+sets. [Proofs, divergent fixtures and read traffic](BrotliHistory.md).
+
+**Next.** Derive the least amount of final state to rewrite when
+a complete copy has already been delivered from an immutable source.
