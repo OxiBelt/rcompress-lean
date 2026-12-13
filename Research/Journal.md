@@ -1952,3 +1952,19 @@ streams passed external decoding and trailer comparisons.
 
 **Next.** Determine how many prefix probes are essential,
 including adaptive selection of the positions.
+
+## 117 · Count necessary prefix observations
+
+**Proof.** For a 15-byte history and distance ten, a 15-byte
+copy needs exactly three probes to previous checksum states.
+Two cannot suffice even if the second address depends on the
+first answer. A ten-byte copy needs exactly two. Both results
+apply separately to internal CRC and Adler states.
+
+**Evidence.** A decision-tree oracle recovered all four minima
+from four concrete histories per checksum.
+[Probe model and witnesses](PrefixProbes.md).
+
+**Next.** Look for ways to reconstruct missing interior states
+for periods short enough to be represented by their checksum
+differences.

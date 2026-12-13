@@ -1167,3 +1167,9 @@ import RCompress.Algorithms.AdlerQuick
 import RCompress.Algorithms.AdlerReset
 import RCompress.Formats.Zlib.ZlibSeal
 import RCompress.Formats.Zlib.ZlibCopy
+import RCompress.Cost.PairBlind
+import RCompress.Cost.AdlerBlind
+import RCompress.Cost.CRCBlind
+import RCompress.Cost.ReadTwice
+import RCompress.Cost.ReadProof
+import RCompress.Cost.ReadCycle

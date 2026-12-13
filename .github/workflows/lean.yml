@@ -362,3 +362,6 @@ jobs:
               .lake/build/bin/Pipe zlib 257 66000 < "$f" | cmp - "$key.bin"
             fi
           done
+      - name: Compare exact adaptive prefix probe depths and read witnesses
+        run: |
+          lake exe ProbeStudy | cmp - Research/Data/PrefixProbes.csv
