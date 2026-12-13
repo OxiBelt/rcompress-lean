@@ -389,3 +389,10 @@ import RCompress.Algorithms.ZeroGrid
 import RCompress.Algorithms.ZeroTiny
 import RCompress.Formats.Deflate.ZeroHeader
 import RCompress.Cost.ZeroGrid
+import RCompress.Algorithms.HeaderFill
+import RCompress.Algorithms.HeaderRefit
+import RCompress.Algorithms.HeaderDescent
+import RCompress.Formats.Deflate.Refit
+import RCompress.Algorithms.HeaderProbe
+import RCompress.Formats.Deflate.Probe
+import RCompress.Cost.HeaderRefit

@@ -1,6 +1,6 @@
 name = "rcompress-lean"
 version = "0.1.0"
-defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "HashVectors", "ExtractRFC", "Audit"]
+defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "RefitStudy", "HashVectors", "ExtractRFC", "Audit"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -132,3 +132,7 @@ root = "JointStudy"
 [[lean_exe]]
 name = "ZeroStudy"
 root = "ZeroStudy"
+
+[[lean_exe]]
+name = "RefitStudy"
+root = "RefitStudy"

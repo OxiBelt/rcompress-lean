@@ -114,6 +114,9 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
       | "runs" => some Deflate.Describe.standard
       | "joint" => some Deflate.Describe.Joint.coder
       | "curves" => some Deflate.Describe.Zeros.coder
+      | "refit" => some (Deflate.Describe.Refit.coder false 8)
+      | "multi" => some (Deflate.Describe.Refit.coder true 8)
+      | "probe" => some (Deflate.Describe.Refit.enhanced 8)
       | _ => none
     some (Deflate.Describe.raw coder ts)
   | ["trained",format,depth] =>

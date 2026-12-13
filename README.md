@@ -54,6 +54,7 @@ The [dynamic block study](Research/DynamicBooks.md) trains optimal sparse payloa
 The [header run study](Research/HeaderRuns.md) preserves every menu minimum while reducing the command catalogue.
 The [joint header study](Research/JointHeader.md) proves the minimum over all complete code-length alphabets for a fixed pair of data books.
 The [zero-run study](Research/ZeroGrid.md) reduces that search to short-command tables with four cost terms per run.
+The [refitting study](Research/HeaderRefit.md) proves descent and compares alternative seeds with the complete-tree oracle.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

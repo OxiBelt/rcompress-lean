@@ -796,3 +796,20 @@ regressed in two of eleven cases. A proved closed form bypasses both.
 
 **Next.** Relate a cheaper command-driven refit to this oracle and
 measure the remaining gap.
+
+## 52 · Alternate command pricing and tree training
+
+**Theorem.** The shortest field list and the cheapest tree for a
+fixed command path are jointly attainable. Reoptimizing the commands
+preserves the improvement. A strict step count is bounded by the
+initial price. Expanding the seed menu preserves the previous bound.
+
+**Experiment.** A missing support explained the single 11-bit
+three-seed failure in the design sweep. Six additional probes fixed
+that case and all 128 holdouts. Of 512 clustered inputs, 49 still
+missed the optimum despite price stability.
+[Separate frontiers and counterexamples](HeaderRefit.md).
+
+**Next.** Apply the same distinction between commands and prices to
+the data payload. Distance order alone can be unsafe under a learned
+Huffman tree.
