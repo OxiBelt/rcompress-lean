@@ -551,3 +551,13 @@ import RCompress.Cost.MemberSize
 import RCompress.Formats.Gzip.MemberFuture
 import RCompress.Formats.Gzip.FilePackets
 import RCompress.Formats.Gzip.GzipFile
+import RCompress.Formats.Zstd.Huffman.Dyadic
+import RCompress.Cost.DyadicHeader
+import RCompress.Formats.Zstd.Huffman.DyadicCosts
+import RCompress.Algorithms.WeightBank
+import RCompress.Cost.BankLimit
+import RCompress.Cost.FullFloor
+import RCompress.Algorithms.CapacityBank
+import RCompress.Cost.CapacityLimit
+import RCompress.Formats.Zstd.Huffman.BankWire
+import RCompress.Experiments.Bank

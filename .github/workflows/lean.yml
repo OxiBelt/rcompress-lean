@@ -42,3 +42,5 @@ jobs:
           lake exe BitStudy 9
       - name: Compare length-limited codebooks with exhaustive choices
         run: lake exe BookStudy --oracle
+      - name: Reproduce FSE table search and weight budget witnesses
+        run: lake exe BankStudy

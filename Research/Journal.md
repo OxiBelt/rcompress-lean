@@ -1021,3 +1021,22 @@ multiple member boundaries with one cumulative credit counter.
 **Next.** Extend the trained-codebook results to Zstandard literal
 sections. Account for weight descriptions, stream partitioning
 and book reuse in addition to payload bits.
+
+## 66 · Bound the price of an entire Zstandard Huffman tree
+
+**Theorem.** The minimax cost among complete positive accuracy-five
+dyadic FSE tables is 124 payload bytes for unrestricted weights and
+107 for actual complete trees. Six fixed tables achieve the second
+bound. Both lower witnesses survive arbitrary legal terminal states
+and alignment. The explicit tag costs another byte.
+
+**Experiment.** Rational separation found a six-row certificate after
+29 table constraints. All 2,550 variants tied dense package-merge on
+the hard family. Zstandard CLI 1.5.7 decoded 912- and 921-byte frames
+with the tight description. The unrestricted witness exposes a tie
+in transition bits that costs an extra byte with training.
+[Proofs, experiments and handoff](WeightBank.md).
+
+**Next.** Construct Zstandard literal trees directly from sparse
+histograms. Prove that their final leaf is recoverable and compare
+single and four streams with the raw, RLE and reuse alternatives.
