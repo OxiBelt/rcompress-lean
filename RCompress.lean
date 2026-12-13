@@ -373,3 +373,11 @@ import RCompress.Formats.Deflate.Quote
 import RCompress.Formats.Deflate.Descriptions
 import RCompress.Cost.HeaderRuns
 import RCompress.Cost.HeaderColumns
+import RCompress.Spec.HeaderCost
+import RCompress.Spec.HeaderColumns
+import RCompress.Spec.HeaderArea
+import RCompress.Algorithms.HeaderCapacity
+import RCompress.Algorithms.HeaderTable
+import RCompress.Algorithms.HeaderAll
+import RCompress.Formats.Deflate.JointHeader
+import RCompress.Cost.JointHeader

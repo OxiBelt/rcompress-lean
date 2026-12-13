@@ -19,6 +19,7 @@ import Checks.Staging
 import Checks.Books
 import Checks.Training
 import Checks.HeaderRuns
+import Checks.Joint
 
 open RCompress
 
@@ -841,4 +842,5 @@ def main : IO Unit := do
   Checks.books
   Checks.training
   Checks.headerRuns
+  Checks.joint
   oracleChecks

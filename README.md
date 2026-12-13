@@ -52,6 +52,7 @@ The [staged match study](Research/ZstdStaging.md) proves how to share pricing ac
 The [length-limited coding study](Research/PackageMerge.md) proves weighted optimality and reconstructs complete canonical widths from packed merge decisions.
 The [dynamic block study](Research/DynamicBooks.md) trains optimal sparse payload trees and selects complete DEFLATE, gzip and zlib streams.
 The [header run study](Research/HeaderRuns.md) preserves every menu minimum while reducing the command catalogue.
+The [joint header study](Research/JointHeader.md) proves the minimum over all complete code-length alphabets for a fixed pair of data books.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

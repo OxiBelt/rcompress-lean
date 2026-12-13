@@ -767,3 +767,18 @@ The empty example still needs 26,628 generated choices per tree.
 
 **Next.** Optimize the code-length alphabet and run plan jointly,
 including the cost of trailing fields and the seven-bit tree limit.
+
+## 50 · Joint code-length and repeat optimization
+
+**Theorem.** Factoring by width and conditioning on code 16 yields
+an exact capacity recurrence. It includes all HCLEN choices and
+preserves coverage of every legal header for the fixed data books.
+
+**Experiment.** The minimum beats the old menu on all 11 members,
+saving 136 bytes together. On empty input 98,093,932 command
+candidates are generated to save two bytes. The initial reduced
+oracle enumerated 36,864 assignments.
+[Algorithm, proof and tradeoffs](JointHeader.md).
+
+**Next.** Factor the repeated work for long runs of zero. Compare
+exact and bounded refitting strategies with this oracle.
