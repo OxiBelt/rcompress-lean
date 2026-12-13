@@ -172,3 +172,7 @@ jobs:
           do
             "$p" br 4096 124 literal 7 < "$f" | cmp - "${f%.br}.bin"
           done
+      - name: Check sharp Brotli prefix, mapping and coding-header ceilings
+        run: |
+          lake exe CeilingStudy --oracle
+          lake exe CeilingStudy --parse | cmp - Research/Data/PeakHeaders.csv

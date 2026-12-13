@@ -1,0 +1,5 @@
+extended,activeLimit,headerBits,bodyBits,wireBytes,outputBytes,narrow
+false,520,2219074,53700,284100,50640,true
+true,544,2249794,53700,287941,50640,true
+true,545,2251074,53700,288101,50640,false
+true,1056,2905154,53700,369861,50640,false

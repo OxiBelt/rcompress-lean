@@ -1614,3 +1614,22 @@ writes and some per-stream regressions. [Proof and limits](BrotliLiterals.md).
 
 **Next.** Bound compressed input at pauses, including partial
 coding headers and streams with no valid continuation.
+
+## 99 · Determine the longest legal coding headers
+
+**Proof.** With k available symbol positions, a prefix
+description consumes at most 72 + 5k bits. All modeled k ≥ 2
+attain the bound. The longest ordinary coding header consumes
+2,219,074 bits, the narrow extended header 2,249,794 and the full
+extended header 2,905,154. Complete streams attain all three and
+visit 256 types in each category. At the cap a stalled whole
+production cannot be completed by any suffix.
+
+**Evidence.** Of 28,105,529,494 regular auxiliary transmissions,
+442 reach 70 field bits. Brotli CLI 1.2.0 decoded all 64 one-byte
+cases, the ordinary maximum and the narrow control. It rejected
+the extended maximum and a control one symbol beyond the narrow
+cutoff. [Proof, construction, replay and scope](BrotliHeaderLimit.md).
+
+**Next.** Derive bit ceilings for unfinished commands and apply
+rejection only when no continuation can produce a valid stream.
