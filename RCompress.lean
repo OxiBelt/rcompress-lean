@@ -1093,3 +1093,12 @@ import RCompress.Formats.Zstd.FSE.RunSweep
 import RCompress.Formats.Zstd.FSE.RunDelay
 import RCompress.Cost.RunPrice
 import RCompress.Cost.RunTight
+import RCompress.Formats.Zstd.Report.ZstdFault
+import RCompress.Formats.Zstd.Report.ZstdStart
+import RCompress.Formats.Zstd.Report.ZstdLiteral
+import RCompress.Formats.Zstd.Report.ZstdReplay
+import RCompress.Formats.Zstd.Report.ZstdProduce
+import RCompress.Pipeline.ZstdStep
+import RCompress.Pipeline.ZstdReportPacket
+import RCompress.Pipeline.ZstdReportPull
+import RCompress.Spec.ZstdCauses

@@ -279,3 +279,27 @@ jobs:
         run: |
           lake exe SweepStudy --oracle | grep '65520 deterministic policy prefixes'
           lake exe SweepStudy --report | cmp - Research/Data/SweepPrices.csv
+      - name: Check invariant Zstandard diagnostics over packet boundaries
+        run: |
+          lake exe ReportStudy .lake/diagnostic | cmp - Research/Data/Reports.csv
+          p=.lake/build/bin/Pipe
+          while IFS=, read -r name _ cap code _
+          do
+            case "$name" in
+              case|registration|different) continue ;;
+            esac
+            case "$code" in
+              ZSTD_EMPTY|ZSTD_SHORT_HEADER|ZSTD_SHORT_BLOCK|ZSTD_SHORT_CHECKSUM) expected=5 ;;
+              *) expected=9 ;;
+            esac
+            for n in 1 5 2048
+            do
+              if "$p" zstd "$n" "$cap" < ".lake/diagnostic/$name.zst" > .lake/report.out 2> .lake/report.err
+              then exit 1
+              else test "$?" -eq "$expected"
+              fi
+              grep -q "^$code " .lake/report.err
+            done
+          done < Research/Data/Reports.csv
+          "$p" zstd-inclusive 1 1027 < .lake/diagnostic/atwindow.zst > .lake/report.ok
+          test "$(wc -c < .lake/report.ok)" -eq 1027

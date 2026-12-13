@@ -1809,3 +1809,21 @@ tests from 1,831 to 1,597. [Models and limits](RunScheduling.md).
 **Next.** Address the Zstandard parameter-diagnostic requirement
 and distinguish unsupported parameters from syntax failures
 without changing the accepted byte streams.
+
+## 109 · Make policy failures observable
+
+**Proof.** The typed Zstandard stages erase to the original
+decoder and the complete diagnostic is invariant under packet
+splits. An error from a pull persists under all continuations.
+Window, dictionary, replay, content size and checksum refusals
+carry checked evidence. The literal size test rejects impossible
+payloads before processing their data.
+
+**Evidence.** All 26 cases retained their intended results
+across 2,475 pairs of cuts. Both dictionary controls and all
+55 full-file comparisons passed. Exit statuses are unchanged.
+[Code mapping, replay and scope](ZstdDiagnostics.md).
+
+**Next.** Construct general formatted dictionaries and certify
+their interaction with repeat values and the serialization of
+the metadata itself.

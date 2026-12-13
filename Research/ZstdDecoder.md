@@ -7,8 +7,8 @@ input is a nonempty series of frames with an output under the supplied
 policy and cumulative output cap. `Stream` combines the independent
 frame syntax, block and sequence relations, dictionary selection and
 the checksum relation. The decoder can return `none` for either invalid
-input or an exhausted resource policy. A caller needing diagnostics
-should refine that result. `stream_join` proves closure under frame
+input or an exhausted resource policy. The [reporting packet reader](ZstdDiagnostics.md)
+refines this observation with typed faults. `stream_join` proves closure under frame
 concatenation. `roundtrip` proves inversion of the raw/RLE encoder.
 
 - `part_iff` and `blocks_exact` compose compressed literals, entropy

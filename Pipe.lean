@@ -83,18 +83,19 @@ def members (size : USize) (budget : Nat) : IO UInt32 := do
 def zstandard (policy : Zstd.Policy) (size : USize) (budget : Nat) : IO UInt32 := do
   let source ← IO.getStdin
   let sink ← IO.getStdout
-  let p := Zstd.Incremental.machine policy
   let mut state := Zstd.Incremental.initial budget
   let mut pending : Bytes := []
   repeat
     if pending.isEmpty then
       let bytes ← source.read size
       if bytes.isEmpty then
-        if p.atEnd state then return 0
-        return ← failWith 5 "Empty file or incomplete Zstandard frame."
+        match Zstd.Report.eof state with
+        | none => return 0
+        | some error => return ← failWith 5 error.message
       pending := bytes.toList
-    let some (s,out,r) := p.pull state pending
-      | return ← failWith 9 "Invalid Zstandard frame, unavailable dictionary or policy limit."
+    let (s,out,r) ← match Zstd.Report.pull policy state pending with
+      | .error fault => return ← failWith 9 fault.message
+      | .ok item => pure item
     state := s
     pending := r
     unless out.isEmpty do

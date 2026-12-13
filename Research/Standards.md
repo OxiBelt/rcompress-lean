@@ -14,7 +14,8 @@ row. Record differing interpretations separately from normative rules.
 | 1951 §3.2.5 | Lengths, distances and overlapping copies | [Token semantics](Replay.md) and [strict band mapping](Fixed.md) |
 | 1951 §§3.2.6–3.2.7 | Fixed and dynamic codes, tree repetitions, reserved symbols | [Fixed](Fixed.md) and [dynamic trees](Dynamic.md), [trained block writer](DynamicBooks.md), [learned path prices](Reprice.md) |
 | 1951 §3.3 | Full legal range and compliance | [Profile-qualified stream proofs](Deflate.md), [machine agreement and the 32-width case](DeflateMachine.md), [packet invariance and tight bounds](WireReplay.md) |
-| [8878](https://www.rfc-editor.org/rfc/rfc8878.html) §§3.1–3.1.1.2 | Frames, checksums, window, block headers, raw and RLE blocks | [Framing and plain blocks](ZstdFrames.md), [checksum and assembly](ZstdDecoder.md), [packetized series and bounds](ZstdStream.md) |
+| [8878](https://www.rfc-editor.org/rfc/rfc8878.html) §3 | Parameter support and rejection messages | [Typed packet and pull diagnostics](ZstdDiagnostics.md) |
+| 8878 §§3.1–3.1.1.2 | Frames, checksums, window, block headers, raw and RLE blocks | [Framing and plain blocks](ZstdFrames.md), [checksum and assembly](ZstdDecoder.md), [packetized series and bounds](ZstdStream.md) |
 | 8878 §3.1.1.3 | Compressed blocks, literal modes and sequence coding | [Sequences](SequenceWire.md), [literals](ZstdLiterals.md), [block assembly](ZstdDecoder.md), [full compressed-frame writer](ZstdGroups.md), [all literal modes](LiteralTrees.md) |
 | 8878 §§3.1.1.4–3.1.2 | Sequence execution, repeat offsets, skippable frames and concatenation | [Sequence semantics](RepeatStates.md), [framing and skips](ZstdFrames.md), [minimum skip state](ByteDriver.md), [exact history and dictionary crossings](ZstdSources.md) |
 | 8878 §4.1 | Finite State Entropy tables, reverse bits and transitions | [Description and layout proofs](FSE.md), [interleaving](SequenceWire.md), [unrestricted transmitted offsets and exact description span](OffsetSpan.md), [compact FSE construction](LiveTables.md), [packed frequency parsing](PackedCounts.md), [optimal continuation schedules](RunScheduling.md) |
@@ -48,9 +49,9 @@ Keep the following qualifications visible in any claim of coverage.
   alphabets separately when comparing external implementations.
 - The original code-31 limit is now an optional column profile.
   The general reader admits arbitrary finite transmitted offset
-  alphabets. Diagnostic specificity for unsupported parameters
-  and assumptions on out-of-band dictionaries still require
-  separate evidence.
+  alphabets. The packet driver reports specific window, dictionary
+  and output refusals. Provisioning a validated dictionary and
+  proving a registration fact remain caller responsibilities.
 - The Brotli distance comparison is qualified by active range.
   Shared crossing behavior varies across implementations.
   The RFC 9841 main-format and ordering footer rules conflict.
