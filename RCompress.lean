@@ -324,3 +324,13 @@ import RCompress.Cost.ZstdDominance
 import RCompress.Algorithms.ThreeLabels
 import RCompress.Experiments.ThreeWinners
 import RCompress.Cost.IndependentChoices
+import RCompress.Spec.ZstdBits
+import RCompress.Spec.ZstdEntry
+import RCompress.Algorithms.ZstdOffers
+import RCompress.Algorithms.ZstdRows
+import RCompress.Algorithms.ZstdTable
+import RCompress.Formats.Zstd.ExactSource
+import RCompress.Cost.ZstdExact
+import RCompress.Algorithms.LiteralHorizon
+import RCompress.Cost.ZstdRows
+import RCompress.Experiments.HeaderThreshold

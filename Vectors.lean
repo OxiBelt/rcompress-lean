@@ -9,6 +9,26 @@ def runVector (args : List String) (xs : Bytes) : Option Bytes := do
   | ["unzstd", limit] => Zstd.decode Zstd.http (← limit.toNat?) xs
   | ["unzstd-inclusive", limit] =>
     Zstd.decode {Zstd.http with rule := .inclusive} (← limit.toNat?) xs
+  | ["zstd-estimate",mode,width,depth,matchLimit] =>
+    let b ← width.toNat?
+    let src := Zstd.Estimate.source (← matchLimit.toNat?) (min 65536 (Zstd.Group.width b)) (← depth.toNat?)
+    let algo ← match mode with
+      | "direct" => some (Zstd.Group.engine src false)
+      | "priced" => some (Zstd.Group.masked true src)
+      | _ => none
+    some (Zstd.Group.frame algo b xs)
+  | ["zstd-exact",mode,width,depth,literalLimit,matchLimit] =>
+    let b ← width.toNat?
+    let k ← matchLimit.toNat?
+    let slots := min 65536 (Zstd.Group.width b)
+    let d ← depth.toNat?
+    let src ← if literalLimit == "auto" then some (Zstd.BitPath.guided k slots d)
+      else literalLimit.toNat?.map fun l => Zstd.BitPath.source l k slots d
+    let algo ← match mode with
+      | "direct" => some (Zstd.Group.engine src false)
+      | "priced" => some (Zstd.Group.masked true src)
+      | _ => none
+    some (Zstd.Group.frame algo b xs)
   | ["zstd-cut",kind,variant] =>
     let k ← match kind with
       | "a" => some Experiments.ThreeWinners.Case.a

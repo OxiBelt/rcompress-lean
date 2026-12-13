@@ -47,6 +47,7 @@ The [forced-offset study](Research/ForcedOffsets.md) proves three byte-identical
 The [Zstandard price derivation](Research/ZstdPrices.md) proves a sharp local 25/23 ratio and an explicit whole-frame approximation guarantee.
 The [exact sizing study](Research/ZstdQuotient.md) minimizes the predefined cost states and proves byte-identical deferred serialization.
 The [FSE gap study](Research/FSEGap.md) proves an exact continuation bound and a tight three-label pruning rule.
+The [exact entropy parser](Research/ZstdExact.md) minimizes sequence bits and bounds the residual header cost against the wire oracle.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

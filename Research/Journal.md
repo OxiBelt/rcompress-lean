@@ -684,3 +684,21 @@ frames passed both decoders.
 
 **Next.** Use this dominance relation to price entire parsings with
 successor-dependent entropy costs. Keep header effects explicit.
+
+## 45 · Exact entropy bits and block header thresholds
+
+**Theorem.** The three-entry solver minimizes actual raw-literal and
+predefined FSE bits in the admitted explicit-offset graph. Full search
+is within four bytes per block of the explicit wire oracle. Widths
+below 32 give equality for the direct encoder. A 39-byte witness
+attains a one-byte gap. The longest literal count of a comparison parse
+gives the minimum sufficient search horizon to keep it admissible.
+
+**Experiment.** The exact solver recovered every earlier one-byte loss in
+the 131,071-word sweep. Four configurations passed 44 whole-member checks.
+The guided search saved 1,368 explicit bytes but only 717 after
+repricing. The repeat-coded kennedy.xls result got 588 bytes larger.
+[Algorithm, assumptions, counterexamples and data](ZstdExact.md).
+
+**Next.** Share match pricing across different preceding literal counts
+without losing the dominance guarantee or the final-sequence exception.
