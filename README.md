@@ -89,6 +89,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Brotli literal training](Research/BrotliTraining.md) proves payload optimality, prices depth alternatives and supplies an exact header-plus-payload oracle.
 [Unused Brotli leaves](Research/BrotliHoles.md) proves a real byte book must activate an unobserved symbol and studies bounded support extension.
 [Header price bounds](Research/BrotliDual.md) uses a verified Kraft relaxation to skip searches while preserving every selected byte.
+[Indexed Brotli encoding](Research/BrotliPhrases.md) verifies arbitrary local LZ parses, three trained books, all ordinary distance settings and bounded packet emission.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

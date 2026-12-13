@@ -91,3 +91,8 @@ jobs:
         run: |
           lake exe DualStudy --oracle
           lake exe DualStudy --frontier Research/Data/Support.csv Research/Data/Dual.csv | cmp - Research/Data/DualFrontier.csv
+      - name: Check LZ commands, distance parameters and workload frontiers
+        run: |
+          lake exe PhraseStudy --oracle
+          lake exe PhraseStudy --vectors .lake/phrase-vectors
+          lake exe PhraseStudy --frontier Research/Data/Phrases.csv | cmp - Research/Data/PhraseFrontiers.csv

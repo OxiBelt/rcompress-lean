@@ -1402,3 +1402,21 @@ probe made 5,138 cuts. [Per-budget frontiers, proofs and limitations](BrotliDual
 **Next.** Move beyond literal-only blocks. Connect verified LZ
 parses to command grouping, explicit and recent distances, and the
 trained prefix writer.
+
+## 87 · Connect arbitrary local LZ parses to compressed Brotli
+
+**Proof.** Grouping consecutive literals and copies is invertible.
+Every local distance has one numeric encoding for each ordinary
+parameter pair. Recent aliases and terminal commands are distinct
+schedule choices. Covered schedules reconstruct the exact history
+and final recent distances. The buffered writer equals list packing.
+Either training method uses at most 6,116 + 22n bits before padding.
+
+**Evidence.** The numeric oracle checked 35,880 triples and 64
+configurations. All 64 fixture streams and all 22 whole-file
+encodings passed independent decoding. The per-file study retains
+219 of 264 points. A larger window lost by 1,954 bytes on ptt5
+in one matched comparison. [Proof, evidence and handoff](BrotliPhrases.md).
+
+**Next.** Derive and optimize the bounded state space of recent-distance
+aliases, including at repeated equal distances.

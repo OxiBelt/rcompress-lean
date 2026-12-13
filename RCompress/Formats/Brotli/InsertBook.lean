@@ -19,6 +19,9 @@ def Book.singleton (n s : Nat) : Book := ⟨leaf n s,fun _ => []⟩
 def symbols (xs : Bytes) := xs.map UInt8.toNat
 def emit (b : Book) (xs : Bytes) := xs.flatMap (fun x => b.word x.toNat)
 
+def layout (p : Distances) (lit cmd dist : Code) : Coding :=
+  ⟨p,#[0],Array.replicate 64 0,Array.replicate 4 0,#[lit],#[cmd],#[dist]⟩
+
 def codingTable (lit cmd dist : Code) := three false lit cmd dist
 
 def describe (lit cmd dist : Book) := controls false ++
@@ -46,14 +49,14 @@ theorem read_codes (a : (prefixCode 256).accepts lit l.bits)
 theorem agreement (ok : ∀ i ∈ symbols xs, b.Agrees c i) (x : UInt8) (m : x ∈ xs) :
     b.Agrees c x.toNat := ok _ (List.mem_map.mpr ⟨x,m,rfl⟩)
 
-theorem literal_lookup (t : ContextTables) (x y : UInt8) :
-    (codingTable lit cmd dist).literal 0 (contextID t 0 x y) = some lit := by
+theorem literal_lookup {p : Distances} (t : ContextTables) (x y : UInt8) :
+    (layout p lit cmd dist).literal 0 (contextID t 0 x y) = some lit := by
   have lt := context_bound t 0 x y
-  simp [codingTable,three,Coding.literal,lt]
+  simp [layout,Coding.literal,lt]
 
-theorem read_bytes (valid : ∀ i ∈ symbols xs, b.Agrees lit i) (cmd dist : Code)
+theorem read_as (p : Distances) (valid : ∀ i ∈ symbols xs, b.Agrees lit i) (cmd dist : Code)
     (t : ContextTables) (x y : UInt8) (rev : Bytes) (rest : Bits) :
-    ∃ a z, (literals t (codingTable lit cmd dist) {} x y rev xs.length).run (emit b xs ++ rest) =
+    ∃ a z, (literals t (layout p lit cmd dist) {} x y rev xs.length).run (emit b xs ++ rest) =
       some (⟨{},a,z,rev.reverse ++ xs⟩,rest) := by
   induction xs generalizing rev x y with
   | nil => exact ⟨x,y,by simp [literals,emit]⟩
@@ -66,13 +69,19 @@ theorem read_bytes (valid : ∀ i ∈ symbols xs, b.Agrees lit i) (cmd dist : Co
     have bytes : emit b (h::xs) = b.word h.toNat ++ emit b xs := rfl
     rw [List.length_cons,bytes,word,List.append_assoc]
     change ((do
-      let code ← Grammar.requireSome ((codingTable lit cmd dist).literal 0 (contextID t 0 x y))
+      let code ← Grammar.requireSome ((layout p lit cmd dist).literal 0 (contextID t 0 x y))
       let s ← code.symbol
       if s < 256 then
-        literals t (codingTable lit cmd dist) {} (UInt8.ofNat s) x (UInt8.ofNat s :: rev) xs.length
+        literals t (layout p lit cmd dist) {} (UInt8.ofNat s) x (UInt8.ofNat s :: rev) xs.length
       else Grammar.reject) : Grammar Inserted).run _ = _
     simp only [literal_lookup,Grammar.requireSome,Grammar.run_bind,Grammar.run_pure,Option.bind_some,
       Code.consume on,h.toNat_lt,↓reduceIte,UInt8.ofNat_toNat,seen]
     simp [List.reverse_cons]
+
+theorem read_bytes (valid : ∀ i ∈ symbols xs, b.Agrees lit i) (cmd dist : Code)
+    (t : ContextTables) (x y : UInt8) (rev : Bytes) (rest : Bits) :
+    ∃ a z, (literals t (codingTable lit cmd dist) {} x y rev xs.length).run (emit b xs ++ rest) =
+      some (⟨{},a,z,rev.reverse ++ xs⟩,rest) :=
+  read_as (Uniform.params false) valid cmd dist t x y rev rest
 
 end RCompress.Brotli.Write

@@ -51,6 +51,7 @@ import Checks.ZstdStream
 import Checks.BrotliRuns
 import Checks.BrotliBooks
 import Checks.TrainingBrotli
+import Checks.BrotliPhrases
 
 open RCompress
 
@@ -905,4 +906,5 @@ def main : IO Unit := do
   Checks.brotliRuns
   Checks.brotliBooks
   Checks.trainingBrotli
+  Checks.brotliPhrases
   oracleChecks
