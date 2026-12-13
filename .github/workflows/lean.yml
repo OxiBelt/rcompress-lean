@@ -194,3 +194,7 @@ jobs:
             else test "$?" -eq 9
             fi
           done
+      - name: Compare staged Brotli coding headers with the whole grammar
+        run: |
+          lake exe ScriptStudy --oracle | grep '1398102 short partitions, 512 split headers'
+          lake exe ScriptStudy --profiles | cmp - Research/Data/Script.csv

@@ -1651,3 +1651,24 @@ coding header. See [proofs, replay and handoff](BrotliInput.md).
 
 **Next.** Preserve intermediate parses within a coding header.
 Whole-header retention bounds still admit repeated large reads.
+
+## 101 · Retain completed fields inside the coding header
+
+**Proof.** The staged parser produces the same tables and
+unconsumed suffix as the coding grammar for all bit partitions.
+An ordinary pause saves at most 3,591 bits, an extended one
+5,351. Successful atomic reads are bounded by 18,190. There is
+at most one unsuccessful attempt per packet. For accepted
+headers, aggregate retention cannot rise and must fall after
+a sufficiently deep proper cut.
+
+**Evidence.** The maximum extended header with 256-bit refills
+saved 21,738,082 bits summed over pauses versus 16,484,921,856
+on whole-header restart. The staged parser needs more dispatches,
+including 18,190 successful ones even in a single packet. Both
+profiles reach their bit and successful-read bounds. See
+[script semantics, oracle, frontiers and limits](BrotliStaged.md).
+
+**Next.** Split prefix descriptions themselves and trade
+continuation overhead against the smaller suffix. Then join
+these readers to the packet and output protocols.

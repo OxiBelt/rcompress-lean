@@ -103,6 +103,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Interruptible Brotli insertions](Research/BrotliLiterals.md) carries literal contexts through every pause and caps the ready output array at the chosen quota.
 [Sharp Brotli header limits](Research/BrotliHeaderLimit.md) proves maximum bit consumption for three profiles and constructs complete streams that attain each bound.
 [Bounded pending input](Research/BrotliInput.md) proves when a paused Brotli decoder can reject all futures and reaches the final bit of the largest headers.
+[Staged Brotli coding headers](Research/BrotliStaged.md) proves a strict saving in aggregate retained input for sufficiently deep cuts and limits tree-sized retries.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

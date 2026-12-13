@@ -1001,3 +1001,15 @@ import RCompress.Experiments.HeadStart
 import RCompress.Experiments.HeadWitness
 import RCompress.Experiments.HeadSplit
 import RCompress.Experiments.HeadTrace
+import RCompress.Core.StageGrammar
+import RCompress.Core.StagePulse
+import RCompress.Core.StageDrive
+import RCompress.Core.StageRepeat
+import RCompress.Cost.StageCharge
+import RCompress.Cost.StageCompare
+import RCompress.Formats.Brotli.Staged.StageAtoms
+import RCompress.Formats.Brotli.Staged.StageRuns
+import RCompress.Formats.Brotli.Staged.StageMaps
+import RCompress.Formats.Brotli.Staged.StageBatch
+import RCompress.Formats.Brotli.Staged.StageCoding
+import RCompress.Cost.StageSavings
