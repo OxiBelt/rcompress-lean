@@ -267,3 +267,7 @@ jobs:
           else test "$?" -eq 9
           fi
           test "$(wc -c < .lake/over-span)" -eq 7
+      - name: Verify compact FSE maps and interval recurrences
+        run: |
+          lake exe LiveStudy --oracle | grep '11655 distributions, 1074 of 65536 two-byte headers, peak 5, 174096 intervals'
+          lake exe LiveStudy --examples | cmp - Research/Data/LiveCases.csv

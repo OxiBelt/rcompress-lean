@@ -1,0 +1,13 @@
+source,level,column,tables,positions,live,denseFields,compactFields,denseSplits,compactSplits,noLarger,maxSpan,maxLive,denseFront,compactFront
+span,2,OF,1,5,2,15,12,32,2,1,5,2,false,true
+span,3,OF,1,17,2,51,12,32,2,1,17,2,false,true
+span,5,OF,1,41,2,123,12,32,2,1,41,2,false,true
+span,32,OF,1,365,2,1095,12,32,2,1,365,2,false,true
+span,256,OF,1,3053,2,9159,12,32,2,1,3053,2,false,true
+span,4096,OF,1,49133,2,147399,12,32,2,1,49133,2,false,true
+span,131068,OF,1,1572797,2,4718391,12,32,2,1,1572797,2,false,true
+all,5,synthetic,1,32,32,96,192,32,32,0,32,32,true,false
+all,6,synthetic,1,64,64,192,384,64,64,0,64,64,true,false
+all,7,synthetic,1,128,128,384,768,128,128,0,128,128,true,false
+all,8,synthetic,1,256,256,768,1536,256,256,0,256,256,true,false
+all,9,synthetic,1,512,512,1536,3072,512,512,0,512,512,true,false

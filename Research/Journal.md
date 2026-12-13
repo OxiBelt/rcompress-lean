@@ -1753,3 +1753,22 @@ one- and two-label probes. [Proofs and qualification](OffsetSpan.md).
 **Next.** A naive reader expands all intervening zeros.
 Eliminate that dense temporary while preserving the state
 labels, transition intervals and exact unread suffix.
+
+## 106 · Remove zero positions before building FSE states
+
+**Proof.** A monotone name map preserves ordinary and rare
+placements, rank, mass and final table cells. A frequency
+scan can retain at most the starting mass in live records,
+even on a prefix later rejected. One initial interval per
+live symbol suffices. Advance to the prior endpoint and
+halve the stride on wrapping.
+
+**Evidence.** The general OF reader now uses this construction.
+On the widest case the charged temporary fields fall from
+4,718,391 to 12. On 305 corpus OF tables they rise from
+13,956 to 24,582 while split normalizations fall from 68,544
+to 4,097. [Proofs, controls and separate frontiers](LiveTables.md).
+
+**Next.** Stop expanding and repacking the entire unread byte
+suffix just to read one frequency description. Prove a packed
+reader including the variable-width threshold and zero groups.

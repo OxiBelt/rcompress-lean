@@ -108,6 +108,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Brotli header continuations](Research/BrotliCheckpoints.md) integrates field cuts into the full decoder, with at most 222 unread bits at the 24-bit setting and a proved retry budget.
 [Standards and errata audit](Research/VerifiedErrata.md) checks all five verified records, proves a sharp Brotli repetition threshold and derives the HTTP window gate.
 [Zstandard offset alphabets](Research/OffsetSpan.md) lifts the code-31 restriction, proves a sharp description bound and attains the maximum in a complete stream.
+[Compact FSE construction](Research/LiveTables.md) removes dense zero positions and replaces per-state normalization by a proved endpoint recurrence.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

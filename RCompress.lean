@@ -1059,3 +1059,15 @@ import RCompress.Experiments.WideSlots
 import RCompress.Experiments.WidePacket
 import RCompress.Experiments.WideFrame
 import RCompress.Cost.BlockAlphabet
+import RCompress.Formats.Zstd.FSE.LiveIndex
+import RCompress.Formats.Zstd.FSE.LiveScatter
+import RCompress.Formats.Zstd.FSE.LiveTable
+import RCompress.Formats.Zstd.FSE.LiveScan
+import RCompress.Formats.Zstd.FSE.LiveExact
+import RCompress.Cost.LiveTransition
+import RCompress.Cost.LiveSpace
+import RCompress.Formats.Zstd.FSE.IntervalWalk
+import RCompress.Formats.Zstd.FSE.LiveWalk
+import RCompress.Formats.Zstd.FSE.LiveBuild
+import RCompress.Formats.Zstd.FSE.LiveRead
+import RCompress.Cost.LiveCost

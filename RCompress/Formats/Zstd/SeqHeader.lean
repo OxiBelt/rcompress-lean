@@ -1,5 +1,6 @@
 import RCompress.Formats.Zstd.Encode
 import RCompress.Cost.PositionLimit
+import RCompress.Formats.Zstd.FSE.LiveRead
 
 namespace RCompress.Zstd.Seq
 open Wire FSE
@@ -134,6 +135,19 @@ inductive ColumnSpec (config : Column) (prior : Option Table) : Nat → Table �
     ColumnSpec config prior 2 (build d.log d.weights) bs
   | keep {t} : prior = some t → ColumnSpec config prior 3 t []
 
+/-- Compact storage for the offset column. The other alphabets
+    already have small fixed bounds. -/
+def Column.transmitted (col : Column) (xs : Bytes) : Option (Table × Bytes) :=
+  if col.symbols.isNone then Compact.readTable col.logMax (col.fuel xs) xs
+  else (readDescription col.logMax (col.fuel xs) xs).map fun (d,r) => (build d.log d.weights,r)
+
+theorem Column.transmitted_eq (col : Column) (xs : Bytes) :
+    col.transmitted xs = (do
+      let (d,r) ← readDescription col.logMax (col.fuel xs) xs
+      return (build d.log d.weights,r)) := by
+  rw [transmitted,Compact.equal]
+  split <;> cases readDescription col.logMax _ xs <;> rfl
+
 def readColumn (col : Column) (prior : Option Table) (mode : Nat) (xs : Bytes) :
     Option (Table × Bytes) :=
   match mode with
@@ -141,9 +155,7 @@ def readColumn (col : Column) (prior : Option Table) (mode : Nat) (xs : Bytes) :
   | 1 => do
     let (x,r) ← readLittle 1 xs
     if x < col.symbols.getD 256 then some (Table.rle x,r) else none
-  | 2 => do
-    let (d,r) ← readDescription col.logMax (col.fuel xs) xs
-    return (build d.log d.weights,r)
+  | 2 => col.transmitted xs
   | 3 => prior.map (·,xs)
   | _ => none
 
@@ -161,7 +173,8 @@ theorem column_iff {col : Column} {prior : Option Table} {t : Table} {mode : Nat
       split at got
       next lt => cases got; exact ⟨_,.rle lt (leField_iff.mpr ⟨fit,rfl⟩),rfl⟩
       next => contradiction
-    · obtain ⟨⟨d,r⟩,read,got⟩ := Option.bind_eq_some_iff.mp e
+    · rw [Column.transmitted_eq] at e
+      obtain ⟨⟨d,r⟩,read,got⟩ := Option.bind_eq_some_iff.mp e
       obtain ⟨_,h,rfl⟩ := description_iff.mp read
       cases got
       exact ⟨_,.normalized (col.allowed _) h,rfl⟩
@@ -175,7 +188,7 @@ theorem column_iff {col : Column} {prior : Option Table} {t : Table} {mode : Nat
     | rle lt bytes =>
       obtain ⟨fit,rfl⟩ := leField_iff.mp bytes
       simp [readColumn,readLittle_emit fit,lt]
-    | normalized bound h => simp [readColumn,Column.enough bound h]
+    | normalized bound h => simp [readColumn,Column.transmitted_eq,Column.enough bound h]
     | keep eq => simp [readColumn,eq]
 
 /-- Every successful bounded offset read transfers with its old table
