@@ -44,11 +44,14 @@ theorem replay (k : Nat) (m : Config) (p : Rates) (v : Live) (rev : List Item) (
   exact (replay k m p v rev ps []).symm
 
 /-- Fold directly over the buffered items in the order they are available. -/
-def backwardRun (m : Config) (p : Rates) (v : Live) (rev : List Item) (later : Row) : Row :=
-  let f := memo m p v.base
+def foldWith (make : Config → Rates → Recent → Pass)
+    (m : Config) (p : Rates) (v : Live) (rev : List Item) (later : Row) : Row :=
+  let f := make m p v.base
   let x := rev.foldl (advance m p (bill f)) constant
   Array.ofFn fun i : Slot =>
     if v.allowed.enabled i then applyTo f x later i else none
+
+def backwardRun := foldWith memo
 
 def buffered (k : Nat) (m : Config) (p : Rates) (v : Live) (rev : List Item) (later : Row) :=
   if rev.isEmpty then later
@@ -57,6 +60,6 @@ def buffered (k : Nat) (m : Config) (p : Rates) (v : Live) (rev : List Item) (la
 
 @[csimp] theorem direct : solveRun = buffered := by
   funext k m p v rev later
-  simp [solveRun,buffered,backwardRun,transform,collect]
+  simp [solveRun,buffered,backwardRun,foldWith,transform,collect]
 
 end RCompress.Brotli.Encode.Optimal.Burst

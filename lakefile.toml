@@ -1,6 +1,6 @@
 name = "rcompress-lean"
 version = "0.1.0"
-defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "RefitStudy", "RepriceStudy", "SortStudy", "RangeStudy", "DemandStudy", "BlockStudy", "ReuseStudy", "ReplayStudy", "RefillStudy", "Pipe", "WireStudy", "HeaderScanStudy", "FlagStudy", "BankStudy", "LiteralStudy", "ExchangeStudy", "ScheduleStudy", "CutStudy", "ForwardStudy", "FieldStudy", "SparseStudy", "PhaseStudy", "SourceStudy", "ZstdStreamStudy", "RunStudy", "AuxStudy", "FactorStudy", "CollapseStudy", "CutoffStudy", "FlatStudy", "TrainStudy", "SupportStudy", "DualStudy", "PhraseStudy", "CacheStudy", "DistanceStudy", "RegionStudy", "BurstStudy", "HashVectors", "ExtractRFC", "Audit"]
+defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "RefitStudy", "RepriceStudy", "SortStudy", "RangeStudy", "DemandStudy", "BlockStudy", "ReuseStudy", "ReplayStudy", "RefillStudy", "Pipe", "WireStudy", "HeaderScanStudy", "FlagStudy", "BankStudy", "LiteralStudy", "ExchangeStudy", "ScheduleStudy", "CutStudy", "ForwardStudy", "FieldStudy", "SparseStudy", "PhaseStudy", "SourceStudy", "ZstdStreamStudy", "RunStudy", "AuxStudy", "FactorStudy", "CollapseStudy", "CutoffStudy", "FlatStudy", "TrainStudy", "SupportStudy", "DualStudy", "PhraseStudy", "CacheStudy", "DistanceStudy", "RegionStudy", "BurstStudy", "TicketStudy", "HashVectors", "ExtractRFC", "Audit"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -284,3 +284,7 @@ root = "RegionStudy"
 [[lean_exe]]
 name = "BurstStudy"
 root = "BurstStudy"
+
+[[lean_exe]]
+name = "TicketStudy"
+root = "TicketStudy"

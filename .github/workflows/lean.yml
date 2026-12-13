@@ -108,3 +108,8 @@ jobs:
         run: |
           lake exe DistanceStudy --bursts
           lake exe BurstStudy --vectors .lake/burst-vectors
+      - name: Reconstruct six binary decisions and compare all eight histories
+        run: |
+          lake exe TicketStudy --oracle
+          lake exe TicketStudy --search | cmp - Research/Data/TicketSearch.csv
+          lake exe TicketStudy --vectors .lake/ticket-vectors

@@ -1492,3 +1492,21 @@ bounds appear separately on the [per-parse frontiers](BrotliBursts.md).
 
 **Next.** Replace the eight separate ticket searches with shared
 prices for the few distinct nonzero distance symbols.
+
+## 92 · Synthesize and certify the shared distance lookup
+
+**Proof.** Four or five nonzero symbols cover all eight starting
+histories. Six price comparisons reproduce every result including
+ties and missing symbols. Forty-four distinct answer vectors at
+one reachable base tuple force six binary decisions for fixed
+output leaves. Every witness has a complete prefix description
+and round trips at all eight histories. The guaranteed
+candidate-query threshold drops from five to three.
+
+**Evidence.** The complete ranking search, 884,736 forward prices,
+352 wire examples and 66 paired file solves agreed. Limit two
+reduced queries in 30 parses and lost in none, yet its two-copy
+counterexample still applies. [Derivation and frontiers](BrotliTickets.md).
+
+**Next.** Investigate the output retained by the Brotli decoder
+and the work repeated when partial productions arrive.

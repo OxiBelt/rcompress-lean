@@ -867,3 +867,13 @@ import RCompress.Algorithms.BurstLoop
 import RCompress.Cost.BurstTags
 import RCompress.Cost.BurstFloor
 import RCompress.Experiments.BurstWitness
+import RCompress.Algorithms.TicketPairs
+import RCompress.Algorithms.TicketGrid
+import RCompress.Algorithms.TicketMemo
+import RCompress.Experiments.SixQuestions
+import RCompress.Experiments.TicketArrival
+import RCompress.Experiments.TicketWire
+import RCompress.Algorithms.TicketEngine
+import RCompress.Cost.TicketDepth
+import RCompress.Cost.TicketSet
+import RCompress.Cost.TicketWork

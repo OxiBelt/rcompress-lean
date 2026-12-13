@@ -1,4 +1,4 @@
-import RCompress.Algorithms.BurstLoop
+import RCompress.Algorithms.TicketEngine
 import RCompress.Cost.OnlineProof
 import RCompress.Experiments.PushWitness
 open RCompress Wire Brotli Brotli.Encode
@@ -125,6 +125,8 @@ def bursts : IO Unit := do
             let plain := run mode p r ps
             let fast := (Burst.engine 1).eval mode p r ps
             let test := (Burst.engine 5).eval mode p r ps
+            unless fast == (Burst.Columns.accelerated 1).eval mode p r ps do
+              throw <| IO.userError "shared tickets"
             unless [plain,fast,test].all (fun x => x.map Answer.amount == cost) do
               throw <| IO.userError s!"burst {repr mode} {scheme} {repr r} {n} {pattern} {cost}"
             if plain != fast then ties := ties+1

@@ -64,6 +64,9 @@ def brotliPhrases : IO Unit := do
     for limit in [1,5,9] do
       let some x := Optimal.usingEngine (Optimal.Burst.engine limit) mode initial ps
         | throw <| IO.userError "hybrid"
+      let some y := Optimal.usingEngine (Optimal.Burst.Columns.accelerated limit) mode initial ps
+        | throw <| IO.userError "shared ticket computation"
+      verify "shared table" (y.packets == x.packets && y.put 16 xs.length == x.put 16 xs.length)
       verify "run summary" (x.price 16 xs.length == full.price 16 xs.length &&
         decompress codec xs.length (x.put 16 xs.length) == some xs)
   IO.println "Brotli indexed packets, recent aliases and three trained books passed"
