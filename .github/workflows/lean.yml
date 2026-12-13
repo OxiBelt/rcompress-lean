@@ -136,3 +136,12 @@ jobs:
           do
             "$p" br-shared 1 6 serialized .lake/custom/custom.dict < "$f" | cmp - "${f%.br}.bin"
           done
+      - name: Check eager stored data and metadata including alignment errors
+        run: |
+          lake exe RawStudy --oracle
+          lake exe RawStudy --study | cmp - Research/Data/Raw.csv
+          lake exe RawStudy --vectors .lake/meta-cuts
+          for f in .lake/meta-cuts/*.br
+          do
+            .lake/build/bin/Pipe br 7 124 eager < "$f" | cmp - "${f%.br}.bin"
+          done

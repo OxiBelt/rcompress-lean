@@ -1562,3 +1562,20 @@ gave a 1 MiB pending output. [Evidence and limits](BrotliRolling.md).
 
 **Next.** Eliminate raw and metadata retries, bound input held
 between calls and limit output delivered per pull.
+
+## 96 · Rebase unfinished stored data and metadata
+
+**Proof.** Consume complete bytes at an aligned checkpoint,
+preserving the result for every future input. A direct byte path
+also handles the block end. The old aligned payload checkpoint
+reoffers exactly 4n(n−1) bits under one-byte input. The new
+checkpoint retains zero unread bits in either payload stage.
+A metadata writer preserves history for subsequent copies.
+
+**Evidence.** All 9,567 mutation and partition cases agreed. Both
+decoders recovered 18 metadata vectors. On 2,048 stored bytes
+at width one, repeated input dropped from 16,775,190 bits to 22,
+at the price of 2,048 output calls. [Proof and study](BrotliRaw.md).
+
+**Next.** Separate committed command effects from their delivery,
+so a large copy can be pulled under a smaller output quota.

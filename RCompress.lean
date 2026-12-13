@@ -917,3 +917,14 @@ import RCompress.Pipeline.RollingPreview
 import RCompress.Formats.Brotli.EchoWire
 import RCompress.Cost.EchoLower
 import RCompress.Spec.EchoCut
+import RCompress.Spec.AlignedData
+import RCompress.Spec.RawTail
+import RCompress.Spec.RawReady
+import RCompress.Pipeline.RawCheckpoint
+import RCompress.Pipeline.RawStream
+import RCompress.Pipeline.RawInterior
+import RCompress.Cost.RawExposure
+import RCompress.Formats.Brotli.Metadata
+import RCompress.Formats.Brotli.MetadataEcho
+import RCompress.Pipeline.RawBypass
+import RCompress.Cost.RawSpace

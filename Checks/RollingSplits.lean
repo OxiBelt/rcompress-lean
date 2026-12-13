@@ -26,7 +26,7 @@ def rotatingCase (std : Standard) (src : Sources) (ext : Bool) (xs : Bytes) (cap
           current.state.stored.tape.base.retained == LZ.retain current.state.window data.toList &&
           current.state.stored.tape.base.cells.size == min current.state.window data.size)
       let result := if current.finish then some data.toList else none
-      verify "final" (result == want)
+      verify "final" (result == want && eagerAll std.context src ext cap parts == want)
       cases := cases+1
   return cases
 
@@ -48,6 +48,22 @@ def rollingSplits : IO Unit := do
       cases := cases+(← rotatingCase std plain ext bytes 5)
   let prefixFile := Shared.File.mk [120,121] {}
   cases := cases+(← rotatingCase std (prefixFile.compile std) true (Experiments.SharedVectors.cross 5) 7)
+  let abc : Bytes := [65,66,67]
+  let raw := store abc
+  let mut live := start std.context plain false
+  let mut sent := #[]
+  for (x,i) in raw.zipIdx do
+    let some c := live.eager 3 [x] | throw <| IO.userError "short raw delivery"
+    if i >= 3 && i < 6 then
+      verify "byte release" (c.out == #[abc[i-3]!] && c.suffix.isEmpty)
+    sent := sent ++ c.out
+    live := c.drain
+  verify "eager stored" (live.finish && sent.toList == abc)
+  let bad := raw.modify 2 (fun b => b ^^^ 128)
+  verify "invalid alignment" (((start std.context plain false).eager 3 (bad.take 3)).isNone)
+  let echo := Meta.emit ⟨10,false⟩ abc 12 [8,9] [77,88]
+  verify "metadata then copy" (eagerAll std.context plain false 15 (echo.map (fun x => [x])) ==
+    some (abc ++ LZ.periodic abc 3 12))
   IO.println s!"Brotli rolling state, checkpoints and output for {cases} partitions passed"
 
 end Checks

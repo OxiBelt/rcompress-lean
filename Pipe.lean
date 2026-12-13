@@ -125,7 +125,7 @@ def zstdPipe (base : Zstd.Policy) (size : USize) (args : List String) : IO UInt3
   | _ => bad
 
 def brotli (std : Brotli.Standard) (dict : Brotli.Sources) (ext : Bool)
-    (size : USize) (limit : Nat) : IO UInt32 := do
+    (size : USize) (limit : Nat) (eager : Bool) : IO UInt32 := do
   let source ← IO.getStdin
   let sink ← IO.getStdout
   let mut state := Brotli.Rolling.start std.context dict ext
@@ -134,7 +134,9 @@ def brotli (std : Brotli.Standard) (dict : Brotli.Sources) (ext : Bool)
     if input.isEmpty then
       if state.finish then return 0
       return ← failWith 9 "Incomplete or invalid Brotli stream, or output limit exceeded."
-    let next := state.feed limit input.toList
+    let some next := (if eager then state.eager limit input.toList
+        else some (state.feed limit input.toList))
+      | return ← failWith 9 "Invalid Brotli block alignment."
     unless next.out.isEmpty do
       sink.write ⟨next.out⟩
       sink.flush
@@ -142,12 +144,15 @@ def brotli (std : Brotli.Standard) (dict : Brotli.Sources) (ext : Bool)
   return 1
 
 def brotliPipe (size : USize) (ext : Bool) (args : List String) : IO UInt32 := do
-  let bad := failWith 1 "Expected OUTPUT_LIMIT, optionally raw|serialized PATH for Shared Brotli."
+  let bad := failWith 1 "Expected OUTPUT_LIMIT [eager], optionally raw|serialized PATH for Shared Brotli."
   let value::more := args | return ← bad
   let some limit := value.toNat? | return ← bad
+  let (eager,more) := match more with
+    | "eager" :: rest => (true,rest)
+    | other => (false,other)
   let some std := Brotli.standard | return ← failWith 7 "Built-in dictionary validation failed."
   match more with
-  | [] => brotli std (Brotli.ordinary std) ext size limit
+  | [] => brotli std (Brotli.ordinary std) ext size limit eager
   | [kind,path] =>
     unless ext && (kind == "raw" || kind == "serialized") do return ← bad
     let xs := (← IO.FS.readBinFile path).toList
@@ -155,12 +160,12 @@ def brotliPipe (size : USize) (ext : Bool) (args : List String) : IO UInt32 := d
         if xs.length ≤ Shared.maxPrefix true then some (Shared.File.mk xs {}) else none
       else Shared.File.read true xs
     let some d := file | return ← failWith 7 "Invalid Shared Brotli dictionary."
-    brotli std (d.compile std) ext size limit
+    brotli std (d.compile std) ext size limit eager
   | _ => bad
 
 def main (args : List String) : IO UInt32 := do
   let usage := failWith 1
-    "Usage  Pipe deflate INPUT_BYTES REFILL_BYTES OUTPUT_LIMIT | gzip[-member] INPUT_BYTES OUTPUT_LIMIT | zlib INPUT_BYTES OUTPUT_LIMIT [PRESET_PATH] | zstd[-inclusive] INPUT_BYTES OUTPUT_LIMIT [window MAX_WINDOW] [raw|formatted PATH] | br INPUT_BYTES OUTPUT_LIMIT | br-shared INPUT_BYTES OUTPUT_LIMIT [raw|serialized PATH]"
+    "Usage  Pipe deflate INPUT_BYTES REFILL_BYTES OUTPUT_LIMIT | gzip[-member] INPUT_BYTES OUTPUT_LIMIT | zlib INPUT_BYTES OUTPUT_LIMIT [PRESET_PATH] | zstd[-inclusive] INPUT_BYTES OUTPUT_LIMIT [window MAX_WINDOW] [raw|formatted PATH] | br INPUT_BYTES OUTPUT_LIMIT [eager] | br-shared INPUT_BYTES OUTPUT_LIMIT [eager] [raw|serialized PATH]"
   let format::bytes::other := args | return ← usage
   let some n := bytes.toNat? | return ← usage
   if n == 0 || n.toUSize.toNat != n then return ← usage
