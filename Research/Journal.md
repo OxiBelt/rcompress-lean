@@ -1252,3 +1252,24 @@ streams decoded through both Lean and the Brotli reference tool.
 
 **Next.** Couple run prices across different widths through one shared
 auxiliary alphabet, including unused entries and implicit fields.
+
+## 79 · Minimize an entire Brotli prefix description
+
+**Question.** For fixed main widths, how do run commands, auxiliary
+prices, unused code points, both kinds of implicit zero and all
+simple descriptions interact?
+
+**Proof.** Every complete main alphabet fitting depth 15 has a
+canonical emission. Every accepted competitor with the same active
+symbols and active word lengths uses at least as many bits. The search
+covers 24,996,320,379 regular auxiliary assignments before skip choices
+using 128,304 candidate transitions, plus singleton and simple cases.
+
+**Experiment.** The independently ordered oracle matched all 2,490
+minima. Joint pricing saved 342 bits over the better fixed script on
+175 non-singleton Canterbury chunks. No unused fillers won on the corpus
+at the selected tie order. Flat alphabets provide sharp counterexamples
+to a general exclusion. [Study and implementation notes](BrotliBooks.md).
+
+**Next.** Share the parts of the dynamic program that cannot observe
+the price of the zero repeat. Preserve the complete bit optimum.

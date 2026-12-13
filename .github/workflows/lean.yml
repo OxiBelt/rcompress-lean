@@ -60,3 +60,7 @@ jobs:
         run: |
           lake exe RunStudy --oracle
           lake exe RunStudy --grid | cmp - Research/Data/RunGrid.csv
+      - name: Compare complete Brotli prefixes with the forward oracle
+        run: |
+          lake exe AuxStudy --oracle
+          lake exe AuxStudy --synthetic | cmp - Research/Data/AuxFixtures.csv

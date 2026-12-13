@@ -81,6 +81,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Byte-driven events](Research/ByteDriver.md) preserve arbitrary packet cuts and establish the minimum skippable-frame countdown state.
 [Incremental Zstandard](Research/ZstdStream.md) proves packet and pull equivalence, bounded release and the exact expansion envelope.
 [Brotli width runs](Research/BrotliRuns.md) gives an exact one-comparison price rule, a seven-bit greedy bound and a minimum 28-bit flat byte code.
+[Minimum Brotli prefix headers](Research/BrotliBooks.md) jointly optimizes repeat spelling, auxiliary code lengths, skips and simple syntax.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
