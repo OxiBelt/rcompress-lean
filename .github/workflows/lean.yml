@@ -343,3 +343,8 @@ jobs:
           lake exe PivotStudy --oracle | grep '47952 interval problems, 5103 subset comparisons'
           lake exe PivotStudy --check | grep '2923140 matrix queries, 44 profiles'
           lake exe PivotStudy --frontier | cmp - Research/Data/PivotFrontiers.csv
+      - name: Verify transposed CRC addressing, directory limits and exact byte budgets
+        run: |
+          lake exe RankStudy --selection | grep '771 threshold checks'
+          lake exe RankStudy --compare | grep '176 layouts, 231426 paid cells, 3285810 table comparisons'
+          lake exe RankStudy --frontier | cmp - Research/Data/RankFrontiers.csv

@@ -117,6 +117,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Periodic hashing](Research/PeriodicHash.md) proves the complete word-cache frontier and checksummed command equivalence.
 [Symbolic CRC updates](Research/CRCCopy.md) replace a whole backward reference by three prefix states and one coefficient application.
 [Reversible coefficient checkpoints](Research/CRCCheckpoints.md) minimize stored words under an XOR budget.
+[Transposed CRC tables](Research/CRCLayout.md) remove the residue index and prove a byte-budget selector.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

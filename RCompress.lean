@@ -1151,3 +1151,9 @@ import RCompress.Algorithms.CRCSelect
 import RCompress.Algorithms.CRCMatrix
 import RCompress.Cost.PivotWords
 import RCompress.Algorithms.PivotBisect
+import RCompress.Algorithms.RankDomain
+import RCompress.Cost.RankSize
+import RCompress.Cost.RankBudget
+import RCompress.Algorithms.RankAddress
+import RCompress.Algorithms.RankStore
+import RCompress.Algorithms.RankChoice

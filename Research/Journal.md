@@ -1920,3 +1920,19 @@ passed. At four extra XORs, bidirectional lookup needs
 **Next.** Reduce metadata and the cost of capacity selection by
 transposing the anchor arrays. Include the directory in the
 selector's byte budget.
+
+## 115 · Transpose the coefficient rows
+
+**Proof.** The packed rank is valid exactly on occupied slots.
+The array has the optimum word count and a 16-bit offset per
+active distance. The size evaluator visits one term per
+distance. The byte-budget search includes that directory.
+
+**Evidence.** The 176 layouts, 231426 paid cells, 3285810
+queries and 771 budget thresholds all agreed with their
+reference results. At radius four the symmetric all-cuts plan
+uses 6974 bytes including 102 index bytes.
+[Layout, selection and handoff](CRCLayout.md).
+
+**Next.** Derive and check modular updates for Adler-32 and
+compose them with zlib dictionary initialization.
