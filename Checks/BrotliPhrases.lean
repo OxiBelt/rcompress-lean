@@ -50,6 +50,12 @@ def brotliPhrases : IO Unit := do
     let some again := compress src (Optimal.iterate .sweep 3 initial) input | throw <| IO.userError "multi"
     verify "fixed and refitted" (again.length ≤ frozen.length && frozen.length ≤ raw.length &&
       decompress codec input.length again == some input && decompress codec input.length frozen == some input)
+  for b in [true,false] do
+    for k in [0,1,2,15,129,257] do
+      let wire := Late.bytes b k
+      let n := Late.size k
+      verify "delayed reference" (decompress codec n wire == some (Late.repeated n) &&
+        decompress codec (n-1) wire == none && (unpack wire)[(Late.shared k).length]? == some b)
   IO.println "Brotli indexed packets, recent aliases and three trained books passed"
 
 end Checks

@@ -1,3 +1,4 @@
+import RCompress.Cost.OnlineProof
 import RCompress.Experiments.PushWitness
 open RCompress Wire Brotli Brotli.Encode
 namespace Pricing
@@ -71,7 +72,7 @@ def oracle : IO Unit := do
               let ps := convert ds long ++ tail
               let cases := enumerate mode p {} ps
               let got := (run mode p {} ps).map Answer.amount
-              unless got == cases.min? do
+              unless got == cases.min? && (online mode p {} ps).map Answer.amount == got do
                 throw <| IO.userError s!"cost disagreement {ds} {scheme} {long} {got} {cases.min?}"
               problems := problems+1
               paths := paths+cases.length

@@ -1453,3 +1453,23 @@ results. [Details, fixture and frontiers](BrotliSchedule.md).
 
 **Next.** Investigate smaller scheduling regions, the cost of
 long chains of identical distances and reusing computed prices.
+
+## 90 · Release packet decisions at common histories
+
+**Proof.** Close a prefix whenever its 24-state shape returns to
+the single starting slot. Exact cost and infeasibility are
+preserved. A one-frame fast path reduces tested slots. At most
+3R + T pending frames remain after any prefix with R equal distances
+and T terminal literal phrases. The two actual encodings in the
+delay family disagree at a bit fixed by the final copy after as
+many as 8,388,599 intervening copies.
+
+**Evidence.** All 2,940 short problems and 66 paired corpus prices
+agreed. Peak scheduling frames fell from 124,000 to 154 across the
+grid. The 3,261,773 enabled steps were unchanged. All 20 adversarial
+vectors and 11 files passed external decoding.
+[Proofs, work model and execution notes](BrotliRegions.md).
+
+**Next.** Compress the computation for many successive copies at
+the same distance. Such runs can keep the boundary open indefinitely
+in the abstract schedule model.

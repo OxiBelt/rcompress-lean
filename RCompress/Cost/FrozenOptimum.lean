@@ -29,22 +29,22 @@ theorem literal_frame {x y : Plan} {ts : Trees} {ps : List Phrase} {mode : Confi
   simp only [key,Prod.mk.injEq] at eq
   simp only [overhead,Entry.total,eq.1,eq.2.1,eq.2.2,one,two]
 
-theorem optimize {ps : List Phrase} {initial : Candidate} {w : Nat}
+theorem optimized_by (solver : Engine) {ps : List Phrase} {initial : Candidate} {w : Nat}
     (width : legal w) (valid : ∀ q ∈ ps, Feasible w q)
     (base : initial.Suitable ps) :
-    ∃ out, refinePlan initial.mode initial.books ps = some out ∧
+    ∃ out, usingEngine solver initial.mode initial.books ps = some out ∧
       out.Suitable ps ∧ out.mode = initial.mode ∧ key out.books = key initial.books ∧
       noMore out initial ∧ ∀ y : Candidate, y.Suitable ps → y.mode = initial.mode →
         key y.books = key initial.books → noMore out y := by
   obtain ⟨⟨endState,route⟩,ready⟩ := base
   obtain ⟨ts,read,described,prices,_⟩ := recovered ready
   obtain ⟨allowed,cost,_⟩ := recognized ready route read
-  have best := optimal width valid initial.mode (freeze initial.mode ts) {}
+  have best := solver.optimal width valid initial.mode (freeze initial.mode ts) {}
   obtain ⟨a,found,le⟩ := best.cover _ allowed
   have done := best.sound a found
   obtain ⟨ok,equal,paid⟩ := retargeted ready route described prices done
   let out := Candidate.mk initial.mode a.packets (retarget initial.books ts (freeze initial.mode ts) a.packets)
-  refine ⟨out,by simp [refinePlan,read,found,out],⟨done.1,ok⟩,rfl,equal,?_,?_⟩
+  refine ⟨out,by simp [usingEngine,read,found,out],⟨done.1,ok⟩,rfl,equal,?_,?_⟩
   · change charge _ _ a.packets ≤ _
     rw [paid,cost];exact Nat.add_le_add_left le _
   · rintro ⟨mode,qs,plan⟩ ⟨⟨t,path⟩,books⟩ matchMode same
@@ -56,6 +56,15 @@ theorem optimize {ps : List Phrase} {initial : Candidate} {w : Nat}
     rw [found] at hit;cases hit
     change charge _ _ a.packets ≤ charge initial.mode plan qs
     rw [paid,bill,size];exact Nat.add_le_add_left lower _
+
+theorem optimize {ps : List Phrase} {initial : Candidate} {w : Nat}
+    (width : legal w) (valid : ∀ q ∈ ps, Feasible w q)
+    (base : initial.Suitable ps) :
+    ∃ out, refinePlan initial.mode initial.books ps = some out ∧
+      out.Suitable ps ∧ out.mode = initial.mode ∧ key out.books = key initial.books ∧
+      noMore out initial ∧ ∀ y : Candidate, y.Suitable ps → y.mode = initial.mode →
+        key y.books = key initial.books → noMore out y :=
+  optimized_by backward width valid base
 
 def improve {w : Nat} (base : Pipeline w) : Pipeline w where
   solve ps := do

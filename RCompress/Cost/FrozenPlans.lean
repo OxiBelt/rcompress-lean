@@ -10,11 +10,20 @@ def key (x : Plan) := (x.literals.book.bits,x.commands.book.bits,x.distances.boo
 
 def charge (mode : Config) (x : Plan) (qs : List Packet) := x.total + suffix mode.params qs
 
-def refinePlan (mode : Config) (x : Plan) (ps : List Phrase) : Option Candidate := do
+structure Engine where
+  eval : Config → Rates → Recent → List Phrase → Option Answer
+  optimal : ∀ {w : Nat} {ps : List Phrase}, legal w → (∀ q ∈ ps, Feasible w q) →
+    ∀ mode p r, Best mode p r ps (eval mode p r ps)
+
+def backward : Engine := ⟨run,fun width valid => Optimal.optimal width valid⟩
+
+def usingEngine (solver : Engine) (mode : Config) (x : Plan) (ps : List Phrase) : Option Candidate := do
   let trees ← parseBooks mode x.books
   let p := freeze mode trees
-  let best ← run mode p {} ps
+  let best ← solver.eval mode p {} ps
   return ⟨mode,best.packets,retarget x trees p best.packets⟩
+
+def refinePlan := usingEngine backward
 
 variable {mode : Config} {x y : Plan} {ps : List Phrase} {qs xs : List Packet}
   {ts : Trees} {p : Rates} {a : Answer} {r : Recent}

@@ -102,3 +102,5 @@ jobs:
         run: |
           lake exe DistanceStudy --oracle
           lake exe DistanceStudy --frontier Research/Data/DistanceSchedule.csv | cmp - Research/Data/DistanceFrontier.csv
+      - name: Check the last-distance delay witnesses
+        run: lake exe RegionStudy --vectors .lake/region-vectors
