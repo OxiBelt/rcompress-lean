@@ -61,6 +61,7 @@ The [range-minimum study](Research/RangeMinima.md) preserves full path tables wi
 The [on-demand study](Research/DemandMinima.md) proves a one-sided cache-hit test, a fill bound and a comparison threshold.
 The [DEFLATE cut optimizer](Research/BlockCuts.md) minimizes the absolute end position on a finite grid while carrying history across blocks.
 The [shared suffix study](Research/SharedSuffix.md) proves equal bytes with one input index and one shared fixed pass per end cut.
+The [rolling history study](Research/RollingHistory.md) proves deferred ring updates, a single copy-source switch and packet invariance.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

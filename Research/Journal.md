@@ -914,3 +914,18 @@ suffix tables may be needed.
 **Next.** Address the other side of the stream. A bounded
 incremental wire decoder should agree with the independent
 whole-stream grammar for arbitrary transport splits.
+
+## 59 · Delay ring writes until packet release
+
+**Theorem.** A copy changes source from retained history to local
+output at most once. Split, scalar and periodic vector engines can
+be interchanged across packets, including failure cases. Coalescing
+packets cannot increase modeled ring reads or writes.
+
+**Experiment.** The corpus uses 1,573,828 ring reads at cap 258
+and 871,001 at cap 4,096. Total source reads stay constant. On
+repeated halves, most tested caps give no advantage.
+[Proof boundaries and data](RollingHistory.md).
+
+**Next.** Accept compressed bytes directly. Factor the dynamic header
+into bounded fields and check the residual buffer after every byte.
