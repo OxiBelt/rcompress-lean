@@ -595,3 +595,14 @@ import RCompress.Cost.RetentionFloor
 import RCompress.Formats.Zstd.CutFrame
 import RCompress.Cost.CacheCredit
 import RCompress.Formats.Zstd.AdaptiveSchedule
+import RCompress.Core.Descending
+import RCompress.Formats.Zstd.ReverseSink
+import RCompress.Prefix.Numerals
+import RCompress.Formats.Zstd.Huffman.Forward
+import RCompress.Formats.Zstd.Huffman.LaneTicket
+import RCompress.Algorithms.ForwardPolicy
+import RCompress.Pipeline.LaneSchedule
+import RCompress.Core.SliceSink
+import RCompress.Prefix.ByteNumerals
+import RCompress.Core.ByteSink
+import RCompress.Pipeline.ByteLanes

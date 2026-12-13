@@ -41,6 +41,7 @@ import Checks.LiteralTrees
 import Checks.Exchange
 import Checks.Schedule
 import Checks.Ceilings
+import Checks.Forward
 
 open RCompress
 
@@ -885,4 +886,5 @@ def main : IO Unit := do
   Checks.exchanges
   Checks.schedules
   Checks.ceilings
+  Checks.forwardLanes
   oracleChecks

@@ -1113,3 +1113,21 @@ variants. [Proofs, limits and reproduction](SuffixCeilings.md).
 
 **Next.** Use the stream preview's bit phases to write reversed
 Huffman streams while traversing the source symbols forwards.
+
+## 71 · Write reverse streams in source order
+
+**Theorem.** Three startup phase bits determine the forced marker and
+padding. A single histogram and scan produce longer-first numerals.
+Complete literal books need at most eight bits per numeral even for
+eleven-bit codes. Splitting before shifting avoids the direct 18-bit
+temporary. Four lanes preserve scalar output with minimum symbol
+round count given four issues per round.
+
+**Experiment.** All 326,145 byte-field and carry combinations matched.
+The external Zstandard decoder reproduced all eleven Canterbury inputs
+under each of three parsers. Identity parsing used 211,455 codes wider
+than eight bits with maximum numeral 207.
+[Arithmetic, corpus results and wire guard](ForwardLiterals.md).
+
+**Next.** Characterize the exact set of reachable width and numeral
+pairs, then compare context-free and per-book table layouts.
