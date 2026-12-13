@@ -36,7 +36,7 @@ theorem tableFit {col : Column} {prior : Option Table} {mode : Nat} {t : Table} 
   | predefined => exact init
   | keep same => exact old _ same
   | rle => exact Nat.two_pow_pos _
-  | normalized good =>
+  | normalized _ good =>
     rw [build_size]
     exact Nat.pow_le_pow_right (by decide) good.valid.2.2.1
 

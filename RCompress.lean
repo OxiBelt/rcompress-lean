@@ -1047,3 +1047,15 @@ import RCompress.Experiments.ChainStream
 import RCompress.Experiments.ChainControls
 import RCompress.Experiments.ControlStreams
 import RCompress.Formats.Zstd.HTTPGate
+import RCompress.Cost.BoundedSize
+import RCompress.Cost.ActiveCharge
+import RCompress.Cost.PositionLimit
+import RCompress.Experiments.WideWitness
+import RCompress.Spec.OffsetDomain
+import RCompress.Experiments.CapWide
+import RCompress.Cost.OffsetSpan
+import RCompress.Cost.OffsetBlock
+import RCompress.Experiments.WideSlots
+import RCompress.Experiments.WidePacket
+import RCompress.Experiments.WideFrame
+import RCompress.Cost.BlockAlphabet

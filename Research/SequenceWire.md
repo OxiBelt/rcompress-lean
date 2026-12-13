@@ -11,8 +11,9 @@ at an exact sequence-section boundary. The namespace is `RCompress.Zstd.Seq`.
   excluded because it is not the zero-byte production.
 - `column_iff` and `tables_iff` check reserved bits and select predefined,
   RLE, transmitted or repeated tables independently for each column.
-  A repeated table needs previous state. The chosen offset alphabet
-  supports codes through 31 for transmitted tables and 28 for defaults.
+  A repeated table needs previous state. Defaults support offset codes
+  through 28. The original transmitted limit of 31 is now optional at
+  column level. See [the general alphabet proof](OffsetSpan.md).
 - `Initial` specifies LL, OF, ML order. `Values` specifies OF, ML, LL
   extra fields. `Moves` specifies LL, ML, OF updates. `Chain` omits the
   last update. The decoder reads the reversed logical list with exact

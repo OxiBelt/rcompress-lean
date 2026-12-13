@@ -107,6 +107,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Adaptive field cuts](Research/BrotliFields.md) bounds stalled coding input to 23 bits and proves how to minimize a dispatch bound under a chosen read limit.
 [Brotli header continuations](Research/BrotliCheckpoints.md) integrates field cuts into the full decoder, with at most 222 unread bits at the 24-bit setting and a proved retry budget.
 [Standards and errata audit](Research/VerifiedErrata.md) checks all five verified records, proves a sharp Brotli repetition threshold and derives the HTTP window gate.
+[Zstandard offset alphabets](Research/OffsetSpan.md) lifts the code-31 restriction, proves a sharp description bound and attains the maximum in a complete stream.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

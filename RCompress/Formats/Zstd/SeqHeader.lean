@@ -1,5 +1,5 @@
 import RCompress.Formats.Zstd.Encode
-import RCompress.Formats.Zstd.FSE.Description
+import RCompress.Cost.PositionLimit
 
 namespace RCompress.Zstd.Seq
 open Wire FSE
@@ -99,16 +99,38 @@ theorem amount_iff : readAmount xs = some (n,tail) ↔
 structure Column where
   predefined : Table
   logMax : Nat
-  size : Nat
+  symbols : Option Nat
 
-def ll : Column := ⟨llTable,9,36⟩
-def ofc : Column := ⟨ofTable,8,32⟩
-def ml : Column := ⟨mlTable,9,53⟩
+def ll : Column := ⟨llTable,9,some 36⟩
+def ofc : Column := ⟨ofTable,8,none⟩
+def ml : Column := ⟨mlTable,9,some 53⟩
+
+/-- A bounded offset alphabet remains available as a separate profile. -/
+def ofThrough (code : Nat) : Column := {ofc with symbols := some (code+1)}
+
+def Column.fuel (col : Column) (xs : Bytes) :=
+  match col.symbols with
+  | none => symbolBudget xs.length
+  | some size => size
+
+def Column.admits (col : Column) (cap : Nat) :=
+  col.symbols = none ∨ col.symbols = some cap
+
+theorem Column.allowed (col : Column) (xs : Bytes) : col.admits (col.fuel xs) := by
+  unfold admits fuel;cases col.symbols <;> simp
+
+theorem Column.enough {col : Column} {cap : Nat} {d : Description} {bs : Bytes}
+    (valid : col.admits cap) (ok : DescriptionSpec col.logMax cap d bs) (tail : Bytes) :
+    readDescription col.logMax (col.fuel (bs++tail)) (bs++tail) = some (d,tail) := by
+  unfold fuel
+  rcases valid with all | bounded
+  · rw [all];exact readAny.mpr ⟨_,_,ok,rfl⟩
+  · rw [bounded];exact ok.read _
 
 inductive ColumnSpec (config : Column) (prior : Option Table) : Nat → Table → Bytes → Prop where
   | predefined : ColumnSpec config prior 0 config.predefined []
-  | rle {x bs} : x < config.size → LEField 1 x bs → ColumnSpec config prior 1 (Table.rle x) bs
-  | normalized {d bs} : DescriptionSpec config.logMax config.size d bs →
+  | rle {x bs} : x < config.symbols.getD 256 → LEField 1 x bs → ColumnSpec config prior 1 (Table.rle x) bs
+  | normalized {d bs cap} : config.admits cap → DescriptionSpec config.logMax cap d bs →
     ColumnSpec config prior 2 (build d.log d.weights) bs
   | keep {t} : prior = some t → ColumnSpec config prior 3 t []
 
@@ -118,9 +140,9 @@ def readColumn (col : Column) (prior : Option Table) (mode : Nat) (xs : Bytes) :
   | 0 => some (col.predefined,xs)
   | 1 => do
     let (x,r) ← readLittle 1 xs
-    if x < col.size then some (Table.rle x,r) else none
+    if x < col.symbols.getD 256 then some (Table.rle x,r) else none
   | 2 => do
-    let (d,r) ← readDescription col.logMax col.size xs
+    let (d,r) ← readDescription col.logMax (col.fuel xs) xs
     return (build d.log d.weights,r)
   | 3 => prior.map (·,xs)
   | _ => none
@@ -142,7 +164,7 @@ theorem column_iff {col : Column} {prior : Option Table} {t : Table} {mode : Nat
     · obtain ⟨⟨d,r⟩,read,got⟩ := Option.bind_eq_some_iff.mp e
       obtain ⟨_,h,rfl⟩ := description_iff.mp read
       cases got
-      exact ⟨_,.normalized h,rfl⟩
+      exact ⟨_,.normalized (col.allowed _) h,rfl⟩
     · obtain ⟨_,p,done⟩ := Option.map_eq_some_iff.mp e
       cases done
       exact ⟨_,.keep p,rfl⟩
@@ -153,7 +175,20 @@ theorem column_iff {col : Column} {prior : Option Table} {t : Table} {mode : Nat
     | rle lt bytes =>
       obtain ⟨fit,rfl⟩ := leField_iff.mp bytes
       simp [readColumn,readLittle_emit fit,lt]
-    | normalized h => simp [readColumn,h.read]
+    | normalized bound h => simp [readColumn,Column.enough bound h]
     | keep eq => simp [readColumn,eq]
+
+/-- Every successful bounded offset read transfers with its old table
+    and exact suffix to the unrestricted decoder. -/
+theorem widen {cap mode : Nat} {prior : Option Table} {t : Table}
+    (ok : readColumn (ofThrough cap) prior mode xs = some (t,tail)) :
+    readColumn ofc prior mode xs = some (t,tail) := by
+  obtain ⟨front,spec,rfl⟩ := column_iff.mp ok
+  refine column_iff.mpr ⟨front,?_,rfl⟩
+  cases spec with
+  | predefined => exact .predefined
+  | rle _ one => exact .rle (leField_iff.mp one).1 one
+  | normalized _ h => exact .normalized (.inl rfl) h
+  | keep h => exact .keep h
 
 end RCompress.Zstd.Seq

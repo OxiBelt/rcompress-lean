@@ -1735,3 +1735,21 @@ streams. The extended distance witness is the sole rejection.
 **Next.** Remove the implementation limit of 31 on transmitted
 Zstandard offset codes. Derive parser credit from finite input
 and then address the cost of long zero-support spans.
+
+## 105 · How large can a transmitted offset label be?
+
+**Proof.** B description bytes can name at most 12B − 19 positions.
+At every B ≥ 2, log five and two active symbols attain this.
+An in-frame table with no external entropy state has largest
+possible offset code 1,572,796. A 131,098-byte frame reaches
+it and decodes to ten bytes. Each successful read under a fixed
+ceiling transfers unchanged to the generalized reader.
+
+**Evidence.** An independent bit-budget search found the same
+maxima. The one-byte pipe decoded the extremal frame and all
+28 small controls. CLI 1.5.7 stopped at code 32 on both
+one- and two-label probes. [Proofs and qualification](OffsetSpan.md).
+
+**Next.** A naive reader expands all intervening zeros.
+Eliminate that dense temporary while preserving the state
+labels, transition intervals and exact unread suffix.

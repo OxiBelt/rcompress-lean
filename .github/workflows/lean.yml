@@ -253,3 +253,17 @@ jobs:
           else test "$?" -eq 9
           fi
           test ! -s .lake/over-http
+      - name: Check arbitrary offset symbols and the maximum in-frame alphabet
+        run: |
+          lake exe SpanStudy --oracle | cmp - Research/Data/SpanOracle.csv
+          lake exe SpanStudy --vectors .lake/spans | cmp - Research/Data/SpanVectors.csv
+          lake exe SpanStudy --maximum .lake/spans
+          for f in .lake/spans/*.zst
+          do
+            .lake/build/bin/Pipe zstd 1 14 < "$f" | cmp - "${f%.zst}.bin"
+          done
+          if .lake/build/bin/Pipe zstd 257 9 < .lake/spans/maximum.zst > .lake/over-span
+          then exit 1
+          else test "$?" -eq 9
+          fi
+          test "$(wc -c < .lake/over-span)" -eq 7
