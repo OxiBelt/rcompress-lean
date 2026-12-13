@@ -67,3 +67,5 @@ and bounded incremental state, with exact suffix and checksum invariants.
 ## Streaming follow-up
 
 [HeaderScans](HeaderScans.md) proves bounded readers for zlib setup and gzip metadata skipping, including a reversible gzip checkpoint.
+
+[StreamingWrappers](StreamingWrappers.md) composes these stages with integrity and payload checks. It includes concatenated gzip members and proves the tighter 20-byte member minimum.

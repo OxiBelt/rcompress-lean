@@ -537,3 +537,17 @@ import RCompress.Formats.Zlib.FoldedFlags
 import RCompress.Formats.Zlib.FlagAliases
 import RCompress.Experiments.FlagVectors
 import RCompress.Formats.Zlib.ZlibCodes
+import RCompress.Pipeline.Processor
+import RCompress.Pipeline.Prelude
+import RCompress.Pipeline.Trailer
+import RCompress.Pipeline.Sealed
+import RCompress.Pipeline.SealedSpec
+import RCompress.Formats.Integrity
+import RCompress.Formats.Zlib.ZlibStream
+import RCompress.Formats.Gzip.GzipStream
+import RCompress.Cost.TakePrefix
+import RCompress.Cost.EnvelopeSpace
+import RCompress.Cost.MemberSize
+import RCompress.Formats.Gzip.MemberFuture
+import RCompress.Formats.Gzip.FilePackets
+import RCompress.Formats.Gzip.GzipFile

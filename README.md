@@ -67,6 +67,7 @@ The [DEFLATE state machine](Research/DeflateMachine.md) covers all block types a
 The [fused wire decoder](Research/WireReplay.md) preserves first failures across chunks and proves a sharp 1,032-byte output bound per incoming byte.
 The [wrapper header study](Research/HeaderScans.md) checks bounded gzip metadata skipping, 57-bit checkpoints and zlib preset negotiation.
 The [zlib opening study](Research/ZlibMinimum.md) proves minimum state counts and verifies five equivalent FCHECK tests.
+The [streaming wrappers](Research/StreamingWrappers.md) preserve integrity, suffixes and cumulative gzip member budgets across packets.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

@@ -34,6 +34,8 @@ import Checks.Live
 import Checks.WireReplay
 import Checks.Scans
 import Checks.ZlibStates
+import Checks.Integrity
+import Checks.Members
 
 open RCompress
 
@@ -871,4 +873,6 @@ def main : IO Unit := do
   Checks.wireReplay
   Checks.scans
   Checks.zlibStates
+  Checks.integrity
+  Checks.members
   oracleChecks

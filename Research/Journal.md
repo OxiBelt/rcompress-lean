@@ -1006,3 +1006,18 @@ each have two valid check values.
 
 **Next.** Combine the opening readers with packetized payload
 decoding and incremental integrity checks over output alone.
+
+## 65 · Preserve the checksum and restart gzip members
+
+**Theorem.** Streaming zlib and gzip accept exactly the original
+languages under arbitrary packet splits. A gzip member requires
+at least 20 bytes, attained. The packet expansion bound survives
+multiple member boundaries with one cumulative credit counter.
+
+**Experiment.** The pipe passed 132 single-stream corpus comparisons,
+130 generated opening variants and five file concatenation checks.
+[Reproduction, provisional output and limitations](StreamingWrappers.md).
+
+**Next.** Extend the trained-codebook results to Zstandard literal
+sections. Account for weight descriptions, stream partitioning
+and book reuse in addition to payload bits.
