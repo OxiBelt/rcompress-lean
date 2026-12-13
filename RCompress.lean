@@ -1133,3 +1133,14 @@ import RCompress.Formats.Zstd.XXH.StripeTail
 import RCompress.Formats.Zstd.XXH.StripeCost
 import RCompress.Formats.Zstd.Dict.EchoHash
 import RCompress.Cost.RecentTrace
+import RCompress.Algorithms.CopyCycles
+import RCompress.Algorithms.CRCProduct
+import RCompress.Algorithms.CRCJump
+import RCompress.Algorithms.CRCSeries
+import RCompress.Algorithms.CRCRepeat
+import RCompress.Checksum.PrefixLaw
+import RCompress.Algorithms.CRCCut
+import RCompress.Algorithms.CRCLadder
+import RCompress.Cost.CRCCost
+import RCompress.Cost.CRCEnvelope
+import RCompress.Formats.Gzip.SymbolicCopy

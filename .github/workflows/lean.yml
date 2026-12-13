@@ -329,3 +329,12 @@ jobs:
           lake exe StripeStudy --oracle | grep '868 offline traces, 287 strict gains over LRU, 65112 short hashes'
           lake exe StripeStudy --frames .lake/echo-pairs | grep '64 frame comparisons, 7 refusals'
           lake exe StripeStudy --frontier | cmp - Research/Data/StripeFrontiers.csv
+      - name: Replay CRC jumps, copy coefficients and symbolic gzip members
+        run: |
+          lake exe CRCStudy --basis | grep '8288 basis translations, 5 composed jumps'
+          lake exe CRCStudy --cases | cmp - Research/Data/CRCCost.csv
+          lake exe CRCStudy --vectors .lake/crc-cuts | cmp - Research/Data/CRCCopies.csv
+          for f in .lake/crc-cuts/*.gz
+          do
+            .lake/build/bin/Pipe gzip 257 66000 < "$f" | cmp - "${f%.gz}.bin"
+          done

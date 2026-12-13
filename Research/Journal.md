@@ -1884,3 +1884,21 @@ All 64 full-frame comparisons matched. At distance 17, keeping
 **Next.** Exploit checksum linearity in gzip and zlib. Determine
 whether processing a copy can avoid even the per-word loop
 under a suitable prefix state representation.
+
+## 113 · Reduce a complete match to a CRC coefficient
+
+**Proof.** A reflected product represents a sum of zero-byte
+displacements. Two logarithmic builders agree. The second
+never uses more setup products over DEFLATE lengths and
+requires at most 22, attained at length 255. A 511-byte
+counterexample blocks unrestricted extrapolation. A gzip
+writer applies the formula directly to a fixed-code reference.
+
+**Evidence.** The test covers 66564 copy cuts and 8288 basis
+translations. The 33408 distance-at-most-length cases give
+distinct coefficients and two product-count ties. GNU gzip
+decoded all ten members and independently matched their CRCs.
+[Derivation, counterexample and handoff](CRCCopy.md).
+
+**Next.** Use reversible progressions of coefficients to reduce
+the table footprint at a fixed worst-case query cost.
