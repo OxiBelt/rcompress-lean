@@ -29,6 +29,7 @@ import Checks.Demand
 import Checks.Partitions
 import Checks.SharedSuffix
 import Checks.Rings
+import Checks.Refills
 
 open RCompress
 
@@ -861,4 +862,5 @@ def main : IO Unit := do
   Checks.partitions
   Checks.sharedSuffix
   Checks.rings
+  Checks.refills
   oracleChecks

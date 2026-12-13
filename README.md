@@ -62,6 +62,7 @@ The [on-demand study](Research/DemandMinima.md) proves a one-sided cache-hit tes
 The [DEFLATE cut optimizer](Research/BlockCuts.md) minimizes the absolute end position on a finite grid while carrying history across blocks.
 The [shared suffix study](Research/SharedSuffix.md) proves equal bytes with one input index and one shared fixed pass per end cut.
 The [rolling history study](Research/RollingHistory.md) proves deferred ring updates, a single copy-source switch and packet invariance.
+The [refill optimizer](Research/Refills.md) proves minimum calls, bounded read-ahead and exact suffixes in a 64-bit model.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

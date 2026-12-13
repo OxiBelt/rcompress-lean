@@ -929,3 +929,19 @@ repeated halves, most tested caps give no advantage.
 
 **Next.** Accept compressed bytes directly. Factor the dynamic header
 into bounded fields and check the residual buffer after every byte.
+
+## 60 · Optimize a bounded input reservoir
+
+**Theorem.** After maximal draining, staging the largest whole
+refill that fits minimizes the number of calls, including early
+rejection and exhaustion. For commands bounded by 57 bits the
+packed reader stays within 64. Completion preserves the unread
+suffix. A known end permits a shorter final read.
+
+**Experiment.** All 756 small refill problems matched enumeration.
+On standalone trained Canterbury bodies the eight-byte policy
+reduced calls from 697,907 to 104,203 and read 26 additional bytes
+that it returned to the caller. [Proofs and data](Refills.md).
+
+**Next.** Connect stored blocks, partially received tree descriptions,
+code-width runs and multi-block streams to the same transition budget.
