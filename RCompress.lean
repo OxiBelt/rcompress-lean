@@ -1188,3 +1188,16 @@ import RCompress.Cost.ProbePrice
 import RCompress.Algorithms.CRCProjection
 import RCompress.Algorithms.CRCSplit
 import RCompress.Algorithms.CRCParallel
+import RCompress.Algorithms.Demand.LiveSplit
+import RCompress.Algorithms.Demand.DemandStep
+import RCompress.Algorithms.Demand.DemandTrace
+import RCompress.Algorithms.Demand.DemandShape
+import RCompress.Algorithms.Demand.DemandLeast
+import RCompress.Cost.DemandBounds
+import RCompress.Cost.DemandEnds
+import RCompress.Algorithms.Demand.DemandPrepare
+import RCompress.Cost.DemandChain
+import RCompress.Cost.DemandDrift
+import RCompress.Cost.DemandRegion
+import RCompress.Cost.DemandVolume
+import RCompress.Cost.DemandExact

@@ -369,3 +369,7 @@ jobs:
         run: |
           lake exe EndpointStudy --oracle | grep '396288 interior cuts, 65536 byte inverses, 19531 selection problems'
           lake exe EndpointStudy | cmp - Research/Data/EndpointSynthetic.csv
+      - name: Validate sparse checksum planning and exact density examples
+        run: |
+          lake exe ClosureStudy --oracle | grep '568 token shapes, 97542 exact closures, 6 refusals'
+          lake exe ClosureStudy | cmp - Research/Data/ClosureSynthetic.csv

@@ -1984,3 +1984,20 @@ synthetic period benefits more. [Methods and costs](EndpointRecovery.md).
 
 **Next.** Compile the actual dependency closure for a final
 checksum and characterize workloads that force dense plans.
+
+## 119 · Compile only the demanded checksum positions
+
+**Proof.** The backward sweep is the least closed plan for
+its dependency rules. For the final state it needs between
+T and N jobs, with bounded pending positions. Repeating
+distance L+1 at length L can force every position in all
+but a fixed number of final tokens.
+
+**Evidence.** All 97542 closure checks agreed with complete
+set enumeration. On Canterbury the baseline requires 1203507
+jobs but 3344354 reads. At length 258, changing distance
+258 to 259 changes 516 jobs to 99975 on a 516-token trace.
+[Exact formula and protocol](ChecksumDemand.md).
+
+**Next.** Execute the sparse plan against bounded circular
+storage and compare separate and paired checksum passes.
