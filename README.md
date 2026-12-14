@@ -208,6 +208,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Window and dictionary frontier](Research/BrotliTrade.md) derives the exact contiguous interval and a conservation law.
 [Preserving Shared Brotli copies](Research/BrotliKeepSuffix.md) proves suffix execution, file patching and complete paired decoding.
 [Tracing without a site list](Research/BrotliObserve.md) proves an arbitrary fold over decoded references and extracts the exact suffix constraints.
+[Paired Shared Brotli edits](Research/BrotliPaired.md) selects and writes optimal suffix and window changes for validated file pairs.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

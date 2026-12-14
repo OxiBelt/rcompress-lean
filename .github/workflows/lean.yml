@@ -803,3 +803,6 @@ jobs:
       - name: Compare the fused Brotli suffix observer with explicit traces
         run: |
           .lake/build/bin/BClipStudy | cmp - Research/Data/BClip.csv
+      - name: Check paired Shared Brotli suffix and window edits against reference outputs
+        run: |
+          .lake/build/bin/BChangeStudy .lake/change-cases | cmp - Research/Data/BChange.csv

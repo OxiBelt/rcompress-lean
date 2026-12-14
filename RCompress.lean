@@ -286,3 +286,7 @@ import RCompress.Formats.Brotli.ObserveSequence
 import RCompress.Formats.Brotli.ObserveStream
 import RCompress.Formats.Brotli.ObserveFold
 import RCompress.Formats.Brotli.InspectBudget
+import RCompress.Formats.Shared.TrimCatalog
+import RCompress.Formats.Shared.TrimExact
+import RCompress.Formats.Shared.ApplyTrim
+import RCompress.Formats.Shared.TrimAvailable

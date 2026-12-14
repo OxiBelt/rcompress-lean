@@ -3280,3 +3280,16 @@ would overstate savings by 38,771 bytes.
 
 **Next.** Apply the selected edits directly to the
 validated dictionary and data wire.
+
+## 196 · Select and emit a matched pair
+
+**Proof.** The catalog covers exactly the accepted
+source domain. Selecting an efficient entry preserves
+full decompression and returns the trimmed dictionary.
+
+**Evidence.** Brotli 1.2.0 decoded all 46 selected
+outputs with their raw suffixes. Lean verified each
+dictionary wire. [Commands and boundary](BrotliPaired.md).
+
+**Next.** Check whether an actual stream can require
+all 53 resource alternatives.
