@@ -337,3 +337,6 @@ import RCompress.Cost.BackwardField
 import RCompress.Formats.Container.FooterTail
 import RCompress.Formats.Container.FooterRead
 import RCompress.Algorithms.FooterProbe
+import RCompress.Algorithms.FooterPromise
+import RCompress.Experiments.FooterPairs
+import RCompress.Cost.FooterMinimum

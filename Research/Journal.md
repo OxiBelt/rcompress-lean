@@ -3438,3 +3438,16 @@ ordinary grammar.
 
 **Next.** Determine the smallest window with and without
 a pre-existing guarantee of a footer.
+
+## 205c · Distinguish recovery from detection
+
+**Proof.** A guaranteed physical footer takes at most
+27 trailing bytes to recover. An ordinary validation
+requires 28 in the worst case. Both are minimal.
+
+**Evidence.** Equal-size files give exact suffix
+collisions. 1,458 valid archives and one invalid control
+matched the bounds. [Construction](ContainerFooterMinimum.md).
+
+**Next.** Connect footer access to directory seeking
+and full layout validation.

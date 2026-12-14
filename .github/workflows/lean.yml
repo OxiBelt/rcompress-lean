@@ -839,3 +839,6 @@ jobs:
       - name: Verify final footer recovery and uniqueness from a bounded suffix
         run: |
           .lake/build/bin/CFooterStudy | cmp - Research/Data/CFooter.csv
+      - name: Verify the 27 and 28 byte lower bounds on complete container footers
+        run: |
+          .lake/build/bin/CPromiseStudy | cmp - Research/Data/CPromise.csv
