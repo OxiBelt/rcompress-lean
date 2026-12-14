@@ -2714,3 +2714,16 @@ from 21 to 11. [Limits and workload results](ZstdGrid.md).
 **Next.** Jointly optimize header length and declared
 window with the single-segment alternative and optional
 metadata.
+
+## 166 · Keep the single-segment alternative
+
+**Proof.** At most two canonical headers cover all
+valid width choices. Each enabled form has a simultaneous
+minimum for bytes and advertised window.
+
+**Evidence.** The descriptor oracle matched 1,920
+frontiers. A rollup combining two points was corrected.
+[Examples and policy conditions](ZstdHeaderMenu.md).
+
+**Next.** Move the entire frame with the selected
+header, original block bytes and checksum.

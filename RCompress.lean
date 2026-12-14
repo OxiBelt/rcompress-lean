@@ -91,3 +91,6 @@ import RCompress.Formats.Zstd.WindowGrid
 import RCompress.Formats.Zstd.GridCeiling
 import RCompress.Formats.Zstd.GridRobust
 import RCompress.Cost.GridBranch
+import RCompress.Formats.Zstd.CompactFields
+import RCompress.Formats.Zstd.CanonicalHeader
+import RCompress.Formats.Zstd.HeaderMenu

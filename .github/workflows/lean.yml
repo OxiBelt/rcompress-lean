@@ -599,3 +599,6 @@ jobs:
       - name: Check exact descriptor inversion and HTTP window rounding
         run: |
           lake exe ZGridStudy | cmp - Research/Data/ZGrid.csv
+      - name: Compare enabled Zstandard header forms against exhaustive Pareto choices
+        run: |
+          lake exe ZHeaderStudy | cmp - Research/Data/ZHeaderChecks.txt
