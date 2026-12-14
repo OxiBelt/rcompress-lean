@@ -2485,3 +2485,17 @@ combinations of independently measured prices. The
 
 **Next.** Close the prefix with the unmodified final
 member and verify the whole wrapped file.
+
+## 150 · Close the edit-limited gzip pipeline
+
+**Proof.** The last raw payload is untouched. Every
+admitted output is shortest under the two budgets,
+with an efficient edit count and the smallest valid
+zlib window. Seven bytes saved per boundary is sharp.
+
+**Evidence.** The decoder oracle tested 288 valid
+calls and 352 rejections. All 121 pairs matched both
+external decoders. [Workload curves](AlignedFile.md).
+
+**Next.** Derive exact resource thresholds for fixed
+Zstandard payloads across both offset profiles.

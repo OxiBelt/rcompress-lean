@@ -545,3 +545,12 @@ jobs:
         run: |
           lake exe AllocStudy --oracle | cmp - Research/Data/AllocateChecks.txt
           lake exe AllocStudy | cmp - Research/Data/AllocateCurve.csv
+      - name: Verify complete aligned gzip and zlib conversion under both edit and block budgets
+        run: |
+          lake exe CloseStudy --oracle | grep '288 complete conversions, 352 rejected calls'
+          lake exe CloseStudy .lake/closure-vectors | cmp - Research/Data/CloseCases.csv
+          for f in .lake/closure-vectors/*.gz
+          do
+            gzip -dc < "$f" | cmp - "${f%-*}.bin"
+            .lake/build/bin/Pipe zlib 4 4096 < "${f%.gz}.zz" | cmp - "${f%-*}.bin"
+          done

@@ -13,3 +13,8 @@ import RCompress.Cost.OpenBound
 import RCompress.Algorithms.OpenBuild
 import RCompress.Algorithms.OpenAllocate
 import RCompress.Cost.OpenFront
+import RCompress.Formats.Deflate.CloseProof
+import RCompress.Cost.ClosePrice
+import RCompress.Formats.Deflate.CloseResult
+import RCompress.Cost.CloseLimits
+import RCompress.Experiments.CloseEdge
