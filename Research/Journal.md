@@ -3413,3 +3413,15 @@ maxima missed 98. [Interface and limits](SharedWireMinimum.md).
 
 **Next.** Read Shared Brotli framing information from
 the end without scanning the whole stream.
+
+## 205a · Locate a length field from its far end
+
+**Proof.** Every small positive length has uniquely
+decodable reversed spellings including redundant groups.
+Zero has a direct ambiguity.
+
+**Evidence.** 52,578 comparisons against the original
+forward grammar matched. [Derivation](BackwardLength.md).
+
+**Next.** Check a complete footer from a bounded suffix
+of the original resident file.

@@ -331,3 +331,6 @@ import RCompress.Experiments.ProbeWire
 import RCompress.Experiments.ProbeClient
 import RCompress.Cost.PhysicalMinimum
 import RCompress.Algorithms.PhysicalPrice
+import RCompress.Core.TinyVarint
+import RCompress.Core.ReverseSize
+import RCompress.Cost.BackwardField

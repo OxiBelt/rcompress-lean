@@ -833,3 +833,6 @@ jobs:
       - name: Check sharp group storage bounds using full Shared Brotli clients
         run: |
           .lake/build/bin/BPhysicalStudy | cmp - Research/Data/BPhysical.csv
+      - name: Compare backward Shared Brotli length recovery with the forward grammar
+        run: |
+          .lake/build/bin/CReverseStudy | cmp - Research/Data/CReverse.csv

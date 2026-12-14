@@ -218,6 +218,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [One dictionary for multiple streams](Research/SharedGroupWriter.md) validates and emits full file groups in order with individual credits.
 [Complete-file group witnesses](Research/SharedGroupWitness.md) realizes conflicting client cuts and schedule-dependent selection.
 [A 68-bit lower bound on actual files](Research/SharedWireMinimum.md) proves optimal retained state before a second stream arrives.
+[Reverse recovery of an ordinary length](Research/BackwardLength.md) proves the known positive-digit rule and an eight-byte promised-input shortcut.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
