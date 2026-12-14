@@ -584,3 +584,6 @@ jobs:
       - name: Check variable-width completion bands and six-byte extraction windows
         run: |
           lake exe ZNarrowStudy | cmp - Research/Data/ZNarrow.csv
+      - name: Reconstruct the width-only Zstandard engine from flat count directories
+        run: |
+          lake exe ZFlatStudy | cmp - Research/Data/ZFlat.csv

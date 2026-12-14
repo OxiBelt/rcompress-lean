@@ -2644,3 +2644,17 @@ the modeled directory. The direct table costs 21,009.
 
 **Next.** Check whether a flat directory can realize
 the expected addressing costs and read bounds.
+
+## 161 · Realize the three-byte directory
+
+**Proof.** Flattening the interval bands preserves
+every price query. Restoring a book key reconstructs
+the exact one-code engine after successful table setup.
+
+**Evidence.** The byte arrays match the predicted
+57,050 and 21,009 bytes. The short-input parser oracle
+also passed on the 124 fresh reference books.
+[Format and tests](ZstdFlatCounts.md).
+
+**Next.** Certify table construction succeeds at both
+capacities and sharpen the unaligned read bound.

@@ -71,3 +71,7 @@ import RCompress.Core.IndexBits
 import RCompress.Core.NarrowValues
 import RCompress.Prefix.NarrowPrice
 import RCompress.Cost.NarrowBill
+import RCompress.Core.ByteDirectory
+import RCompress.Prefix.BandDirectory
+import RCompress.Prefix.FlatCounts
+import RCompress.Prefix.BookKeys
