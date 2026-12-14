@@ -3136,3 +3136,17 @@ externally to 50,640 bytes. [Derivation and hashes](BrotliControlBridge.md).
 
 **Next.** Combine the command trace and coding edit for
 arbitrary meta-blocks, tracking both alignment phases.
+
+## 187 · Reread each mode-independent row at any bit offset
+
+**Proof.** A phase-free program represents precisely
+the source derivations whose books fit both profiles.
+Each recovered row survives a valid change of mode,
+window, phase and suffix.
+
+**Evidence.** All 1,280 transfers agreed with the
+original reader. Unchanged forwarding missed 800.
+[Costs, scope and negative cases](BrotliModeRows.md).
+
+**Next.** Compose the parser through end fill and
+prove reversibility on the original bytes.

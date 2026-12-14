@@ -232,3 +232,9 @@ import RCompress.Formats.Brotli.ModeTransfer
 import RCompress.Formats.Brotli.InstructionTransfer
 import RCompress.Experiments.ControlPeak
 import RCompress.Experiments.ControlStream
+import RCompress.Formats.Brotli.BodyBridge
+import RCompress.Formats.Brotli.ModeRow
+import RCompress.Formats.Brotli.ModeProgram
+import RCompress.Formats.Brotli.MeasuredBody
+import RCompress.Formats.Brotli.ReadSection
+import RCompress.Formats.Brotli.ReadModeRow

@@ -761,3 +761,6 @@ jobs:
         run: |
           lake exe BSwitchStudy .lake/bswitch | cmp - Research/Data/BSwitch.csv
           (cd .lake/bswitch && sha256sum -c ../../Research/Data/BSwitch.sha256)
+      - name: Cross-check Brotli meta-block transport at every bit alignment
+        run: |
+          lake exe BInterStudy | cmp - Research/Data/BInter.csv
