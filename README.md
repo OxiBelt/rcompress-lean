@@ -177,6 +177,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Serial peak scheduling](Research/SeriesPeak.md) proves a general frontier selector, a two-cap specialization and a counterexample.
 [Zstandard series frontiers](Research/ZstdSeriesBills.md) proves the optional-size two-cap rule and guards its use with per-frame policy.
 [Zstandard series collection](Research/ZstdCollector.md) validates concatenated frames once per frame and preserves skippable wire ranges.
+[Complete archive emission](Research/ZstdArchive.md) constructs every efficient point and preserves all skippable and block ranges.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

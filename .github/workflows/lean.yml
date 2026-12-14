@@ -663,3 +663,13 @@ jobs:
       - name: Validate Zstandard series collection with exact credit and skippable ranges
         run: |
           lake exe ZPiecesStudy | cmp - Research/Data/ZPiecesCases.txt
+      - name: Verify series reassembly preserves frame bodies at every efficient price
+        run: |
+          lake exe ZAssembleStudy .lake/assembled | cmp - Research/Data/ZAssemble.csv
+          for f in .lake/assembled/*.zst
+          do
+            for profile in zstd zstd-inclusive
+            do
+              .lake/build/bin/Pipe "$profile" 3 2142 < "$f" | cmp - "${f%-*}.bin"
+            done
+          done

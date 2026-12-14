@@ -2840,3 +2840,17 @@ all 495 skippable bytes each.
 
 **Next.** Select and emit every efficient archive bill
 and verify the complete reassembled streams.
+
+## 174 · Realize every efficient series bill
+
+**Proof.** The emitter adds exactly the retained
+bytes to the selected header bill and preserves
+decoding at the original credit. Every reported
+point can be materialized at its own peak.
+
+**Evidence.** Both Lean rules and Zstandard 1.5.7
+decoded all 65 selections, including metadata only.
+[File contracts and results](ZstdArchive.md).
+
+**Next.** Replace repeated cap selection with an
+ordered sweep over local byte savings.

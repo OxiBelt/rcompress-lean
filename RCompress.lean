@@ -129,3 +129,6 @@ import RCompress.Formats.Zstd.SeriesPiece
 import RCompress.Formats.Zstd.WholeSeries
 import RCompress.Formats.Zstd.CollectExact
 import RCompress.Cost.SeriesFuel
+import RCompress.Formats.Zstd.Assemble
+import RCompress.Formats.Zstd.ArchiveFront
+import RCompress.Formats.Zstd.ArchiveGate
