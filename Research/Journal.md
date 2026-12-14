@@ -2854,3 +2854,17 @@ decoded all 65 selections, including metadata only.
 
 **Next.** Replace repeated cap selection with an
 ordered sweep over local byte savings.
+
+## 175 · Sweep each positive threshold once
+
+**Proof.** Sorting and accumulating marginal savings
+gives each efficient point exactly once. The frontier
+has at most n+1 points. The merge comparison model
+costs at most n times the ceiling of log₂(n) for n>0.
+
+**Evidence.** All 66,430 exhaustive instances agreed.
+At 4,096 rows the synthetic maximum of 4,097 points
+was attained. [Bounds and workload differences](SeriesSweep.md).
+
+**Next.** Specialize the sweep to mixed Zstandard
+header policies and test the frontier size on wire.
