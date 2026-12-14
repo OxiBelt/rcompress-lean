@@ -301,3 +301,4 @@ Each study gives its own model, scope and reproducible checks.
 
 - [Length-258 compatibility](DeflateLengthAlias.md) isolates the extra spelling and characterizes all new item accepts.
 - [Dynamic alias prices](DeflateAliasPrices.md) derives sharp nine-bit savings and nineteen-bit penalties for fixed books.
+- [Huffman body minimization](DeflateAliasBody.md) proves exact body cost, bit consumption and bounded replay under the compatibility rule.

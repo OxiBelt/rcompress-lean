@@ -396,3 +396,7 @@ import RCompress.Formats.Deflate.AliasWidth
 import RCompress.Formats.Deflate.AliasChoice
 import RCompress.Cost.AliasFee
 import RCompress.Experiments.AliasEdges
+import RCompress.Formats.Deflate.AliasBody
+import RCompress.Formats.Deflate.AliasInflate
+import RCompress.Algorithms.AliasPick
+import RCompress.Cost.AliasTotals

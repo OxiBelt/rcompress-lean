@@ -898,3 +898,6 @@ jobs:
       - name: Check sharp prices for compatible and ordinary length encodings
         run: |
           .lake/build/bin/DPriceStudy | cmp - Research/Data/DPrice.csv
+      - name: Check exact compatible body prices, suffix preservation and expansion limits
+        run: |
+          .lake/build/bin/DBodyStudy | cmp - Research/Data/DBody.csv

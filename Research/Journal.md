@@ -3635,3 +3635,16 @@ require the alias and another 45 strictly favor it.
 
 **Next.** Extend item-level optimality to an entire
 body and preserve bounded match execution.
+
+## 206c · Solve every event in a fixed body
+
+**Proof.** The per-item choice minimizes total body bits.
+The reader recovers the same output and suffix with bounded
+history and output credit.
+
+**Evidence.** 261 spelling assignments and all proper
+prefixes of the minima passed.
+[Boundaries and cost](DeflateAliasBody.md).
+
+**Next.** Integrate the variant into a compositional
+mixed-block grammar.
