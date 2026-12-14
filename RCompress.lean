@@ -216,3 +216,7 @@ import RCompress.Formats.Brotli.ReadSequence
 import RCompress.Formats.Brotli.WindowImage
 import RCompress.Formats.Brotli.ProfileSource
 import RCompress.Formats.Brotli.MinWindow
+import RCompress.Formats.Brotli.ResizeCost
+import RCompress.Formats.Brotli.ResizeCover
+import RCompress.Formats.Brotli.ResizeFront
+import RCompress.Experiments.FourHeaders

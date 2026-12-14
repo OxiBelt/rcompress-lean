@@ -3096,3 +3096,16 @@ wire size by eight bytes. [Counts and memory model](BrotliScan.md).
 
 **Next.** Compute the joint frontier of window size,
 wire length and bytes rewritten for each source.
+
+## 184 · Keep the identity and at most three replacements
+
+**Proof.** Four candidate exponents suffice for every
+address-preserving same-mode transformation. A valid
+five-byte stream needs all four.
+
+**Evidence.** All 38,808 price problems agreed with
+enumeration. External decoding matched 131 selected
+outputs. [Costs and individual rows](BrotliWindowFront.md).
+
+**Next.** Investigate typed changes in the large-window
+grammar, where changing a flag can change the codebooks.

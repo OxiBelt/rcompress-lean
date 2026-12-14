@@ -1,0 +1,5 @@
+input,points,source,demand,chosen,window,rewritten,wire
+sharp,4,24,0,24,16777200,0,5
+sharp,4,24,0,10,1008,4,6
+sharp,4,24,0,16,65520,3,5
+sharp,4,24,0,18,262128,1,5

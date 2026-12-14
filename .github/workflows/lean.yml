@@ -746,3 +746,11 @@ jobs:
             esac
             .lake/build/bin/Pipe "$profile" 1 990 < "$f" | cmp - "${f%.br}.bin"
           done
+      - name: Check the four-candidate Brotli window frontier and its sharp witness
+        run: |
+          lake exe BOptStudy | cmp - Research/Data/BOpt.csv
+          lake exe BOptStudy .lake/bopt | cmp - Research/Data/BOptSharp.csv
+          for f in .lake/bopt/*.br
+          do
+            .lake/build/bin/Pipe br 1 1 < "$f" | cmp - "${f%-*}.bin"
+          done

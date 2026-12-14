@@ -196,6 +196,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [First alignment repair](Research/FirstAlignment.md) proves exact prefix costs and independent two-byte source lanes for header substitution.
 [Brotli stream substitution](Research/BrotliRephase.md) composes address preservation and one alignment repair across all meta-block forms.
 [Brotli profile extraction](Research/BrotliScan.md) proves exact admission and byte-preserving minimum-window rewriting from arbitrary input.
+[Brotli header choices](Research/BrotliWindowFront.md) proves the four-point frontier over declaration, wire size and prefix writes.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
