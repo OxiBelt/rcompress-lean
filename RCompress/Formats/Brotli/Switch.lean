@@ -86,7 +86,8 @@ def Category.change (s : Category) (kind count : Nat) :=
     seen := if kind ∈ s.seen then s.seen else kind :: s.seen }
 
 /-- Return the updated category. Its current type applies to this symbol.
-    Only the category actually consumed is advanced. -/
+    Only the category actually consumed is advanced. RFC 7932 §2
+    requires adjacent blocks in that category to have different types. -/
 def Category.request (s : Category) : Grammar Category := do
   match s.codes with
   | none => pure s
@@ -95,7 +96,7 @@ def Category.request (s : Category) : Grammar Category := do
     let tag ← codes.types.symbol
     let count ← blockCount codes.counts
     let k := nextType s tag
-    if k < s.size ∧ 0 < count then pure (s.change k count) else Grammar.reject
+    if k < s.size ∧ 0 < count ∧ k ≠ s.current then pure (s.change k count) else Grammar.reject
 
 def Category.covered (s : Category) :=
   (List.range s.size).all (fun i => s.seen.contains i)

@@ -2769,3 +2769,18 @@ synthetic count represented 256 MiB without expansion.
 
 **Next.** Determine when an oversized declaration can
 actually enter the HTTP profile at both offset boundaries.
+
+## 169a · Enforce RFC 7932 §2 at every switch
+
+**Correction.** The category request previously allowed
+consecutive equal types when the overall inventory
+was complete. The new relation checks the rule on
+every category, with a proved early-rejection variant.
+
+**Evidence.** The prior reader accepted six now-rejected
+files in a twelve-wire grid. The reference CLI accepts
+all twelve. The strict transition test covers 5,691,005
+queries. [Details and vectors](BrotliSwitchRule.md).
+
+**Next.** Continue with exact Zstandard HTTP admission
+at the two offset boundaries.

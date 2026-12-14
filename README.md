@@ -172,6 +172,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Frame retargeting](Research/ZstdRetarget.md) emits exact frontier headers over an intact body and trailer with a checked and a trusted route.
 [Fused validation and planning](Research/ZstdCapture.md) captures exact window demand during rolling replay and incremental hashing.
 [Checksum-guided dispatch](Research/ZstdDispatch.md) avoids replay when width validation suffices, with exact plan equivalence.
+[Brotli block type compliance](Research/BrotliSwitchRule.md) rejects consecutive equal types and proves a safe early test for one-shot parsing.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

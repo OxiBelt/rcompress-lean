@@ -41,7 +41,8 @@ theorem change {n : Nat} (valid : n+1 < 256) :
   have codes : (rule n 0).codes = some ⟨typeCode,countCode⟩ := rfl
   simp only [codes,show (rule n 0).remaining = 0 from rfl,ne_eq,not_true_eq_false,↓reduceIte,
     Grammar.run_bind,Code.consume active,Option.bind_some,singleCount,shifted,
-    show (rule n 0).size = 256 from rfl,valid,show 0 < 1 by decide,and_self,eq,Grammar.run_pure]
+    show (rule n 0).size = 256 from rfl,valid,show 0 < 1 by decide,
+    show n+1 ≠ (rule n 0).current by change n+1 ≠ n;omega,not_false_eq_true,and_self,eq,Grammar.run_pure]
 
 inductive Visits : Category → List Bits → Category → Prop where
   | nil (s : Category) : Visits s [] s

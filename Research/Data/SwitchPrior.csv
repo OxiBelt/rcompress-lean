@@ -1,0 +1,13 @@
+name,bytes,accepted
+literal00,13,false
+literal01,13,true
+literal10,13,true
+literal11,13,true
+command00,15,false
+command01,15,true
+command10,15,true
+command11,15,true
+distance00,13,false
+distance01,13,true
+distance10,13,true
+distance11,13,true

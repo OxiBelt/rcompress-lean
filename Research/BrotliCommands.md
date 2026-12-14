@@ -39,6 +39,9 @@ positive count before charging this symbol. `next_bound` verifies type
 selection, including wraparound. A one-type category emits neither a
 switch nor a count. The final block count need not be exhausted. Table
 coverage is tracked separately from remaining counts.
+The [adjacency correction](BrotliSwitchRule.md) requires the new
+type to differ from the current one, and proves when it is safe
+to test the explicit type code before reading the count.
 
 ## Fused context-map decoding
 

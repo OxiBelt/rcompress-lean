@@ -107,3 +107,7 @@ import RCompress.Cost.CaptureSpace
 import RCompress.Formats.Zstd.WidthExtent
 import RCompress.Formats.Zstd.MoveChoice
 import RCompress.Cost.DispatchLimit
+import RCompress.Formats.Brotli.SwitchSemantics
+import RCompress.Formats.Brotli.SwitchInvariant
+import RCompress.Cost.SwitchLimit
+import RCompress.Experiments.StrictEnvelope

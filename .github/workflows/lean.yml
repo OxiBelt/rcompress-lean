@@ -618,3 +618,24 @@ jobs:
       - name: Check checksum-aware Zstandard header planning and selector agreement
         run: |
           lake exe ZDispatchStudy | cmp - Research/Data/ZDispatch.csv
+      - name: Enforce consecutive Brotli block type changes across all categories
+        run: |
+          lake exe SwitchStudy | cmp - Research/Data/SwitchGrid.csv
+          lake exe SwitchStudy .lake/switches | cmp - Research/Data/SwitchCases.csv
+          for f in .lake/switches/*.br
+          do
+            for mode in rolling staged
+            do
+              args=(br 1 9)
+              if test "$mode" = staged; then args+=(staged 1 24); fi
+              case "$f" in
+                *10.br) .lake/build/bin/Pipe "${args[@]}" < "$f" | cmp - .lake/switches/expected.bin ;;
+                *)
+                  if .lake/build/bin/Pipe "${args[@]}" < "$f" > .lake/switches/partial 2> .lake/switches/exit.log; then
+                    exit 1
+                  else
+                    test "$?" = 9
+                  fi ;;
+              esac
+            done
+          done
