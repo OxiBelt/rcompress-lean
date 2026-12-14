@@ -2798,3 +2798,18 @@ the dictionary one. [Wires and interpretation](ZstdHTTPMigration.md).
 
 **Next.** Optimize a complete frame series under a
 common window ceiling while preserving skippable data.
+
+## 171 · Synchronize improvements across independent rows
+
+**Proof.** Exact fixed-cap selection recovers the entire
+sum-bytes and peak-window frontier. A common crossing
+threshold reduces all schedules to at most two bills.
+
+**Evidence.** The general result matched 14,762
+instances. Applying the shortcut without its premise
+missed 4,380 frontiers in the unrestricted group.
+[Costs and negative example](SeriesPeak.md).
+
+**Next.** Prove the threshold condition for optional
+Zstandard content-size disclosure and locate the
+counterexamples for mandatory disclosure.

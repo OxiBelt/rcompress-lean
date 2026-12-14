@@ -115,3 +115,8 @@ import RCompress.Formats.Zstd.HeaderRange
 import RCompress.Formats.Zstd.HttpPass
 import RCompress.Experiments.HttpBoundary
 import RCompress.Experiments.HttpMigration
+import RCompress.Core.PeakOrder
+import RCompress.Core.PeakSchedule
+import RCompress.Core.PeakFront
+import RCompress.Core.PeakJump
+import RCompress.Cost.PeakExample

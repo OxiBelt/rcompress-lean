@@ -1,0 +1,11 @@
+family,rows,instances,plans,points,max_points,pair_misses,all_bound,pair_bound
+common,0,1,1,1,1,0,0,0
+common,1,9,16,14,2,0,48,48
+common,2,81,256,106,2,0,1376,864
+common,3,729,4096,818,2,0,25488,11664
+common,4,6561,65536,6322,2,0,388800,139968
+arbitrary,0,1,1,1,1,0,0,0
+arbitrary,1,9,17,15,3,3,56,51
+arbitrary,2,81,289,157,4,45,1586,918
+arbitrary,3,729,4913,1455,5,447,29214,12393
+arbitrary,4,6561,83521,12733,5,3885,444204,148716

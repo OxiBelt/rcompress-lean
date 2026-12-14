@@ -654,3 +654,6 @@ jobs:
           "$pipe" zstd-inclusive 11 8388611 raw "$base/dictionary.dict" < "$base/dictionary.zst" > /dev/null 2> "$base/dictionary.err" || status=$?
           test "$status" = 9
           grep -q 'ZSTD_DISTANCE' "$base/dictionary.err"
+      - name: Compare peak-window and total-byte schedules to exhaustive frontiers
+        run: |
+          lake exe PeakStudy | cmp - Research/Data/PeakStudy.csv
