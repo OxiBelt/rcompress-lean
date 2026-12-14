@@ -321,3 +321,8 @@ import RCompress.Cost.GroupLimit
 import RCompress.Formats.Shared.GroupCatalog
 import RCompress.Formats.Shared.GroupValid
 import RCompress.Formats.Shared.WriteGroup
+import RCompress.Experiments.GroupInstance
+import RCompress.Experiments.RealList
+import RCompress.Experiments.RealConflict
+import RCompress.Experiments.RealHistory
+import RCompress.Experiments.RealSchedule

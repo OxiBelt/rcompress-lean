@@ -827,3 +827,6 @@ jobs:
       - name: Test one dictionary assignment across complete Shared Brotli client files
         run: |
           .lake/build/bin/BFilesStudy .lake/bfiles-cases | cmp - Research/Data/BFiles.csv
+      - name: Verify conflicting common-cut and resource-frontier witnesses on complete files
+        run: |
+          .lake/build/bin/BGroupRealStudy | cmp - Research/Data/BGroupReal.csv

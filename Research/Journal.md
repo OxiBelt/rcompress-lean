@@ -3387,3 +3387,16 @@ shared a 4,705-byte suffix.
 
 **Next.** Lift the group conflict and scheduling witnesses
 from sampled files to formal full-file constructions.
+
+## 204 · Realize coordination failures with encoded data
+
+**Proof.** Two clients with positive standalone cuts
+can require the entire dictionary together. Another
+pair has four concurrent choices and one sequential one.
+
+**Evidence.** Seven efficient group rows were re-emitted
+and decoded with full custom dictionary files.
+[Witnesses and policies](SharedGroupWitness.md).
+
+**Next.** Test the 68-bit lower bound when the only
+inputs to an aggregator are complete data streams.

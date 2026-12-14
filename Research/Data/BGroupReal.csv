@@ -1,0 +1,8 @@
+group,seed,cut,suffix,sum,peak,sequential
+endpoint,2048,0,2048,3040,2032,true
+endpoint,2048,2048,0,8160,4080,true
+incompatible,3072,0,3072,3040,2032,true
+scheduling,4096,0,4096,9184,8176,false
+scheduling,4096,1024,3072,10208,8176,false
+scheduling,4096,3072,1024,12256,8176,false
+scheduling,4096,4096,0,16352,8176,true
