@@ -2986,3 +2986,17 @@ original block at zero predicted saving.
 
 **Next.** Determine whether seven probes are necessary
 for a predictor that must also handle malformed payloads.
+
+## 177h · Pin down which payload observations are necessary
+
+**Proof.** Seven probes can be necessary on arbitrary
+framed payloads. With a certified literal cut the exact
+amount still needs seven and the Boolean result needs
+at least six.
+
+**Evidence.** 3,584 one-site substitutions matched
+the implemented transformation.
+[Observation assumptions](ZstdForecastLower.md).
+
+**Next.** Try removing the seventh read under the
+literal-cut promise.

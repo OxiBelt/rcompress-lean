@@ -178,3 +178,9 @@ import RCompress.Algorithms.AliasPeek
 import RCompress.Algorithms.AliasCount
 import RCompress.Cost.BlockForecast
 import RCompress.Algorithms.BlockBypass
+import RCompress.Core.ByteObservation
+import RCompress.Core.SparseWitness
+import RCompress.Cost.ForecastInputs
+import RCompress.Cost.ForecastQuestions
+import RCompress.Cost.ForecastMinimum
+import RCompress.Cost.ForecastCertificate

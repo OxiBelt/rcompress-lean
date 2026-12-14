@@ -706,3 +706,6 @@ jobs:
       - name: Check exact indexed savings and byte-identical bypass when no bytes would be saved
         run: |
           lake exe ZBypassStudy | cmp - Research/Data/ZBypass.txt
+      - name: Verify byte observation lower bounds for Zstandard block forecasts
+        run: |
+          lake exe ZMarkStudy | cmp - Research/Data/ZMark.csv
