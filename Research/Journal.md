@@ -2604,3 +2604,17 @@ The observed inverse maxima were 46 and 52 reads.
 
 **Next.** Reduce the table by proving which cells are
 reachable and which admit smaller arithmetic fields.
+
+## 158 · Prove the exact count-table domain
+
+**Proof.** Budgets for a given offered population
+form an interval. The last two rows have closed forms.
+Whole-byte layout crossovers drop to 64,412 and
+13,410 keys in the stated model.
+
+**Evidence.** All 73,485 nontrivial cell checks and
+4,016 ordinal comparisons agree with the large cache.
+[Cell layout, assumptions and costs](ZstdCountSlices.md).
+
+**Next.** Build the small table directly to remove
+the large setup dependency.

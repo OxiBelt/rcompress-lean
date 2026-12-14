@@ -575,3 +575,6 @@ jobs:
       - name: Compare full-size Zstandard rank and select with checked completion counts
         run: |
           lake exe ZCacheStudy | cmp - Research/Data/ZCache.csv
+      - name: Verify exact completion intervals and arithmetic tails for Huffman profiles
+        run: |
+          lake exe ZSliceStudy | cmp - Research/Data/ZSlice.csv

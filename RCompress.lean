@@ -55,3 +55,10 @@ import RCompress.Prefix.PackedCounts
 import RCompress.Prefix.IntervalSelect
 import RCompress.Prefix.ProfileCode
 import RCompress.Cost.ProfileCost
+import RCompress.Prefix.ProfileReach
+import RCompress.Prefix.ProfileSlice
+import RCompress.Prefix.SliceRange
+import RCompress.Prefix.SliceTail
+import RCompress.Prefix.SliceLayout
+import RCompress.Prefix.SliceCode
+import RCompress.Cost.SliceSize
