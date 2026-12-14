@@ -1,0 +1,12 @@
+input,large,original,target,output,before,after,blocks,demand,coded,books,simple,header_delta
+peak-false,false,16,25,50640,7586,7844,1,1,1,256,1024,2048
+peak-true,true,25,16,50640,7844,7586,1,1,1,256,1024,2048
+echo-10,false,10,25,990,24,25,4,3,1,1,1,2
+echo-16,false,16,25,990,23,25,4,3,1,1,1,2
+echo-17,false,17,25,990,24,25,4,3,1,1,1,2
+echo-18,false,18,25,990,23,25,4,3,1,1,1,2
+echo-24,false,24,25,990,23,25,4,3,1,1,1,2
+raw-0,false,16,25,0,1,2,1,0,0,0,0,0
+raw-1,false,16,25,1,5,7,2,0,0,0,0,0
+raw-7,false,16,25,7,11,13,2,0,0,0,0,0
+raw-15,false,16,25,15,19,21,2,0,0,0,0,0

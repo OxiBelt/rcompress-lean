@@ -3150,3 +3150,16 @@ original reader. Unchanged forwarding missed 800.
 
 **Next.** Compose the parser through end fill and
 prove reversibility on the original bytes.
+
+## 188 · Restore even the original compressed bytes
+
+**Proof.** Every ordinary stream can be promoted at the
+same exponent. On the exact restricted domain, reparse
+recovers the original rows and history after either edit.
+
+**Evidence.** All 77 targets decoded with Brotli 1.2.0.
+All 22 external downgrades also matched ordinary encodings
+at equal quality. [Artifacts and reproduction](BrotliModeStream.md).
+
+**Next.** Price the full edit without rendering a candidate
+per window, accounting for each internal realignment.

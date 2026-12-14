@@ -764,3 +764,14 @@ jobs:
       - name: Cross-check Brotli meta-block transport at every bit alignment
         run: |
           lake exe BInterStudy | cmp - Research/Data/BInter.csv
+      - name: Verify exact Brotli stream reversal across window modes
+        run: |
+          lake exe BJointStudy .lake/bjoint | cmp - Research/Data/BJoint.csv
+          for f in .lake/bjoint/*.br
+          do
+            case "$f" in
+              */peak-true.br) profile=br ;;
+              *) profile=br-shared ;;
+            esac
+            .lake/build/bin/Pipe "$profile" 11 50640 < "$f" | cmp - "${f%.br}.bin"
+          done

@@ -238,3 +238,7 @@ import RCompress.Formats.Brotli.ModeProgram
 import RCompress.Formats.Brotli.MeasuredBody
 import RCompress.Formats.Brotli.ReadSection
 import RCompress.Formats.Brotli.ReadModeRow
+import RCompress.Formats.Brotli.ReadProgram
+import RCompress.Formats.Brotli.ModeStream
+import RCompress.Formats.Brotli.ModeProfile
+import RCompress.Formats.Brotli.ChangeMode
