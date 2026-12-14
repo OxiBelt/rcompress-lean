@@ -2908,3 +2908,15 @@ zero excluded by the default reader.
 
 **Next.** Preserve literal-section payloads and choose
 the shortest header spelling without decoding them.
+
+## 177b · Shorten literal headers without changing the pool
+
+**Proof.** For every representable literal header,
+re-emit the same meaning in the fewest bytes and split
+at exactly the declared packed extent.
+
+**Evidence.** 17,936 header spellings passed the
+arithmetic oracle. [Boundaries](ZstdLiteralAliases.md).
+
+**Next.** Combine both local rewrites into one block
+transformation and prove acceptance in both directions.

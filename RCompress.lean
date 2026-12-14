@@ -149,3 +149,6 @@ import RCompress.Formats.Zstd.CountProfile
 import RCompress.Cost.SequenceCountSize
 import RCompress.Formats.Zstd.CountNormalize
 import RCompress.Formats.Zstd.SectionNormalize
+import RCompress.Formats.Zstd.LeastLiterals
+import RCompress.Cost.LiteralAlias
+import RCompress.Formats.Zstd.LiteralCut

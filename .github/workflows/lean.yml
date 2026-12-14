@@ -686,3 +686,6 @@ jobs:
         run: |
           lake exe ZAmountStudy | cmp - Research/Data/ZAmounts.txt
           lake exe ZAmountStudy .lake/zamount | cmp - Research/Data/ZAmountPairs.csv
+      - name: Check minimum literal header widths and exact section cuts
+        run: |
+          lake exe ZAliasStudy | cmp - Research/Data/ZAlias.csv

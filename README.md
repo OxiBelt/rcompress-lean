@@ -182,6 +182,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Zstandard byte steps](Research/ZstdSavings.md) classifies local savings and combines the two-cap method with the exact sweep.
 [Extremal Zstandard series](Research/ZstdRising.md) constructs actual files attaining the n+1 frontier bound through the HTTP cap.
 [Zstandard count normalization](Research/ZstdSequenceCounts.md) proves a two-byte shortest rewrite and isolates the numeric-zero interpretation.
+[Shortest literal headers](Research/ZstdLiteralAliases.md) preserves the packed extent and bounds savings by two bytes.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
