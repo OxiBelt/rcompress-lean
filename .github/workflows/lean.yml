@@ -941,3 +941,7 @@ jobs:
           .lake/build/bin/DGateStudy --grid | cmp - Research/Data/DGateGrid.csv
           awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DGate.csv > .lake/DGateQuick.csv
           .lake/build/bin/DGateStudy --quick | cmp - .lake/DGateQuick.csv
+      - name: Check mandatory run starts against exact metadata prices
+        run: |
+          awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DHFloor.csv > .lake/DHFloorQuick.csv
+          .lake/build/bin/DHFloorStudy --quick | cmp - .lake/DHFloorQuick.csv

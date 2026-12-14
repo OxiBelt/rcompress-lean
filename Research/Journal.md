@@ -3805,3 +3805,17 @@ ordinary first on 60 emitted blocks, at 113 calls each.
 
 **Next.** Use the transmitted width vectors to strengthen
 the lower bounds while keeping exact emission.
+
+## 206l.2 · Price mandatory positive-width starts
+
+**Proof.** Add the cost of a one-bit run relaxation to
+the optimal code penalty on compulsory positive starts,
+charging each initial symbol once.
+
+**Evidence.** Header solves fell from 113 to 97 on the
+synthetic grid. All eleven ordinary corpus prices matched
+the earlier oracle but no more calls were avoided there.
+[Bounds and measurements](DeflateWidthLower.md).
+
+**Next.** Include run starts at zero without requiring
+any particular zero command to be present.

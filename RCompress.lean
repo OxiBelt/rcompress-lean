@@ -465,3 +465,7 @@ import RCompress.Cost.HeaderOrder
 import RCompress.Algorithms.HeaderLazy
 import RCompress.Formats.Deflate.AliasRace
 import RCompress.Formats.Deflate.AliasGate
+import RCompress.Spec.ForcedStarts
+import RCompress.Cost.StartLedger
+import RCompress.Cost.StartAlphabet
+import RCompress.Formats.Deflate.IntrinsicFloor
