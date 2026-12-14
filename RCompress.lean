@@ -120,3 +120,7 @@ import RCompress.Core.PeakSchedule
 import RCompress.Core.PeakFront
 import RCompress.Core.PeakJump
 import RCompress.Cost.PeakExample
+import RCompress.Formats.Zstd.WindowJump
+import RCompress.Formats.Zstd.MenuRows
+import RCompress.Formats.Zstd.HeaderSchedule
+import RCompress.Cost.ZstdJumpExamples

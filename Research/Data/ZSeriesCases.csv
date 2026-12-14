@@ -1,0 +1,11 @@
+group,frames,instances,plans,points,max_points,short_path,unguarded_misses
+common,0,1,1,1,1,1,0
+common,1,8,13,11,2,8,0
+common,2,64,169,89,2,64,0
+common,3,512,2197,659,2,512,0
+common,4,4096,28561,4721,2,4096,0
+mixed,0,1,1,1,1,1,0
+mixed,1,8,16,14,2,4,4
+mixed,2,64,256,142,3,16,38
+mixed,3,512,4096,1286,4,64,316
+mixed,4,4096,65536,11038,5,256,2606

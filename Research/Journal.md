@@ -2813,3 +2813,16 @@ missed 4,380 frontiers in the unrestricted group.
 **Next.** Prove the threshold condition for optional
 Zstandard content-size disclosure and locate the
 counterexamples for mandatory disclosure.
+
+## 172 · Derive the common jump from the window grid
+
+**Proof.** Permitting omitted sizes or forbidding
+single segments in each row gives at most two bills.
+Two mandatory declarations can already require three.
+
+**Evidence.** Guarded selection matched all 9,362
+synthetic and 20 workload groups, including an
+eleven-point frontier. [Conditions and examples](ZstdSeriesBills.md).
+
+**Next.** Carry the checked plans through a concatenated
+stream and retain every skippable frame unchanged.

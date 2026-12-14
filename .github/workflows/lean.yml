@@ -657,3 +657,6 @@ jobs:
       - name: Compare peak-window and total-byte schedules to exhaustive frontiers
         run: |
           lake exe PeakStudy | cmp - Research/Data/PeakStudy.csv
+      - name: Verify Zstandard series planning against complete header menus
+        run: |
+          lake exe ZSeriesStudy | cmp - Research/Data/ZSeriesCases.csv
