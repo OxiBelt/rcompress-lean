@@ -3489,3 +3489,15 @@ per guard matched. [Results and counterexamples](ContainerGuard.md).
 
 **Next.** Avoid building the directory and all rows
 when an early prefix already exceeds credit.
+
+## 205g · Bound the largest interpreted entry
+
+**Proof.** Copied header recovery constrains each entire
+entry to five through 617 bytes. Both ends are attainable.
+
+**Evidence.** 1,305 examples passed. A 618-byte word
+distinguishes opaque storage from actual interpretation.
+[Derivation and use](ContainerEntryLimits.md).
+
+**Next.** Compare a single maximum-width read with
+staged field probes.

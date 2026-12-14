@@ -353,3 +353,7 @@ import RCompress.Cost.DirectoryVolume
 import RCompress.Algorithms.DirectoryGuard
 import RCompress.Cost.DirectoryThreshold
 import RCompress.Experiments.DirectoryCounter
+import RCompress.Cost.ReferenceWidth
+import RCompress.Cost.ContentWidth
+import RCompress.Cost.EntryWidth
+import RCompress.Experiments.EntryMaximum

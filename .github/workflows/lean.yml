@@ -851,3 +851,6 @@ jobs:
       - name: Check one-sided directory rejection on altered layouts and budget boundaries
         run: |
           .lake/build/bin/CGuardStudy | cmp - Research/Data/CGuard.txt
+      - name: Check sharp minimum and maximum sizes of interpreted container entries
+        run: |
+          .lake/build/bin/CEntryStudy | cmp - Research/Data/CEntry.csv
