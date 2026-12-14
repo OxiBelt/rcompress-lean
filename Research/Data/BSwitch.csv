@@ -1,0 +1,3 @@
+mode,books,identifiers,header_bits,growth,wire,output
+ordinary,256,1024,25884,2048,7586,50640
+extended,256,1024,27932,2048,7844,50640

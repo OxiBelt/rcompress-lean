@@ -757,3 +757,7 @@ jobs:
       - name: Check Brotli distance book transport across window modes
         run: |
           lake exe BPortStudy | cmp - Research/Data/BPort.csv
+      - name: Check the sharp Brotli coding header change across modes
+        run: |
+          lake exe BSwitchStudy .lake/bswitch | cmp - Research/Data/BSwitch.csv
+          (cd .lake/bswitch && sha256sum -c ../../Research/Data/BSwitch.sha256)

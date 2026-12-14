@@ -226,3 +226,9 @@ import RCompress.Formats.Brotli.BookFields
 import RCompress.Formats.Brotli.BookBridge
 import RCompress.Cost.ModeRange
 import RCompress.Experiments.BookPair
+import RCompress.Formats.Brotli.BookGroup
+import RCompress.Formats.Brotli.ModeControl
+import RCompress.Formats.Brotli.ModeTransfer
+import RCompress.Formats.Brotli.InstructionTransfer
+import RCompress.Experiments.ControlPeak
+import RCompress.Experiments.ControlStream

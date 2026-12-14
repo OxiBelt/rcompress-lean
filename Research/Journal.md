@@ -3123,3 +3123,16 @@ outside the ordinary alphabet.
 
 **Next.** Compose the edit with arbitrary groups and the
 command parser before changing a complete stream.
+
+## 186 · Bound a complete cross-mode header
+
+**Proof.** The grammar through all distance trees admits
+a reversible edit exactly under the support test.
+Instruction grammars agree on the common domain.
+
+**Evidence.** A 256-book witness attains the bound in a
+complete stream with 16,880 commands. Both streams decoded
+externally to 50,640 bytes. [Derivation and hashes](BrotliControlBridge.md).
+
+**Next.** Combine the command trace and coding edit for
+arbitrary meta-blocks, tracking both alignment phases.

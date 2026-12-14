@@ -198,6 +198,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Brotli profile extraction](Research/BrotliScan.md) proves exact admission and byte-preserving minimum-window rewriting from arbitrary input.
 [Brotli header choices](Research/BrotliWindowFront.md) proves the four-point frontier over declaration, wire size and prefix writes.
 [Brotli distance-book transport](Research/BookPort.md) proves the exact intersection, reverse edit and sharp eight-bit charge.
+[Cross-mode Brotli headers](Research/BrotliControlBridge.md) proves a sharp 2,048-bit coding-header change with an interoperable stream.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
