@@ -2279,3 +2279,19 @@ The corrected table matches independent minimization,
 
 **Next.** Prove the separate state count when a single
 starting phase is known before the scan.
+
+## 137 · Resolve the fixed-position state count
+
+**Proof.** One copy can expose any accumulated phase.
+The 587 states where this matters keep their previous
+identity. The remaining 159 collapse to 22 behaviors.
+The exact minimum is 609 even with a fixed preset
+and an observer restricted to one position.
+
+**Evidence.** Independent refinement agreed in all
+eight runs and 59680 transition checks. The smaller
+partition still uses ten state bits.
+[Reasoning and replay](KnownPhase.md).
+
+**Next.** Return to raw joining and price the exact
+minimum legal alignment fillers for every bit offset.

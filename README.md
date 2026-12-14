@@ -139,6 +139,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Small parse cutoffs](Research/FixedCutoffs.md) proves when fixed beats or ties every dynamic alternative on the same tokens.
 [Minimal training guard](Research/GuardClasses.md) proves the exact 746-state summary for future queries at all bit positions.
 [Phase-independent rows](Research/PassRows.md) factors the guard into 116 proved-minimal count rows and a phase, with a 464-byte logical word table.
+[Fixed starting position](Research/KnownPhase.md) proves the 609-state minimum separately at every phase and realizes it as a decision table.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

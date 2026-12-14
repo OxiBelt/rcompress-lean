@@ -470,3 +470,6 @@ jobs:
         run: |
           lake exe PassStudy --oracle | grep '235 bill states, 116 rows, 1628 summaries, 16280 moves, 13024 answers'
           lake exe PassStudy | cmp - Research/Data/PassRows.csv
+      - name: Recompute all eight fixed-position guard partitions independently
+        run: |
+          lake exe KnownStudy | cmp - Research/Data/KnownRows.csv

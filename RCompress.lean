@@ -1372,3 +1372,12 @@ import RCompress.Cost.PassLower
 import RCompress.Algorithms.PassJump
 import RCompress.Algorithms.PassWord
 import RCompress.Algorithms.PassEngine
+import RCompress.Cost.KnownCopy
+import RCompress.Cost.KnownTail
+import RCompress.Algorithms.KnownEnd
+import RCompress.Algorithms.KnownTags
+import RCompress.Cost.KnownSeparation
+import RCompress.Algorithms.KnownIndex
+import RCompress.Algorithms.KnownSlots
+import RCompress.Cost.KnownMinimum
+import RCompress.Algorithms.KnownMachine
