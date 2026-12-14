@@ -145,3 +145,7 @@ import RCompress.Cost.AllSavings
 import RCompress.Cost.RisingHeaders
 import RCompress.Experiments.RisingFrames
 import RCompress.Experiments.RisingSeries
+import RCompress.Formats.Zstd.CountProfile
+import RCompress.Cost.SequenceCountSize
+import RCompress.Formats.Zstd.CountNormalize
+import RCompress.Formats.Zstd.SectionNormalize

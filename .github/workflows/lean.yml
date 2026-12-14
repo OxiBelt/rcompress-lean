@@ -682,3 +682,7 @@ jobs:
       - name: Realize one efficient size change per HTTP-constrained Zstandard frame
         run: |
           lake exe ZRiseStudy .lake/rising | cmp - Research/Data/ZRising.csv
+      - name: Verify shortest sequence counts and the alternative numeric-zero policy
+        run: |
+          lake exe ZAmountStudy | cmp - Research/Data/ZAmounts.txt
+          lake exe ZAmountStudy .lake/zamount | cmp - Research/Data/ZAmountPairs.csv

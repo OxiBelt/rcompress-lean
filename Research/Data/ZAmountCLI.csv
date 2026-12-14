@@ -1,0 +1,17 @@
+file,result
+0-short.zst,equal
+0-wide.zst,equal
+1-short.zst,equal
+1-wide.zst,equal
+126-short.zst,equal
+126-wide.zst,equal
+127-short.zst,equal
+127-wide.zst,equal
+2-short.zst,equal
+2-wide.zst,equal
+3-short.zst,equal
+3-wide.zst,equal
+4-short.zst,equal
+4-wide.zst,equal
+63-short.zst,equal
+63-wide.zst,equal

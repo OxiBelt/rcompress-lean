@@ -2894,3 +2894,17 @@ bills. All 134 emitted examples decoded externally.
 
 **Next.** Test whether internal Zstandard headers can
 also be shortened, including an ambiguous count encoding.
+
+## 177a · Separate count aliases from zero policy
+
+**Proof.** Two leading byte observations suffice for
+the shortest count spelling. The normalized section
+preserves every sequence and table transition.
+
+**Evidence.** 229,377 count probes passed. All 16 full
+frames passed the external check, including a two-byte
+zero excluded by the default reader.
+[Policies and evidence](ZstdSequenceCounts.md).
+
+**Next.** Preserve literal-section payloads and choose
+the shortest header spelling without decoding them.
