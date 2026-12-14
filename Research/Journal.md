@@ -2295,3 +2295,19 @@ partition still uses ten state bits.
 
 **Next.** Return to raw joining and price the exact
 minimum legal alignment fillers for every bit offset.
+
+## 138 · Recover byte alignment and preserve right operands
+
+**Proof.** Budgeted alignment is exact. Direct, fixed
+and stored cover all schedules under uniform nonzero
+shift cost per component, preserving three objectives.
+A biased shift model has a verified counterexample.
+
+**Evidence.** The capped selector matched 93440 candidate
+checks. All 1600 permitted padding cases kept the exact
+right suffix and 38 external decodes passed. On the
+corpus, alignment cost 39 bytes over 11 pairs.
+[Schedule reduction and limits](Alignment.md).
+
+**Next.** Compute the exact Pareto front over long
+independent sequences using the eight possible phases.

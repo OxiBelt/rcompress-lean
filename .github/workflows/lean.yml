@@ -473,3 +473,13 @@ jobs:
       - name: Recompute all eight fixed-position guard partitions independently
         run: |
           lake exe KnownStudy | cmp - Research/Data/KnownRows.csv
+      - name: Compare aligned DEFLATE joins against silent filler programs
+        run: |
+          lake exe AlignStudy --oracle | grep '80 budgets, 93440 candidate checks, 1600 unchanged suffixes'
+          lake exe AlignStudy --fees | cmp - Research/Data/AlignFees.csv
+          lake exe AlignStudy .lake/align | cmp - Research/Data/AlignTests.csv
+          for f in .lake/align/*.gz
+          do
+            key=${f%.gz}
+            .lake/build/bin/Pipe gzip 2 8 < "$f" | cmp - "${key%.1}.bin"
+          done

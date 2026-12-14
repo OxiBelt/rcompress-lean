@@ -1381,3 +1381,13 @@ import RCompress.Algorithms.KnownIndex
 import RCompress.Algorithms.KnownSlots
 import RCompress.Cost.KnownMinimum
 import RCompress.Algorithms.KnownMachine
+import RCompress.Formats.Deflate.AlignReach
+import RCompress.Formats.Deflate.AlignCharge
+import RCompress.Algorithms.AlignMenu
+import RCompress.Algorithms.AlignSlide
+import RCompress.Spec.AlignPlan
+import RCompress.Formats.Deflate.AlignSound
+import RCompress.Cost.AlignBytes
+import RCompress.Formats.Deflate.AlignHead
+import RCompress.Formats.Deflate.AlignJoin
+import RCompress.Experiments.AlignTrap
