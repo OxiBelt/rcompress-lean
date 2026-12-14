@@ -249,3 +249,11 @@ import RCompress.Algorithms.PhaseLanes
 import RCompress.Formats.Brotli.ModePrice
 import RCompress.Cost.ModeGrowth
 import RCompress.Experiments.GrowthFamily
+import RCompress.Cost.CodingFloor
+import RCompress.Cost.TagFloor
+import RCompress.Cost.PriceBucket
+import RCompress.Experiments.PriceWitness
+import RCompress.Experiments.PriceFill
+import RCompress.Cost.PriceIndex
+import RCompress.Cost.PriceMinimum
+import RCompress.Cost.PriceLarge

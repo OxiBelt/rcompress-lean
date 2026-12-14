@@ -783,3 +783,7 @@ jobs:
         run: |
           .lake/build/bin/BPriceStudy | cmp - Research/Data/BPrice.csv
           .lake/build/bin/BPriceStudy .lake/bprice | cmp - Research/Data/BPriceSharp.csv
+      - name: Count all realizable Brotli window cost signatures
+        run: |
+          .lake/build/bin/BRankStudy | cmp - Research/Data/BRank.csv
+          .lake/build/bin/BRankStudy .lake/brank | cmp - Research/Data/BRankWitness.csv

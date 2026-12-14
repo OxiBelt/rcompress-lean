@@ -3198,3 +3198,17 @@ the default build.
 
 **Next.** Count the observable price classes after
 restricting inputs to legal Brotli streams.
+
+## 190 · Count observations after enforcing the full grammar
+
+**Proof.** With ordinary exponent-16 size bounded by B≥9,
+the exact number of window price patterns is 3B−12.
+Every pattern has a site-free witness. Extended widths
+give B−1 sizes under their own byte cap.
+
+**Evidence.** The B=64 grid has 180 distinct ordinary
+vectors. Brotli 1.2.0 accepted every ordinary and extended
+witness. [Gaps and construction](BrotliModeRank.md).
+
+**Next.** Use the exact costs to bound the number of
+Pareto alternatives over both window grammars.
