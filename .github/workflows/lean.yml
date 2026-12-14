@@ -526,3 +526,6 @@ jobs:
             gzip -dc < "$f" | cmp - "${f%-*}.bin"
             .lake/build/bin/Pipe zlib 8 66053 < "${f%.gz}.zz" | cmp - "${f%-*}.bin"
           done
+      - name: Compare marginal edit benefits with actual splice descriptors
+        run: |
+          lake exe EarnStudy | cmp - Research/Data/EarnTable.csv

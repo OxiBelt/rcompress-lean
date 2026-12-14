@@ -147,6 +147,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Byte edit certificates](Research/ByteEdit.md) proves exactly one or two changed left bytes and emits a checked range descriptor.
 [Reusable member parsing](Research/MemberCursor.md) checks entire gzip sequences and eliminates repeated suffix bit conversion.
 [Gzip series conversion](Research/Meld.md) proves exact reassembly, minimum windows and sharp wrapper savings at every frontier point.
+[Marginal edit values](Research/EditBenefits.md) prices an optional second change with eight three-bit answers and a 32-byte table.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

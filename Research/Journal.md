@@ -2408,3 +2408,18 @@ bytes in gzip and 733466 in zlib.
 
 **Next.** Allocate a global source-edit budget across
 independently aligned member boundaries.
+
+## 145 · Convert local edits to unit-cost choices
+
+**Proof.** The two alternatives cover all aligned
+candidates at a fixed positive block cap. An extra
+source change can save only 1, 2, 4, 7, 8 or 9 bytes.
+The joint report needs exactly three bits.
+
+**Evidence.** All 1275 constructed decisions and
+33 corpus decisions matched the actual descriptors.
+A seven-bit input needs all seven individual probes.
+[Cost model and classifier](EditBenefits.md).
+
+**Next.** Compute the exact benefit curve over a
+file-wide budget of optional changes.

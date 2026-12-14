@@ -1441,3 +1441,10 @@ import RCompress.Cost.MeldMinimum
 import RCompress.Cost.MeldPrice
 import RCompress.Formats.Deflate.MeldBundle
 import RCompress.Experiments.MeldEdge
+import RCompress.Algorithms.Earn
+import RCompress.Algorithms.EarnOffer
+import RCompress.Cost.EarnExact
+import RCompress.Cost.EarnCover
+import RCompress.Algorithms.EarnCode
+import RCompress.Algorithms.EarnIndex
+import RCompress.Cost.EarnObserve
