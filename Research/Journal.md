@@ -3587,3 +3587,25 @@ layout dropped from 9,602 to 1,280 requested bytes.
 
 **Next.** Reconcile the standards and evidence indexes
 with the accumulated results.
+
+## 206 · Resolve the proof references and audit the standards boundary
+
+**Evidence.** The seven RFC texts and the second registry
+retrieval matched the recorded digests. The register has
+five verified corrections, seven reports, four items held
+for update and one rejection for these texts.
+[Review](Registry.md) records each nonverified disposition.
+The [generated proof index](Evidence.md) checks declaration
+kinds and module paths. Clause interpretation remains
+a human review responsibility.
+
+**Experiments.** Sixteen inputs produced 21 independent
+decoder observations. Both gzip tools accepted the 284
+extra-31 spelling excluded by the strict profile. The
+Zstandard tool accepted the two-byte zero sequence count.
+It rejected an additional byte in that section. Both
+Huffman examples followed the weight ordering rule.
+
+**Next.** Investigate a separate DEFLATE compatibility
+profile for the observed alias. Preserve the strict
+interpretation and its proofs.

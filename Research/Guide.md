@@ -1,0 +1,298 @@
+# Research guide
+
+Find the [standards ledger](Standards.md), [proof index](Evidence.md),
+[program](Program.md), [corpus protocol](Corpus.md) and [chronological journal](Journal.md).
+Each study gives its own model, scope and reproducible checks.
+
+## Shared match and replay algorithms
+
+- See the [replay handoff](Replay.md) and the [exact parse oracle](Oracle.md).
+- The [copy and parsing study](DistancePruning.md) covers vector schedules, exact distance pruning and counterexamples.
+- The [mixed scheduling study](MixedWaves.md) derives an exact two-mode optimizer and its break-even condition.
+- The [indexed replay study](IndexedHistory.md) replaces repeated list traversals and bounds retained block history.
+- The [indexed match study](IndexedMatches.md) proves collision-safe candidate coverage and a whole-parse greedy work bound.
+- The [shortest-path study](Shortest.md) certifies suffix prices and exact interval pruning.
+- The [adaptive index](AdaptiveIndex.md) proves a run-dependent split and reports exact chain counters and workload frontiers.
+- The [rolling history study](RollingHistory.md) proves deferred ring updates, a single copy-source switch and packet invariance.
+- [Optimal ring rotation](RingRotation.md) derives the minimum data-independent writes after any local or external copy and checks actual cyclic arrays.
+
+## Bits, codebooks and checksums
+
+- The [bitstream handoff](Bits.md) covers prefix fields, packing, bounded refill and field fusion.
+- The [prefix study](PrefixCodes.md) proves both code orders, exact table planning and a specialization limit.
+- The [length-limited coding study](PackageMerge.md) proves weighted optimality and reconstructs complete canonical widths from packed merge decisions.
+- The [checksum study](Checksums.md) covers adaptive Adler reduction, CRC table construction and four independent lanes.
+- The [refill optimizer](Refills.md) proves minimum calls, bounded read-ahead and exact suffixes in a 64-bit model.
+
+## DEFLATE grammar, writers and streaming
+
+- The [fixed DEFLATE handoff](Fixed.md) includes a single-block optimality proof and gzip cross-checks.
+- The [dynamic DEFLATE study](Dynamic.md) proves optimal run coding under an explicit codebook menu.
+- The [DEFLATE stream study](Deflate.md) composes stored and compressed blocks with exact suffix handling.
+- The [bounded writer](BoundedWriter.md) proves minimal drains and packed fixed DEFLATE emission at corpus scale.
+- The [DEFLATE state machine](DeflateMachine.md) covers all block types and proves tight dynamic-header limits.
+- The [fused wire decoder](WireReplay.md) preserves first failures across chunks and proves a sharp 1,032-byte output bound per incoming byte.
+
+## DEFLATE entropy and block optimization
+
+- The [dynamic block study](DynamicBooks.md) trains optimal sparse payload trees and selects complete DEFLATE, gzip and zlib streams.
+- The [header run study](HeaderRuns.md) preserves every menu minimum while reducing the command catalogue.
+- The [joint header study](JointHeader.md) proves the minimum over all complete code-length alphabets for a fixed pair of data books.
+- The [zero-run study](ZeroGrid.md) reduces that search to short-command tables with four cost terms per run.
+- The [refitting study](HeaderRefit.md) proves descent and compares alternative seeds with the complete-tree oracle.
+- The [data repricing study](Reprice.md) optimizes supported paths under arbitrary learned fees and compares full streams with a joint body oracle.
+- The [price ordering study](PriceOrder.md) defers match verification and skips sorting certified prefixes with identical output.
+- The [range-minimum study](RangeMinima.md) preserves full path tables with bounded aligned groups and exact query costs.
+- The [on-demand study](DemandMinima.md) proves a one-sided cache-hit test, a fill bound and a comparison threshold.
+- The [DEFLATE cut optimizer](BlockCuts.md) minimizes the absolute end position on a finite grid while carrying history across blocks.
+- The [shared suffix study](SharedSuffix.md) proves equal bytes with one input index and one shared fixed pass per end cut.
+
+## zlib and gzip wrappers
+
+- The [zlib and gzip study](Wrappers.md) covers optional fields, dictionaries, checksums and member concatenation.
+- The [wrapper header study](HeaderScans.md) checks bounded gzip metadata skipping, 57-bit checkpoints and zlib preset negotiation.
+- The [zlib opening study](ZlibMinimum.md) proves minimum state counts and verifies five equivalent FCHECK tests.
+- The [streaming wrappers](StreamingWrappers.md) preserve integrity, suffixes and cumulative gzip member budgets across packets.
+
+## Checksum execution on compressed data
+
+- [Periodic hashing](PeriodicHash.md) proves the complete word-cache frontier and checksummed command equivalence.
+- [Symbolic CRC updates](CRCCopy.md) replace a whole backward reference by three prefix states and one coefficient application.
+- [Reversible coefficient checkpoints](CRCCheckpoints.md) minimize stored words under an XOR budget.
+- [Transposed CRC tables](CRCLayout.md) remove the residue index and prove a byte-budget selector.
+- [Adler-32 copy updates](AdlerCopy.md) prove bounded arithmetic, prefix removal and zlib preset emission.
+- [Adaptive prefix probes](PrefixProbes.md) establish tight information bounds for two legal copies.
+- [Endpoint recovery](EndpointRecovery.md) proves the sharp CRC and Adler widths, table schedules and probe trade-offs.
+- [Sparse checksum planning](ChecksumDemand.md) derives the least dependency set and an exact dense family.
+- [Compressed-domain execution](ChecksumExecution.md) proves circular storage, preset removal and joint CRC/Adler evaluation.
+- [Checksum ring conflicts](ChecksumHazards.md) proves exact capacity thresholds and deferred commits.
+- [Ascending checksum cuts](ChecksumOrder.md) protect a small ring with one saved value and prove exact read savings.
+
+## History, presets and wrapper changes
+
+- [Compressed input inspection](Inspect.md) proves raw and wrapper summary equivalence and exact payload preservation.
+- [Minimum parse history](HistoryCredit.md) proves exact resource summaries and an optimal sparse representation.
+- [Wrapper transfer](WrapperTransfer.md) preserves exact raw payloads and chooses the minimum zlib window.
+- [Zlib dictionary rebinding](ZlibRebind.md) reconstructs a valid preset from a separate sparse value list.
+- [Dictionary identifier information](AdlerOmissions.md) proves a sharp three-byte bound and all minimum-span placements.
+- [Shared selection](SparseOmission.md) uses the parse to choose dictionary omissions without transmitting positions.
+- [Dictionary removal](PresetRemoval.md) translates genuinely preset-dependent zlib to gzip with sharp growth bounds.
+- [Minimum prefix replacement](PrefixRefresh.md) retains the longest reusable suffix and bounds regeneration by 33025 bytes.
+- [Pricing a common suffix](Sharing.md) proves byte-identical deferred selection and exact token contributions.
+
+## DEFLATE block editing and member concatenation
+
+- [Raw DEFLATE joins](Splice.md) proves the exact byte saving and an optimal field packing schedule across block boundaries.
+- [Shortest dynamic blocks](DynamicMinimum.md) proves sharp 58-bit and 90-bit minima and all minimizing header and terminator prices.
+- [Small parse cutoffs](FixedCutoffs.md) proves when fixed beats or ties every dynamic alternative on the same tokens.
+- [Minimal training guard](GuardClasses.md) proves the exact 746-state summary for future queries at all bit positions.
+- [Phase-independent rows](PassRows.md) factors the guard into 116 proved-minimal count rows and a phase, with a 464-byte logical word table.
+- [Fixed starting position](KnownPhase.md) proves the 609-state minimum separately at every phase and realizes it as a decision table.
+- [Alignment fillers](Alignment.md) minimizes alignment under any block cap and reduces arbitrary schedules to three local choices.
+- [Joining schedules](JoinSchedule.md) computes exact byte, shift and insertion frontiers with polynomial state bounds.
+- [Constrained dynamic fillers](DynamicFillers.md) realizes all 128 combinations of opening bits and alignment in two inserts.
+- [Padding reuse](PaddingReuse.md) classifies all 255 phase and tail combinations and minimizes compatible aligned joins.
+- [Byte edit certificates](ByteEdit.md) proves exactly one or two changed left bytes and emits a checked range descriptor.
+- [Reusable member parsing](MemberCursor.md) checks entire gzip sequences and eliminates repeated suffix bit conversion.
+- [Gzip series conversion](Meld.md) proves exact reassembly, minimum windows and sharp wrapper savings at every frontier point.
+- [Marginal edit values](EditBenefits.md) prices an optional second change with eight three-bit answers and a 32-byte table.
+- [Budget allocation](EditThreshold.md) proves the optimal tie mask, complete benefit curve and sufficiency and necessity of six counts.
+- [Capped edit summaries](Saturated.md) characterizes all future price queries and the earliest saturation test.
+- [Minimum curve storage](CurveRank.md) proves the binomial state count, exact rank and inverse, and checked intermediate products.
+- [Global source edits](MemberAllocation.md) realizes the complete aligned prefix frontier with retained source ranges.
+- [Aligned gzip conversion](AlignedFile.md) closes the edit frontier into complete minimum-size gzip and zlib outputs under both budgets.
+
+## Zstandard framing and block decoding
+
+- The [Zstandard framing study](ZstdFrames.md) covers framing syntax, skips and raw/RLE round trips.
+- The [Zstandard decoder](ZstdDecoder.md) composes frames, dictionaries, entropy decoding, history and checksums.
+- [Three-source replay](ZstdSources.md) handles dictionary crossings, proves exact sequence-history sufficiency and verifies bulk ring commits.
+- [Byte-driven events](ByteDriver.md) preserve arbitrary packet cuts and establish the minimum skippable-frame countdown state.
+- [Incremental Zstandard](ZstdStream.md) proves packet and pull equivalence, bounded release and the exact expansion envelope.
+- [Typed Zstandard diagnostics](ZstdDiagnostics.md) preserves output, rejected inputs and the first fault under arbitrary packetization.
+
+## Zstandard sequences and parsing
+
+- The [Zstandard repeat study](RepeatStates.md) proves an exact five-state optimization for fixed parses.
+- The [interleaved sequence study](SequenceWire.md) connects five-state optimization to serialized bytes.
+- The [Zstandard grouping study](ZstdGroups.md) proves complete compressed-frame round trips and repeat repricing across block choices.
+- The [forced-offset study](ForcedOffsets.md) proves three byte-identical implementations and derives when each comparison schedule wins.
+- The [Zstandard price derivation](ZstdPrices.md) proves a sharp local 25/23 ratio and an explicit whole-frame approximation guarantee.
+- The [exact sizing study](ZstdQuotient.md) minimizes the predefined cost states and proves byte-identical deferred serialization.
+- The [FSE gap study](FSEGap.md) proves an exact continuation bound and a tight three-label pruning rule.
+- The [exact entropy parser](ZstdExact.md) minimizes sequence bits and bounds the residual header cost against the wire oracle.
+- The [staged match study](ZstdStaging.md) proves how to share pricing across literal counts with at most four pending records.
+
+## Zstandard entropy tables and dictionaries
+
+- The [FSE study](FSE.md) proves transmitted frequency parsing, table construction and indexed inverse lookup.
+- The [literal-section study](ZstdLiterals.md) verifies Zstandard tree descriptions and one- and four-stream coding.
+- The [six-table Zstandard weight encoder](WeightBank.md) achieves a tight 108-byte worst case among complete positive accuracy-five dyadic tables.
+- [Trained literal sections](LiteralTrees.md) integrate tree reuse with arbitrary block-local Zstandard parsers and bound local wire regret.
+- The [exchange study](TreeExchange.md) reduces up to 759 moves to 30 slots, then finds a two-block reversal.
+- [Optimal tree scheduling](TreeSchedule.md) prices future reuse and verifies the chosen plan against complete legal schedules.
+- [Bounded suffix queries](SuffixCeilings.md) preserve those frame bytes and certify a cache choice with no excess hold-price calls.
+- The [forward literal writer](ForwardLiterals.md) verifies descending output, eight-bit numerals and four independent lanes.
+- [Packed literal tables](PackedNumerals.md) classify all 1,269 reachable fields and prove tight coding bounds.
+- The [sparse FSE optimizer](SparseFSE.md) minimizes serialized Huffman weights over two accuracy levels and gives a one-byte approximation.
+- [Phase dominance](PhaseFrontier.md) prunes that exact search without changing frame sizes.
+- [Zstandard offset alphabets](OffsetSpan.md) lifts the code-31 restriction, proves a sharp description bound and attains the maximum in a complete stream.
+- [Compact FSE construction](LiveTables.md) removes dense zero positions and replaces per-state normalization by a proved endpoint recurrence.
+- [Packed FSE reads](PackedCounts.md) keeps untouched suffixes in byte form and proves when four continuation groups can be consumed with one byte test.
+- [Zstandard zero-run scheduling](RunScheduling.md) proves exact offline and deterministic online bounds and eliminates repeated failed byte probes.
+- [Formatted Zstandard dictionaries](DictionaryWriter.md) proves serialization, a size-coupling counterexample and the six-byte minimum for Huffman trees with at least 255 positions.
+- [Dictionary-backed frames](DictionaryFrames.md) reuse all sequence tables and certify periodic regeneration.
+
+## Zstandard inspection and header planning
+
+- [Zstandard sequence budgets](ZstdNeed.md) inverts both window readings and finds the shortest sufficient dictionary suffix.
+- [Zstandard block projection](ZstdProjection.md) skips literal decoding on validated material and proves the exact body floors.
+- [Zstandard size inspection](ZstdInspect.md) validates arbitrary input and skips match replay on checksum-free frames.
+- [Canonical threshold rows](ZstdThreshold.md) proves the 56-bit independent field minimum and exact SIMD width decisions.
+- [Width-only literal validation](ZstdWidth.md) preserves exact stream acceptance without generating literal symbols for unchecked frames.
+- [Exact boundary languages](ZstdClasses.md) proves the joint minima of 36 bits for all books and 32 for direct nibbles.
+- [Indexed completion counts](ZstdIndexedCounts.md) executes full-size joint keys with a proved lookup bound and storage crossover.
+- [Reachable count intervals](ZstdCountSlices.md) removes empty budgets and evaluates the last two rank levels arithmetically.
+- [Direct count construction](ZstdBuildCounts.md) builds the small layout from its own earlier writes and proves exact query totals.
+- [Variable count widths](ZstdNarrowCounts.md) packs each band at its minimum stride and verifies unaligned reads.
+- [Flat book keys](ZstdFlatCounts.md) implements the byte directory and restores the exact validation engine.
+- [Packed count bounds](ZstdCountBounds.md) certifies successful construction, both byte totals and the sharp five-byte payload limit.
+- [Active Huffman alphabets](ZstdActiveKeys.md) finds the sharp 138-leaf ceiling for fixed 32-bit validation keys.
+- [Mixed validation keys](ZstdMixedKeys.md) solves the prefix capacity problem and compares four layouts per workload.
+- [Window descriptor inversion](ZstdGrid.md) proves exact rounding, HTTP feasibility and the nine-test tree bound.
+- [Zstandard header frontiers](ZstdHeaderMenu.md) solves the byte and window problem for every permitted subset of header forms.
+- [Frame retargeting](ZstdRetarget.md) emits exact frontier headers over an intact body and trailer with a checked and a trusted route.
+- [Fused validation and planning](ZstdCapture.md) captures exact window demand during rolling replay and incremental hashing.
+- [Checksum-guided dispatch](ZstdDispatch.md) avoids replay when width validation suffices, with exact plan equivalence.
+- [HTTP window migration](ZstdHTTPMigration.md) proves exact header-only feasibility and records a dictionary boundary interoperability difference.
+
+## Independent schedules and Zstandard series
+
+- [Serial peak scheduling](SeriesPeak.md) proves a general frontier selector, a two-cap specialization and a counterexample.
+- [Zstandard series frontiers](ZstdSeriesBills.md) proves the optional-size two-cap rule and guards its use with per-frame policy.
+- [Zstandard series collection](ZstdCollector.md) validates concatenated frames once per frame and preserves skippable wire ranges.
+- [Complete archive emission](ZstdArchive.md) constructs every efficient point and preserves all skippable and block ranges.
+- [Marginal window savings](SeriesSweep.md) computes exact two-choice frontiers with a proved comparison bound.
+- [Zstandard byte steps](ZstdSavings.md) classifies local savings and combines the two-cap method with the exact sweep.
+- [Extremal Zstandard series](ZstdRising.md) constructs actual files attaining the n+1 frontier bound through the HTTP cap.
+
+## Zstandard internal field normalization
+
+- [Zstandard count normalization](ZstdSequenceCounts.md) proves a two-byte shortest rewrite and isolates the numeric-zero interpretation.
+- [Shortest literal headers](ZstdLiteralAliases.md) preserves the packed extent and bounds savings by two bytes.
+- [Optimal block field rewrites](ZstdBlockPatch.md) preserves all decoder tracks and failures with up to three bytes saved.
+- [Full-series field normalization](ZstdNormalization.md) preserves decoding, including rejection, without decompressing during rewriting.
+- [Fractional limits for field normalization](ZstdRewriteLimits.md) bounds savings per series under both count rules.
+- [Sharp Zstandard rewrite limits](ZstdRewriteSharp.md) realizes the limiting fractions with complete frames and explicit formulas.
+- [Seven-byte savings detector](ZstdBlockBypass.md) proves a byte-identical bypass and finds no savings on 55 existing files.
+- [Forecast probe lower bounds](ZstdForecastLower.md) proves seven reads can be necessary even for a binary answer.
+- [Optimal six-byte reuse decision](ZstdSixQueries.md) proves the savings and the need for a certified cut.
+
+## Brotli grammar and coding
+
+- The [Brotli prefix study](BrotliCodes.md) covers zero-bit leaves and cumulative run coding.
+- The [static dictionary and context study](BrotliDictionary.md) proves the exact 12-bit context bound.
+- The [Brotli command study](BrotliCommands.md) covers length and distance inverses, switching and fused context maps.
+- The [Brotli replay study](BrotliReplay.md) verifies all copy sources and termination with empty transformed words.
+- The [Brotli stream study](BrotliStreams.md) verifies multi-block decoding and stored and singleton writers.
+- [Brotli block type compliance](BrotliSwitchRule.md) rejects consecutive equal types and proves a safe early test for one-shot parsing.
+- [Brotli width runs](BrotliRuns.md) gives an exact one-comparison price rule, a seven-bit greedy bound and a minimum 28-bit flat byte code.
+- [Minimum Brotli prefix headers](BrotliBooks.md) jointly optimizes repeat spelling, auxiliary code lengths, skips and simple syntax.
+- [Shared auxiliary tables](BrotliFactors.md) reduces the exact prefix search and prices wire size against width-decoder work.
+- [Collapsed width decoding](BrotliCollapse.md) eliminates singleton command loops and replaces the implied trie with a fixed field.
+- [Large-window distance limits](BrotliCutoff.md) fuses symbol validation with book parsing and defines the optional narrower decoder profile.
+
+## Brotli encoding and optimization
+
+- The [Brotli tiling study](BrotliTiles.md) proves a 12-period inverse, exact exceptions and a speculative whole-stream decoder.
+- [Flat Brotli literals](BrotliFlat.md) derives every flat header minimum and verifies a general final-insertion writer with bounded bit packing.
+- [Brotli literal training](BrotliTraining.md) proves payload optimality, prices depth alternatives and supplies an exact header-plus-payload oracle.
+- [Unused Brotli leaves](BrotliHoles.md) proves a real byte book must activate an unobserved symbol and studies bounded support extension.
+- [Header price bounds](BrotliDual.md) uses a verified Kraft relaxation to skip searches while preserving every selected byte.
+- [Indexed Brotli encoding](BrotliPhrases.md) verifies arbitrary local LZ parses, three trained books, all ordinary distance settings and bounded packet emission.
+- [Brotli recent-distance scheduling](BrotliRecent.md) proves an eight-history bound, 24 reachable subsets and six spellings per real copy.
+- [Optimal fixed-book schedules](BrotliSchedule.md) gives an exact recent-distance optimizer, a byte-level counterexample to greedy selection and monotone repricing.
+- [Early packet release](BrotliRegions.md) proves safe history boundaries, sharp dispatch bounds and a family forcing late decisions on actual Brotli wires.
+- [Repeated-distance runs](BrotliBursts.md) shares four costs across eight starting histories and proves a sharp five-copy threshold for candidate queries.
+- [Six ticket comparisons](BrotliTickets.md) proves a sharp decision bound, a shared four-or-five-symbol table and a three-copy threshold.
+- [Eager Brotli payload delivery](BrotliRaw.md) proves safe byte cuts for raw and metadata blocks, avoiding quadratic input retries.
+
+## Brotli continuation, memory and latency
+
+- The [resumption study](BrotliResume.md) proves arbitrary byte-split invariance and the stability of partially available output.
+- The [cut study](BrotliCuts.md) synthesizes the earliest legal output split with a bounded checkpoint search.
+- [Growing Brotli history](BrotliHistory.md) covers arbitrary copy pulls, a tight eviction lower bound and the complete capacity versus call-count frontier.
+- [Rolling Brotli decoding](BrotliRolling.md) verifies every input partition with growing history, previews and byte-cut lower bounds for ordinary streams.
+- [Brotli output quotas](BrotliQuota.md) defers validated copies, proves the write limit and bounds output fragmentation over arbitrary input partitions.
+- [Interruptible Brotli insertions](BrotliLiterals.md) carries literal contexts through every pause and caps the ready output array at the chosen quota.
+- [Sharp Brotli header limits](BrotliHeaderLimit.md) proves maximum bit consumption for three profiles and constructs complete streams that attain each bound.
+- [Bounded pending input](BrotliInput.md) proves when a paused Brotli decoder can reject all futures and reaches the final bit of the largest headers.
+- [Staged Brotli coding headers](BrotliStaged.md) proves a strict saving in aggregate retained input for sufficiently deep cuts and limits tree-sized retries.
+- [Adaptive field cuts](BrotliFields.md) bounds stalled coding input to 23 bits and proves how to minimize a dispatch bound under a chosen read limit.
+- [Brotli header continuations](BrotliCheckpoints.md) integrates field cuts into the full decoder, with at most 222 unread bits at the 24-bit setting and a proved retry budget.
+
+## Brotli reference addresses and mode changes
+
+- [Brotli address preservation](BrotliAddresses.md) characterizes every safe window change for a fixed reference trace.
+- [Brotli window query states](BrotliWindowClasses.md) proves exact class counts, merge equivalence and earliest saturation.
+- [Brotli command tracing](BrotliCommandTrace.md) recovers the exact address bound during ordinary decoding without storing a trace.
+- [First alignment repair](FirstAlignment.md) proves exact prefix costs and independent two-byte source lanes for header substitution.
+- [Brotli stream substitution](BrotliRephase.md) composes address preservation and one alignment repair across all meta-block forms.
+- [Brotli profile extraction](BrotliScan.md) proves exact admission and byte-preserving minimum-window rewriting from arbitrary input.
+- [Brotli header choices](BrotliWindowFront.md) proves the four-point frontier over declaration, wire size and prefix writes.
+- [Brotli distance-book transport](BookPort.md) proves the exact intersection, reverse edit and sharp eight-bit charge.
+- [Cross-mode Brotli headers](BrotliControlBridge.md) proves a sharp 2,048-bit coding-header change with an interoperable stream.
+- [Brotli meta-block transport](BrotliModeRows.md) connects address stability, control edits and exact padding at every boundary.
+- [Reversible Brotli streams](BrotliModeStream.md) proves byte-exact conversion back across modes and admissible windows.
+- [Phase and size effects](BrotliModePrice.md) proves the linear and balanced price algorithms and a sharp bound for every block count.
+- [Price classes for legal streams](BrotliModeRank.md) counts every realizable WBITS size pattern and supplies a dense numbering.
+- [Cross-mode window selection](BrotliModeMenu.md) proves a two-entry size and declaration frontier with a sharp one-byte tradeoff.
+
+## Shared Brotli dictionaries and groups
+
+- The [Shared Brotli study](SharedDictionary.md) covers dictionary files, large windows and a cross-decoder discrepancy.
+- The [split-reference study](SharedSplit.md) derives compatible repeats and exact two-command fusion costs.
+- The [dictionary routing study](SharedRouting.md) proves indexed context selection, size bounds and per-workload trade-offs.
+- [Shared suffix and window constraints](BrotliSourceBudget.md) proves a compact 188-bit admission summary and minimum suffix lookup.
+- [Window and dictionary frontier](BrotliTrade.md) derives the exact contiguous interval and a conservation law.
+- [Preserving Shared Brotli copies](BrotliKeepSuffix.md) proves suffix execution, file patching and complete paired decoding.
+- [Tracing without a site list](BrotliObserve.md) proves an arbitrary fold over decoded references and extracts the exact suffix constraints.
+- [Paired Shared Brotli edits](BrotliPaired.md) selects and writes optimal suffix and window changes for validated file pairs.
+- [Sharpness on full Shared Brotli files](BrotliTradeSharp.md) constructs programs requiring all 15 ordinary or 53 extended points.
+- [Exact shared dictionary cuts](SharedGaps.md) proves disjoint positive window gaps and a six-bit intersection state.
+- [Inverse suffix selection](SharedCutTest.md) tests a prescribed cut and recovers its minimum window.
+- [Shared dictionary groups](SharedIntersection.md) proves a composable cut test and a closed form for the maximum common cut.
+- [Minimum shared-cut storage](SharedGroupWidth.md) proves the 62-bit final and 68-bit extensible state bounds.
+- [Concurrent and sequential groups](SharedGroupPrices.md) proves distinct exact frontiers and identifies the only peak plateau.
+- [One dictionary for multiple streams](SharedGroupWriter.md) validates and emits full file groups in order with individual credits.
+- [Complete-file group witnesses](SharedGroupWitness.md) realizes conflicting client cuts and schedule-dependent selection.
+- [A 68-bit lower bound on actual files](SharedWireMinimum.md) proves optimal retained state before a second stream arrives.
+
+## Shared Brotli containers
+
+- The [container syntax study](ContainerWire.md) verifies the framing grammar and documents incompatible footer clauses.
+- The [layout study](ContainerLayout.md) proves resource ordering, directory correspondence, self-sizing footers and exact padding.
+- The [HighwayHash study](Highway.md) checks the frozen 256-bit profile and verifies speculative streaming updates.
+- The [resource study](ContainerSources.md) proves dictionary causality, multipart checksums and a minimal repeat-policy mask.
+- The [container execution study](ContainerExecution.md) composes continued decoding, archive extraction and exact credit thresholds.
+
+## Container indexing and budget checks
+
+- [Reverse recovery of an ordinary length](BackwardLength.md) proves the known positive-digit rule and an eight-byte promised-input shortcut.
+- [Reading the last 28 bytes](ContainerFooterIndex.md) proves exact recognition and uniqueness of a final footer chunk.
+- [The minimum suffix for footer access](ContainerFooterMinimum.md) proves sharp bounds of 27 and 28 with complete file witnesses.
+- [Direct directory access](ContainerDirectoryJump.md) verifies an indexed seek with bounded non-directory input.
+- [Content spans from copied headers](ContainerListing.md) proves ordered interval and output-charge equivalence.
+- [Directory-based early rejection](ContainerGuard.md) safely applies a promised-input shortcut on the rejection path of an untrusted file.
+- [The 617-byte directory bound](ContainerEntryLimits.md) derives the sharp interval for entries with usable header copies.
+- [Bounded directory probes](ContainerEntryProbes.md) verifies three reading strategies and quantifies the cost of duplicated input.
+- [Directory scan stopping rule](ContainerDebit.md) proves the exact visited prefix and remaining credit.
+- [Bounded directory preflight](ContainerIndexGuard.md) proves equivalence of the early prefix scan on complete archives.
+- [A 38-byte charge probe](ContainerChargePrefix.md) skips dictionary references and checksums on the budget path.
+- [A charge-only archive guard](ContainerHintGuard.md) proves full extraction equivalence and measures the cost of weaker early rejection.
+- [Minimal directory charge prefixes](ContainerChargeMinimum.md) proves the 38-byte general and 27-byte raw-only thresholds.
+- [Reusing surplus sample bytes](ContainerChargeCache.md) proves no repeated input charge and exact successful scan volume.
+
+## Corrections and standards
+
+- [Standards and errata audit](VerifiedErrata.md) checks all five verified records, proves a sharp Brotli repetition threshold and derives the HTTP window gate.

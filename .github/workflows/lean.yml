@@ -879,3 +879,16 @@ jobs:
         run: |
           .lake/build/bin/CCarryStudy --oracle | cmp - Research/Data/CCarry.txt
           .lake/build/bin/CCarryStudy | cmp - Research/Data/CCarry.csv
+      - name: Resolve standards evidence and verify independent interpretation vectors
+        run: |
+          .lake/build/bin/ReadingStudy .lake/readings | cmp - Research/Data/Reading.csv
+          lake env lean Evidence.lean | cmp - Research/Evidence.md
+          set -eo pipefail
+          v=.lake/build/bin/Vectors
+          p=.lake/build/bin/Pipe
+          printf 'abcabcabc' > .lake/sample
+          printf 'abcabcabc' | "$v" fixed-encode | "$p" deflate 2 8 9 | cmp - .lake/sample
+          printf 'abcabcabc' | "$v" gzip | "$p" gzip 2 9 | cmp - .lake/sample
+          printf 'abcabcabc' | "$v" zlib | "$p" zlib 2 9 | cmp - .lake/sample
+          printf 'abcabcabc' | "$v" zstd-plain | "$p" zstd 2 9 | cmp - .lake/sample
+          printf 'abcabcabc' | "$v" br-lz-auto | "$p" br 2 9 | cmp - .lake/sample

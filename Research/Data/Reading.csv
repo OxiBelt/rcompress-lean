@@ -1,0 +1,17 @@
+name,type,bytes,output,accepted
+length-277-14,gz,23,82,true
+length-277-7,gz,23,75,true
+length-284-30,gz,23,258,true
+length-284-31,gz,23,259,false
+length-285-0,gz,22,259,true
+literal-16,zst,19,4,true
+literal-1,zst,19,4,true
+mode-0,zst,16,4,true
+mode-1,zst,16,4,false
+mode-2,zst,16,4,false
+mode-3,zst,16,4,false
+zero-1,zst,12,1,true
+zero-2,zst,13,1,false
+zero-3,zst,14,1,false
+checksum-0,zst,14,1,true
+checksum-1,zst,14,1,false

@@ -387,3 +387,4 @@ import RCompress.Algorithms.DirectoryCache
 import RCompress.Cost.DirectorySample
 import RCompress.Cost.DirectoryRetention
 import RCompress.Algorithms.DirectoryStream
+import RCompress.Spec.Interpretations
