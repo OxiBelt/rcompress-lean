@@ -153,6 +153,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Minimum curve storage](Research/CurveRank.md) proves the binomial state count, exact rank and inverse, and checked intermediate products.
 [Global source edits](Research/MemberAllocation.md) realizes the complete aligned prefix frontier with retained source ranges.
 [Aligned gzip conversion](Research/AlignedFile.md) closes the edit frontier into complete minimum-size gzip and zlib outputs under both budgets.
+[Zstandard sequence budgets](Research/ZstdNeed.md) inverts both window readings and finds the shortest sufficient dictionary suffix.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

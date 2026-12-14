@@ -18,3 +18,8 @@ import RCompress.Cost.ClosePrice
 import RCompress.Formats.Deflate.CloseResult
 import RCompress.Cost.CloseLimits
 import RCompress.Experiments.CloseEdge
+import RCompress.Formats.Zstd.WindowNeed
+import RCompress.Formats.Zstd.SequenceNeed
+import RCompress.Formats.Zstd.NeedTransfer
+import RCompress.Formats.Zstd.NeedSweep
+import RCompress.Cost.SeedLower

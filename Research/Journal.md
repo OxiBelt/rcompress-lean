@@ -2499,3 +2499,18 @@ external decoders. [Workload curves](AlignedFile.md).
 
 **Next.** Derive exact resource thresholds for fixed
 Zstandard payloads across both offset profiles.
+
+## 151 · Invert the Zstandard replay guards
+
+**Proof.** A geometry pass computes exactly the seed,
+window and output bounds permitting sequence execution.
+The window floors differ by at most one byte. Every
+positive seed floor is witnessed by an observed byte.
+
+**Evidence.** All 4,441,600 admission queries agreed
+with byte replay. The deepest-byte perturbation changed
+all 284,468 applicable outputs.
+[Proof map and handoff](ZstdNeed.md).
+
+**Next.** Include block sizes and entropy state. Determine
+which parts of a validated frame can be skipped.
