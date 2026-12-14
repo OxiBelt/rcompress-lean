@@ -1273,3 +1273,12 @@ import RCompress.Algorithms.SideKeys
 import RCompress.Algorithms.SideShape
 import RCompress.Formats.Deflate.ThinValues
 import RCompress.Formats.Deflate.ThinRestore
+import RCompress.Formats.Deflate.DetachPreview
+import RCompress.Formats.Deflate.DetachPieces
+import RCompress.Formats.Deflate.DetachEdit
+import RCompress.Formats.Deflate.DetachStart
+import RCompress.Formats.Deflate.DetachWalk
+import RCompress.Cost.DetachCost
+import RCompress.Cost.DetachLength
+import RCompress.Cost.DetachPeak
+import RCompress.Formats.Deflate.DetachWire

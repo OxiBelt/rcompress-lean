@@ -411,3 +411,11 @@ jobs:
         run: |
           lake exe ThinStudy --oracle | grep -F '2048 layouts, #[1, 235, 478, 1334] by number of omissions'
           lake exe ThinStudy .lake/thin | cmp - Research/Data/ThinVectors.csv
+      - name: Validate preset removal across overlapping matches and dictionary boundaries
+        run: |
+          lake exe DetachStudy --oracle | grep '45360 crossing traces and 2 empty or singleton cases'
+          lake exe DetachStudy .lake/detach | cmp - Research/Data/DetachedTests.csv
+          for f in .lake/detach/*.gz
+          do
+            .lake/build/bin/Pipe gzip 4096 33000 < "$f" | cmp - "${f%.gz}.bin"
+          done

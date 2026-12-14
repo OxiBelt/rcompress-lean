@@ -2147,3 +2147,19 @@ resolved an interpreted-run timeout. The extra savings were
 
 **Next.** Eliminate dependencies on the external dictionary
 even when changing the compressed body is unavoidable.
+
+## 129 · Remove all external references
+
+**Proof.** Convert external copy portions to literals and
+keep the internal copy when it is legal. A two-byte preview
+covers the short residuals. At most 32642 extra tokens are
+needed. The bound is attained. Every zlib stream accepted
+within credit can be converted with identical output.
+
+**Evidence.** All 26 members passed GNU gzip. One 418-byte
+body grew to 32818 bytes without the dictionary. The 11
+reference messages totaled 378560 gzip bytes.
+[Cost witness and replay](PresetRemoval.md).
+
+**Next.** Reparse only through the last external reference,
+preserving the remaining tokens.
