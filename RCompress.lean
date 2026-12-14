@@ -67,3 +67,7 @@ import RCompress.Prefix.GrowBand
 import RCompress.Prefix.GrowTable
 import RCompress.Cost.GrowthBill
 import RCompress.Cost.GrowTotals
+import RCompress.Core.IndexBits
+import RCompress.Core.NarrowValues
+import RCompress.Prefix.NarrowPrice
+import RCompress.Cost.NarrowBill

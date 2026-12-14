@@ -2631,3 +2631,16 @@ projection. Setup needs no large cache in the candidate.
 
 **Next.** Pack different bands at different widths,
 charging directory and alignment costs explicitly.
+
+## 160 · Pack each reachable band at its own stride
+
+**Proof.** Each band uses the smallest direct width.
+A six-byte window always suffices. Lookup preserves
+the pricing interface and every downstream theorem.
+
+**Evidence.** The full table costs 57,050 bytes with
+the modeled directory. The direct table costs 21,009.
+[Interval counts and assumptions](ZstdNarrowCounts.md).
+
+**Next.** Check whether a flat directory can realize
+the expected addressing costs and read bounds.

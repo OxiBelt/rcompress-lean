@@ -581,3 +581,6 @@ jobs:
       - name: Build reachable count bands directly and check exact construction costs
         run: |
           lake exe ZGrowStudy | cmp - Research/Data/ZGrow.csv
+      - name: Check variable-width completion bands and six-byte extraction windows
+        run: |
+          lake exe ZNarrowStudy | cmp - Research/Data/ZNarrow.csv

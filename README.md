@@ -162,6 +162,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Indexed completion counts](Research/ZstdIndexedCounts.md) executes full-size joint keys with a proved lookup bound and storage crossover.
 [Reachable count intervals](Research/ZstdCountSlices.md) removes empty budgets and evaluates the last two rank levels arithmetically.
 [Direct count construction](Research/ZstdBuildCounts.md) builds the small layout from its own earlier writes and proves exact query totals.
+[Variable count widths](Research/ZstdNarrowCounts.md) packs each band at its minimum stride and verifies unaligned reads.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
