@@ -3562,3 +3562,15 @@ queries passed the new filter but failed its predecessor.
 
 **Next.** Bound the minimum prefix for the charge-and-stride
 question, with and without a raw-codec promise.
+
+## 205m · Lower-bound the charge prefix
+
+**Proof.** Equal-length entries differing after the
+visible prefix give exact bounds of 38 and 27 bytes,
+depending on the codec promise.
+
+**Evidence.** The width sweep checked 7,290 pairs.
+[Domain and reproduction](ContainerChargeMinimum.md).
+
+**Next.** Carry surplus sampled bytes across short
+entries and avoid duplicate requests.

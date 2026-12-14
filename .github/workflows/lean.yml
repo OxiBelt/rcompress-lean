@@ -872,3 +872,6 @@ jobs:
       - name: Check the charge-only guard, including weaker rejection cases
         run: |
           .lake/build/bin/CQuickStudy | cmp - Research/Data/CQuick.csv
+      - name: Check minimum charge and stride prefixes for general and raw entries
+        run: |
+          .lake/build/bin/CMinimumStudy | cmp - Research/Data/CMinimum.csv

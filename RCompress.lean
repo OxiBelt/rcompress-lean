@@ -379,3 +379,7 @@ import RCompress.Algorithms.HintGuard
 import RCompress.Cost.HintThreshold
 import RCompress.Cost.HintCounter
 import RCompress.Cost.HintWork
+import RCompress.Cost.ChargeQuestion
+import RCompress.Cost.RawCharge
+import RCompress.Experiments.ChargePairs
+import RCompress.Cost.ChargeMinimum
