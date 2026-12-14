@@ -836,3 +836,6 @@ jobs:
       - name: Compare backward Shared Brotli length recovery with the forward grammar
         run: |
           .lake/build/bin/CReverseStudy | cmp - Research/Data/CReverse.csv
+      - name: Verify final footer recovery and uniqueness from a bounded suffix
+        run: |
+          .lake/build/bin/CFooterStudy | cmp - Research/Data/CFooter.csv

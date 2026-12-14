@@ -219,6 +219,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Complete-file group witnesses](Research/SharedGroupWitness.md) realizes conflicting client cuts and schedule-dependent selection.
 [A 68-bit lower bound on actual files](Research/SharedWireMinimum.md) proves optimal retained state before a second stream arrives.
 [Reverse recovery of an ordinary length](Research/BackwardLength.md) proves the known positive-digit rule and an eight-byte promised-input shortcut.
+[Reading the last 28 bytes](Research/ContainerFooterIndex.md) proves exact recognition and uniqueness of a final footer chunk.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

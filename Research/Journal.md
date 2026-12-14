@@ -3425,3 +3425,16 @@ forward grammar matched. [Derivation](BackwardLength.md).
 
 **Next.** Check a complete footer from a bounded suffix
 of the original resident file.
+
+## 205b · Check the complete footer at constant cost
+
+**Proof.** The last 28 bytes determine every footer suffix
+and its original length. The decoder is complete on the
+ordinary grammar.
+
+**Evidence.** Exhaustive suffix enumeration agreed on
+2,187 controls and 34,992 high-bit changes.
+[Boundaries](ContainerFooterIndex.md).
+
+**Next.** Determine the smallest window with and without
+a pre-existing guarantee of a footer.

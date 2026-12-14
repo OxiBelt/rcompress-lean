@@ -334,3 +334,6 @@ import RCompress.Algorithms.PhysicalPrice
 import RCompress.Core.TinyVarint
 import RCompress.Core.ReverseSize
 import RCompress.Cost.BackwardField
+import RCompress.Formats.Container.FooterTail
+import RCompress.Formats.Container.FooterRead
+import RCompress.Algorithms.FooterProbe
