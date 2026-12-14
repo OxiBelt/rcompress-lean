@@ -693,3 +693,7 @@ jobs:
         run: |
           lake exe ZPatchStudy | cmp - Research/Data/ZPatch.csv
           lake exe ZPatchStudy --oracle | cmp - Research/Data/ZPatch.txt
+      - name: Verify Zstandard series normalization and failed-input equivalence
+        run: |
+          lake exe ZProjectStudy --oracle | cmp - Research/Data/ZProject.txt
+          lake exe ZProjectStudy | cmp - Research/Data/ZProject.csv

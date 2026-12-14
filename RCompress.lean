@@ -157,3 +157,10 @@ import RCompress.Formats.Zstd.BlockPatch
 import RCompress.Cost.BlockPatchSize
 import RCompress.Formats.Zstd.PatchFixed
 import RCompress.Experiments.CompactBlocks
+import RCompress.Formats.Zstd.ProjectionMeaning
+import RCompress.Formats.Zstd.ProjectionWire
+import RCompress.Formats.Zstd.ProjectionFrame
+import RCompress.Formats.Zstd.ProjectionSeries
+import RCompress.Formats.Zstd.ProjectionExact
+import RCompress.Cost.ProjectionLimit
+import RCompress.Experiments.CompactSeries

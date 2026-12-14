@@ -2933,3 +2933,16 @@ A further 2,904 prefix and bit-change checks matched.
 
 **Next.** Preserve the frame envelope and skippable
 records in a complete series transformation.
+
+## 177d · Keep every original envelope and skip payload
+
+**Proof.** The complete rewrite has an exact framing
+precondition and is idempotent. Under the default policy
+the composite decoder agrees with the original everywhere.
+
+**Evidence.** 360 complete series and 3,915 altered
+inputs matched. Framing alone accepts more than semantic
+decoding. [Contracts](ZstdNormalization.md).
+
+**Next.** Bound the fractional size saving and find
+sharp examples for each count interpretation.

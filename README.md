@@ -184,6 +184,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Zstandard count normalization](Research/ZstdSequenceCounts.md) proves a two-byte shortest rewrite and isolates the numeric-zero interpretation.
 [Shortest literal headers](Research/ZstdLiteralAliases.md) preserves the packed extent and bounds savings by two bytes.
 [Optimal block field rewrites](Research/ZstdBlockPatch.md) preserves all decoder tracks and failures with up to three bytes saved.
+[Full-series field normalization](Research/ZstdNormalization.md) preserves decoding, including rejection, without decompressing during rewriting.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
