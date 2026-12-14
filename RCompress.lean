@@ -295,3 +295,7 @@ import RCompress.Experiments.TradeCommand
 import RCompress.Experiments.TradeWord
 import RCompress.Experiments.TradeFile
 import RCompress.Experiments.TradeSharp
+import RCompress.Cost.PowerGap
+import RCompress.Cost.GapAnchor
+import RCompress.Cost.GapMinimum
+import RCompress.Cost.GapList

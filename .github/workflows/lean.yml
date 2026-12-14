@@ -809,3 +809,6 @@ jobs:
       - name: Check tight Shared Brotli window frontiers and paired witnesses
         run: |
           .lake/build/bin/BWideStudy | cmp - Research/Data/BWide.csv
+      - name: Verify inversion and exact intersection of Shared Brotli window gaps
+        run: |
+          .lake/build/bin/BAnchorStudy | cmp - Research/Data/BAnchor.csv

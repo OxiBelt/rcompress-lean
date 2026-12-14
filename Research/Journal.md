@@ -3307,3 +3307,16 @@ word companions passed Brotli 1.2.0.
 
 **Next.** Examine what happens when several streams
 must keep one common dictionary.
+
+## 198 · Identify both window endpoints from a common cut
+
+**Proof.** One positive exact increase determines the
+original and destination exponents. Intersection of
+positive-cut requirements needs exactly 54 states.
+
+**Evidence.** Every gap and neighbor, and 4,018,248
+pairwise state tests, agreed with enumeration.
+[Inversion, bounds and caveat](SharedGaps.md).
+
+**Next.** Account separately for a client allowed to
+round up at its last feasible cut.
