@@ -2672,3 +2672,16 @@ five-byte intervals in the two families.
 
 **Next.** Separate active leaf count from alphabet
 extent when assigning compact keys.
+
+## 163 · Replace symbol extent with active leaf count
+
+**Proof.** A boundary-equivalent direct book exists
+exactly through 129 active leaves. A custom 32-bit
+family can support 138 and no more universally.
+
+**Evidence.** On 124 fresh books, eligibility went
+from 60 by extent to 87 by active count and 91 with
+the expanded limit. [Decision thresholds](ZstdActiveKeys.md).
+
+**Next.** Determine the maximum short family for a
+self-delimiting four- or five-byte validation key.

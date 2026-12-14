@@ -78,3 +78,6 @@ import RCompress.Prefix.BookKeys
 import RCompress.Prefix.BandPeak
 import RCompress.Cost.ExactPayload
 import RCompress.Cost.FiveBytes
+import RCompress.Prefix.ActiveBook
+import RCompress.Prefix.ActiveLimit
+import RCompress.Prefix.ActiveDirectory

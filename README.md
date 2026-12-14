@@ -165,6 +165,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Variable count widths](Research/ZstdNarrowCounts.md) packs each band at its minimum stride and verifies unaligned reads.
 [Flat book keys](Research/ZstdFlatCounts.md) implements the byte directory and restores the exact validation engine.
 [Packed count bounds](Research/ZstdCountBounds.md) certifies successful construction, both byte totals and the sharp five-byte payload limit.
+[Active Huffman alphabets](Research/ZstdActiveKeys.md) finds the sharp 138-leaf ceiling for fixed 32-bit validation keys.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

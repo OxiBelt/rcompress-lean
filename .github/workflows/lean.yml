@@ -590,3 +590,6 @@ jobs:
       - name: Certify Zstandard table sizes and the sharp unaligned byte bound
         run: |
           lake exe ZPeakStudy | cmp - Research/Data/ZPeak.csv
+      - name: Check the active-leaf threshold for fixed four-byte Huffman validation keys
+        run: |
+          lake exe ZActiveStudy | cmp - Research/Data/ZActive.csv
