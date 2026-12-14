@@ -724,3 +724,14 @@ jobs:
       - name: Verify first-alignment repair against scalar bit repacking
         run: |
           lake exe BPadStudy | cmp - Research/Data/BPad.csv
+      - name: Verify complete Brotli header substitutions with preserved addresses and one alignment repair
+        run: |
+          lake exe BMetaStudy .lake/bridge-meta | cmp - Research/Data/BMeta.csv
+          for f in .lake/bridge-meta/*.br
+          do
+            case "$f" in
+              */ordinary-*) profile=br ;;
+              *) profile=br-shared ;;
+            esac
+            .lake/build/bin/Pipe "$profile" 7 63 < "$f" | cmp - "${f%.br}.bin"
+          done

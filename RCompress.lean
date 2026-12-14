@@ -206,3 +206,8 @@ import RCompress.Core.EqualPhase
 import RCompress.Algorithms.PrefixLanes
 import RCompress.Algorithms.PrefixWaves
 import RCompress.Core.RephaseEdit
+import RCompress.Core.JoinPadding
+import RCompress.Formats.Brotli.TrackedMeta
+import RCompress.Formats.Brotli.TrackedSequence
+import RCompress.Formats.Brotli.BrotliPatch
+import RCompress.Experiments.PairMeta

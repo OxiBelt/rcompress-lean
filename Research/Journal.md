@@ -3069,3 +3069,17 @@ repacking. [Algebra and lane costs](FirstAlignment.md).
 
 **Next.** Lift the repair through coded, raw, empty and
 metadata Brotli meta-blocks.
+
+## 182 · Reuse the phase after the first repaired payload
+
+**Proof.** A certified profile transports an entire
+Brotli stream to any address-compatible same-mode
+window. The length prediction is exact.
+
+**Evidence.** All 3,034 raw-plus-metadata layouts
+matched fresh encoding. CLI versions and acceptance
+limits are reported separately.
+[Derivation and vectors](BrotliRephase.md).
+
+**Next.** Recover the certificate from arbitrary source
+bytes with exact rejection and output-credit semantics.
