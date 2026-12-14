@@ -51,3 +51,7 @@ import RCompress.Prefix.CountSeries
 import RCompress.Prefix.ProfileMinimum
 import RCompress.Prefix.CountLookup
 import RCompress.Prefix.ProfileDirect
+import RCompress.Prefix.PackedCounts
+import RCompress.Prefix.IntervalSelect
+import RCompress.Prefix.ProfileCode
+import RCompress.Cost.ProfileCost

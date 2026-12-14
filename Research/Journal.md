@@ -2589,3 +2589,18 @@ proved numeral. [Derivation and cost](ZstdClasses.md).
 
 **Next.** Make full-size joint keys executable with
 shared counts. Compare storage and query costs.
+
+## 157 · Trade a table for ten-level rank and select
+
+**Proof.** Shared cumulative counts reproduce the
+branching recurrence. Inverse lookup uses at most 80
+probes. At dense fixed cell widths the payload costs
+52,020,000 bits before storing any keys.
+
+**Evidence.** A corrected interior grid passed all
+20,016 ordinals, including both families' endpoints.
+The observed inverse maxima were 46 and 52 reads.
+[Interface and negative result](ZstdIndexedCounts.md).
+
+**Next.** Reduce the table by proving which cells are
+reachable and which admit smaller arithmetic fields.

@@ -159,6 +159,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Canonical threshold rows](Research/ZstdThreshold.md) proves the 56-bit independent field minimum and exact SIMD width decisions.
 [Width-only literal validation](Research/ZstdWidth.md) preserves exact stream acceptance without generating literal symbols for unchecked frames.
 [Exact boundary languages](Research/ZstdClasses.md) proves the joint minima of 36 bits for all books and 32 for direct nibbles.
+[Indexed completion counts](Research/ZstdIndexedCounts.md) executes full-size joint keys with a proved lookup bound and storage crossover.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

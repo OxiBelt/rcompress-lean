@@ -572,3 +572,6 @@ jobs:
       - name: Count all realizable Zstandard Huffman width signatures and test their ranks
         run: |
           lake exe ZProfileStudy | cmp - Research/Data/ZProfiles.csv
+      - name: Compare full-size Zstandard rank and select with checked completion counts
+        run: |
+          lake exe ZCacheStudy | cmp - Research/Data/ZCache.csv
