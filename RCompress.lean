@@ -365,3 +365,8 @@ import RCompress.Cost.EntryPeeks
 import RCompress.Formats.Container.DirectoryItems
 import RCompress.Algorithms.EntryDebit
 import RCompress.Cost.EntryStop
+import RCompress.Formats.Container.EntryRegion
+import RCompress.Formats.Container.RegionDirectory
+import RCompress.Algorithms.DirectoryCut
+import RCompress.Algorithms.IndexedGuard
+import RCompress.Cost.GuardEffect

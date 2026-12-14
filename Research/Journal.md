@@ -3525,3 +3525,16 @@ maximal headers and short reads. [Stop law](ContainerDebit.md).
 
 **Next.** Integrate the prefix scan with direct directory
 access and preserve full extraction on every input.
+
+## 205j · Apply the stopping rule before full extraction
+
+**Proof.** Indexed prefix scanning and the all-rows
+guard give identical decisions on every input. Full
+archive extraction remains the acceptance condition.
+
+**Evidence.** 33,480 comparisons matched, and the
+position experiment includes 1,024-resource files.
+[Reproduction](ContainerIndexGuard.md).
+
+**Next.** Determine which initial bytes of the copied
+header suffice for just the resource charge.

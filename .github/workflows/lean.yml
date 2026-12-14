@@ -862,3 +862,7 @@ jobs:
         run: |
           .lake/build/bin/CDebitStudy --oracle | cmp - Research/Data/CDebit.txt
           .lake/build/bin/CDebitStudy | cmp - Research/Data/CDebit.csv
+      - name: Verify prefix guards on untrusted archives before full extraction
+        run: |
+          .lake/build/bin/CCutStudy --oracle | cmp - Research/Data/CCut.txt
+          .lake/build/bin/CCutStudy | cmp - Research/Data/CCut.csv
