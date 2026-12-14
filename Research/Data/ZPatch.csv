@@ -1,0 +1,7 @@
+kind,four,same,save_one,save_two,save_three,wide_zero
+0,false,30,60,50,20,16
+1,false,30,60,50,20,16
+2,false,30,30,0,0,6
+2,true,30,60,60,30,18
+3,false,30,30,0,0,6
+3,true,30,60,60,30,18

@@ -183,6 +183,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Extremal Zstandard series](Research/ZstdRising.md) constructs actual files attaining the n+1 frontier bound through the HTTP cap.
 [Zstandard count normalization](Research/ZstdSequenceCounts.md) proves a two-byte shortest rewrite and isolates the numeric-zero interpretation.
 [Shortest literal headers](Research/ZstdLiteralAliases.md) preserves the packed extent and bounds savings by two bytes.
+[Optimal block field rewrites](Research/ZstdBlockPatch.md) preserves all decoder tracks and failures with up to three bytes saved.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

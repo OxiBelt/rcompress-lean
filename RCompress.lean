@@ -152,3 +152,8 @@ import RCompress.Formats.Zstd.SectionNormalize
 import RCompress.Formats.Zstd.LeastLiterals
 import RCompress.Cost.LiteralAlias
 import RCompress.Formats.Zstd.LiteralCut
+import RCompress.Formats.Zstd.BlockPolicy
+import RCompress.Formats.Zstd.BlockPatch
+import RCompress.Cost.BlockPatchSize
+import RCompress.Formats.Zstd.PatchFixed
+import RCompress.Experiments.CompactBlocks

@@ -689,3 +689,7 @@ jobs:
       - name: Check minimum literal header widths and exact section cuts
         run: |
           lake exe ZAliasStudy | cmp - Research/Data/ZAlias.csv
+      - name: Prove block normalization preserves rejection and every decoder track
+        run: |
+          lake exe ZPatchStudy | cmp - Research/Data/ZPatch.csv
+          lake exe ZPatchStudy --oracle | cmp - Research/Data/ZPatch.txt

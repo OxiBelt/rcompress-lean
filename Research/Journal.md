@@ -2920,3 +2920,16 @@ arithmetic oracle. [Boundaries](ZstdLiteralAliases.md).
 
 **Next.** Combine both local rewrites into one block
 transformation and prove acceptance in both directions.
+
+## 177c · Combine the count and literal rewrites
+
+**Proof.** The combined change preserves block execution
+and its failure outcome. It is idempotent, and on accepted
+inputs it is an optimum over the stated field choices.
+
+**Evidence.** The minimum matched all 800 catalogue entries.
+A further 2,904 prefix and bit-change checks matched.
+[Proof chain and limits](ZstdBlockPatch.md).
+
+**Next.** Preserve the frame envelope and skippable
+records in a complete series transformation.
