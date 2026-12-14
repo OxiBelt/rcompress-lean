@@ -3346,3 +3346,17 @@ smaller individual maximum for 410 of 4,608 pairs.
 
 **Next.** Determine the minimum storage for all common
 cut queries at the largest dictionary bound.
+
+## 201 · Count the cost of admitting future clients
+
+**Proof.** A 68-bit word preserves all cut decisions
+and merges. Appending just one client suffices to
+distinguish a family larger than 2^67. Returning a
+final maximum alone needs exactly 62 bits.
+
+**Evidence.** All 106,398 queries agreed with address
+search and explicit probe merges.
+[Model and lower bound](SharedGroupWidth.md).
+
+**Next.** Minimize the aggregate declared windows and
+common suffix simultaneously.

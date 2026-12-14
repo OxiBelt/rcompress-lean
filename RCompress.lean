@@ -307,3 +307,8 @@ import RCompress.Cost.CutIntersect
 import RCompress.Cost.CommonCuts
 import RCompress.Cost.MaximumCut
 import RCompress.Experiments.CommonExamples
+import RCompress.Core.GroupWord
+import RCompress.Cost.GroupWitness
+import RCompress.Cost.GroupMinimum
+import RCompress.Algorithms.GroupCombine
+import RCompress.Cost.GroupProbe

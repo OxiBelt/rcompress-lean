@@ -818,3 +818,6 @@ jobs:
       - name: Check optimal common suffix queries against all client cuts
         run: |
           .lake/build/bin/BCommonStudy | cmp - Research/Data/BCommon.csv
+      - name: Verify minimal storage for exact and mergeable group cut queries
+        run: |
+          .lake/build/bin/BMinStudy | cmp - Research/Data/BMin.csv
