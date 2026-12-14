@@ -3293,3 +3293,17 @@ dictionary wire. [Commands and boundary](BrotliPaired.md).
 
 **Next.** Check whether an actual stream can require
 all 53 resource alternatives.
+
+## 197 · Prove that the frontier cannot be capped earlier
+
+**Proof.** A valid custom dictionary and a single
+resolved static reference after enough output realize
+every legal exponent on a resource frontier.
+
+**Evidence.** Symbolic proofs cover the full family.
+Eight smaller files gave 32 decoded pairs. The built-in
+word companions passed Brotli 1.2.0.
+[Construction and execution limits](BrotliTradeSharp.md).
+
+**Next.** Examine what happens when several streams
+must keep one common dictionary.

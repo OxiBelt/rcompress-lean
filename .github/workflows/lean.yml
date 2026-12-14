@@ -806,3 +806,6 @@ jobs:
       - name: Check paired Shared Brotli suffix and window edits against reference outputs
         run: |
           .lake/build/bin/BChangeStudy .lake/change-cases | cmp - Research/Data/BChange.csv
+      - name: Check tight Shared Brotli window frontiers and paired witnesses
+        run: |
+          .lake/build/bin/BWideStudy | cmp - Research/Data/BWide.csv

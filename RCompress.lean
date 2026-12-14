@@ -290,3 +290,8 @@ import RCompress.Formats.Shared.TrimCatalog
 import RCompress.Formats.Shared.TrimExact
 import RCompress.Formats.Shared.ApplyTrim
 import RCompress.Formats.Shared.TrimAvailable
+import RCompress.Experiments.TradeTables
+import RCompress.Experiments.TradeCommand
+import RCompress.Experiments.TradeWord
+import RCompress.Experiments.TradeFile
+import RCompress.Experiments.TradeSharp
