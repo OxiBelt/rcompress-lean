@@ -211,3 +211,8 @@ import RCompress.Formats.Brotli.TrackedMeta
 import RCompress.Formats.Brotli.TrackedSequence
 import RCompress.Formats.Brotli.BrotliPatch
 import RCompress.Experiments.PairMeta
+import RCompress.Formats.Brotli.ReadTrace
+import RCompress.Formats.Brotli.ReadSequence
+import RCompress.Formats.Brotli.WindowImage
+import RCompress.Formats.Brotli.ProfileSource
+import RCompress.Formats.Brotli.MinWindow

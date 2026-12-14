@@ -3083,3 +3083,16 @@ limits are reported separately.
 
 **Next.** Recover the certificate from arbitrary source
 bytes with exact rejection and output-credit semantics.
+
+## 183 · Recover an exact Brotli window profile from bytes
+
+**Proof.** Observing the decoder preserves its complete
+acceptance behavior and constructs the certificate needed
+for the indexed edit. Rewriting preserves decoded bytes.
+
+**Evidence.** Lean and Brotli CLI 1.2.0 agreed on all
+58 outputs. Smaller declarations increased total external
+wire size by eight bytes. [Counts and memory model](BrotliScan.md).
+
+**Next.** Compute the joint frontier of window size,
+wire length and bytes rewritten for each source.

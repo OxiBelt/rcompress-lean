@@ -735,3 +735,14 @@ jobs:
             esac
             .lake/build/bin/Pipe "$profile" 7 63 < "$f" | cmp - "${f%.br}.bin"
           done
+      - name: Recover the minimum address-preserving Brotli window from compressed input
+        run: |
+          lake exe BScanStudy .lake/rephased | cmp - Research/Data/BScan.csv
+          for f in .lake/rephased/*.br
+          do
+            case "$f" in
+              */large-*) profile=br-shared ;;
+              *) profile=br ;;
+            esac
+            .lake/build/bin/Pipe "$profile" 1 990 < "$f" | cmp - "${f%.br}.bin"
+          done

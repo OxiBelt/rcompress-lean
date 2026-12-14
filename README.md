@@ -195,6 +195,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Brotli command tracing](Research/BrotliCommandTrace.md) recovers the exact address bound during ordinary decoding without storing a trace.
 [First alignment repair](Research/FirstAlignment.md) proves exact prefix costs and independent two-byte source lanes for header substitution.
 [Brotli stream substitution](Research/BrotliRephase.md) composes address preservation and one alignment repair across all meta-block forms.
+[Brotli profile extraction](Research/BrotliScan.md) proves exact admission and byte-preserving minimum-window rewriting from arbitrary input.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
