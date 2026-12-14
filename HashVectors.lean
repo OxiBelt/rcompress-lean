@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 /-! Compare the published HighwayHash-256 known answers from the
     upstream test corpus. Input is text. Never compile or execute it. -/

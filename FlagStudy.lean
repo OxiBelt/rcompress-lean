@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 open RCompress Wire Zlib Opening Opening.Direct
 
 def dict := Experiments.Wrappers.dictionary

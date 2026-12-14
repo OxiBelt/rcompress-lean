@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 import Std
 
 open RCompress RCompress.Zstd.Huffman RCompress.Zstd.Huffman.Dyadic RCompress.Experiments.Bank

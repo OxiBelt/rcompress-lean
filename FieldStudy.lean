@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 open RCompress Zstd Zstd.Huffman Huffman.Fields
 

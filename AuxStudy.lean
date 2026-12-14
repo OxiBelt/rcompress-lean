@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 /-! Independent forward oracle. Enumerate raw command scripts before
     fitting the auxiliary code. Use a left-to-right exact-fill DP on

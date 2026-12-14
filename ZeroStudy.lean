@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 open RCompress Deflate Deflate.Dynamic Deflate.Describe Deflate.Describe.Joint
 

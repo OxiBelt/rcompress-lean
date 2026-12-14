@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 open RCompress LZ Deflate LZ.Tape
 
 structure Record where

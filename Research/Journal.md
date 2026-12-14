@@ -2453,3 +2453,19 @@ split checks agreed. The ceiling-five case produced
 
 **Next.** Derive the exact number of curves for every
 ceiling and realize a minimum-size state numbering.
+
+## 148 · Store all capped prices in one optimal index
+
+**Proof.** The answer curves through cap C have exactly
+binomial(C+6,6) states. A dense ordinal realizes this
+bound and binary search reconstructs the counters.
+The split multiplication avoids a verified 64-bit
+intermediate overflow at C = 4862.
+
+**Evidence.** Lexicographic enumeration checked
+170544 tuples and 2408934 queries. A separate study
+import keeps mathlib out of 61 earlier executables.
+[Limits and replay](CurveRank.md).
+
+**Next.** Apply the budget and threshold proofs to
+actual sequences of verified gzip members.

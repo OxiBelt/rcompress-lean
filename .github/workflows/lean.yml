@@ -537,3 +537,7 @@ jobs:
         run: |
           lake exe LayerStudy --oracle | cmp - Research/Data/LayerCheck.csv
           lake exe LayerStudy | cmp - Research/Data/LayerValues.csv
+      - name: Verify the minimum-size edit curve numbering and checked products
+        run: |
+          lake exe StairStudy --oracle | cmp - Research/Data/StairCheck.txt
+          lake exe StairStudy | cmp - Research/Data/StairData.csv

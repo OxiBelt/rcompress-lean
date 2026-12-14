@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 open RCompress Deflate Deflate.Dynamic Deflate.Describe
 
 def report (name : String) (b : Books) : IO Unit := do

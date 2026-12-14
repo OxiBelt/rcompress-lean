@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 open RCompress Deflate Deflate.Dynamic Deflate.Describe Deflate.Describe.Refit
 
 def path (b : Books) (z : Proposal) : Nat → List Nat

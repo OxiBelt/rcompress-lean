@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 open RCompress Deflate Deflate.Split
 
 structure View where

@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 /-! Run-length census. Construct a forward table by adding each complete
     command's output, with the alternative of ending at its insertion.

@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 open RCompress Wire LZ Deflate
 

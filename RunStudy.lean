@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 /-! Exact width-run oracles independent of the capacity formula, pooled
     representation, inverse numeral and three-candidate optimizer. -/

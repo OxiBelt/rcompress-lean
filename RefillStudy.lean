@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 open RCompress LZ Wire Deflate Deflate.Live
 
 structure Reading where

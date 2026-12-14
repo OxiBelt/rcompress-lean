@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 /-! A bounded-chunk interoperability driver. Earlier output is provisional
     until the decoder exits successfully and confirms end of file. -/

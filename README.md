@@ -150,6 +150,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Marginal edit values](Research/EditBenefits.md) prices an optional second change with eight three-bit answers and a 32-byte table.
 [Budget allocation](Research/EditThreshold.md) proves the optimal tie mask, complete benefit curve and sufficiency and necessity of six counts.
 [Capped edit summaries](Research/Saturated.md) characterizes all future price queries and the earliest saturation test.
+[Minimum curve storage](Research/CurveRank.md) proves the binomial state count, exact rank and inverse, and checked intermediate products.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

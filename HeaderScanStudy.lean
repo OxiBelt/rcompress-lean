@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 open RCompress Wire Gzip
 
 structure Score where

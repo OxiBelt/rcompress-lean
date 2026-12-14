@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 open RCompress LZ Wire PrefixCode Brotli.Encode
 
 namespace Study

@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 open RCompress Wire PrefixCode Brotli.Write Train
 namespace Trial

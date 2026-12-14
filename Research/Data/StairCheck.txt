@@ -1,0 +1,1 @@
+170544 ordered tuples, 2408934 queries

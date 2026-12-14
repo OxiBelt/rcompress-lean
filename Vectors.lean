@@ -1,4 +1,4 @@
-import RCompress
+import RCompress.StudyBase
 
 /-! Small-fixture bridge only. Read bytes from stdin, write bytes to stdout.
     An unsupported stream or exhausted bound fails without returning data. -/
