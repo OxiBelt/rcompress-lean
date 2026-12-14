@@ -676,3 +676,6 @@ jobs:
       - name: Compare marginal savings sweeps with exhaustive two-choice series frontiers
         run: |
           lake exe EventStudy | cmp - Research/Data/EventStudy.txt
+      - name: Classify Zstandard header savings and compare mixed-policy schedules
+        run: |
+          lake exe ZTariffStudy | cmp - Research/Data/ZTariff.csv

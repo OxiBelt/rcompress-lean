@@ -2868,3 +2868,16 @@ was attained. [Bounds and workload differences](SeriesSweep.md).
 
 **Next.** Specialize the sweep to mixed Zstandard
 header policies and test the frontier size on wire.
+
+## 176 · Classify all effective size events
+
+**Proof.** A counted-to-segment switch saves one byte.
+The opposite trade with size omission can save 1, 3 or
+7 bytes. The n+1 bound is tight on HTTP requests.
+
+**Evidence.** A 4,096-request family has 4,097 points.
+All 20 workload groups matched the full selector.
+[Tariffs and conditions](ZstdSavings.md).
+
+**Next.** Construct accepted frame series attaining
+the frontier bound at every permitted count.

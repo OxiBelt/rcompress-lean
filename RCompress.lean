@@ -139,3 +139,7 @@ import RCompress.Core.BudgetSort
 import RCompress.Core.BudgetSweep
 import RCompress.Core.BudgetFront
 import RCompress.Cost.BudgetWork
+import RCompress.Formats.Zstd.PriceSeries
+import RCompress.Formats.Zstd.HeaderSteps
+import RCompress.Cost.AllSavings
+import RCompress.Cost.RisingHeaders

@@ -179,6 +179,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Zstandard series collection](Research/ZstdCollector.md) validates concatenated frames once per frame and preserves skippable wire ranges.
 [Complete archive emission](Research/ZstdArchive.md) constructs every efficient point and preserves all skippable and block ranges.
 [Marginal window savings](Research/SeriesSweep.md) computes exact two-choice frontiers with a proved comparison bound.
+[Zstandard byte steps](Research/ZstdSavings.md) classifies local savings and combines the two-cap method with the exact sweep.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
