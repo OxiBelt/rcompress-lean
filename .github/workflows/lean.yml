@@ -566,3 +566,6 @@ jobs:
       - name: Compare canonical threshold lanes against Zstandard Huffman parsing
         run: |
           lake exe ZThresholdStudy | cmp - Research/Data/ZThreshold.csv
+      - name: Check exact width-only parsing for complete Zstandard streams
+        run: |
+          lake exe ZWidthStudy | cmp - Research/Data/ZWidthChecks.txt

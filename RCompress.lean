@@ -38,3 +38,7 @@ import RCompress.Prefix.ThresholdBounds
 import RCompress.Prefix.ThresholdSIMD
 import RCompress.Prefix.ThresholdPack
 import RCompress.Prefix.ThresholdQuotient
+import RCompress.Formats.Zstd.Huffman.WidthStream
+import RCompress.Formats.Zstd.Huffman.WidthFour
+import RCompress.Formats.Zstd.Literals.WidthPool
+import RCompress.Formats.Zstd.WidthVisit

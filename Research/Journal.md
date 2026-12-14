@@ -2560,3 +2560,17 @@ canonical parser. Removing saturation broke 1,056.
 
 **Next.** Lift the threshold reader to literal streams,
 including four-way splits and reuse across blocks.
+
+## 155 · Validate literal streams by their widths
+
+**Proof.** A width reader covers both Huffman stream
+counts, every literal form and tree reuse. Replacing
+the block step preserves exact stream size and rejection.
+
+**Evidence.** On checksum-free variants of 44 external
+bodies, 1,218,556 literal list elements can be omitted.
+Within frames, distinct books shared no additional
+signatures. [Tradeoffs and fixtures](ZstdWidth.md).
+
+**Next.** Count all possible signatures, including
+dependencies between depths, and rank them jointly.
