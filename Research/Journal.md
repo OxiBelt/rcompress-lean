@@ -3464,3 +3464,15 @@ header copy defeats a local-only validity inference.
 
 **Next.** Derive content slices directly from the
 copied directory headers.
+
+## 205e · Recover content positions and full output charge
+
+**Proof.** The copied header spellings determine all
+content positions and the exact sum of declared sizes.
+The recovered slices cannot overlap.
+
+**Evidence.** 2,434 rows from 42 indexed cases matched.
+Four cases had no directory. [Handoff](ContainerListing.md).
+
+**Next.** Use directory failure or excessive charge
+to reject early, without accepting unverified data.

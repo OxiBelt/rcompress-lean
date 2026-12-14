@@ -222,6 +222,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Reading the last 28 bytes](Research/ContainerFooterIndex.md) proves exact recognition and uniqueness of a final footer chunk.
 [The minimum suffix for footer access](Research/ContainerFooterMinimum.md) proves sharp bounds of 27 and 28 with complete file witnesses.
 [Direct directory access](Research/ContainerDirectoryJump.md) verifies an indexed seek with bounded non-directory input.
+[Content spans from copied headers](Research/ContainerListing.md) proves ordered interval and output-charge equivalence.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

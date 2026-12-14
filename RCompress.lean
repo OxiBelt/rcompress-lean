@@ -346,3 +346,7 @@ import RCompress.Formats.Container.JumpDirectory
 import RCompress.Formats.Container.IndexLayout
 import RCompress.Cost.DirectoryRequest
 import RCompress.Experiments.DirectoryInputs
+import RCompress.Formats.Container.DirectoryRow
+import RCompress.Formats.Container.DirectoryList
+import RCompress.Formats.Container.DirectorySlice
+import RCompress.Cost.DirectoryVolume

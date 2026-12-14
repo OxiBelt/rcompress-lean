@@ -845,3 +845,6 @@ jobs:
       - name: Check exact Shared Brotli directory jumps and suffix bounds
         run: |
           .lake/build/bin/CDirectoryStudy | cmp - Research/Data/CDirectory.csv
+      - name: Verify indexed content ranges and declared output charges
+        run: |
+          .lake/build/bin/CListStudy | cmp - Research/Data/CList.csv
