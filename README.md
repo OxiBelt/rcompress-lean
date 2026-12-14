@@ -161,6 +161,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Exact boundary languages](Research/ZstdClasses.md) proves the joint minima of 36 bits for all books and 32 for direct nibbles.
 [Indexed completion counts](Research/ZstdIndexedCounts.md) executes full-size joint keys with a proved lookup bound and storage crossover.
 [Reachable count intervals](Research/ZstdCountSlices.md) removes empty budgets and evaluates the last two rank levels arithmetically.
+[Direct count construction](Research/ZstdBuildCounts.md) builds the small layout from its own earlier writes and proves exact query totals.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

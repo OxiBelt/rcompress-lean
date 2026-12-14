@@ -62,3 +62,8 @@ import RCompress.Prefix.SliceTail
 import RCompress.Prefix.SliceLayout
 import RCompress.Prefix.SliceCode
 import RCompress.Cost.SliceSize
+import RCompress.Prefix.LastInterval
+import RCompress.Prefix.GrowBand
+import RCompress.Prefix.GrowTable
+import RCompress.Cost.GrowthBill
+import RCompress.Cost.GrowTotals

@@ -2618,3 +2618,16 @@ Whole-byte layout crossovers drop to 64,412 and
 
 **Next.** Build the small table directly to remove
 the large setup dependency.
+
+## 159 · Follow the last interval to avoid a second table
+
+**Proof.** The small table can be constructed from
+previously available bands. A geometric stopping bound
+and a transposed sum give 46,847 and 17,966 later queries.
+
+**Evidence.** Both complete arrays match the original
+projection. Setup needs no large cache in the candidate.
+[Builder and accounting](ZstdBuildCounts.md).
+
+**Next.** Pack different bands at different widths,
+charging directory and alignment costs explicitly.
