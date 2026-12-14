@@ -303,3 +303,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Dynamic alias prices](DeflateAliasPrices.md) derives sharp nine-bit savings and nineteen-bit penalties for fixed books.
 - [Huffman body minimization](DeflateAliasBody.md) proves exact body cost, bit consumption and bounded replay under the compatibility rule.
 - [Complete alternate DEFLATE streams](DeflateAliasStream.md) proves mixed-block parsing, token and output bounds, and strict-language inclusion.
+- [Alternate DEFLATE inside gzip and zlib](DeflateAliasWrappers.md) preserves wrapper integrity, credit and preset rules.

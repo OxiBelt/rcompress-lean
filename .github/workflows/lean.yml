@@ -904,3 +904,6 @@ jobs:
       - name: Check compatible mixed-block streams, exact suffixes and strict inclusion
         run: |
           .lake/build/bin/DStreamStudy | cmp - Research/Data/DStream.csv
+      - name: Check compatible gzip and zlib with presets, integrity and cumulative credit
+        run: |
+          .lake/build/bin/DPermitStudy .lake/dpermit | cmp - Research/Data/DPermit.csv

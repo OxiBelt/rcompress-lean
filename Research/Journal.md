@@ -3661,3 +3661,16 @@ truncations and all alignment residues passed.
 
 **Next.** Apply the variant to gzip and zlib without
 relaxing wrapper integrity or history constraints.
+
+## 206e · Preserve the wrapper semantics
+
+**Proof.** A common shell carries either payload rule.
+Ordinary successes survive. Gzip member iteration still
+has a 20-byte minimum extent.
+
+**Evidence.** All 243 external checks passed, including
+three preset-dependent zlib vectors.
+[Files and limits](DeflateAliasWrappers.md).
+
+**Next.** Convert compatible transcripts to strict streams
+with an exact cost comparison and a total fallback.

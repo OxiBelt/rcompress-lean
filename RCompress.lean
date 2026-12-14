@@ -406,3 +406,8 @@ import RCompress.Formats.Deflate.AliasStream
 import RCompress.Formats.Deflate.AliasBase
 import RCompress.Cost.AliasExtent
 import RCompress.Experiments.AliasVector
+import RCompress.Formats.Deflate.VariantShell
+import RCompress.Cost.VariantMinimum
+import RCompress.Formats.Deflate.VariantGzip
+import RCompress.Formats.Deflate.VariantZlib
+import RCompress.Formats.Deflate.VariantMembers
