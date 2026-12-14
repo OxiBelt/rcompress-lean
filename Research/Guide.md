@@ -312,3 +312,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Independent DEFLATE alias oracles](DeflateAliasOracle.md) compare all schedules and small Kraft-complete trees against the optimized trainer.
 - [Unused prefix leaves](PrefixUnusedCost.md) proves a sharp minimum-frequency penalty and the singleton exception.
 - [No mixed global payload minima](DeflateNoMix.md) proves strict domination, characterizes fixed-book ties and exhibits a one-bit loss.
+- [DEFLATE two-book comparison](DeflateTwoBooks.md) proves exact conditional wire costs, strict byte ties and an additive 157-byte guarantee.

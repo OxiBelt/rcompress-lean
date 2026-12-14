@@ -932,3 +932,7 @@ jobs:
       - name: Check strict exclusion of mixed spelling minima and fixed-tree ties
         run: |
           .lake/build/bin/DOnlyStudy | cmp - Research/Data/DOnly.csv
+      - name: Compare optimized headers and final byte counts for strict and compatible training
+        run: |
+          awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DWire.csv > .lake/DWireQuick.csv
+          .lake/build/bin/DWireStudy --quick | cmp - .lake/DWireQuick.csv

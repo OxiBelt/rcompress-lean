@@ -453,3 +453,9 @@ import RCompress.Formats.Deflate.AliasTag
 import RCompress.Algorithms.AliasExtreme
 import RCompress.Cost.NoAliasMix
 import RCompress.Experiments.MixedAlias
+import RCompress.Formats.Deflate.AliasCodes
+import RCompress.Algorithms.AliasPadded
+import RCompress.Cost.AliasFull
+import RCompress.Formats.Deflate.AliasConflict
+import RCompress.Cost.AliasPremium
+import RCompress.Experiments.TrainPatterns

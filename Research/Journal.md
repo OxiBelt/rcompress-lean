@@ -3778,3 +3778,16 @@ fixed books. None tied globally. A one-bit loss occurs.
 
 **Next.** Charge fully optimized headers and compare
 decisions before and after final byte rounding.
+
+## 206l · Measure and bound the complete wire decision
+
+**Proof.** The two trained books admit an exact conditional
+header and body minimum. The final strict-tie writer loses
+at most 157 bytes against arbitrary dynamic books on the
+same tokens. Every saving forces strict-reader rejection.
+
+**Evidence.** Header charges changed 14 training choices.
+Ten cases saved whole bytes. [All comparisons](DeflateTwoBooks.md).
+
+**Next.** Determine when a single exact header query
+certifies the entire byte decision.
