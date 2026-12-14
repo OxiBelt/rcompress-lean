@@ -267,3 +267,9 @@ import RCompress.Formats.Brotli.BudgetLeast
 import RCompress.Cost.BudgetCompact
 import RCompress.Algorithms.BudgetRecord
 import RCompress.Algorithms.BudgetFields
+import RCompress.Cost.BudgetGeometry
+import RCompress.Cost.ExchangeLaw
+import RCompress.Cost.TradeInterval
+import RCompress.Cost.TradeCover
+import RCompress.Cost.TradeFront
+import RCompress.Experiments.TradeRange

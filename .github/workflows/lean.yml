@@ -793,3 +793,6 @@ jobs:
       - name: Compare Shared Brotli suffix admission with exhaustive address tests
         run: |
           .lake/build/bin/BSeedStudy | cmp - Research/Data/BSeed.csv
+      - name: Verify the exact Shared Brotli window and suffix frontier
+        run: |
+          .lake/build/bin/BTradeStudy | cmp - Research/Data/BTrade.csv

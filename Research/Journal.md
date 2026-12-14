@@ -3238,3 +3238,17 @@ with exhaustive suffix enumeration.
 
 **Next.** Derive the exact frontier across windows
 and lift address preservation to command semantics.
+
+## 193 · Emit the efficient exponents directly
+
+**Proof.** Static word preservation admits a linear
+exchange followed by either a hard cap or a plateau.
+The efficient exponents form a contiguous interval.
+
+**Evidence.** Independent suffix search and pairwise
+dominance agreed on 16,200 workloads. A total-capacity
+ranking would discard useful overshoots.
+[Geometry and counts](BrotliTrade.md).
+
+**Next.** Prove that keeping the requested suffix
+preserves the byte effects of each resolved command.
