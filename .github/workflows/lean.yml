@@ -913,3 +913,6 @@ jobs:
       - name: Verify strict tree repair and sharp bounds on replacement leaf widths
         run: |
           .lake/build/bin/DTradeStudy | cmp - Research/Data/DTrade.csv
+      - name: Check donor availability, transfer prices and unbounded payload penalties
+        run: |
+          .lake/build/bin/DSwapStudy | cmp - Research/Data/DSwap.csv

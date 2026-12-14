@@ -3701,3 +3701,17 @@ can differ by 20 header bits.
 
 **Next.** Recover exact token availability and price each
 valid donor from a single histogram.
+
+## 206h · Derive repair prices from the original transcript
+
+**Proof.** Retain every split and only unused transfers.
+Splitting 284 when allowed saves four bits per 258 less
+one per remaining occurrence of 284, before header costs.
+
+**Counterexample.** Some accepted bodies force even the
+best donor to add two bits per group. Strict token replay
+matched all 5,546 eligibility predictions.
+[Identity and negative family](DeflateDonorPrice.md).
+
+**Next.** Rank from a bounded histogram and check the
+result against exhaustive serialized candidates.

@@ -422,3 +422,8 @@ import RCompress.Formats.Deflate.TreeUpdate
 import RCompress.Formats.Deflate.RevisedTree
 import RCompress.Cost.DonorBound
 import RCompress.Experiments.ChangeBook
+import RCompress.Formats.Deflate.DonorUse
+import RCompress.Cost.DonorCharge
+import RCompress.Cost.DonorHistory
+import RCompress.Formats.Deflate.DonorPiece
+import RCompress.Experiments.DonorBody
