@@ -2658,3 +2658,17 @@ also passed on the 124 fresh reference books.
 
 **Next.** Certify table construction succeeds at both
 capacities and sharpen the unaligned read bound.
+
+## 162 · Check the packed table constants in the kernel
+
+**Proof.** Band maxima occur at the last budget.
+The resulting flat arrays have exactly 57,050 and
+21,009 payload-plus-directory bytes. A payload field
+never crosses more than five bytes. Both limits are tight.
+
+**Evidence.** Independent scans found 170 and nine
+five-byte intervals in the two families.
+[Certified sizes and intervals](ZstdCountBounds.md).
+
+**Next.** Separate active leaf count from alphabet
+extent when assigning compact keys.

@@ -587,3 +587,6 @@ jobs:
       - name: Reconstruct the width-only Zstandard engine from flat count directories
         run: |
           lake exe ZFlatStudy | cmp - Research/Data/ZFlat.csv
+      - name: Certify Zstandard table sizes and the sharp unaligned byte bound
+        run: |
+          lake exe ZPeakStudy | cmp - Research/Data/ZPeak.csv

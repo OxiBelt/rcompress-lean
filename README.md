@@ -164,6 +164,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Direct count construction](Research/ZstdBuildCounts.md) builds the small layout from its own earlier writes and proves exact query totals.
 [Variable count widths](Research/ZstdNarrowCounts.md) packs each band at its minimum stride and verifies unaligned reads.
 [Flat book keys](Research/ZstdFlatCounts.md) implements the byte directory and restores the exact validation engine.
+[Packed count bounds](Research/ZstdCountBounds.md) certifies successful construction, both byte totals and the sharp five-byte payload limit.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

@@ -75,3 +75,6 @@ import RCompress.Core.ByteDirectory
 import RCompress.Prefix.BandDirectory
 import RCompress.Prefix.FlatCounts
 import RCompress.Prefix.BookKeys
+import RCompress.Prefix.BandPeak
+import RCompress.Cost.ExactPayload
+import RCompress.Cost.FiveBytes
