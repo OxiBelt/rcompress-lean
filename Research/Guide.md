@@ -307,3 +307,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Strict DEFLATE conversion](DeflateStrictTransfer.md) proves a menu-wide optimum across alignment changes and nonexpansion of ordinary inputs.
 - [DEFLATE leaf repair](DeflateDonor.md) constructs legal strict trees and proves a sharp nine-bit split guarantee.
 - [DEFLATE donor charges](DeflateDonorPrice.md) proves availability, exact prices and a family forcing unbounded absolute payload growth.
+- [Minimum DEFLATE donor](DeflateDonorBest.md) ranks at most 569 repairs and optimizes complete headers for the chosen edit family.

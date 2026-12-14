@@ -3715,3 +3715,16 @@ matched all 5,546 eligibility predictions.
 
 **Next.** Rank from a bounded histogram and check the
 result against exhaustive serialized candidates.
+
+## 206i · Minimize the whole strict dynamic block
+
+**Proof.** One bounded histogram scores all payloads.
+The exact header search extends the minimum to all legal
+headers for the one-leaf edits.
+
+**Evidence.** Exhaustive serialization checked 1,134 edits
+per header policy. Paying for the header changed four of
+nine exact results. [Cost and oracle](DeflateDonorBest.md).
+
+**Next.** Remove the one-edit restriction for payloads
+and optimize the flexible spelling and data trees together.

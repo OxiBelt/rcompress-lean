@@ -916,3 +916,7 @@ jobs:
       - name: Check donor availability, transfer prices and unbounded payload penalties
         run: |
           .lake/build/bin/DSwapStudy | cmp - Research/Data/DSwap.csv
+      - name: Check exact minimum donor charges against serialization oracles
+        run: |
+          head -17 Research/Data/DSelectWide.csv > .lake/DSelectExpected.csv
+          .lake/build/bin/DSelectStudy | cmp - .lake/DSelectExpected.csv

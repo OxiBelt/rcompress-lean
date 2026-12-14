@@ -427,3 +427,8 @@ import RCompress.Cost.DonorCharge
 import RCompress.Cost.DonorHistory
 import RCompress.Formats.Deflate.DonorPiece
 import RCompress.Experiments.DonorBody
+import RCompress.Algorithms.DonorTable
+import RCompress.Algorithms.DonorSelect
+import RCompress.Formats.Deflate.DonorBest
+import RCompress.Cost.DonorSelection
+import RCompress.Experiments.DonorExamples
