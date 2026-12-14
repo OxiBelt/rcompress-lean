@@ -639,3 +639,18 @@ jobs:
               esac
             done
           done
+      - name: Compare direct and dictionary crossings at the HTTP Zstandard window boundary
+        run: |
+          lake exe ZHttpStudy .lake/http-boundary | cmp - Research/Data/ZHttp.csv
+          base=.lake/http-boundary
+          pipe=.lake/build/bin/Pipe
+          "$pipe" zstd-inclusive 11 8388611 < "$base/direct.zst" | cmp - "$base/direct.bin"
+          "$pipe" zstd 11 8388611 raw "$base/dictionary.dict" < "$base/dictionary.zst" | cmp - "$base/dictionary.bin"
+          status=0
+          "$pipe" zstd 11 8388611 < "$base/direct.zst" > /dev/null 2> "$base/direct.err" || status=$?
+          test "$status" = 9
+          grep -q 'ZSTD_DISTANCE' "$base/direct.err"
+          status=0
+          "$pipe" zstd-inclusive 11 8388611 raw "$base/dictionary.dict" < "$base/dictionary.zst" > /dev/null 2> "$base/dictionary.err" || status=$?
+          test "$status" = 9
+          grep -q 'ZSTD_DISTANCE' "$base/dictionary.err"

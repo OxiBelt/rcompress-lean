@@ -173,6 +173,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Fused validation and planning](Research/ZstdCapture.md) captures exact window demand during rolling replay and incremental hashing.
 [Checksum-guided dispatch](Research/ZstdDispatch.md) avoids replay when width validation suffices, with exact plan equivalence.
 [Brotli block type compliance](Research/BrotliSwitchRule.md) rejects consecutive equal types and proves a safe early test for one-shot parsing.
+[HTTP window migration](Research/ZstdHTTPMigration.md) proves exact header-only feasibility and records a dictionary boundary interoperability difference.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

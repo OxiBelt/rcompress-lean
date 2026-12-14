@@ -2784,3 +2784,17 @@ queries. [Details and vectors](BrotliSwitchRule.md).
 
 **Next.** Continue with exact Zstandard HTTP admission
 at the two offset boundaries.
+
+## 170 · Separate the two 8 MiB equality witnesses
+
+**Proof.** For fixed blocks and validated source metadata,
+an HTTP window exists exactly through the 8 MiB projected
+floor. Two 274-byte frames require opposite boundary rules
+after migration. Neither fits both.
+
+**Evidence.** The streaming readers confirmed the split.
+Zstandard 1.5.7 decoded the direct replacement and rejected
+the dictionary one. [Wires and interpretation](ZstdHTTPMigration.md).
+
+**Next.** Optimize a complete frame series under a
+common window ceiling while preserving skippable data.

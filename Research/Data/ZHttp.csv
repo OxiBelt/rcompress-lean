@@ -1,0 +1,7 @@
+start,target,wire,position,demand,feasible,window,bytes
+direct,rfc,274,8388611,8388609,false,0,0
+direct,inclusive,274,8388611,8388608,true,8388608,274
+direct,both,274,8388611,8388609,false,0,0
+dictionary,rfc,274,8388611,8388608,true,8388608,274
+dictionary,inclusive,274,8388611,8388609,false,0,0
+dictionary,both,274,8388611,8388609,false,0,0

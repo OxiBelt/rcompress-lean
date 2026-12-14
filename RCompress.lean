@@ -111,3 +111,7 @@ import RCompress.Formats.Brotli.SwitchSemantics
 import RCompress.Formats.Brotli.SwitchInvariant
 import RCompress.Cost.SwitchLimit
 import RCompress.Experiments.StrictEnvelope
+import RCompress.Formats.Zstd.HeaderRange
+import RCompress.Formats.Zstd.HttpPass
+import RCompress.Experiments.HttpBoundary
+import RCompress.Experiments.HttpMigration
