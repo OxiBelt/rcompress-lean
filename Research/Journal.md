@@ -3501,3 +3501,15 @@ distinguishes opaque storage from actual interpretation.
 
 **Next.** Compare a single maximum-width read with
 staged field probes.
+
+## 205h · Keep the bytes already read with the length fields
+
+**Proof.** A retained initial probe of at least 18 bytes
+matches the full 617-byte version on all inputs.
+At width 18, at most sixteen duplicate reads are avoided.
+
+**Evidence.** 11,286 probes and 1,024 extra controls
+agreed. [Schedules](ContainerEntryProbes.md).
+
+**Next.** Scan the directory up to the first
+over-budget or malformed item.

@@ -854,3 +854,7 @@ jobs:
       - name: Check sharp minimum and maximum sizes of interpreted container entries
         run: |
           .lake/build/bin/CEntryStudy | cmp - Research/Data/CEntry.csv
+      - name: Verify retained length probes and bounds on duplicate reads
+        run: |
+          .lake/build/bin/CProbeStudy --oracle | cmp - Research/Data/CProbe.txt
+          .lake/build/bin/CProbeStudy | cmp - Research/Data/CProbe.csv

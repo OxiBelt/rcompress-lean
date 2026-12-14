@@ -357,3 +357,8 @@ import RCompress.Cost.ReferenceWidth
 import RCompress.Cost.ContentWidth
 import RCompress.Cost.EntryWidth
 import RCompress.Experiments.EntryMaximum
+import RCompress.Formats.Container.IndexRegion
+import RCompress.Formats.Container.IndexProbe
+import RCompress.Algorithms.EntryPeek
+import RCompress.Algorithms.EntryRetain
+import RCompress.Cost.EntryPeeks

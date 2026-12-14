@@ -225,6 +225,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Content spans from copied headers](Research/ContainerListing.md) proves ordered interval and output-charge equivalence.
 [Directory-based early rejection](Research/ContainerGuard.md) safely applies a promised-input shortcut on the rejection path of an untrusted file.
 [The 617-byte directory bound](Research/ContainerEntryLimits.md) derives the sharp interval for entries with usable header copies.
+[Bounded directory probes](Research/ContainerEntryProbes.md) verifies three reading strategies and quantifies the cost of duplicated input.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
