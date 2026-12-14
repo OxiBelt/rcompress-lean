@@ -187,6 +187,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Full-series field normalization](Research/ZstdNormalization.md) preserves decoding, including rejection, without decompressing during rewriting.
 [Fractional limits for field normalization](Research/ZstdRewriteLimits.md) bounds savings per series under both count rules.
 [Sharp Zstandard rewrite limits](Research/ZstdRewriteSharp.md) realizes the limiting fractions with complete frames and explicit formulas.
+[Seven-byte savings detector](Research/ZstdBlockBypass.md) proves a byte-identical bypass and finds no savings on 55 existing files.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

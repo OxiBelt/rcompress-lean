@@ -173,3 +173,8 @@ import RCompress.Experiments.RatioRuns
 import RCompress.Experiments.RatioSeries
 import RCompress.Cost.RatioSharp
 import RCompress.Cost.RatioNonempty
+import RCompress.Cost.LiteralUnique
+import RCompress.Algorithms.AliasPeek
+import RCompress.Algorithms.AliasCount
+import RCompress.Cost.BlockForecast
+import RCompress.Algorithms.BlockBypass

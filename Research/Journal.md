@@ -2973,3 +2973,16 @@ the expected bytes with the independent CLI.
 **Next.** Determine whether these extreme savings
 survive on existing workload encodings and how to avoid
 rebuilding an unchanged payload.
+
+## 177g · Verify the no-change path on real inputs
+
+**Proof.** An indexed detector needs at most seven sampled
+bytes per compressed block and justifies returning the
+original block at zero predicted saving.
+
+**Negative evidence.** All 807 compressed blocks on
+55 workload streams already used minimal fields.
+[Costs and reproduction](ZstdBlockBypass.md).
+
+**Next.** Determine whether seven probes are necessary
+for a predictor that must also handle malformed payloads.

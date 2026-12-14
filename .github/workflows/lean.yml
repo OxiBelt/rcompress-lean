@@ -703,3 +703,6 @@ jobs:
       - name: Verify accepted Zstandard families approaching both size limits
         run: |
           lake exe ZTightStudy .lake/ztight | cmp - Research/Data/ZTight.csv
+      - name: Check exact indexed savings and byte-identical bypass when no bytes would be saved
+        run: |
+          lake exe ZBypassStudy | cmp - Research/Data/ZBypass.txt
