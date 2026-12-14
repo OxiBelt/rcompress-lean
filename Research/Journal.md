@@ -2214,3 +2214,19 @@ packing across barriers saved only 27 insertions. A legal
 
 **Next.** Exploit byte-aligned regions, price optional
 empty aligners and compose checked gzip members.
+
+## 133 · Exact dynamic header and block minima
+
+**Proof.** Whole-command counting, the position of the
+end marker, leaf populations and a four-category Kraft
+bound yield sharp dynamic block minima. The canonical
+rule permits 58 bits. The complete profile needs 90 bits,
+with three possible header and end price pairs.
+
+**Evidence.** All four witnesses matched the independent
+width optimizer. GNU gzip and pigz accepted all three
+complete examples and rejected the incomplete one.
+[Proof guide, vectors and replay](DynamicMinimum.md).
+
+**Next.** Derive sharp cutoffs for safely skipping
+dynamic training, then price byte alignment alternatives.

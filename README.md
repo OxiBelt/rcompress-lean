@@ -135,6 +135,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Minimum prefix replacement](Research/PrefixRefresh.md) retains the longest reusable suffix and bounds regeneration by 33025 bytes.
 [Pricing a common suffix](Research/Sharing.md) proves byte-identical deferred selection and exact token contributions.
 [Raw DEFLATE joins](Research/Splice.md) proves the exact byte saving and an optimal field packing schedule across block boundaries.
+[Shortest dynamic blocks](Research/DynamicMinimum.md) proves sharp 58-bit and 90-bit minima and all minimizing header and terminator prices.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

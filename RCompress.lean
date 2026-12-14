@@ -1321,3 +1321,16 @@ import RCompress.Pipeline.CarryWord
 import RCompress.Pipeline.CarryPrice
 import RCompress.Formats.Deflate.SplicePack
 import RCompress.Formats.Deflate.SpliceJoin
+import RCompress.Prefix.MassSubset
+import RCompress.Cost.WidthFloor
+import RCompress.Cost.HeaderFloor
+import RCompress.Cost.FloorPalette
+import RCompress.Cost.FloorMeter
+import RCompress.Cost.FloorCensus
+import RCompress.Cost.FloorRent
+import RCompress.Cost.FloorCosts
+import RCompress.Cost.FloorLeaves
+import RCompress.Cost.FloorThreshold
+import RCompress.Cost.CompleteFloor
+import RCompress.Formats.Deflate.DirectScript
+import RCompress.Experiments.SmallTrees
