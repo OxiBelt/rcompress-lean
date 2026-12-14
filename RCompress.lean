@@ -257,3 +257,6 @@ import RCompress.Experiments.PriceFill
 import RCompress.Cost.PriceIndex
 import RCompress.Cost.PriceMinimum
 import RCompress.Cost.PriceLarge
+import RCompress.Formats.Brotli.ModeMenu
+import RCompress.Formats.Brotli.ModeCover
+import RCompress.Formats.Brotli.ModeFront

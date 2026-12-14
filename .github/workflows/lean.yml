@@ -787,3 +787,6 @@ jobs:
         run: |
           .lake/build/bin/BRankStudy | cmp - Research/Data/BRank.csv
           .lake/build/bin/BRankStudy .lake/brank | cmp - Research/Data/BRankWitness.csv
+      - name: Verify the two-point cross-mode Brotli window frontier
+        run: |
+          .lake/build/bin/BMenuStudy | cmp - Research/Data/BMenu.csv

@@ -3212,3 +3212,16 @@ witness. [Gaps and construction](BrotliModeRank.md).
 
 **Next.** Use the exact costs to bound the number of
 Pareto alternatives over both window grammars.
+
+## 191 · Reduce 68 window declarations to two alternatives
+
+**Proof.** Two candidates cover the size and declared
+window objectives. The smallest allowed declaration is
+at most one byte away from the cheapest encoding.
+
+**Evidence.** A 65,688-query oracle grid agreed. All
+92 selections from 66 real inputs decoded externally.
+[Costs, oracle and scope](BrotliModeMenu.md).
+
+**Next.** Let the retained LZ dictionary length vary
+and derive joint source-preservation constraints.
