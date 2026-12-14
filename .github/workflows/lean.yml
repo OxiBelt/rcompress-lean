@@ -560,3 +560,6 @@ jobs:
       - name: Check Zstandard window projection against full block replay and the missing book witness
         run: |
           lake exe ZProjectionStudy | cmp - Research/Data/ZProjection.csv
+      - name: Verify Zstandard inspection over checksum and credit boundaries
+        run: |
+          lake exe ZInspectStudy | cmp - Research/Data/ZInspect.csv

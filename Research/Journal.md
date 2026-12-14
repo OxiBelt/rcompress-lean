@@ -2530,3 +2530,19 @@ admitted 44,681 bytes in aggregate versus 1,441,792.
 
 **Next.** Handle unvalidated block payloads without
 expanding matches and characterize the checksum boundary.
+
+## 153 · Size an untrusted Zstandard series
+
+**Proof.** The size evaluator equals mapping length
+over the complete byte decoder on every input and
+policy. It retains full verification of checked frames.
+The sharp existing expansion bound is attained.
+
+**Evidence.** The prefix grid covered 10,080 queries.
+A 4,102-byte witness produced the exact count of
+134,217,728 without materializing it. Original and
+checksum-free variants passed on 55 workloads.
+[Execution and resource model](ZstdInspect.md).
+
+**Next.** Remove symbol values from literal validation
+and measure the remaining length decisions.

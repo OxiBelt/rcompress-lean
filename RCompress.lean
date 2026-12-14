@@ -27,3 +27,8 @@ import RCompress.Formats.Zstd.BlockNeed
 import RCompress.Formats.Zstd.ChainNeed
 import RCompress.Formats.Zstd.WireNeed
 import RCompress.Formats.Zstd.NeedExamples
+import RCompress.Formats.Zstd.InspectPart
+import RCompress.Formats.Zstd.InspectChain
+import RCompress.Formats.Zstd.InspectFrame
+import RCompress.Formats.Zstd.InspectStream
+import RCompress.Cost.InspectLimit

@@ -155,6 +155,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Aligned gzip conversion](Research/AlignedFile.md) closes the edit frontier into complete minimum-size gzip and zlib outputs under both budgets.
 [Zstandard sequence budgets](Research/ZstdNeed.md) inverts both window readings and finds the shortest sufficient dictionary suffix.
 [Zstandard block projection](Research/ZstdProjection.md) skips literal decoding on validated material and proves the exact body floors.
+[Zstandard size inspection](Research/ZstdInspect.md) validates arbitrary input and skips match replay on checksum-free frames.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
