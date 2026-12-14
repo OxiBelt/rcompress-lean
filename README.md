@@ -207,6 +207,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Shared suffix and window constraints](Research/BrotliSourceBudget.md) proves a compact 188-bit admission summary and minimum suffix lookup.
 [Window and dictionary frontier](Research/BrotliTrade.md) derives the exact contiguous interval and a conservation law.
 [Preserving Shared Brotli copies](Research/BrotliKeepSuffix.md) proves suffix execution, file patching and complete paired decoding.
+[Tracing without a site list](Research/BrotliObserve.md) proves an arbitrary fold over decoded references and extracts the exact suffix constraints.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

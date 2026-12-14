@@ -279,3 +279,10 @@ import RCompress.Formats.Brotli.SuffixReplay
 import RCompress.Formats.Brotli.SuffixCertificate
 import RCompress.Formats.Shared.DictionarySuffix
 import RCompress.Formats.Shared.TrimmedPair
+import RCompress.Formats.Brotli.ObserveSites
+import RCompress.Formats.Brotli.ObserveBody
+import RCompress.Formats.Brotli.ObserveMeta
+import RCompress.Formats.Brotli.ObserveSequence
+import RCompress.Formats.Brotli.ObserveStream
+import RCompress.Formats.Brotli.ObserveFold
+import RCompress.Formats.Brotli.InspectBudget

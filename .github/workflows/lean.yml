@@ -800,3 +800,6 @@ jobs:
         run: |
           .lake/build/bin/BKeepStudy | cmp - Research/Data/BKeep.csv
           .lake/build/bin/BKeepStudy --effects | cmp - Research/Data/BKeepEffects.csv
+      - name: Compare the fused Brotli suffix observer with explicit traces
+        run: |
+          .lake/build/bin/BClipStudy | cmp - Research/Data/BClip.csv

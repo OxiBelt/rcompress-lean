@@ -3266,3 +3266,17 @@ cases outside address preservation. [Cases](BrotliKeepSuffix.md).
 
 **Next.** Extract the exact source budget while decoding
 untrusted streams.
+
+## 195 · Compute the constraints inside execution
+
+**Proof.** A pure observer preserves the full decoder's
+acceptance. A direct fold equals retaining all resolved
+addresses and reducing them after final validation.
+
+**Evidence.** All 38 constructed cases and 22 external
+files matched the explicit trace. Ignoring static words
+would overstate savings by 38,771 bytes.
+[Corpus and negative fixture](BrotliObserve.md).
+
+**Next.** Apply the selected edits directly to the
+validated dictionary and data wire.
