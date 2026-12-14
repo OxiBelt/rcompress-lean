@@ -3252,3 +3252,17 @@ ranking would discard useful overshoots.
 
 **Next.** Prove that keeping the requested suffix
 preserves the byte effects of each resolved command.
+
+## 194 · Preserve copy effects and rewrite dictionary files
+
+**Proof.** Matching typed addresses preserve full
+history even for crossing references. A validated
+dictionary can be patched with at most eleven new
+header bytes and one suffix span.
+
+**Evidence.** All 184 files matched fresh serialization.
+The copy grid found 2,859 successful equal-history
+cases outside address preservation. [Cases](BrotliKeepSuffix.md).
+
+**Next.** Extract the exact source budget while decoding
+untrusted streams.

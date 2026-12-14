@@ -796,3 +796,7 @@ jobs:
       - name: Verify the exact Shared Brotli window and suffix frontier
         run: |
           .lake/build/bin/BTradeStudy | cmp - Research/Data/BTrade.csv
+      - name: Check suffix-preserving dictionary rewrites and copy replay
+        run: |
+          .lake/build/bin/BKeepStudy | cmp - Research/Data/BKeep.csv
+          .lake/build/bin/BKeepStudy --effects | cmp - Research/Data/BKeepEffects.csv

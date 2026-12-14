@@ -273,3 +273,9 @@ import RCompress.Cost.TradeInterval
 import RCompress.Cost.TradeCover
 import RCompress.Cost.TradeFront
 import RCompress.Experiments.TradeRange
+import RCompress.Formats.Brotli.SuffixCopy
+import RCompress.Formats.Brotli.SuffixTrace
+import RCompress.Formats.Brotli.SuffixReplay
+import RCompress.Formats.Brotli.SuffixCertificate
+import RCompress.Formats.Shared.DictionarySuffix
+import RCompress.Formats.Shared.TrimmedPair
