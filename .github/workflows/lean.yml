@@ -848,3 +848,6 @@ jobs:
       - name: Verify indexed content ranges and declared output charges
         run: |
           .lake/build/bin/CListStudy | cmp - Research/Data/CList.csv
+      - name: Check one-sided directory rejection on altered layouts and budget boundaries
+        run: |
+          .lake/build/bin/CGuardStudy | cmp - Research/Data/CGuard.txt

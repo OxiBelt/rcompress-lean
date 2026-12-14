@@ -1,0 +1,4 @@
+170 valid queries, 74 refused early, 4 insufficient without directory
+170 valid queries, 74 refused early, 4 insufficient without directory
+brief=false, 8976 queries, 230 accepted, 6618 early, 2128 late
+brief=true, 8976 queries, 230 accepted, 6618 early, 2128 late

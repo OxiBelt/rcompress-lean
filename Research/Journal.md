@@ -3476,3 +3476,16 @@ Four cases had no directory. [Handoff](ContainerListing.md).
 
 **Next.** Use directory failure or excessive charge
 to reject early, without accepting unverified data.
+
+## 205f · Reject from untrusted directory information
+
+**Proof.** Every successful archive passes the directory
+guard. The composite extractor is identical everywhere,
+even using the shorter local recovery. A pass alone
+does not imply validity.
+
+**Evidence.** 8,976 altered-input and limit queries
+per guard matched. [Results and counterexamples](ContainerGuard.md).
+
+**Next.** Avoid building the directory and all rows
+when an early prefix already exceeds credit.

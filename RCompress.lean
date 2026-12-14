@@ -350,3 +350,6 @@ import RCompress.Formats.Container.DirectoryRow
 import RCompress.Formats.Container.DirectoryList
 import RCompress.Formats.Container.DirectorySlice
 import RCompress.Cost.DirectoryVolume
+import RCompress.Algorithms.DirectoryGuard
+import RCompress.Cost.DirectoryThreshold
+import RCompress.Experiments.DirectoryCounter
