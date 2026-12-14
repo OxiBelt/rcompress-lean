@@ -824,3 +824,6 @@ jobs:
       - name: Compare concurrent and serial Shared Brotli group frontiers with enumeration
         run: |
           .lake/build/bin/BGroupStudy | cmp - Research/Data/BGroup.csv
+      - name: Test one dictionary assignment across complete Shared Brotli client files
+        run: |
+          .lake/build/bin/BFilesStudy .lake/bfiles-cases | cmp - Research/Data/BFiles.csv

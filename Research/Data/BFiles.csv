@@ -1,0 +1,10 @@
+group,clients,dictionary,cut,suffix,concurrent,peak,peak_efficient,old_wires,wires
+empty,0,20,20,0,0,0,true,0,0
+overlap,2,2048,0,2048,3040,2032,true,7164,7164
+overlap,2,2048,2048,0,8160,4080,true,7164,7164
+different,2,3072,0,3072,3040,2032,true,9214,9214
+concurrent,2,4096,0,4096,9184,8176,false,10132,10132
+concurrent,2,4096,1024,3072,10208,8176,false,10132,10132
+concurrent,2,4096,3072,1024,12256,8176,false,10132,10132
+concurrent,2,4096,4096,0,16352,8176,true,10132,10132
+repeat,3,256,127,129,3024,1008,true,29,31

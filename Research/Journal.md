@@ -3373,3 +3373,17 @@ on 38 pairs. [Assumptions and results](SharedGroupPrices.md).
 
 **Next.** Turn a selected group assignment into
 one dictionary and the corresponding data files.
+
+## 203 · Rewrite a group with one common suffix
+
+**Proof.** Selecting any efficient group cut preserves
+the ordered results and limits. The dictionary is
+validated and edited once.
+
+**Evidence.** All 42 emitted client wires decoded with
+the external raw-suffix API. A three-client subset
+shared a 4,705-byte suffix.
+[Complete contracts and vectors](SharedGroupWriter.md).
+
+**Next.** Lift the group conflict and scheduling witnesses
+from sampled files to formal full-file constructions.

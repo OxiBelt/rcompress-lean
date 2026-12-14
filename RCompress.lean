@@ -318,3 +318,6 @@ import RCompress.Cost.InitialPeak
 import RCompress.Cost.GroupEfficient
 import RCompress.Algorithms.GroupMenu
 import RCompress.Cost.GroupLimit
+import RCompress.Formats.Shared.GroupCatalog
+import RCompress.Formats.Shared.GroupValid
+import RCompress.Formats.Shared.WriteGroup
