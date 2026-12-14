@@ -1454,3 +1454,7 @@ import RCompress.Algorithms.GainBuckets
 import RCompress.Algorithms.GainThreshold
 import RCompress.Cost.GainQueries
 import RCompress.Cost.GainFront
+import RCompress.Cost.GainSlope
+import RCompress.Algorithms.GainLayers
+import RCompress.Algorithms.Saturated
+import RCompress.Cost.LayerSupport

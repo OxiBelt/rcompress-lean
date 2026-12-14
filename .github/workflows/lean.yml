@@ -533,3 +533,7 @@ jobs:
         run: |
           lake exe ThresholdStudy --oracle | cmp - Research/Data/ThresholdCheck.txt
           lake exe ThresholdStudy | cmp - Research/Data/ThresholdCurve.csv
+      - name: Verify capped edit summaries and their merge law at every split
+        run: |
+          lake exe LayerStudy --oracle | cmp - Research/Data/LayerCheck.csv
+          lake exe LayerStudy | cmp - Research/Data/LayerValues.csv

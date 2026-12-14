@@ -2439,3 +2439,17 @@ behavior determine each other.
 **Next.** Characterize the retained information when
 budgets have a fixed ceiling and merge independently
 computed summaries.
+
+## 147 · Bound and merge cumulative marginal prices
+
+**Proof.** Six clipped counts exactly identify all
+answers through a fixed budget ceiling. Componentwise
+saturation merges partitions. Extension invariance
+holds precisely on saturation of the highest bin.
+
+**Evidence.** All 411768 price queries and 686286
+split checks agreed. The ceiling-five case produced
+462 distinct curves. [Evidence and formulas](Saturated.md).
+
+**Next.** Derive the exact number of curves for every
+ceiling and realize a minimum-size state numbering.
