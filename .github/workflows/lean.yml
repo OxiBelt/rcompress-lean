@@ -712,3 +712,6 @@ jobs:
       - name: Verify the optimal six-byte decision when the literal cut is known to fit
         run: |
           lake exe ZSixStudy | cmp - Research/Data/ZSix.txt
+      - name: Check address-preserving Brotli windows against direct source selection
+        run: |
+          lake exe AddressStudy | cmp - Research/Data/BAddress.txt

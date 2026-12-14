@@ -188,3 +188,7 @@ import RCompress.Formats.Zstd.LiteralTagValue
 import RCompress.Formats.Zstd.LiteralTagSlice
 import RCompress.Algorithms.SixDecision
 import RCompress.Cost.SixSites
+import RCompress.Formats.Brotli.WindowAddress
+import RCompress.Formats.Brotli.AddressCopy
+import RCompress.Formats.Brotli.WindowFloor
+import RCompress.Experiments.AddressExample

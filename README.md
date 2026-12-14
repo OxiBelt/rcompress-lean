@@ -190,6 +190,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Seven-byte savings detector](Research/ZstdBlockBypass.md) proves a byte-identical bypass and finds no savings on 55 existing files.
 [Forecast probe lower bounds](Research/ZstdForecastLower.md) proves seven reads can be necessary even for a binary answer.
 [Optimal six-byte reuse decision](Research/ZstdSixQueries.md) proves the savings and the need for a certified cut.
+[Brotli address preservation](Research/BrotliAddresses.md) characterizes every safe window change for a fixed reference trace.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

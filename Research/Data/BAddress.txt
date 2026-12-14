@@ -1,0 +1,9 @@
+prefix,copies,stable,changed,equal_with_new_address
+0,8064,5034,2370,0
+1,8064,5034,2540,0
+3,8064,5034,2850,0
+7,8064,5034,3030,0
+462592 address decisions, 20504 unique-window rows
+large,levels,queries
+false,15,10125
+true,53,446631

@@ -3015,3 +3015,17 @@ cuts. The 55 existing files have 17 five-byte headers.
 **Next.** Analyze which parts of the memory and header
 reasoning carry over to Brotli's separate history and
 dictionary sources.
+
+## 178 · Invert Brotli's three distance sources
+
+**Proof.** The maximum of the position-distance minima
+determines all address-preserving window changes. A
+saturated dictionary reference can forbid enlargement.
+
+**Evidence.** All small address decisions and exponent
+checks matched. A zero-byte collision shows why the
+condition is stronger than output equality.
+[Address formulas and examples](BrotliAddresses.md).
+
+**Next.** Find the smallest mergeable state answering
+all same-mode window queries.
