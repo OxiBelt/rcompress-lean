@@ -1,0 +1,1 @@
+1755 schedules, 115624 distinct-price combinations, 13542 budgets, 5099 frontier points

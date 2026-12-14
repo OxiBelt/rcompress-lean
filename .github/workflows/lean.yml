@@ -541,3 +541,7 @@ jobs:
         run: |
           lake exe StairStudy --oracle | cmp - Research/Data/StairCheck.txt
           lake exe StairStudy | cmp - Research/Data/StairData.csv
+      - name: Verify exact global edit allocations across independently aligned members
+        run: |
+          lake exe AllocStudy --oracle | cmp - Research/Data/AllocateChecks.txt
+          lake exe AllocStudy | cmp - Research/Data/AllocateCurve.csv

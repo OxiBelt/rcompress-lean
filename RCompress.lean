@@ -7,3 +7,9 @@ import RCompress.Algorithms.StairDecode
 import RCompress.Algorithms.StairLayers
 import RCompress.Cost.StairOptimal
 import RCompress.Cost.StairLimits
+import RCompress.Spec.OpenExpense
+import RCompress.Algorithms.OpenStep
+import RCompress.Cost.OpenBound
+import RCompress.Algorithms.OpenBuild
+import RCompress.Algorithms.OpenAllocate
+import RCompress.Cost.OpenFront

@@ -2469,3 +2469,19 @@ import keeps mathlib out of 61 earlier executables.
 
 **Next.** Apply the budget and threshold proofs to
 actual sequences of verified gzip members.
+
+## 149 · Allocate one common change budget across a file
+
+**Proof.** The ordered sublist optimum equals the
+best attainable byte saving on actual aligned prefixes.
+Exact admission, price and consumed changes hold for
+the emitted descriptor list. Every efficient price is
+covered under each positive per-boundary block cap.
+
+**Evidence.** All 13542 budgets agreed with 115624
+combinations of independently measured prices. The
+255-pattern cap-three workload yielded 46 points.
+[Curve and contracts](MemberAllocation.md).
+
+**Next.** Close the prefix with the unmodified final
+member and verify the whole wrapped file.
