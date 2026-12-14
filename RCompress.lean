@@ -1351,3 +1351,17 @@ import RCompress.Algorithms.ProbeTwelve
 import RCompress.Algorithms.CheapTest
 import RCompress.Algorithms.CheapScan
 import RCompress.Cost.CheapRoom
+import RCompress.Algorithms.GuardForm
+import RCompress.Algorithms.GuardClass
+import RCompress.Cost.GuardMask
+import RCompress.Cost.GuardVariable
+import RCompress.Cost.GuardExact
+import RCompress.Algorithms.GuardWitness
+import RCompress.Cost.GuardSafe
+import RCompress.Algorithms.GuardSymbols
+import RCompress.Algorithms.GuardRank
+import RCompress.Cost.GuardCoverage
+import RCompress.Cost.GuardLower
+import RCompress.Algorithms.GuardEngine
+import RCompress.Algorithms.GuardMaskBits
+import RCompress.Algorithms.GuardTable

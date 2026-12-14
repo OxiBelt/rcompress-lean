@@ -137,6 +137,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Raw DEFLATE joins](Research/Splice.md) proves the exact byte saving and an optimal field packing schedule across block boundaries.
 [Shortest dynamic blocks](Research/DynamicMinimum.md) proves sharp 58-bit and 90-bit minima and all minimizing header and terminator prices.
 [Small parse cutoffs](Research/FixedCutoffs.md) proves when fixed beats or ties every dynamic alternative on the same tokens.
+[Minimal training guard](Research/GuardClasses.md) proves the exact 746-state summary for future queries at all bit positions.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

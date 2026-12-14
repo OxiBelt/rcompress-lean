@@ -463,3 +463,6 @@ jobs:
           do
             .lake/build/bin/Pipe zlib 1 27 "${f%.zz}.dict" < "$f" | cmp - "${f%-*}.bin"
           done
+      - name: Reconstruct the minimum guard across phase queries and all continuation classes
+        run: |
+          lake exe GuardStudy | cmp - Research/Data/GuardClasses.csv

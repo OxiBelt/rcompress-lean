@@ -2247,3 +2247,20 @@ deliberately short slices. [Proof and limits](FixedCutoffs.md).
 **Next.** Determine which summaries can be distinguished
 by any continuation and how much state decision tables
 actually require.
+
+## 135 · Minimize decisions for future bit positions
+
+**Proof.** The parser can discard all but a ten-bit
+identifier when maintaining the specified decision.
+All 746 classes are attainable. Any smaller state set
+loses a continuation, even with one common preset.
+The executable transition table preserves all queries.
+
+**Evidence.** Independent bottom-up minimization found
+the same partition on 1628 reachable bounded summaries.
+All 29304 transition and mask checks passed. Known
+starting phases gave a smaller experimental partition.
+[Derivation and handoff](GuardClasses.md).
+
+**Next.** Separate the phase from repeated table rows.
+Quantify the storage and classification work that remains.
