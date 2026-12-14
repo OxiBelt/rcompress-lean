@@ -2264,3 +2264,18 @@ starting phases gave a smaller experimental partition.
 
 **Next.** Separate the phase from repeated table rows.
 Quantify the storage and classification work that remains.
+
+## 136 · Separate rotation from the number of acceptable phases
+
+**Proof.** Exactly 116 rows are necessary and sufficient
+for the count after arbitrary continuations. Three
+destinations and a count fit in 25 bits. With phase
+carried separately the full decisions and bytes agree.
+
+**Evidence.** A 109-row proposal missed 56 labels.
+The corrected table matches independent minimization,
+16280 transitions and 13024 full answers.
+[Row format, proof and counterexample](PassRows.md).
+
+**Next.** Prove the separate state count when a single
+starting phase is known before the scan.

@@ -1365,3 +1365,10 @@ import RCompress.Cost.GuardLower
 import RCompress.Algorithms.GuardEngine
 import RCompress.Algorithms.GuardMaskBits
 import RCompress.Algorithms.GuardTable
+import RCompress.Algorithms.PassCount
+import RCompress.Cost.PassExact
+import RCompress.Algorithms.PassRows
+import RCompress.Cost.PassLower
+import RCompress.Algorithms.PassJump
+import RCompress.Algorithms.PassWord
+import RCompress.Algorithms.PassEngine

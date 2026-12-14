@@ -466,3 +466,7 @@ jobs:
       - name: Reconstruct the minimum guard across phase queries and all continuation classes
         run: |
           lake exe GuardStudy | cmp - Research/Data/GuardClasses.csv
+      - name: Compare the packed training guard with full phase transitions
+        run: |
+          lake exe PassStudy --oracle | grep '235 bill states, 116 rows, 1628 summaries, 16280 moves, 13024 answers'
+          lake exe PassStudy | cmp - Research/Data/PassRows.csv
