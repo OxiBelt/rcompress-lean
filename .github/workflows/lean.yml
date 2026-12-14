@@ -754,3 +754,6 @@ jobs:
           do
             .lake/build/bin/Pipe br 1 1 < "$f" | cmp - "${f%-*}.bin"
           done
+      - name: Check Brotli distance book transport across window modes
+        run: |
+          lake exe BPortStudy | cmp - Research/Data/BPort.csv

@@ -3109,3 +3109,17 @@ outputs. [Costs and individual rows](BrotliWindowFront.md).
 
 **Next.** Investigate typed changes in the large-window
 grammar, where changing a flag can change the codebooks.
+
+## 185 · Cross the ordinary and large-window book grammars
+
+**Proof.** Compile once with the smaller support, keeping
+the source width for simple identifiers. The inverse restores
+every spelling. Every ordinary symbol passes the 31-bit profile.
+
+**Evidence.** All 6,656 probes agreed with independent
+support enumeration. There were 352 valid large sources
+outside the ordinary alphabet.
+[Grid, proof map and unused-leaf example](BookPort.md).
+
+**Next.** Compose the edit with arbitrary groups and the
+command parser before changing a complete stream.

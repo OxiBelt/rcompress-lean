@@ -220,3 +220,9 @@ import RCompress.Formats.Brotli.ResizeCost
 import RCompress.Formats.Brotli.ResizeCover
 import RCompress.Formats.Brotli.ResizeFront
 import RCompress.Experiments.FourHeaders
+import RCompress.Core.BitCapture
+import RCompress.Formats.Brotli.Rebook
+import RCompress.Formats.Brotli.BookFields
+import RCompress.Formats.Brotli.BookBridge
+import RCompress.Cost.ModeRange
+import RCompress.Experiments.BookPair
