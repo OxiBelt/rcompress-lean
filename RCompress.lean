@@ -124,3 +124,8 @@ import RCompress.Formats.Zstd.WindowJump
 import RCompress.Formats.Zstd.MenuRows
 import RCompress.Formats.Zstd.HeaderSchedule
 import RCompress.Cost.ZstdJumpExamples
+import RCompress.Formats.Zstd.FrameFuel
+import RCompress.Formats.Zstd.SeriesPiece
+import RCompress.Formats.Zstd.WholeSeries
+import RCompress.Formats.Zstd.CollectExact
+import RCompress.Cost.SeriesFuel

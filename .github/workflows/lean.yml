@@ -660,3 +660,6 @@ jobs:
       - name: Verify Zstandard series planning against complete header menus
         run: |
           lake exe ZSeriesStudy | cmp - Research/Data/ZSeriesCases.csv
+      - name: Validate Zstandard series collection with exact credit and skippable ranges
+        run: |
+          lake exe ZPiecesStudy | cmp - Research/Data/ZPiecesCases.txt

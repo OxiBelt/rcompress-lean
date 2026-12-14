@@ -2826,3 +2826,17 @@ eleven-point frontier. [Conditions and examples](ZstdSeriesBills.md).
 
 **Next.** Carry the checked plans through a concatenated
 stream and retain every skippable frame unchanged.
+
+## 173 · Keep the original ranges of a complete frame series
+
+**Proof.** Collection agrees with full admission and
+decoded size. A common input bound eliminates repeated
+suffix-length scans with a quadratic witness family.
+
+**Evidence.** All 23,616 prefix and policy calls
+matched split replay. Five interleaved files retained
+all 495 skippable bytes each.
+[Sizes and credit rules](ZstdCollector.md).
+
+**Next.** Select and emit every efficient archive bill
+and verify the complete reassembled streams.
