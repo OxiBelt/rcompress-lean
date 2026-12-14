@@ -1435,3 +1435,9 @@ import RCompress.Cost.MemberLower
 import RCompress.Formats.Deflate.MemberScan
 import RCompress.Cost.MemberRestart
 import RCompress.Cost.MemberCost
+import RCompress.Formats.Deflate.MeldData
+import RCompress.Formats.Deflate.MeldFrame
+import RCompress.Cost.MeldMinimum
+import RCompress.Cost.MeldPrice
+import RCompress.Formats.Deflate.MeldBundle
+import RCompress.Experiments.MeldEdge

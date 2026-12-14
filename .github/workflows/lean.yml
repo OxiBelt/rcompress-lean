@@ -518,3 +518,11 @@ jobs:
         run: |
           lake exe MemberStudy --oracle | grep '96 exact triples, 578 rejections'
           lake exe MemberStudy | cmp - Research/Data/MemberCases.csv
+      - name: Check member fusion costs and wrapper outputs along each alignment frontier
+        run: |
+          lake exe MeldStudy .lake/meld | cmp - Research/Data/MeldCases.csv
+          for f in .lake/meld/*.gz
+          do
+            gzip -dc < "$f" | cmp - "${f%-*}.bin"
+            .lake/build/bin/Pipe zlib 8 66053 < "${f%.gz}.zz" | cmp - "${f%-*}.bin"
+          done

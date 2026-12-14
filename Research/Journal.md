@@ -2392,3 +2392,19 @@ workloads. [Traffic model and replay](MemberCursor.md).
 **Next.** Use validated entries to assemble single
 gzip and zlib outputs and prove their exact costs
 and minimum required window.
+
+## 144 · Reuse one certificate for all joined wrappers
+
+**Proof.** The token interpretation, maximum required
+distance and combined checksums hold for all admissible
+fillers. Every inserted block adds at least one final
+byte. Sharp direct and frontier savings follow for
+single-member gzip and zlib.
+
+**Evidence.** All 189 output pairs passed external
+decoding. The forward 733662-byte file became 733478
+bytes in gzip and 733466 in zlib.
+[Proof, usage and limits](Meld.md).
+
+**Next.** Allocate a global source-edit budget across
+independently aligned member boundaries.

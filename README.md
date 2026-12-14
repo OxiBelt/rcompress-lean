@@ -146,6 +146,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Padding reuse](Research/PaddingReuse.md) classifies all 255 phase and tail combinations and minimizes compatible aligned joins.
 [Byte edit certificates](Research/ByteEdit.md) proves exactly one or two changed left bytes and emits a checked range descriptor.
 [Reusable member parsing](Research/MemberCursor.md) checks entire gzip sequences and eliminates repeated suffix bit conversion.
+[Gzip series conversion](Research/Meld.md) proves exact reassembly, minimum windows and sharp wrapper savings at every frontier point.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
