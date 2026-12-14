@@ -3674,3 +3674,16 @@ three preset-dependent zlib vectors.
 
 **Next.** Convert compatible transcripts to strict streams
 with an exact cost comparison and a total fallback.
+
+## 206f · Recover strict encodings of compatible transcripts
+
+**Proof.** Every record has a strict option. The earliest
+end dominates later starts, with a whole-stream optimum
+and nonexpansion on strict inputs.
+
+**Negative evidence.** Nine of 110 inputs grew, including
+466 to 836 bytes when the original tree lacked 285.
+[Enumeration and contract](DeflateStrictTransfer.md).
+
+**Next.** Repair the tree itself by transferring or
+subdividing an active leaf.

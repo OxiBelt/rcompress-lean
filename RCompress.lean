@@ -411,3 +411,9 @@ import RCompress.Cost.VariantMinimum
 import RCompress.Formats.Deflate.VariantGzip
 import RCompress.Formats.Deflate.VariantZlib
 import RCompress.Formats.Deflate.VariantMembers
+import RCompress.Formats.Deflate.AliasReady
+import RCompress.Formats.Deflate.AliasMenu
+import RCompress.Algorithms.AliasPlan
+import RCompress.Cost.AliasPlanCost
+import RCompress.Formats.Deflate.AliasConvert
+import RCompress.Cost.StrictRepair
