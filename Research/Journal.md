@@ -3728,3 +3728,15 @@ nine exact results. [Cost and oracle](DeflateDonorBest.md).
 
 **Next.** Remove the one-edit restriction for payloads
 and optimize the flexible spelling and data trees together.
+
+## 206j · Collapse arbitrary assignments before training
+
+**Proof.** Two uniform spelling cases cover every competing
+book and assignment. One distance training and a merge
+of two histogram bins suffice for the second case.
+
+**Evidence.** The alternate won 18 of 60 synthetic payload
+comparisons. Ties stay strict. [Decision and proof](DeflateAliasTraining.md).
+
+**Next.** Enumerate competing trees and spelling schedules
+independently, retaining mixed assignments in the oracle.

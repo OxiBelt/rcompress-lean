@@ -920,3 +920,6 @@ jobs:
         run: |
           head -17 Research/Data/DSelectWide.csv > .lake/DSelectExpected.csv
           .lake/build/bin/DSelectStudy | cmp - .lake/DSelectExpected.csv
+      - name: Verify the two-case payload trainer and shared frequency counts
+        run: |
+          .lake/build/bin/DTrainStudy | cmp - Research/Data/DTrain.csv

@@ -432,3 +432,10 @@ import RCompress.Algorithms.DonorSelect
 import RCompress.Formats.Deflate.DonorBest
 import RCompress.Cost.DonorSelection
 import RCompress.Experiments.DonorExamples
+import RCompress.Formats.Deflate.AliasDelegate
+import RCompress.Formats.Deflate.AliasModes
+import RCompress.Algorithms.AliasTrain
+import RCompress.Cost.AliasLearn
+import RCompress.Formats.Deflate.AliasReuse
+import RCompress.Algorithms.AliasProfile
+import RCompress.Formats.Deflate.AliasLearned
