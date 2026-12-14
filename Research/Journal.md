@@ -2180,3 +2180,21 @@ compared with direct removal. GNU gzip decoded all
 
 **Next.** Share unchanged suffix statistics across the
 repaired parses and avoid writing discarded candidates.
+
+## 131 · Share unchanged suffix counts across prefix trials
+
+**Proof.** One suffix pass and bounded count arrays
+suffice to price every fixed or trained single-block
+candidate exactly. A stable minimum fold defers complete
+body output until the choice is final. Empty prefixes need
+at most one retrain regardless of the number of parsers.
+
+**Evidence.** The compiled oracle matched 207 split prices
+and 162 menus after an earlier interpreter timeout.
+All 11 reference members were byte-identical, saving
+367894 modeled token updates and 746349 bytes of trial
+output. [Cost assumptions and replay](Sharing.md).
+
+**Next.** Combine independent compressed payloads while
+preserving their original entropy-coded bits. Derive
+the complete byte-saving rule including stored alignment.

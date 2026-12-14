@@ -1288,3 +1288,17 @@ import RCompress.Algorithms.Credit.SuffixCut
 import RCompress.Formats.Deflate.PrefixRefresh
 import RCompress.Cost.LastPeak
 import RCompress.Formats.Deflate.PrefixMenu
+import RCompress.Algorithms.SharedBins
+import RCompress.Algorithms.SharedFees
+import RCompress.Algorithms.SharedQuote
+import RCompress.Algorithms.SharedWriter
+import RCompress.Core.LateChoice
+import RCompress.Algorithms.SharedTail
+import RCompress.Algorithms.SharedDecision
+import RCompress.Algorithms.SharedSelect
+import RCompress.Algorithms.SharedFold
+import RCompress.Algorithms.SharedArithmetic
+import RCompress.Algorithms.SharedFast
+import RCompress.Algorithms.SharedSolo
+import RCompress.Cost.SharedCounts
+import RCompress.Algorithms.SharedNoCut

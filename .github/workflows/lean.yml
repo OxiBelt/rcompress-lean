@@ -427,3 +427,6 @@ jobs:
           do
             .lake/build/bin/Pipe gzip 4096 33025 < "$f" | cmp - "${f%.gz}.bin"
           done
+      - name: Compare deferred pricing with eager materialization across suffix cuts
+        run: |
+          lake exe SharingStudy --quick | grep '11 split prices, 18 menu comparisons, 8 empty parser calls avoided'

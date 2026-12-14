@@ -1,0 +1,163 @@
+# Price many repaired prefixes over one suffix
+
+The [earliest cut](PrefixRefresh.md) confines reparsing to
+at most 33025 output bytes. The reference selector still
+visits all input tokens in every trial, builds the dynamic
+body and sometimes also writes a fixed body before selecting
+one byte list. The question here is how much of that work
+depends on the individual prefix.
+
+## Sufficient statistics
+
+Suppose every candidate is a legal single-block parse
+`P ++ T` with a shared T. Take the literal/length
+histogram including one end marker and the distance
+histogram for T. Retain their extents with floors 257 and 1,
+the number of extra bits and the fixed-code token bit sum.
+[SharedFold](../RCompress/Algorithms/SharedFold.lean) computes
+all four quantities in one token pass with a final end-marker
+increment. [SharedArithmetic](../RCompress/Algorithms/SharedArithmetic.lean)
+replaces the searches for length and distance symbols with
+logarithmic band arithmetic over the legal ranges, including
+the special length 258. On invalid tokens it falls back to
+the reference rule. Both step functions agree everywhere.
+
+Keep this T state unchanged. Start each alternative from a
+copy and fold only P. Never add another end marker.
+Crop each saturated-capacity array to its new extent.
+[SharedBins](../RCompress/Algorithms/SharedBins.lean) proves
+the resulting vectors agree pointwise with the reference
+which first determines the final extent, then counts in
+prefix-first order. The extent may grow when adding P.
+Cropping before that update without allowing for later
+growth loses events. [SharedFees](../RCompress/Algorithms/SharedFees.lean)
+shows exact equality of the inputs to package merge and of
+both bit sums.
+
+For fixed codes the byte price is `(fixed + 17) / 8`.
+For dynamic codes, train the same two sparse length-limited
+books and write their header proposal H. Let B be the
+sum of both histogram-width dot products plus the extra
+bits. The dynamic byte price is `(|H| + B + 10) / 8`.
+Use integer division. The constants include seven bits
+for rounding. [SharedQuote](../RCompress/Algorithms/SharedQuote.lean)
+and [SharedWriter](../RCompress/Algorithms/SharedWriter.lean)
+prove these are the actual wire sizes for the qualified
+tokens and the proposed serialization returns the same
+bytes. The comparison is strict for dynamic against fixed.
+It is possible to have fewer bits yet lose on a byte tie.
+
+## Equivalence and termination
+
+[SharedTail](../RCompress/Algorithms/SharedTail.lean)
+proves that the direct preset repair keeps T intact as
+well. The proof uses the externally required history at
+the exact cut, even if less than a full window has been
+output. Thus all the repaired options are eligible.
+
+[LateChoice](../RCompress/Core/LateChoice.lean) proves that
+minimum selection commutes with a cost-preserving writer
+when supplied an ordered nonempty list. The result covers
+the selected value, including ties.
+[SharedSelect](../RCompress/Algorithms/SharedSelect.lean)
+uses the lemma on each valid input and on decoder failure.
+[SharedFast](../RCompress/Algorithms/SharedFast.lean)
+replaces the list of plans by a left fold retaining the
+earliest minimum and its price. The previous winner can
+be released on strict improvement. Serialize only the
+winner, reusing its header and books.
+
+[SharedSolo](../RCompress/Algorithms/SharedSolo.lean)
+bypasses prefix expansion with an empty parser menu.
+[SharedNoCut](../RCompress/Algorithms/SharedNoCut.lean)
+handles a nonempty menu with a zero cut. Every admissible
+parser on an empty string must return the empty token
+list by progress. A single retrain plus comparison to
+the original payload is sufficient, even for arbitrarily
+many different parsers. Simply passing through the input
+would miss such opportunities as a long stored run of
+one byte value. The original wins on ties.
+
+Use `RCompress.Deflate.Cache.compress`. The theorem
+`result` is equality of the entire option-valued gzip
+conversion with `Refresh.gzip`, including invalid input,
+any history argument, refill and output budget. All new
+searches are finite folds over the tokens, bounded tables
+or the supplied list of terminating parsers. The result
+preserves the minimum on that menu and the exact chosen
+encoding. A different coding policy or parser set needs
+a separate comparison.
+
+## Cost model and experiment
+
+Charge one contribution per update from one token to
+statistics. For K ≥ 1 repaired candidates, individual
+passes use `sum |P_i| + K |T|`. Sharing costs
+`sum |P_i| + |T|`. [SharedCounts](../RCompress/Cost/SharedCounts.lean)
+proves the difference is exactly `(K-1) |T|` and the
+counter vector sizes stay fixed at 286 and 30. A copy
+can increment two counters in one contribution. Exclude
+the terminal update, common parsing and repair, array setup,
+query of the remembered extent, training, header search
+and the final writer. These counts model a fused histogram
+pass even in the baseline. In a separate metric count
+raw trial bodies generated by `Detach.emit`, including
+the dynamic trial when fixed wins. Header construction
+performed separately for pricing is excluded.
+
+[Per-file results](Data/Sharing.csv) for the same
+11 zlib fixtures, dictionary removals and depth-16 parsers
+as in the prefix study have three options on each input.
+
+| Across files | Individual | Shared | Removed |
+|---|---:|---:|---:|
+| Token contributions | 726663 | 358769 | 367894 |
+| Materialized raw body bytes | 1108682 | 362333 | 746349 |
+
+The total modeled saving in the first row is twice the
+183947 unchanged tokens. On fields.c the cut consumes
+every token and this saving is zero. On kennedy.xls the
+same change removes 153280 contributions. The final gzip
+members matched the reference byte for byte, including
+headers and checksums. The small test checked 207 split
+prices and emissions at all cut positions on 27 parses
+and 162 parser menus including repeated alternatives.
+The zero cuts skip 72 empty-input parser calls. A 600 s
+interpreter run of the initial menu and price checks
+timed out before reporting a result. The compiled Lean
+run completed, including the zero-cut specialization.
+
+After [recreating the zlib inputs](ZlibRebind.md)
+and [writing the reference gzip outputs](PrefixRefresh.md),
+run from the repository root in the C locale.
+
+```bash
+set -eo pipefail
+export LC_ALL=C
+lake build SharingStudy
+lake exe SharingStudy --quick | grep '11 split prices, 18 menu comparisons, 8 empty parser calls avoided'
+lake exe SharingStudy --oracle | grep '207 split prices, 162 menu comparisons, 72 empty parser calls avoided'
+.lake/build/bin/SharingStudy .research-cache/zlib-bind/*.zz | cmp - Research/Data/Sharing.csv
+```
+
+## Implementation handoff and limits
+
+Separate the persistent suffix state from the scratch
+prefix state. With flat arrays, charge copying up to 316
+counters per trial, or restore just the touched counters.
+Keep the current winning prefix and at most one provisional
+prefix, and preserve the original payload in the zero-cut
+branch until its tie check. A token buffer for T or a way
+to replay T is still required at write time. Budget for
+book construction, header materialization, output buffers,
+input validation and the prefix alternatives. The proof
+of table size bounds the number of counters. Their values
+are unbounded naturals here. A bounded implementation must
+check the maximum admitted token and bit counts.
+
+Counter copying, cache residency, package merge, differing
+parse costs and per-token latency can erase the advantage
+on small T. A different schedule can favor earlier
+emission by committing to one parse. Keep these choices
+workload-specific. The model makes no cycle or latency
+prediction and establishes no hardware speedup.
