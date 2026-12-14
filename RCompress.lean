@@ -1406,3 +1406,11 @@ import RCompress.Algorithms.FillerWords
 import RCompress.Formats.Deflate.FillerMore
 import RCompress.Cost.FillerFamily
 import RCompress.Cost.FillerOptimal
+import RCompress.Formats.Deflate.PadPrefix
+import RCompress.Algorithms.PadMenu
+import RCompress.Algorithms.PadAccept
+import RCompress.Algorithms.PadCover
+import RCompress.Algorithms.PadMinimum
+import RCompress.Cost.PadCensus
+import RCompress.Cost.PadSeam
+import RCompress.Formats.Deflate.PadWire

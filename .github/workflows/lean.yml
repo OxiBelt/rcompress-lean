@@ -499,3 +499,10 @@ jobs:
           do
             gzip -dc < "$f" | cmp - "${f%.gz}.bin"
           done
+      - name: Verify aligned joins that reuse arbitrary terminal padding
+        run: |
+          lake exe KeepStudy .lake/keep | cmp - Research/Data/KeepChecks.txt
+          for f in .lake/keep/*.gz
+          do
+            gzip -dc < "$f" | cmp - "${f%.gz}.bin"
+          done

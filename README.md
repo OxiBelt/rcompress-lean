@@ -143,6 +143,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Alignment fillers](Research/Alignment.md) minimizes alignment under any block cap and reduces arbitrary schedules to three local choices.
 [Joining schedules](Research/JoinSchedule.md) computes exact byte, shift and insertion frontiers with polynomial state bounds.
 [Constrained dynamic fillers](Research/DynamicFillers.md) realizes all 128 combinations of opening bits and alignment in two inserts.
+[Padding reuse](Research/PaddingReuse.md) classifies all 255 phase and tail combinations and minimizes compatible aligned joins.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

@@ -2344,3 +2344,19 @@ and feasible command count in the family.
 
 **Next.** Classify arbitrary terminal padding bits and
 minimize legal aligned fillers preserving them.
+
+## 141 · Reinterpret unused bits as a legal silent opening
+
+**Proof.** Under the complete tree profile, at most three
+candidate methods suffice to solve exact padding reuse
+at any insertion cap. One block suffices for 66 patterns,
+two for 71, and three saturate both feasibility and length.
+
+**Evidence.** All 192950 candidate checks and 82
+external decodes passed. Each of the eleven joined
+workload pairs preserved the right and changed one
+left byte, costing 15 extra bytes in all.
+[Handoff and limitations](PaddingReuse.md).
+
+**Next.** Prove a lower bound on source edits and
+emit only the changed bytes and the required suffix.

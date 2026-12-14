@@ -1,0 +1,1 @@
+192950 candidate checks, admitted #[1, 66, 71, 71, 71], methods #[1, 33, 6, 31]
