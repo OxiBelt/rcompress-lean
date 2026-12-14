@@ -228,6 +228,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Bounded directory probes](Research/ContainerEntryProbes.md) verifies three reading strategies and quantifies the cost of duplicated input.
 [Directory scan stopping rule](Research/ContainerDebit.md) proves the exact visited prefix and remaining credit.
 [Bounded directory preflight](Research/ContainerIndexGuard.md) proves equivalence of the early prefix scan on complete archives.
+[A 38-byte charge probe](Research/ContainerChargePrefix.md) skips dictionary references and checksums on the budget path.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

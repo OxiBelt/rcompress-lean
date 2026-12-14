@@ -866,3 +866,6 @@ jobs:
         run: |
           .lake/build/bin/CCutStudy --oracle | cmp - Research/Data/CCut.txt
           .lake/build/bin/CCutStudy | cmp - Research/Data/CCut.csv
+      - name: Check 38-byte charge readings against the full copied header grammar
+        run: |
+          .lake/build/bin/CQuoteStudy | cmp - Research/Data/CQuote.csv

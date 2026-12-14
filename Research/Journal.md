@@ -3538,3 +3538,14 @@ position experiment includes 1,024-resource files.
 
 **Next.** Determine which initial bytes of the copied
 header suffice for just the resource charge.
+
+## 205k · Skip the long fields in a preliminary charge
+
+**Proof.** Every usable entry yields its exact charge
+and stride from a prefix of at most 38 bytes.
+
+**Evidence.** All 20,412 width combinations matched
+the full interpreter. [Cost and domain](ContainerChargePrefix.md).
+
+**Next.** Prove the integrated prefix-only guard
+cannot reject a successful archive.

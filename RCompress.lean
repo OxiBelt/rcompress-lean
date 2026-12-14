@@ -370,3 +370,7 @@ import RCompress.Formats.Container.RegionDirectory
 import RCompress.Algorithms.DirectoryCut
 import RCompress.Algorithms.IndexedGuard
 import RCompress.Cost.GuardEffect
+import RCompress.Formats.Container.FeePrefix
+import RCompress.Formats.Container.PriceCopy
+import RCompress.Formats.Container.PriceHint
+import RCompress.Cost.EarlyEntry
