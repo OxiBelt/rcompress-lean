@@ -154,6 +154,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Global source edits](Research/MemberAllocation.md) realizes the complete aligned prefix frontier with retained source ranges.
 [Aligned gzip conversion](Research/AlignedFile.md) closes the edit frontier into complete minimum-size gzip and zlib outputs under both budgets.
 [Zstandard sequence budgets](Research/ZstdNeed.md) inverts both window readings and finds the shortest sufficient dictionary suffix.
+[Zstandard block projection](Research/ZstdProjection.md) skips literal decoding on validated material and proves the exact body floors.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

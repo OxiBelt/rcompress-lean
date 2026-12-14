@@ -557,3 +557,6 @@ jobs:
       - name: Verify exact Zstandard window and dictionary demand against byte replay
         run: |
           lake exe ZNeedStudy | cmp - Research/Data/ZNeed.csv
+      - name: Check Zstandard window projection against full block replay and the missing book witness
+        run: |
+          lake exe ZProjectionStudy | cmp - Research/Data/ZProjection.csv

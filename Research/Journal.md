@@ -2514,3 +2514,19 @@ all 284,468 applicable outputs.
 
 **Next.** Include block sizes and entropy state. Determine
 which parts of a validated frame can be skipped.
+
+## 152 · Erase literal replay from Zstandard window analysis
+
+**Proof.** Every validated block stream admits a summary
+that preserves the complete output and final tracks at
+exactly the indicated budgets. A missing Huffman book
+gives a machine-checked counterexample to unconditional
+acceptance.
+
+**Evidence.** Of 44 external frames, 21 admitted smaller
+semantic windows. The 11 Lean block-local encodings
+admitted 44,681 bytes in aggregate versus 1,441,792.
+[Measurements and trust boundary](ZstdProjection.md).
+
+**Next.** Handle unvalidated block payloads without
+expanding matches and characterize the checksum boundary.

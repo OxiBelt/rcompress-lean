@@ -23,3 +23,7 @@ import RCompress.Formats.Zstd.SequenceNeed
 import RCompress.Formats.Zstd.NeedTransfer
 import RCompress.Formats.Zstd.NeedSweep
 import RCompress.Cost.SeedLower
+import RCompress.Formats.Zstd.BlockNeed
+import RCompress.Formats.Zstd.ChainNeed
+import RCompress.Formats.Zstd.WireNeed
+import RCompress.Formats.Zstd.NeedExamples
