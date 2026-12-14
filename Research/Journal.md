@@ -2755,3 +2755,17 @@ sequence resolutions that would otherwise repeat.
 
 **Next.** Route checksum-free frames through width and
 geometry validation, preserving rejection and all plans.
+
+## 169 · Dispatch on the source checksum flag
+
+**Proof.** The conditional planner equals complete checked
+replay. The credit and window thresholds for arbitrary
+full run-block sequences follow in closed form.
+
+**Evidence.** All 55 source and checksum-free variants
+passed with independent short-credit tests. The largest
+synthetic count represented 256 MiB without expansion.
+[Model and evidence](ZstdDispatch.md).
+
+**Next.** Determine when an oversized declaration can
+actually enter the HTTP profile at both offset boundaries.

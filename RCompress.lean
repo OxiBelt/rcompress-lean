@@ -104,3 +104,6 @@ import RCompress.Formats.Zstd.CapturePart
 import RCompress.Formats.Zstd.CaptureChain
 import RCompress.Formats.Zstd.CaptureFrame
 import RCompress.Cost.CaptureSpace
+import RCompress.Formats.Zstd.WidthExtent
+import RCompress.Formats.Zstd.MoveChoice
+import RCompress.Cost.DispatchLimit

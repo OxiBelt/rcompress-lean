@@ -615,3 +615,6 @@ jobs:
       - name: Check streaming Zstandard demand and checksum capture against two-pass planning
         run: |
           lake exe ZCaptureStudy | cmp - Research/Data/ZCaptureChecks.txt
+      - name: Check checksum-aware Zstandard header planning and selector agreement
+        run: |
+          lake exe ZDispatchStudy | cmp - Research/Data/ZDispatch.csv

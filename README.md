@@ -171,6 +171,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Zstandard header frontiers](Research/ZstdHeaderMenu.md) solves the byte and window problem for every permitted subset of header forms.
 [Frame retargeting](Research/ZstdRetarget.md) emits exact frontier headers over an intact body and trailer with a checked and a trusted route.
 [Fused validation and planning](Research/ZstdCapture.md) captures exact window demand during rolling replay and incremental hashing.
+[Checksum-guided dispatch](Research/ZstdDispatch.md) avoids replay when width validation suffices, with exact plan equivalence.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
