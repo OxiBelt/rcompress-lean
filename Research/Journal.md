@@ -2959,3 +2959,17 @@ had constant scaled slack.
 
 **Next.** Prove these families force the two limiting
 ratios and test them independently.
+
+## 177f · Attain the limiting savings with complete frames
+
+**Proof.** A cycle with repeated entropy tables approaches
+30%. The numeric-zero convention permits a family approaching
+37.5%, even with nonempty output.
+
+**Evidence.** All 33 source and normalized pairs recovered
+the expected bytes with the independent CLI.
+[Wire construction](ZstdRewriteSharp.md).
+
+**Next.** Determine whether these extreme savings
+survive on existing workload encodings and how to avoid
+rebuilding an unchanged payload.

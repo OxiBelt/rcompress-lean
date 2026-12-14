@@ -168,3 +168,8 @@ import RCompress.Cost.SequenceFloor
 import RCompress.Cost.NormalizationRatio
 import RCompress.Cost.SeriesRatio
 import RCompress.Experiments.RatioInputs
+import RCompress.Experiments.RatioMatch
+import RCompress.Experiments.RatioRuns
+import RCompress.Experiments.RatioSeries
+import RCompress.Cost.RatioSharp
+import RCompress.Cost.RatioNonempty

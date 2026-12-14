@@ -700,3 +700,6 @@ jobs:
       - name: Bound Zstandard normalization savings against accepted series sizes
         run: |
           lake exe ZBoundStudy | cmp - Research/Data/ZBound.csv
+      - name: Verify accepted Zstandard families approaching both size limits
+        run: |
+          lake exe ZTightStudy .lake/ztight | cmp - Research/Data/ZTight.csv
