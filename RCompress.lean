@@ -303,3 +303,7 @@ import RCompress.Cost.ClientGap
 import RCompress.Cost.ClientChoice
 import RCompress.Cost.CutTest
 import RCompress.Formats.Brotli.ClientSource
+import RCompress.Cost.CutIntersect
+import RCompress.Cost.CommonCuts
+import RCompress.Cost.MaximumCut
+import RCompress.Experiments.CommonExamples

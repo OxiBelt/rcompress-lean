@@ -3333,3 +3333,16 @@ Using the same test at the cap would have missed 374.
 
 **Next.** Intersect these requirements for groups of
 clients and derive the maximum shared cut.
+
+## 200 · Intersect the entire cut sets
+
+**Proof.** A cap and two gap constraints merge exactly.
+The maximum and interior retain all decisions after
+normalization.
+
+**Evidence.** The common maximum differs from the
+smaller individual maximum for 410 of 4,608 pairs.
+[Full scan and endpoint exceptions](SharedIntersection.md).
+
+**Next.** Determine the minimum storage for all common
+cut queries at the largest dictionary bound.

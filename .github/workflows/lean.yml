@@ -815,3 +815,6 @@ jobs:
       - name: Check Shared Brotli positive-cut constraints at their last admissible value
         run: |
           .lake/build/bin/BClientStudy | cmp - Research/Data/BClients.csv
+      - name: Check optimal common suffix queries against all client cuts
+        run: |
+          .lake/build/bin/BCommonStudy | cmp - Research/Data/BCommon.csv
