@@ -596,3 +596,6 @@ jobs:
       - name: Verify self-delimiting Zstandard validation keys and short-code capacity
         run: |
           lake exe ZMixedStudy | cmp - Research/Data/ZMix.txt
+      - name: Check exact descriptor inversion and HTTP window rounding
+        run: |
+          lake exe ZGridStudy | cmp - Research/Data/ZGrid.csv

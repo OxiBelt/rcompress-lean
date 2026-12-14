@@ -87,3 +87,7 @@ import RCompress.Prefix.KeyCapacity
 import RCompress.Prefix.KeyRouting
 import RCompress.Prefix.KeyPolicies
 import RCompress.Cost.KeyTraffic
+import RCompress.Formats.Zstd.WindowGrid
+import RCompress.Formats.Zstd.GridCeiling
+import RCompress.Formats.Zstd.GridRobust
+import RCompress.Cost.GridBranch

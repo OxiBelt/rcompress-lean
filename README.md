@@ -167,6 +167,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Packed count bounds](Research/ZstdCountBounds.md) certifies successful construction, both byte totals and the sharp five-byte payload limit.
 [Active Huffman alphabets](Research/ZstdActiveKeys.md) finds the sharp 138-leaf ceiling for fixed 32-bit validation keys.
 [Mixed validation keys](Research/ZstdMixedKeys.md) solves the prefix capacity problem and compares four layouts per workload.
+[Window descriptor inversion](Research/ZstdGrid.md) proves exact rounding, HTTP feasibility and the nine-test tree bound.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

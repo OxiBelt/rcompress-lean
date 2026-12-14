@@ -2699,3 +2699,18 @@ maximizing short classes saved only two.
 
 **Next.** Return to frame re-advertisement. Solve exact
 rounding of the resource floors to Zstandard descriptors.
+
+## 165 · Round window requirements without a descriptor scan
+
+**Proof.** A logarithm and scaled quotient give the
+least representable multi-segment window. A binary
+constant-leaf tree has exact worst-case height nine
+over the full domain.
+
+**Evidence.** All 10,304 oracle queries agreed.
+Rounding cut the external cases with smaller windows
+from 21 to 11. [Limits and workload results](ZstdGrid.md).
+
+**Next.** Jointly optimize header length and declared
+window with the single-segment alternative and optional
+metadata.
