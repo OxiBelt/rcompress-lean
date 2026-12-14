@@ -529,3 +529,7 @@ jobs:
       - name: Compare marginal edit benefits with actual splice descriptors
         run: |
           lake exe EarnStudy | cmp - Research/Data/EarnTable.csv
+      - name: Verify optimal edit allocation against exhaustive position subsets
+        run: |
+          lake exe ThresholdStudy --oracle | cmp - Research/Data/ThresholdCheck.txt
+          lake exe ThresholdStudy | cmp - Research/Data/ThresholdCurve.csv

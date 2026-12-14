@@ -1448,3 +1448,9 @@ import RCompress.Cost.EarnCover
 import RCompress.Algorithms.EarnCode
 import RCompress.Algorithms.EarnIndex
 import RCompress.Cost.EarnObserve
+import RCompress.Core.Marginal
+import RCompress.Algorithms.MarginalCut
+import RCompress.Algorithms.GainBuckets
+import RCompress.Algorithms.GainThreshold
+import RCompress.Cost.GainQueries
+import RCompress.Cost.GainFront

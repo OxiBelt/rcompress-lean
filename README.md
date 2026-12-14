@@ -148,6 +148,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Reusable member parsing](Research/MemberCursor.md) checks entire gzip sequences and eliminates repeated suffix bit conversion.
 [Gzip series conversion](Research/Meld.md) proves exact reassembly, minimum windows and sharp wrapper savings at every frontier point.
 [Marginal edit values](Research/EditBenefits.md) prices an optional second change with eight three-bit answers and a 32-byte table.
+[Budget allocation](Research/EditThreshold.md) proves the optimal tie mask, complete benefit curve and sufficiency and necessity of six counts.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

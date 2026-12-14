@@ -2423,3 +2423,19 @@ A seven-bit input needs all seven individual probes.
 
 **Next.** Compute the exact benefit curve over a
 file-wide budget of optional changes.
+
+## 146 · Price optional edits by a dual threshold
+
+**Proof.** A six-count scan and a stable tie policy
+reach the exact maximum over all position subsets.
+Every budget through the positive population is an
+efficient point. The histogram and complete query
+behavior determine each other.
+
+**Evidence.** All 133989 budget decisions matched
+579195 exhaustive subsets over 19608 ordered lists.
+[Duality argument and reproduction](EditThreshold.md).
+
+**Next.** Characterize the retained information when
+budgets have a fixed ceiling and merge independently
+computed summaries.
