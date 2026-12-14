@@ -169,6 +169,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Mixed validation keys](Research/ZstdMixedKeys.md) solves the prefix capacity problem and compares four layouts per workload.
 [Window descriptor inversion](Research/ZstdGrid.md) proves exact rounding, HTTP feasibility and the nine-test tree bound.
 [Zstandard header frontiers](Research/ZstdHeaderMenu.md) solves the byte and window problem for every permitted subset of header forms.
+[Frame retargeting](Research/ZstdRetarget.md) emits exact frontier headers over an intact body and trailer with a checked and a trusted route.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

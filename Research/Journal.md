@@ -2727,3 +2727,17 @@ frontiers. A rollup combining two points was corrected.
 
 **Next.** Move the entire frame with the selected
 header, original block bytes and checksum.
+
+## 167 · Change only the standard frame header
+
+**Proof.** All legal target headers satisfy exactly
+the projected admission constraints. The emitted stream
+preserves the payload and checksum under the requested
+boundary rule or both rules.
+
+**Evidence.** Both Lean rules and Zstandard CLI 1.5.7
+decoded all 259 outputs. The checks include two
+dictionary arrangements. [Contract and vectors](ZstdRetarget.md).
+
+**Next.** Fuse the projection into validation and
+consume checksums without holding the full output.

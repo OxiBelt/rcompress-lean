@@ -602,3 +602,13 @@ jobs:
       - name: Compare enabled Zstandard header forms against exhaustive Pareto choices
         run: |
           lake exe ZHeaderStudy | cmp - Research/Data/ZHeaderChecks.txt
+      - name: Validate reheadered Zstandard streams with two boundary rules and every policy subset
+        run: |
+          lake exe ZMoveStudy .lake/retarget | cmp - Research/Data/ZMove.csv
+          for f in .lake/retarget/*.zst
+          do
+            for profile in zstd zstd-inclusive
+            do
+              .lake/build/bin/Pipe "$profile" 11 65551 < "$f" | cmp - "${f%-*}.bin"
+            done
+          done

@@ -94,3 +94,8 @@ import RCompress.Cost.GridBranch
 import RCompress.Formats.Zstd.CompactFields
 import RCompress.Formats.Zstd.CanonicalHeader
 import RCompress.Formats.Zstd.HeaderMenu
+import RCompress.Formats.Zstd.TargetMode
+import RCompress.Formats.Zstd.FrameAdmission
+import RCompress.Formats.Zstd.FramePareto
+import RCompress.Formats.Zstd.FrameCut
+import RCompress.Formats.Zstd.MoveFrame
