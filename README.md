@@ -141,6 +141,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Phase-independent rows](Research/PassRows.md) factors the guard into 116 proved-minimal count rows and a phase, with a 464-byte logical word table.
 [Fixed starting position](Research/KnownPhase.md) proves the 609-state minimum separately at every phase and realizes it as a decision table.
 [Alignment fillers](Research/Alignment.md) minimizes alignment under any block cap and reduces arbitrary schedules to three local choices.
+[Joining schedules](Research/JoinSchedule.md) computes exact byte, shift and insertion frontiers with polynomial state bounds.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

@@ -483,3 +483,11 @@ jobs:
             key=${f%.gz}
             .lake/build/bin/Pipe gzip 2 8 < "$f" | cmp - "${key%.1}.bin"
           done
+      - name: Verify Pareto joins against concrete filler enumeration
+        run: |
+          lake exe ChainStudy --oracle | grep '680 frontiers, 182120 layouts, 2582 nondominated triples'
+          lake exe ChainStudy .lake/grid | cmp - Research/Data/GridTests.csv
+          for f in .lake/grid/*.gz
+          do
+            gzip -dc < "$f" | cmp - "${f%-*}.bin"
+          done

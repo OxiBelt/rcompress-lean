@@ -2311,3 +2311,20 @@ corpus, alignment cost 39 bytes over 11 pairs.
 
 **Next.** Compute the exact Pareto front over long
 independent sequences using the eight possible phases.
+
+## 139 · Solve all eight phases simultaneously
+
+**Proof.** Two position parameters suffice to price
+each operand. Backwards propagation yields exactly the
+full Pareto set against all legal fillers. Each row has
+at most (3n+1)(6n+1) retained labels for n remaining
+components.
+
+**Evidence.** Coverage and exact prices held on 680
+frontiers and 182120 layouts. All 209 retained outputs
+decoded externally. Changing the corpus order changes
+the frontier from 45 to 29 points.
+[Workload results and proof](JoinSchedule.md).
+
+**Next.** Reuse aligned byte spans and measure how many
+source bytes really need bit operations.

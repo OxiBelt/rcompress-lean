@@ -1391,3 +1391,13 @@ import RCompress.Cost.AlignBytes
 import RCompress.Formats.Deflate.AlignHead
 import RCompress.Formats.Deflate.AlignJoin
 import RCompress.Experiments.AlignTrap
+import RCompress.Algorithms.JoinEffect
+import RCompress.Algorithms.JoinEdge
+import RCompress.Formats.Deflate.JoinPlay
+import RCompress.Oracle.JoinCatalogue
+import RCompress.Algorithms.JoinFront
+import RCompress.Algorithms.JoinTable
+import RCompress.Algorithms.JoinOptimal
+import RCompress.Cost.JoinRange
+import RCompress.Cost.JoinCap
+import RCompress.Cost.JoinWork
