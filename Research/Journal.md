@@ -2881,3 +2881,16 @@ All 20 workload groups matched the full selector.
 
 **Next.** Construct accepted frame series attaining
 the frontier bound at every permitted count.
+
+## 177 · Realize the rising frontier on wire
+
+**Proof.** Every positive n through 8,387,584 has an
+accepted n-frame series with n+1 distinct efficient
+bills. The construction uses standard RLE bodies.
+
+**Evidence.** The 4,096-frame sample yielded 4,097
+bills. All 134 emitted examples decoded externally.
+[Construction and limits](ZstdRising.md).
+
+**Next.** Test whether internal Zstandard headers can
+also be shortened, including an ambiguous count encoding.

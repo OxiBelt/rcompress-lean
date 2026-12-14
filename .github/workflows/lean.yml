@@ -679,3 +679,6 @@ jobs:
       - name: Classify Zstandard header savings and compare mixed-policy schedules
         run: |
           lake exe ZTariffStudy | cmp - Research/Data/ZTariff.csv
+      - name: Realize one efficient size change per HTTP-constrained Zstandard frame
+        run: |
+          lake exe ZRiseStudy .lake/rising | cmp - Research/Data/ZRising.csv

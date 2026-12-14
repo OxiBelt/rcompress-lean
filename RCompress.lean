@@ -143,3 +143,5 @@ import RCompress.Formats.Zstd.PriceSeries
 import RCompress.Formats.Zstd.HeaderSteps
 import RCompress.Cost.AllSavings
 import RCompress.Cost.RisingHeaders
+import RCompress.Experiments.RisingFrames
+import RCompress.Experiments.RisingSeries
