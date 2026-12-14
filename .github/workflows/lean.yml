@@ -491,3 +491,11 @@ jobs:
           do
             gzip -dc < "$f" | cmp - "${f%-*}.bin"
           done
+      - name: Check complete dynamic fillers with prescribed count and alignment
+        run: |
+          lake exe FillerStudy --census | cmp - Research/Data/FillerCensus.csv
+          lake exe FillerStudy .lake/fillers | cmp - Research/Data/FillerVectors.csv
+          for f in .lake/fillers/*.gz
+          do
+            gzip -dc < "$f" | cmp - "${f%.gz}.bin"
+          done

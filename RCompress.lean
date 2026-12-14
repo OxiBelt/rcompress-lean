@@ -1401,3 +1401,8 @@ import RCompress.Algorithms.JoinOptimal
 import RCompress.Cost.JoinRange
 import RCompress.Cost.JoinCap
 import RCompress.Cost.JoinWork
+import RCompress.Formats.Deflate.FillerBook
+import RCompress.Algorithms.FillerWords
+import RCompress.Formats.Deflate.FillerMore
+import RCompress.Cost.FillerFamily
+import RCompress.Cost.FillerOptimal

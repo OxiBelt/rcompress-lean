@@ -2328,3 +2328,19 @@ the frontier from 45 to 29 points.
 
 **Next.** Reuse aligned byte spans and measure how many
 source bytes really need bit operations.
+
+## 140 · Prescribe the low four HLIT bits and the alignment
+
+**Proof.** Complete silent dynamic blocks can take every
+length from 90 through 97 bits with any of sixteen HLIT
+values. Three code-length alphabets are necessary and
+sufficient for the four-symbol family. Two bounded words
+emit exactly the corresponding nonfinal blocks.
+
+**Evidence.** GNU gzip and pigz each decoded all 128
+witnesses. The enumeration checks every four-leaf tree
+and feasible command count in the family.
+[Derivation and direct emission](DynamicFillers.md).
+
+**Next.** Classify arbitrary terminal padding bits and
+minimize legal aligned fillers preserving them.
