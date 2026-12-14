@@ -3451,3 +3451,16 @@ matched the bounds. [Construction](ContainerFooterMinimum.md).
 
 **Next.** Connect footer access to directory seeking
 and full layout validation.
+
+## 205d · Resolve the directory without a resource pass
+
+**Proof.** Direct access agrees with every accepted
+physical-last layout. Requested bytes are bounded by the
+directory chunk plus 38, or 37 with a footer promise.
+
+**Evidence.** All 46 layouts matched. One changed
+header copy defeats a local-only validity inference.
+[Scope and costs](ContainerDirectoryJump.md).
+
+**Next.** Derive content slices directly from the
+copied directory headers.

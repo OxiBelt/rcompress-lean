@@ -340,3 +340,9 @@ import RCompress.Algorithms.FooterProbe
 import RCompress.Algorithms.FooterPromise
 import RCompress.Experiments.FooterPairs
 import RCompress.Cost.FooterMinimum
+import RCompress.Formats.Container.LastFooter
+import RCompress.Formats.Container.JumpChunk
+import RCompress.Formats.Container.JumpDirectory
+import RCompress.Formats.Container.IndexLayout
+import RCompress.Cost.DirectoryRequest
+import RCompress.Experiments.DirectoryInputs

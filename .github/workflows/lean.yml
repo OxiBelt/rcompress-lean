@@ -842,3 +842,6 @@ jobs:
       - name: Verify the 27 and 28 byte lower bounds on complete container footers
         run: |
           .lake/build/bin/CPromiseStudy | cmp - Research/Data/CPromise.csv
+      - name: Check exact Shared Brotli directory jumps and suffix bounds
+        run: |
+          .lake/build/bin/CDirectoryStudy | cmp - Research/Data/CDirectory.csv
