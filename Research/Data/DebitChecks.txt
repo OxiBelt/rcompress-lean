@@ -1,0 +1,2 @@
+29960 phase cases, 13206 accepted
+336 aligned prices, 103 dynamic wins, 1 unpruned tie, 42 identical outputs

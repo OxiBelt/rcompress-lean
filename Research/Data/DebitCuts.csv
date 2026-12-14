@@ -1,0 +1,4 @@
+case,tokens,history,output,fixed_bits,dynamic_bits,fixed_bytes,dynamic_bytes
+preset,9,1,27,118,109,15,14
+fresh,10,0,28,127,117,16,15
+literals,11,0,11,109,102,14,13

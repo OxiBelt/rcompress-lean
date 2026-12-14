@@ -451,3 +451,15 @@ jobs:
           else
             test "$?" -eq 2
           fi
+      - name: Check fixed cutoffs on short parses and strict boundary witnesses
+        run: |
+          lake exe DebitStudy --oracle | cmp - Research/Data/DebitChecks.txt
+          lake exe DebitStudy --vectors .lake/debit | cmp - Research/Data/DebitCuts.csv
+          for f in .lake/debit/*.gz
+          do
+            .lake/build/bin/Pipe gzip 1 28 < "$f" | cmp - "${f%-*}.bin"
+          done
+          for f in .lake/debit/*.zz
+          do
+            .lake/build/bin/Pipe zlib 1 27 "${f%.zz}.dict" < "$f" | cmp - "${f%-*}.bin"
+          done

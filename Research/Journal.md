@@ -2230,3 +2230,20 @@ complete examples and rejected the incomplete one.
 
 **Next.** Derive sharp cutoffs for safely skipping
 dynamic training, then price byte alignment alternatives.
+
+## 134 · Skip dynamic training on provably small parses
+
+**Proof.** The uniform cutoff is eight tokens with
+arbitrary history, nine if a literal occurs or the
+initial history is empty, and ten on literal streams.
+Each next count has a strict one-byte counterexample.
+A twelve-token scan preserves the exact trained selector.
+
+**Evidence.** The 29960 phase cases and 336 aligned
+price comparisons passed. All 42 complete outputs
+matched. The rule skips 1667 training calls on 3520
+deliberately short slices. [Proof and limits](FixedCutoffs.md).
+
+**Next.** Determine which summaries can be distinguished
+by any continuation and how much state decision tables
+actually require.
