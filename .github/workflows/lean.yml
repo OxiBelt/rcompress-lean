@@ -697,3 +697,6 @@ jobs:
         run: |
           lake exe ZProjectStudy --oracle | cmp - Research/Data/ZProject.txt
           lake exe ZProjectStudy | cmp - Research/Data/ZProject.csv
+      - name: Bound Zstandard normalization savings against accepted series sizes
+        run: |
+          lake exe ZBoundStudy | cmp - Research/Data/ZBound.csv

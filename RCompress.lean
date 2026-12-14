@@ -164,3 +164,7 @@ import RCompress.Formats.Zstd.ProjectionSeries
 import RCompress.Formats.Zstd.ProjectionExact
 import RCompress.Cost.ProjectionLimit
 import RCompress.Experiments.CompactSeries
+import RCompress.Cost.SequenceFloor
+import RCompress.Cost.NormalizationRatio
+import RCompress.Cost.SeriesRatio
+import RCompress.Experiments.RatioInputs

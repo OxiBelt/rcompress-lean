@@ -2946,3 +2946,16 @@ decoding. [Contracts](ZstdNormalization.md).
 
 **Next.** Bound the fractional size saving and find
 sharp examples for each count interpretation.
+
+## 177e · Bound the fraction of bytes removable
+
+**Proof.** Accepted default-policy blocks retain at
+least seven tenths of the bytes. The numeric-zero rule
+requires five eighths. A frame charge tightens both.
+
+**Evidence.** Eleven sizes in each candidate family
+had constant scaled slack.
+[Derivation](ZstdRewriteLimits.md).
+
+**Next.** Prove these families force the two limiting
+ratios and test them independently.
