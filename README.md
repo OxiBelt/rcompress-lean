@@ -211,6 +211,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Paired Shared Brotli edits](Research/BrotliPaired.md) selects and writes optimal suffix and window changes for validated file pairs.
 [Sharpness on full Shared Brotli files](Research/BrotliTradeSharp.md) constructs programs requiring all 15 ordinary or 53 extended points.
 [Exact shared dictionary cuts](Research/SharedGaps.md) proves disjoint positive window gaps and a six-bit intersection state.
+[Inverse suffix selection](Research/SharedCutTest.md) tests a prescribed cut and recovers its minimum window.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

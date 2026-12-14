@@ -3320,3 +3320,16 @@ pairwise state tests, agreed with enumeration.
 
 **Next.** Account separately for a client allowed to
 round up at its last feasible cut.
+
+## 199 · Separate the last allowable dictionary cut
+
+**Proof.** A cap and two positive-cut requirements
+characterize each client's feasible dictionary cuts.
+The least exponent is available directly.
+
+**Evidence.** The oracle agreed on 2,562,560 queries.
+Using the same test at the cap would have missed 374.
+[Proof and rejection cases](SharedCutTest.md).
+
+**Next.** Intersect these requirements for groups of
+clients and derive the maximum shared cut.

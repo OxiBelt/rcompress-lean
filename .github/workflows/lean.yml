@@ -812,3 +812,6 @@ jobs:
       - name: Verify inversion and exact intersection of Shared Brotli window gaps
         run: |
           .lake/build/bin/BAnchorStudy | cmp - Research/Data/BAnchor.csv
+      - name: Check Shared Brotli positive-cut constraints at their last admissible value
+        run: |
+          .lake/build/bin/BClientStudy | cmp - Research/Data/BClients.csv
