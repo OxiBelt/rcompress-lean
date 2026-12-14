@@ -2131,3 +2131,19 @@ tests. [Derivation, assumptions and replay](AdlerOmissions.md).
 
 **Next.** Select eligible positions directly from the token
 parse and quantify the net savings on actual dictionaries.
+
+## 128 · Share the omission pattern
+
+**Proof.** The pattern selector is optimal within its menu.
+Reconstructing a sparse masked dictionary and applying the
+identifier formula gives the intended preset. The zlib bytes
+and the receiver's output remain unchanged.
+
+**Evidence.** All 2048 subset cases and the 20 decoder
+comparisons passed. Moving selection outside the filter
+resolved an interpreted-run timeout. The extra savings were
+33 bytes over 11 corpus messages.
+[Selection, limits and handoff](SparseOmission.md).
+
+**Next.** Eliminate dependencies on the external dictionary
+even when changing the compressed body is unavoidable.

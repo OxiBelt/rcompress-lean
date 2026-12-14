@@ -407,3 +407,7 @@ jobs:
         run: |
           lake exe OmitStudy --oracle | grep '32385 short spans, 128 odd offsets, 8388608 recovered triples'
           lake exe OmitStudy --vectors | cmp - Research/Data/AdlerOmissions.csv
+      - name: Check optimal omitted values and reconstruct sparse presets
+        run: |
+          lake exe ThinStudy --oracle | grep -F '2048 layouts, #[1, 235, 478, 1334] by number of omissions'
+          lake exe ThinStudy .lake/thin | cmp - Research/Data/ThinVectors.csv

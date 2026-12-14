@@ -130,6 +130,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Wrapper transfer](Research/WrapperTransfer.md) preserves exact raw payloads and chooses the minimum zlib window.
 [Zlib dictionary rebinding](Research/ZlibRebind.md) reconstructs a valid preset from a separate sparse value list.
 [Dictionary identifier information](Research/AdlerOmissions.md) proves a sharp three-byte bound and all minimum-span placements.
+[Shared selection](Research/SparseOmission.md) uses the parse to choose dictionary omissions without transmitting positions.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

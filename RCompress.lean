@@ -1266,3 +1266,10 @@ import RCompress.Cost.SideCapacity
 import RCompress.Algorithms.AdlerPattern
 import RCompress.Algorithms.PatternProof
 import RCompress.Cost.OctetWidth
+import RCompress.Algorithms.PickPattern
+import RCompress.Algorithms.PickExact
+import RCompress.Algorithms.SideMask
+import RCompress.Algorithms.SideKeys
+import RCompress.Algorithms.SideShape
+import RCompress.Formats.Deflate.ThinValues
+import RCompress.Formats.Deflate.ThinRestore

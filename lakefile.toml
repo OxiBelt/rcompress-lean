@@ -1,6 +1,6 @@
 name = "rcompress-lean"
 version = "0.1.0"
-defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "RefitStudy", "RepriceStudy", "SortStudy", "RangeStudy", "DemandStudy", "BlockStudy", "ReuseStudy", "ReplayStudy", "RefillStudy", "Pipe", "WireStudy", "HeaderScanStudy", "FlagStudy", "BankStudy", "LiteralStudy", "ExchangeStudy", "ScheduleStudy", "CutStudy", "ForwardStudy", "FieldStudy", "SparseStudy", "PhaseStudy", "SourceStudy", "ZstdStreamStudy", "RunStudy", "AuxStudy", "FactorStudy", "CollapseStudy", "CutoffStudy", "FlatStudy", "TrainStudy", "SupportStudy", "DualStudy", "PhraseStudy", "CacheStudy", "DistanceStudy", "RegionStudy", "BurstStudy", "TicketStudy", "HistoryStudy", "RotationStudy", "RollingStudy", "RawStudy", "QuotaStudy", "CeilingStudy", "InputStudy", "ScriptStudy", "FineStudy", "CheckpointStudy", "ErrataStudy", "SpanStudy", "LiveStudy", "CountStudy", "SweepStudy", "ReportStudy", "DictStudy", "EchoStudy", "StripeStudy", "CRCStudy", "PivotStudy", "RankStudy", "AdlerStudy", "ProbeStudy", "EndpointStudy", "ClosureStudy", "DuoStudy", "HazardStudy", "AscendStudy", "InspectStudy", "CreditStudy", "RepackStudy", "BindStudy", "OmitStudy", "HashVectors", "ExtractRFC", "Audit"]
+defaultTargets = ["RCompress", "Tests", "Survey", "Discovery", "Vectors", "Layouts", "Tiles", "Routes", "Matches", "WriterStudy", "ParseStudy", "IndexStudy", "GroupStudy", "AliasStudy", "PriceStudy", "ZstdStudy", "Machines", "PreviewStudy", "Gaps", "BitStudy", "RowStudy", "StageStudy", "BookStudy", "DynamicStudy", "HeaderStudy", "JointStudy", "ZeroStudy", "RefitStudy", "RepriceStudy", "SortStudy", "RangeStudy", "DemandStudy", "BlockStudy", "ReuseStudy", "ReplayStudy", "RefillStudy", "Pipe", "WireStudy", "HeaderScanStudy", "FlagStudy", "BankStudy", "LiteralStudy", "ExchangeStudy", "ScheduleStudy", "CutStudy", "ForwardStudy", "FieldStudy", "SparseStudy", "PhaseStudy", "SourceStudy", "ZstdStreamStudy", "RunStudy", "AuxStudy", "FactorStudy", "CollapseStudy", "CutoffStudy", "FlatStudy", "TrainStudy", "SupportStudy", "DualStudy", "PhraseStudy", "CacheStudy", "DistanceStudy", "RegionStudy", "BurstStudy", "TicketStudy", "HistoryStudy", "RotationStudy", "RollingStudy", "RawStudy", "QuotaStudy", "CeilingStudy", "InputStudy", "ScriptStudy", "FineStudy", "CheckpointStudy", "ErrataStudy", "SpanStudy", "LiveStudy", "CountStudy", "SweepStudy", "ReportStudy", "DictStudy", "EchoStudy", "StripeStudy", "CRCStudy", "PivotStudy", "RankStudy", "AdlerStudy", "ProbeStudy", "EndpointStudy", "ClosureStudy", "DuoStudy", "HazardStudy", "AscendStudy", "InspectStudy", "CreditStudy", "RepackStudy", "BindStudy", "OmitStudy", "ThinStudy", "HashVectors", "ExtractRFC", "Audit"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -424,3 +424,7 @@ root = "BindStudy"
 [[lean_exe]]
 name = "OmitStudy"
 root = "OmitStudy"
+
+[[lean_exe]]
+name = "ThinStudy"
+root = "ThinStudy"
