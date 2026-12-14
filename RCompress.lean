@@ -184,3 +184,7 @@ import RCompress.Cost.ForecastInputs
 import RCompress.Cost.ForecastQuestions
 import RCompress.Cost.ForecastMinimum
 import RCompress.Cost.ForecastCertificate
+import RCompress.Formats.Zstd.LiteralTagValue
+import RCompress.Formats.Zstd.LiteralTagSlice
+import RCompress.Algorithms.SixDecision
+import RCompress.Cost.SixSites

@@ -3000,3 +3000,18 @@ the implemented transformation.
 
 **Next.** Try removing the seventh read under the
 literal-cut promise.
+
+## 177i · Remove exactly one probe with a stronger promise
+
+**Proof.** The first nibble distinguishes the longest
+header. In that case omit byte one and use only the
+high size bits. Six observations are sufficient and
+necessary for the default decision with a certified cut.
+
+**Evidence.** Both count rules matched on 2,582 certified
+cuts. The 55 existing files have 17 five-byte headers.
+[Limits and failed extension](ZstdSixQueries.md).
+
+**Next.** Analyze which parts of the memory and header
+reasoning carry over to Brotli's separate history and
+dictionary sources.

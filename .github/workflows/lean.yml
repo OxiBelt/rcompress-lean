@@ -709,3 +709,6 @@ jobs:
       - name: Verify byte observation lower bounds for Zstandard block forecasts
         run: |
           lake exe ZMarkStudy | cmp - Research/Data/ZMark.csv
+      - name: Verify the optimal six-byte decision when the literal cut is known to fit
+        run: |
+          lake exe ZSixStudy | cmp - Research/Data/ZSix.txt

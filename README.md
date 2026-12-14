@@ -189,6 +189,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Sharp Zstandard rewrite limits](Research/ZstdRewriteSharp.md) realizes the limiting fractions with complete frames and explicit formulas.
 [Seven-byte savings detector](Research/ZstdBlockBypass.md) proves a byte-identical bypass and finds no savings on 55 existing files.
 [Forecast probe lower bounds](Research/ZstdForecastLower.md) proves seven reads can be necessary even for a binary answer.
+[Optimal six-byte reuse decision](Research/ZstdSixQueries.md) proves the savings and the need for a certified cut.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
