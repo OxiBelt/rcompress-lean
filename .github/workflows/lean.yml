@@ -593,3 +593,6 @@ jobs:
       - name: Check the active-leaf threshold for fixed four-byte Huffman validation keys
         run: |
           lake exe ZActiveStudy | cmp - Research/Data/ZActive.csv
+      - name: Verify self-delimiting Zstandard validation keys and short-code capacity
+        run: |
+          lake exe ZMixedStudy | cmp - Research/Data/ZMix.txt

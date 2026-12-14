@@ -81,3 +81,9 @@ import RCompress.Cost.FiveBytes
 import RCompress.Prefix.ActiveBook
 import RCompress.Prefix.ActiveLimit
 import RCompress.Prefix.ActiveDirectory
+import RCompress.Core.ByteReserve
+import RCompress.Core.ByteEscape
+import RCompress.Prefix.KeyCapacity
+import RCompress.Prefix.KeyRouting
+import RCompress.Prefix.KeyPolicies
+import RCompress.Cost.KeyTraffic

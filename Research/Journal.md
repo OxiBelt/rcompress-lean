@@ -2685,3 +2685,17 @@ the expanded limit. [Decision thresholds](ZstdActiveKeys.md).
 
 **Next.** Determine the maximum short family for a
 self-delimiting four- or five-byte validation key.
+
+## 164 · Mix four- and five-byte validation keys
+
+**Proof.** At most 4,141,460,322 signatures can receive
+a short code. The sharp universal active threshold falls
+from 138 to 137 leaves when the keys must delimit themselves.
+
+**Evidence.** Per workload, active-first saved 91 key
+bytes in aggregate but needed two tables. The allocation
+maximizing short classes saved only two.
+[Wire conventions and tradeoffs](ZstdMixedKeys.md).
+
+**Next.** Return to frame re-advertisement. Solve exact
+rounding of the resource floors to Zstandard descriptors.

@@ -1,0 +1,1 @@
+4103 keys, 393 lex short, 406 active short, 40231 truncations, 406 redundant longs
