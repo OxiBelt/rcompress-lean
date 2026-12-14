@@ -3163,3 +3163,17 @@ at equal quality. [Artifacts and reproduction](BrotliModeStream.md).
 
 **Next.** Price the full edit without rendering a candidate
 per window, accounting for each internal realignment.
+
+## 189 · Price every window without emitting candidates
+
+**Proof.** Two canonical fragment forms suffice. Closing
+the wire reduces the summary to one scalar per mode.
+Growth is between zero and 2 + 256c bytes for c coded
+rows. The upper bound is attained for every c.
+
+**Evidence.** All 345,858 effect probes matched direct
+simulation. Twelve family streams decoded externally.
+[Derivation and sample files](BrotliModePrice.md).
+
+**Next.** Characterize the smaller observable state
+when the leading positions are restricted to WBITS.

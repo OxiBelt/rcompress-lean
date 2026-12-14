@@ -201,6 +201,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Cross-mode Brotli headers](Research/BrotliControlBridge.md) proves a sharp 2,048-bit coding-header change with an interoperable stream.
 [Brotli meta-block transport](Research/BrotliModeRows.md) connects address stability, control edits and exact padding at every boundary.
 [Reversible Brotli streams](Research/BrotliModeStream.md) proves byte-exact conversion back across modes and admissible windows.
+[Phase and size effects](Research/BrotliModePrice.md) proves the linear and balanced price algorithms and a sharp bound for every block count.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

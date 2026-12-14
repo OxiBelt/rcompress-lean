@@ -775,3 +775,7 @@ jobs:
             esac
             .lake/build/bin/Pipe "$profile" 11 50640 < "$f" | cmp - "${f%.br}.bin"
           done
+      - name: Check exact Brotli window prices and worst-case size growth
+        run: |
+          lake exe BPriceStudy | cmp - Research/Data/BPrice.csv
+          lake exe BPriceStudy .lake/bprice | cmp - Research/Data/BPriceSharp.csv

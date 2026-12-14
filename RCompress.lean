@@ -242,3 +242,10 @@ import RCompress.Formats.Brotli.ReadProgram
 import RCompress.Formats.Brotli.ModeStream
 import RCompress.Formats.Brotli.ModeProfile
 import RCompress.Formats.Brotli.ChangeMode
+import RCompress.Core.PhaseMap
+import RCompress.Core.PhaseTerminal
+import RCompress.Cost.PhaseClasses
+import RCompress.Algorithms.PhaseLanes
+import RCompress.Formats.Brotli.ModePrice
+import RCompress.Cost.ModeGrowth
+import RCompress.Experiments.GrowthFamily
