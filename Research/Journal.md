@@ -3177,3 +3177,24 @@ simulation. Twelve family streams decoded externally.
 
 **Next.** Characterize the smaller observable state
 when the leading positions are restricted to WBITS.
+
+## 189a · Keep a full clean qualification pass practical
+
+**Observation.** The hosted [profile run](https://github.com/OxiBelt/rcompress-lean/actions/runs/49336742450)
+succeeded in 50 minutes 34 seconds. Its Lean action took
+29 minutes 58 seconds. These observations concern the
+qualification workflow only.
+
+**Change.** The default Lake build already creates all 137
+targets used by the 219 subsequent Lake executable commands
+at this milestone. Run the resulting programs directly.
+Keep their arguments, fixtures and comparisons unchanged.
+Require pipeline failures to propagate with
+[explicit Bash](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_iddefaultsrun).
+Allow 90 minutes for the growing suite. Keep clean builds,
+tests, the proof audit, and fresh kernel replay enabled.
+When adding an executable check, include its binary in
+the default build.
+
+**Next.** Count the observable price classes after
+restricting inputs to legal Brotli streams.
