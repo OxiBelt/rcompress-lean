@@ -196,3 +196,7 @@ import RCompress.Formats.Brotli.WindowClass
 import RCompress.Cost.AddressClasses
 import RCompress.Algorithms.AddressFold
 import RCompress.Cost.LiveClass
+import RCompress.Formats.Brotli.AddressBody
+import RCompress.Formats.Brotli.AddressAudit
+import RCompress.Formats.Brotli.AddressSound
+import RCompress.Formats.Brotli.AddressCoding

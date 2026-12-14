@@ -718,3 +718,6 @@ jobs:
       - name: Compare compact Brotli window answers with direct address tests
         run: |
           lake exe BClassStudy | cmp - Research/Data/BClasses.csv
+      - name: Compare Brotli command traces and dictionary transformations against direct replay
+        run: |
+          lake exe BAuditStudy | cmp - Research/Data/BAudit.csv

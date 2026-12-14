@@ -192,6 +192,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Optimal six-byte reuse decision](Research/ZstdSixQueries.md) proves the savings and the need for a certified cut.
 [Brotli address preservation](Research/BrotliAddresses.md) characterizes every safe window change for a fixed reference trace.
 [Brotli window query states](Research/BrotliWindowClasses.md) proves exact class counts, merge equivalence and earliest saturation.
+[Brotli command tracing](Research/BrotliCommandTrace.md) recovers the exact address bound during ordinary decoding without storing a trace.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

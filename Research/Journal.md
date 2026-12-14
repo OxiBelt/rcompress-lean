@@ -3043,3 +3043,16 @@ Only the final class is invariant under continuation.
 
 **Next.** Capture the site maximum during the
 verified command interpreter, including silent steps.
+
+## 180 · Move the address test into the command interpreter
+
+**Proof.** Erasure preserves every success and failure.
+A successful observation has a matching finite trace,
+including zero-output steps, with exact peak and suffix.
+
+**Evidence.** All 11,244 structural transfers agreed.
+Dictionary transforms corrected 324 initial length
+assumptions. [Model and negative results](BrotliCommandTrace.md).
+
+**Next.** Repair a header width change at the first
+alignment point and preserve the remaining bytes.
