@@ -790,3 +790,6 @@ jobs:
       - name: Verify the two-point cross-mode Brotli window frontier
         run: |
           .lake/build/bin/BMenuStudy | cmp - Research/Data/BMenu.csv
+      - name: Compare Shared Brotli suffix admission with exhaustive address tests
+        run: |
+          .lake/build/bin/BSeedStudy | cmp - Research/Data/BSeed.csv

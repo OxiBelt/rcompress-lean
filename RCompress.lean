@@ -260,3 +260,10 @@ import RCompress.Cost.PriceLarge
 import RCompress.Formats.Brotli.ModeMenu
 import RCompress.Formats.Brotli.ModeCover
 import RCompress.Formats.Brotli.ModeFront
+import RCompress.Formats.Brotli.WordSlack
+import RCompress.Formats.Brotli.SourceBudget
+import RCompress.Formats.Brotli.BudgetFold
+import RCompress.Formats.Brotli.BudgetLeast
+import RCompress.Cost.BudgetCompact
+import RCompress.Algorithms.BudgetRecord
+import RCompress.Algorithms.BudgetFields

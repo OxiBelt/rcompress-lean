@@ -3225,3 +3225,16 @@ at most one byte away from the cheapest encoding.
 
 **Next.** Let the retained LZ dictionary length vary
 and derive joint source-preservation constraints.
+
+## 192 · Trade dictionary bytes for reachable output history
+
+**Proof.** For each proposed window, the summary
+selects the least admissible suffix or proves none
+works. It composes under reordered trace aggregation.
+
+**Evidence.** All 7,429,968 address queries agreed
+with exhaustive suffix enumeration.
+[Derivation and resource fields](BrotliSourceBudget.md).
+
+**Next.** Derive the exact frontier across windows
+and lift address preservation to command semantics.

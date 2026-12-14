@@ -204,6 +204,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Phase and size effects](Research/BrotliModePrice.md) proves the linear and balanced price algorithms and a sharp bound for every block count.
 [Price classes for legal streams](Research/BrotliModeRank.md) counts every realizable WBITS size pattern and supplies a dense numbering.
 [Cross-mode window selection](Research/BrotliModeMenu.md) proves a two-entry size and declaration frontier with a sharp one-byte tradeoff.
+[Shared suffix and window constraints](Research/BrotliSourceBudget.md) proves a compact 188-bit admission summary and minimum suffix lookup.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
