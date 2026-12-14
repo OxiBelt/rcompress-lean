@@ -42,3 +42,12 @@ import RCompress.Formats.Zstd.Huffman.WidthStream
 import RCompress.Formats.Zstd.Huffman.WidthFour
 import RCompress.Formats.Zstd.Literals.WidthPool
 import RCompress.Formats.Zstd.WidthVisit
+import RCompress.Prefix.OpenProfile
+import RCompress.Prefix.OpenWitness
+import RCompress.Prefix.OpenEquiv
+import RCompress.Prefix.ProfileRank
+import RCompress.Prefix.CountDigits
+import RCompress.Prefix.CountSeries
+import RCompress.Prefix.ProfileMinimum
+import RCompress.Prefix.CountLookup
+import RCompress.Prefix.ProfileDirect

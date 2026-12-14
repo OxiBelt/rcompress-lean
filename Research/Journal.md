@@ -2574,3 +2574,18 @@ signatures. [Tradeoffs and fixtures](ZstdWidth.md).
 
 **Next.** Count all possible signatures, including
 dependencies between depths, and rank them jointly.
+
+## 156 · Count every realizable Huffman boundary language
+
+**Proof.** Every feasible population path has a wire
+representative. A packed recurrence and dense numbering
+give exactly 43,439,245,624 classes, including 3,105,072,736
+that admit direct weight nibbles.
+
+**Evidence.** An independent forward census agrees.
+All 115 profiles with up to ten leaves round trip through
+the wire. An eager initialization was replaced with the
+proved numeral. [Derivation and cost](ZstdClasses.md).
+
+**Next.** Make full-size joint keys executable with
+shared counts. Compare storage and query costs.

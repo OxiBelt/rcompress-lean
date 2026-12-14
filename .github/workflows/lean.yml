@@ -569,3 +569,6 @@ jobs:
       - name: Check exact width-only parsing for complete Zstandard streams
         run: |
           lake exe ZWidthStudy | cmp - Research/Data/ZWidthChecks.txt
+      - name: Count all realizable Zstandard Huffman width signatures and test their ranks
+        run: |
+          lake exe ZProfileStudy | cmp - Research/Data/ZProfiles.csv
