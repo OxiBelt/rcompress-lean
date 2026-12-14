@@ -563,3 +563,6 @@ jobs:
       - name: Verify Zstandard inspection over checksum and credit boundaries
         run: |
           lake exe ZInspectStudy | cmp - Research/Data/ZInspect.csv
+      - name: Compare canonical threshold lanes against Zstandard Huffman parsing
+        run: |
+          lake exe ZThresholdStudy | cmp - Research/Data/ZThreshold.csv

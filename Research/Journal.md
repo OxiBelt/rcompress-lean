@@ -2546,3 +2546,17 @@ checksum-free variants passed on 55 workloads.
 
 **Next.** Remove symbol values from literal validation
 and measure the remaining length decisions.
+
+## 154 · Identify a Huffman book by its boundary decisions
+
+**Proof.** Ten thresholds suffice for all valid
+Zstandard books. Every difference between signatures
+is observable even to a one-code success test. Direct
+unsigned fields have a sharp 56-bit budget.
+
+**Evidence.** All 982,800 queries agreed with the
+canonical parser. Removing saturation broke 1,056.
+[Proof map and lane cost](ZstdThreshold.md).
+
+**Next.** Lift the threshold reader to literal streams,
+including four-way splits and reuse across blocks.

@@ -32,3 +32,9 @@ import RCompress.Formats.Zstd.InspectChain
 import RCompress.Formats.Zstd.InspectFrame
 import RCompress.Formats.Zstd.InspectStream
 import RCompress.Cost.InspectLimit
+import RCompress.Prefix.PrefixThreshold
+import RCompress.Prefix.ThresholdWidth
+import RCompress.Prefix.ThresholdBounds
+import RCompress.Prefix.ThresholdSIMD
+import RCompress.Prefix.ThresholdPack
+import RCompress.Prefix.ThresholdQuotient
