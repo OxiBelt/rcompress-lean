@@ -439,3 +439,8 @@ import RCompress.Cost.AliasLearn
 import RCompress.Formats.Deflate.AliasReuse
 import RCompress.Algorithms.AliasProfile
 import RCompress.Formats.Deflate.AliasLearned
+import RCompress.Oracle.AliasSchedule
+import RCompress.Oracle.AliasTranslate
+import RCompress.Oracle.AliasMinimum
+import RCompress.Oracle.AliasCompact
+import RCompress.Cost.AliasSearch

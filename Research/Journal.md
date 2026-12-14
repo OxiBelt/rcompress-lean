@@ -3740,3 +3740,15 @@ comparisons. Ties stay strict. [Decision and proof](DeflateAliasTraining.md).
 
 **Next.** Enumerate competing trees and spelling schedules
 independently, retaining mixed assignments in the oracle.
+
+## 206k · Cross-check all mixed spelling assignments
+
+**Proof.** The explicit schedule oracle preserves attainable
+prices both ways. Its minimum equals two trainings.
+
+**Evidence.** Independent enumeration covered 3,334,464
+assignment and tree pairs. No mixed pair won or tied.
+[Oracle boundaries](DeflateAliasOracle.md).
+
+**Next.** Determine whether an optimum can ever mix forms,
+using a strict capacity argument for unused leaves.
