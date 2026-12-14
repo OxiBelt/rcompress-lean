@@ -1,0 +1,7 @@
+case,split,choices,min_width,max_width,min_header,max_header
+binary,false,1,1,1,116,116
+binary,true,2,2,2,122,122
+flat,false,255,8,8,283,314
+flat,true,256,9,9,294,314
+deep,false,15,1,15,180,184
+deep,true,14,2,15,183,186

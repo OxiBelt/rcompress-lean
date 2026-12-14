@@ -417,3 +417,8 @@ import RCompress.Algorithms.AliasPlan
 import RCompress.Cost.AliasPlanCost
 import RCompress.Formats.Deflate.AliasConvert
 import RCompress.Cost.StrictRepair
+import RCompress.Prefix.ReplaceUnit
+import RCompress.Formats.Deflate.TreeUpdate
+import RCompress.Formats.Deflate.RevisedTree
+import RCompress.Cost.DonorBound
+import RCompress.Experiments.ChangeBook

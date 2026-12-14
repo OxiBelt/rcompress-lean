@@ -910,3 +910,6 @@ jobs:
       - name: Check whole-stream conversion to strict blocks with alignment and menu optima
         run: |
           .lake/build/bin/DBridgeStudy | cmp - Research/Data/DBridge.csv
+      - name: Verify strict tree repair and sharp bounds on replacement leaf widths
+        run: |
+          .lake/build/bin/DTradeStudy | cmp - Research/Data/DTrade.csv

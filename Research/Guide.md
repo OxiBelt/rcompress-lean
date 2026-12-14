@@ -305,3 +305,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Complete alternate DEFLATE streams](DeflateAliasStream.md) proves mixed-block parsing, token and output bounds, and strict-language inclusion.
 - [Alternate DEFLATE inside gzip and zlib](DeflateAliasWrappers.md) preserves wrapper integrity, credit and preset rules.
 - [Strict DEFLATE conversion](DeflateStrictTransfer.md) proves a menu-wide optimum across alignment changes and nonexpansion of ordinary inputs.
+- [DEFLATE leaf repair](DeflateDonor.md) constructs legal strict trees and proves a sharp nine-bit split guarantee.

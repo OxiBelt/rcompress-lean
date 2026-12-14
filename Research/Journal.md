@@ -3687,3 +3687,17 @@ and nonexpansion on strict inputs.
 
 **Next.** Repair the tree itself by transferring or
 subdividing an active leaf.
+
+## 206g · Restore an absent 285 by splitting or transferring a leaf
+
+**Proof.** Both edits preserve mass. Some legal split
+always gives the new leaf at most nine bits. A complete
+tree with 256 active leaves makes the bound tight.
+
+**Evidence.** All 543 eligible edits on three trees passed
+strict header and item checks. Even equal-width edits
+can differ by 20 header bits.
+[Derivation and costs](DeflateDonor.md).
+
+**Next.** Recover exact token availability and price each
+valid donor from a single histogram.
