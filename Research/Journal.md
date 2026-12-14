@@ -3648,3 +3648,16 @@ prefixes of the minima passed.
 
 **Next.** Integrate the variant into a compositional
 mixed-block grammar.
+
+## 206d · Track dynamic headers and preserve stored alignment
+
+**Proof.** One record sequence and bounded replay give
+a complete raw decoder with exact suffixes. All ordinary
+successes survive under the same tree rule.
+
+**Evidence.** Eighty mixed-block files, 3,340 byte
+truncations and all alignment residues passed.
+[Parser and bounds](DeflateAliasStream.md).
+
+**Next.** Apply the variant to gzip and zlib without
+relaxing wrapper integrity or history constraints.

@@ -901,3 +901,6 @@ jobs:
       - name: Check exact compatible body prices, suffix preservation and expansion limits
         run: |
           .lake/build/bin/DBodyStudy | cmp - Research/Data/DBody.csv
+      - name: Check compatible mixed-block streams, exact suffixes and strict inclusion
+        run: |
+          .lake/build/bin/DStreamStudy | cmp - Research/Data/DStream.csv

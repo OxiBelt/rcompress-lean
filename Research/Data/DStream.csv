@@ -1,0 +1,11 @@
+book,dynamic_alias,fixed_alias,bytes,cuts,padding_mask
+prefer,false,false,351,351,255
+prefer,false,true,359,359,255
+prefer,true,false,342,342,255
+prefer,true,true,350,350,255
+ordinary,false,false,337,337,255
+ordinary,false,true,345,345,255
+ordinary,true,false,356,356,255
+ordinary,true,true,364,364,255
+absent,true,false,264,264,255
+absent,true,true,272,272,255

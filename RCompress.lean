@@ -400,3 +400,9 @@ import RCompress.Formats.Deflate.AliasBody
 import RCompress.Formats.Deflate.AliasInflate
 import RCompress.Algorithms.AliasPick
 import RCompress.Cost.AliasTotals
+import RCompress.Formats.Deflate.AliasRecord
+import RCompress.Formats.Deflate.AliasScript
+import RCompress.Formats.Deflate.AliasStream
+import RCompress.Formats.Deflate.AliasBase
+import RCompress.Cost.AliasExtent
+import RCompress.Experiments.AliasVector
