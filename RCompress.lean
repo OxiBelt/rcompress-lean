@@ -444,3 +444,7 @@ import RCompress.Oracle.AliasTranslate
 import RCompress.Oracle.AliasMinimum
 import RCompress.Oracle.AliasCompact
 import RCompress.Cost.AliasSearch
+import RCompress.Prefix.UnusedMass
+import RCompress.Prefix.SupportDrop
+import RCompress.Prefix.StrictSupport
+import RCompress.Experiments.SupportTies

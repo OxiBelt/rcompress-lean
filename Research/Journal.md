@@ -3752,3 +3752,16 @@ assignment and tree pairs. No mixed pair won or tied.
 
 **Next.** Determine whether an optimum can ever mix forms,
 using a strict capacity argument for unused leaves.
+
+## 206k.1 · Quantify the penalty of unused codewords
+
+**Proof.** At least two observed symbols force an unused
+leaf to cost at least the minimum positive frequency above
+the optimal payload. Equality holds for every frequency.
+
+**Evidence.** 461,430 multiple-symbol checks and 180
+singleton checks retained the exception.
+[Capacity proof and scope](PrefixUnusedCost.md).
+
+**Next.** Use strict support to settle the missing mixed
+optima in the assignment experiment.

@@ -926,3 +926,6 @@ jobs:
       - name: Check compatible training against exhaustive assignments and complete codebooks
         run: |
           .lake/build/bin/DOracleStudy | cmp - Research/Data/DOracle.csv
+      - name: Check unused-leaf penalties, sharpness and the singleton exception
+        run: |
+          .lake/build/bin/DSlackStudy | cmp - Research/Data/DSlack.csv

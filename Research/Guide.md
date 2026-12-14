@@ -310,3 +310,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Minimum DEFLATE donor](DeflateDonorBest.md) ranks at most 569 repairs and optimizes complete headers for the chosen edit family.
 - [Two training cases](DeflateAliasTraining.md) optimize all dynamic payload books and all compatible spellings for a fixed parse.
 - [Independent DEFLATE alias oracles](DeflateAliasOracle.md) compare all schedules and small Kraft-complete trees against the optimized trainer.
+- [Unused prefix leaves](PrefixUnusedCost.md) proves a sharp minimum-frequency penalty and the singleton exception.
