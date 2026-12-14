@@ -296,3 +296,7 @@ Each study gives its own model, scope and reproducible checks.
 ## Corrections and standards
 
 - [Standards and errata audit](VerifiedErrata.md) checks all five verified records, proves a sharp Brotli repetition threshold and derives the HTTP window gate.
+
+## Experimental DEFLATE length aliases and compatibility
+
+- [Length-258 compatibility](DeflateLengthAlias.md) isolates the extra spelling and characterizes all new item accepts.

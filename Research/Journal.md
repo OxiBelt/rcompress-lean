@@ -3609,3 +3609,16 @@ Huffman examples followed the weight ordering rule.
 **Next.** Investigate a separate DEFLATE compatibility
 profile for the observed alias. Preserve the strict
 interpretation and its proofs.
+
+## 206a · Account for the last offset of length symbol 284
+
+**Proof.** A separate item reader permits exactly one
+additional spelling and preserves all original results.
+In fixed coding it costs five extra bits.
+
+**Evidence.** Every distance from one through 32,768
+passed both positive tests.
+[Policy boundary](DeflateLengthAlias.md).
+
+**Next.** Derive which spellings minimize bits under
+a dynamic alphabet and find tight differences.

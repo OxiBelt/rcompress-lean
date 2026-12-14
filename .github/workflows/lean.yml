@@ -892,3 +892,6 @@ jobs:
           printf 'abcabcabc' | "$v" zlib | "$p" zlib 2 9 | cmp - .lake/sample
           printf 'abcabcabc' | "$v" zstd-plain | "$p" zstd 2 9 | cmp - .lake/sample
           printf 'abcabcabc' | "$v" br-lz-auto | "$p" br 2 9 | cmp - .lake/sample
+      - name: Check strict and compatible DEFLATE lengths for every legal distance
+        run: |
+          .lake/build/bin/DAliasStudy | cmp - Research/Data/DAlias.csv

@@ -388,3 +388,7 @@ import RCompress.Cost.DirectorySample
 import RCompress.Cost.DirectoryRetention
 import RCompress.Algorithms.DirectoryStream
 import RCompress.Spec.Interpretations
+import RCompress.Formats.Deflate.AliasBand
+import RCompress.Formats.Deflate.AliasItem
+import RCompress.Formats.Deflate.AliasRead
+import RCompress.Cost.AliasOccurrence
