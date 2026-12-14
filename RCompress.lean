@@ -99,3 +99,8 @@ import RCompress.Formats.Zstd.FrameAdmission
 import RCompress.Formats.Zstd.FramePareto
 import RCompress.Formats.Zstd.FrameCut
 import RCompress.Formats.Zstd.MoveFrame
+import RCompress.Formats.Zstd.Capture
+import RCompress.Formats.Zstd.CapturePart
+import RCompress.Formats.Zstd.CaptureChain
+import RCompress.Formats.Zstd.CaptureFrame
+import RCompress.Cost.CaptureSpace

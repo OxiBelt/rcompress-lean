@@ -2741,3 +2741,17 @@ dictionary arrangements. [Contract and vectors](ZstdRetarget.md).
 
 **Next.** Fuse the projection into validation and
 consume checksums without holding the full output.
+
+## 168 · Reuse repeat resolution and retire output by block
+
+**Proof.** Fused traversal equals the two-pass checked
+plan on all inputs. The ring, current output block and
+digest tail satisfy a joint byte bound.
+
+**Evidence.** Prefix and policy comparisons agreed on
+5,544 calls. The external cases contain 1,005,702
+sequence resolutions that would otherwise repeat.
+[Evidence and peak definition](ZstdCapture.md).
+
+**Next.** Route checksum-free frames through width and
+geometry validation, preserving rejection and all plans.

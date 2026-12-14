@@ -612,3 +612,6 @@ jobs:
               .lake/build/bin/Pipe "$profile" 11 65551 < "$f" | cmp - "${f%-*}.bin"
             done
           done
+      - name: Check streaming Zstandard demand and checksum capture against two-pass planning
+        run: |
+          lake exe ZCaptureStudy | cmp - Research/Data/ZCaptureChecks.txt
