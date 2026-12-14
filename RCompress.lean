@@ -374,3 +374,8 @@ import RCompress.Formats.Container.FeePrefix
 import RCompress.Formats.Container.PriceCopy
 import RCompress.Formats.Container.PriceHint
 import RCompress.Cost.EarlyEntry
+import RCompress.Algorithms.HintWalk
+import RCompress.Algorithms.HintGuard
+import RCompress.Cost.HintThreshold
+import RCompress.Cost.HintCounter
+import RCompress.Cost.HintWork

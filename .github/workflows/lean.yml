@@ -869,3 +869,6 @@ jobs:
       - name: Check 38-byte charge readings against the full copied header grammar
         run: |
           .lake/build/bin/CQuoteStudy | cmp - Research/Data/CQuote.csv
+      - name: Check the charge-only guard, including weaker rejection cases
+        run: |
+          .lake/build/bin/CQuickStudy | cmp - Research/Data/CQuick.csv

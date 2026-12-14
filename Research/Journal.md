@@ -3549,3 +3549,16 @@ the full interpreter. [Cost and domain](ContainerChargePrefix.md).
 
 **Next.** Prove the integrated prefix-only guard
 cannot reject a successful archive.
+
+## 205l · Replace row validation by a price on the guard path
+
+**Proof.** Every full guard pass survives. Valid layouts
+have the same threshold, and final extraction agrees on
+all inputs.
+
+**Negative evidence.** Per footer mode, 908 of 12,800
+queries passed the new filter but failed its predecessor.
+[Contract and trade-offs](ContainerHintGuard.md).
+
+**Next.** Bound the minimum prefix for the charge-and-stride
+question, with and without a raw-codec promise.
