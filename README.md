@@ -231,6 +231,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [A 38-byte charge probe](Research/ContainerChargePrefix.md) skips dictionary references and checksums on the budget path.
 [A charge-only archive guard](Research/ContainerHintGuard.md) proves full extraction equivalence and measures the cost of weaker early rejection.
 [Minimal directory charge prefixes](Research/ContainerChargeMinimum.md) proves the 38-byte general and 27-byte raw-only thresholds.
+[Reusing surplus sample bytes](Research/ContainerChargeCache.md) proves no repeated input charge and exact successful scan volume.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

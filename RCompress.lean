@@ -383,3 +383,7 @@ import RCompress.Cost.ChargeQuestion
 import RCompress.Cost.RawCharge
 import RCompress.Experiments.ChargePairs
 import RCompress.Cost.ChargeMinimum
+import RCompress.Algorithms.DirectoryCache
+import RCompress.Cost.DirectorySample
+import RCompress.Cost.DirectoryRetention
+import RCompress.Algorithms.DirectoryStream

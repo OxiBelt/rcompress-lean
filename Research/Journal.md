@@ -3574,3 +3574,16 @@ depending on the codec promise.
 
 **Next.** Carry surplus sampled bytes across short
 entries and avoid duplicate requests.
+
+## 205n · Retain unused bytes across directory entries
+
+**Proof.** The cached probe yields identical credit,
+an exact charge for every complete interpreted sequence
+and a region-size bound on failed scans.
+
+**Evidence.** 7,170 archive checks matched. The tiny
+layout dropped from 9,602 to 1,280 requested bytes.
+[Cost model and tests](ContainerChargeCache.md).
+
+**Next.** Reconcile the standards and evidence indexes
+with the accumulated results.
