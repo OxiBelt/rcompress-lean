@@ -3400,3 +3400,16 @@ and decoded with full custom dictionary files.
 
 **Next.** Test the 68-bit lower bound when the only
 inputs to an aggregator are complete data streams.
+
+## 205 · Replace abstract probes with complete streams
+
+**Proof.** A fixed shared dictionary, a variable first
+file and a four-output-byte probe force 68 bits of
+intermediate information. A packed join attains it.
+
+**Evidence.** On smaller complete files the join matched
+all 284 paired planners. The minimum of the individual
+maxima missed 98. [Interface and limits](SharedWireMinimum.md).
+
+**Next.** Read Shared Brotli framing information from
+the end without scanning the whole stream.

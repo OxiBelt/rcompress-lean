@@ -326,3 +326,8 @@ import RCompress.Experiments.RealList
 import RCompress.Experiments.RealConflict
 import RCompress.Experiments.RealHistory
 import RCompress.Experiments.RealSchedule
+import RCompress.Cost.GroupPhysical
+import RCompress.Experiments.ProbeWire
+import RCompress.Experiments.ProbeClient
+import RCompress.Cost.PhysicalMinimum
+import RCompress.Algorithms.PhysicalPrice

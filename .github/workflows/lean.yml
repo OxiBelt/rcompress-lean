@@ -830,3 +830,6 @@ jobs:
       - name: Verify conflicting common-cut and resource-frontier witnesses on complete files
         run: |
           .lake/build/bin/BGroupRealStudy | cmp - Research/Data/BGroupReal.csv
+      - name: Check sharp group storage bounds using full Shared Brotli clients
+        run: |
+          .lake/build/bin/BPhysicalStudy | cmp - Research/Data/BPhysical.csv
