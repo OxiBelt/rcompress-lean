@@ -3360,3 +3360,16 @@ search and explicit probe merges.
 
 **Next.** Minimize the aggregate declared windows and
 common suffix simultaneously.
+
+## 202 · Keep scheduling objectives separate
+
+**Proof.** The sum and peak objectives share the
+least individual declarations at a fixed cut but
+have different dominance tests across cuts.
+
+**Evidence.** Both selectors matched exhaustive
+assignment on 320 workloads. Their answers differed
+on 38 pairs. [Assumptions and results](SharedGroupPrices.md).
+
+**Next.** Turn a selected group assignment into
+one dictionary and the corresponding data files.

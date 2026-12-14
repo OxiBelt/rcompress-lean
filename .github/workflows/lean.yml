@@ -821,3 +821,6 @@ jobs:
       - name: Verify minimal storage for exact and mergeable group cut queries
         run: |
           .lake/build/bin/BMinStudy | cmp - Research/Data/BMin.csv
+      - name: Compare concurrent and serial Shared Brotli group frontiers with enumeration
+        run: |
+          .lake/build/bin/BGroupStudy | cmp - Research/Data/BGroup.csv

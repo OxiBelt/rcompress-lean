@@ -312,3 +312,9 @@ import RCompress.Cost.GroupWitness
 import RCompress.Cost.GroupMinimum
 import RCompress.Algorithms.GroupCombine
 import RCompress.Cost.GroupProbe
+import RCompress.Cost.ClientPrices
+import RCompress.Cost.GroupCurve
+import RCompress.Cost.InitialPeak
+import RCompress.Cost.GroupEfficient
+import RCompress.Algorithms.GroupMenu
+import RCompress.Cost.GroupLimit

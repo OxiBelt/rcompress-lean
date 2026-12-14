@@ -214,6 +214,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Inverse suffix selection](Research/SharedCutTest.md) tests a prescribed cut and recovers its minimum window.
 [Shared dictionary groups](Research/SharedIntersection.md) proves a composable cut test and a closed form for the maximum common cut.
 [Minimum shared-cut storage](Research/SharedGroupWidth.md) proves the 62-bit final and 68-bit extensible state bounds.
+[Concurrent and sequential groups](Research/SharedGroupPrices.md) proves distinct exact frontiers and identifies the only peak plateau.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
