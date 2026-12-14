@@ -1,0 +1,6 @@
+case,message,tokens,cut,prefix_bytes,direct,greedy_fixed,dp_fixed,greedy_best,dp_best,selected,gzip
+edge,32770,128,128,32770,32818,31334,31327,29643,29636,29636,29654
+same,32770,128,128,32770,4112,211,211,51,51,51,69
+longest,33025,129,129,33025,4118,215,214,58,54,54,72
+tiny,17,2,1,11,12,12,12,12,12,12,30
+free,5,2,0,0,4,4,4,4,4,4,22

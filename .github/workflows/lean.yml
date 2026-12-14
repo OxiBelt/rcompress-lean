@@ -419,3 +419,11 @@ jobs:
           do
             .lake/build/bin/Pipe gzip 4096 33000 < "$f" | cmp - "${f%.gz}.bin"
           done
+      - name: Compare minimum prefix replacement against suffix replay
+        run: |
+          lake exe RefreshStudy --oracle | grep '16632 exact prefix thresholds'
+          lake exe RefreshStudy .lake/refresh | cmp - Research/Data/RefreshTests.csv
+          for f in .lake/refresh/*.gz
+          do
+            .lake/build/bin/Pipe gzip 4096 33025 < "$f" | cmp - "${f%.gz}.bin"
+          done

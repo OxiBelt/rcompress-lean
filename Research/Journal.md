@@ -2163,3 +2163,20 @@ reference messages totaled 378560 gzip bytes.
 
 **Next.** Reparse only through the last external reference,
 preserving the remaining tokens.
+
+## 130 · Reparse only through the last external match
+
+**Proof.** The first legal token boundary for retaining
+the suffix is computable by a bounded forward scan.
+The 33025-byte upper bound is sharp. A menu of prefix
+replacements preserves admission and output and cannot
+exceed the direct candidate's length.
+
+**Evidence.** All 16632 boundary decisions matched replay.
+On the 11 reference workloads, regenerating 220085 bytes
+and repricing the prefix reduced raw size by 4.24%
+compared with direct removal. GNU gzip decoded all
+16 outputs. [Conditions and methods](PrefixRefresh.md).
+
+**Next.** Share unchanged suffix statistics across the
+repaired parses and avoid writing discarded candidates.

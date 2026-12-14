@@ -1282,3 +1282,9 @@ import RCompress.Cost.DetachCost
 import RCompress.Cost.DetachLength
 import RCompress.Cost.DetachPeak
 import RCompress.Formats.Deflate.DetachWire
+import RCompress.Algorithms.Credit.LastReference
+import RCompress.Algorithms.Credit.SeekReference
+import RCompress.Algorithms.Credit.SuffixCut
+import RCompress.Formats.Deflate.PrefixRefresh
+import RCompress.Cost.LastPeak
+import RCompress.Formats.Deflate.PrefixMenu

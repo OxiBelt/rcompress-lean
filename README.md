@@ -132,6 +132,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Dictionary identifier information](Research/AdlerOmissions.md) proves a sharp three-byte bound and all minimum-span placements.
 [Shared selection](Research/SparseOmission.md) uses the parse to choose dictionary omissions without transmitting positions.
 [Dictionary removal](Research/PresetRemoval.md) translates genuinely preset-dependent zlib to gzip with sharp growth bounds.
+[Minimum prefix replacement](Research/PrefixRefresh.md) retains the longest reusable suffix and bounds regeneration by 33025 bytes.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
