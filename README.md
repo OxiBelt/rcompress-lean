@@ -193,6 +193,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Brotli address preservation](Research/BrotliAddresses.md) characterizes every safe window change for a fixed reference trace.
 [Brotli window query states](Research/BrotliWindowClasses.md) proves exact class counts, merge equivalence and earliest saturation.
 [Brotli command tracing](Research/BrotliCommandTrace.md) recovers the exact address bound during ordinary decoding without storing a trace.
+[First alignment repair](Research/FirstAlignment.md) proves exact prefix costs and independent two-byte source lanes for header substitution.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

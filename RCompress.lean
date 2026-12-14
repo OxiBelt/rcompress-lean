@@ -200,3 +200,9 @@ import RCompress.Formats.Brotli.AddressBody
 import RCompress.Formats.Brotli.AddressAudit
 import RCompress.Formats.Brotli.AddressSound
 import RCompress.Formats.Brotli.AddressCoding
+import RCompress.Core.FirstPad
+import RCompress.Core.PrefixRephase
+import RCompress.Core.EqualPhase
+import RCompress.Algorithms.PrefixLanes
+import RCompress.Algorithms.PrefixWaves
+import RCompress.Core.RephaseEdit

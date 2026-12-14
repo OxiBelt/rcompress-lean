@@ -3056,3 +3056,16 @@ assumptions. [Model and negative results](BrotliCommandTrace.md).
 
 **Next.** Repair a header width change at the first
 alignment point and preserve the remaining bytes.
+
+## 181 · Absorb the phase change at the first alignment
+
+**Proof.** Replacing a bit header can share the
+unchanged suffix after a single repair. Equal-width
+edits touch just the original header bytes. Consecutive
+masked waves are optimal under the one-byte lane model.
+
+**Evidence.** All 728,160 schedules matched direct
+repacking. [Algebra and lane costs](FirstAlignment.md).
+
+**Next.** Lift the repair through coded, raw, empty and
+metadata Brotli meta-blocks.

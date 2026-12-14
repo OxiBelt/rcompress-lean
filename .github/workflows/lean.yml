@@ -721,3 +721,6 @@ jobs:
       - name: Compare Brotli command traces and dictionary transformations against direct replay
         run: |
           lake exe BAuditStudy | cmp - Research/Data/BAudit.csv
+      - name: Verify first-alignment repair against scalar bit repacking
+        run: |
+          lake exe BPadStudy | cmp - Research/Data/BPad.csv
