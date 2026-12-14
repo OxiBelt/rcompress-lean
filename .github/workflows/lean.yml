@@ -895,3 +895,6 @@ jobs:
       - name: Check strict and compatible DEFLATE lengths for every legal distance
         run: |
           .lake/build/bin/DAliasStudy | cmp - Research/Data/DAlias.csv
+      - name: Check sharp prices for compatible and ordinary length encodings
+        run: |
+          .lake/build/bin/DPriceStudy | cmp - Research/Data/DPrice.csv

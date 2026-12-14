@@ -3622,3 +3622,16 @@ passed both positive tests.
 
 **Next.** Derive which spellings minimize bits under
 a dynamic alphabet and find tight differences.
+
+## 206b · Price both representations in the active books
+
+**Proof.** The two leaves and one fixed extra field
+determine the winner. Complete writable trees attain
+both extremal differences.
+
+**Evidence.** Of 254 representable width pairs, 15
+require the alias and another 45 strictly favor it.
+[Rule and census](DeflateAliasPrices.md).
+
+**Next.** Extend item-level optimality to an entire
+body and preserve bounded match execution.

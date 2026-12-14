@@ -392,3 +392,7 @@ import RCompress.Formats.Deflate.AliasBand
 import RCompress.Formats.Deflate.AliasItem
 import RCompress.Formats.Deflate.AliasRead
 import RCompress.Cost.AliasOccurrence
+import RCompress.Formats.Deflate.AliasWidth
+import RCompress.Formats.Deflate.AliasChoice
+import RCompress.Cost.AliasFee
+import RCompress.Experiments.AliasEdges
