@@ -3791,3 +3791,17 @@ Ten cases saved whole bytes. [All comparisons](DeflateTwoBooks.md).
 
 **Next.** Determine when a single exact header query
 certifies the entire byte decision.
+
+## 206l.1 · Query the winner at the lower bounds
+
+**Proof.** Comparing at both floors chooses the better
+first request pointwise. A second request occurs exactly
+when neither first request alone certifies the output.
+
+**Negative evidence.** The adaptive order beat both fixed
+orders on the numerical grid. With 83-bit floors it tied
+ordinary first on 60 emitted blocks, at 113 calls each.
+[Query model and experiment](DeflateHeaderGate.md).
+
+**Next.** Use the transmitted width vectors to strengthen
+the lower bounds while keeping exact emission.

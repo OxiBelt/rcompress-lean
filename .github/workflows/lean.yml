@@ -936,3 +936,8 @@ jobs:
         run: |
           awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DWire.csv > .lake/DWireQuick.csv
           .lake/build/bin/DWireStudy --quick | cmp - .lake/DWireQuick.csv
+      - name: Test lower-bound ordering and exact decisions with one header query
+        run: |
+          .lake/build/bin/DGateStudy --grid | cmp - Research/Data/DGateGrid.csv
+          awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DGate.csv > .lake/DGateQuick.csv
+          .lake/build/bin/DGateStudy --quick | cmp - .lake/DGateQuick.csv

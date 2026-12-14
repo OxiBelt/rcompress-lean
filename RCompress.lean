@@ -459,3 +459,9 @@ import RCompress.Cost.AliasFull
 import RCompress.Formats.Deflate.AliasConflict
 import RCompress.Cost.AliasPremium
 import RCompress.Experiments.TrainPatterns
+import RCompress.Algorithms.HeaderRace
+import RCompress.Cost.HeaderQuery
+import RCompress.Cost.HeaderOrder
+import RCompress.Algorithms.HeaderLazy
+import RCompress.Formats.Deflate.AliasRace
+import RCompress.Formats.Deflate.AliasGate
