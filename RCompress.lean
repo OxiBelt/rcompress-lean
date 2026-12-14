@@ -1414,3 +1414,16 @@ import RCompress.Algorithms.PadMinimum
 import RCompress.Cost.PadCensus
 import RCompress.Cost.PadSeam
 import RCompress.Formats.Deflate.PadWire
+import RCompress.Core.FlagByte
+import RCompress.Core.BitPrefix
+import RCompress.Formats.Deflate.FlagCut
+import RCompress.Cost.FlagRanges
+import RCompress.Cost.FlagLower
+import RCompress.Cost.FlagEdits
+import RCompress.Algorithms.FlagTail
+import RCompress.Algorithms.FlagWrite
+import RCompress.Cost.FlagSize
+import RCompress.Algorithms.PatchPolicy
+import RCompress.Algorithms.PatchRun
+import RCompress.Cost.PatchPrice
+import RCompress.Formats.Deflate.PatchLink

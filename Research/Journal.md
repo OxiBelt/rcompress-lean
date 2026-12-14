@@ -2360,3 +2360,19 @@ left byte, costing 15 extra bytes in all.
 
 **Next.** Prove a lower bound on source edits and
 emit only the changed bytes and the required suffix.
+
+## 142 · Keep every unaffected source byte by address
+
+**Proof.** The final flag and a possible partial tail
+are in distinct bytes. The exact edit cost is one if
+padding agrees and two otherwise. An indexed descriptor
+emits the shortest aligned wire within both limits.
+
+**Evidence.** All 3072 set-bit tests and 24480 budget
+combinations agreed with the reference. Forty outputs
+matched GNU gzip. Replacing quadratic list comparisons
+preserved all data. [Costs and handoff](ByteEdit.md).
+
+**Next.** Parse an entire gzip member sequence once
+while validating each independent token history, CRC
+and output size for reuse.

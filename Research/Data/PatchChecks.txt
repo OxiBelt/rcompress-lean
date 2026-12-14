@@ -1,0 +1,1 @@
+3072 bit clears, 24480 budgets, 1672 one-edit joins, 6128 unrestricted joins, tails 11 and 6

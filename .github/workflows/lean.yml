@@ -506,3 +506,11 @@ jobs:
           do
             gzip -dc < "$f" | cmp - "${f%.gz}.bin"
           done
+      - name: Verify byte edit lower bounds and indexed aligned join emission
+        run: |
+          lake exe PatchStudy --oracle | cmp - Research/Data/PatchChecks.txt
+          lake exe PatchStudy .lake/edits | cmp - Research/Data/PatchTests.csv
+          for f in .lake/edits/*.gz
+          do
+            gzip -dc < "$f" | cmp - "${f%-*}.bin"
+          done
