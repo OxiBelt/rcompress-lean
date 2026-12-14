@@ -3029,3 +3029,17 @@ condition is stronger than output equality.
 
 **Next.** Find the smallest mergeable state answering
 all same-mode window queries.
+
+## 179 · Number all same-mode window answers
+
+**Proof.** At most four ordinary or six extended
+state bits suffice. The exact per-window cardinal
+is necessary, with a copy witness for every class.
+Only the final class is invariant under continuation.
+
+**Evidence.** The direct address oracle checked
+55,311 state pairs over all 68 original declarations.
+[Classifier and assumptions](BrotliWindowClasses.md).
+
+**Next.** Capture the site maximum during the
+verified command interpreter, including silent steps.

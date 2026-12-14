@@ -192,3 +192,7 @@ import RCompress.Formats.Brotli.WindowAddress
 import RCompress.Formats.Brotli.AddressCopy
 import RCompress.Formats.Brotli.WindowFloor
 import RCompress.Experiments.AddressExample
+import RCompress.Formats.Brotli.WindowClass
+import RCompress.Cost.AddressClasses
+import RCompress.Algorithms.AddressFold
+import RCompress.Cost.LiveClass

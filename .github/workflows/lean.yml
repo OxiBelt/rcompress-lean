@@ -715,3 +715,6 @@ jobs:
       - name: Check address-preserving Brotli windows against direct source selection
         run: |
           lake exe AddressStudy | cmp - Research/Data/BAddress.txt
+      - name: Compare compact Brotli window answers with direct address tests
+        run: |
+          lake exe BClassStudy | cmp - Research/Data/BClasses.csv
