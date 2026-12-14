@@ -2198,3 +2198,19 @@ output. [Cost assumptions and replay](Sharing.md).
 **Next.** Combine independent compressed payloads while
 preserving their original entropy-coded bits. Derive
 the complete byte-saving rule including stored alignment.
+
+## 132 · Splice independent raw DEFLATE streams
+
+**Proof.** Scanning and repacking preserves entropy bits
+and the concatenation of independently admitted outputs.
+The first realignment in the second stream decides whether
+one byte is saved. A fused field writer attains the minimum
+number of 64-bit insertions in the stated model.
+
+**Evidence.** A 2056-state packing oracle, 288 small pairs
+and 26 external decodes passed. Across 11 corpus pairs,
+packing across barriers saved only 27 insertions. A legal
+4098-block case saved 4097. [Models and replay](Splice.md).
+
+**Next.** Exploit byte-aligned regions, price optional
+empty aligners and compose checked gzip members.

@@ -1,0 +1,12 @@
+case,message,blocks_a,blocks_b,bytes_a,bytes_b,left_phase,lead_phase,joined,saved,per_block,fused
+alice29.txt.bin-asyoulik.txt.bin,277268,1,1,54405,48920,1,5,103324,1,12916,12916
+asyoulik.txt.bin-cp.html.bin,149782,1,2,48920,7973,5,6,56893,0,7113,7112
+cp.html.bin-fields.c.bin,35753,2,1,7973,3116,6,5,11089,0,1387,1387
+fields.c.bin-grammar.lsp.bin,14871,1,1,3116,1216,5,2,4331,1,542,542
+grammar.lsp.bin-kennedy.xls.bin,1033465,1,6,1216,206749,2,1,207964,1,25998,25996
+kennedy.xls.bin-lcet10.txt.bin,1456498,6,3,206749,144856,1,4,351604,1,43955,43951
+lcet10.txt.bin-plrabn12.txt.bin,908615,3,4,144856,195177,4,7,340033,0,42508,42505
+plrabn12.txt.bin-ptt5.bin,995077,4,11,195177,56420,7,6,251597,0,31457,31450
+ptt5.bin-sum.bin,551456,11,3,56420,12902,6,6,69322,0,8673,8666
+sum.bin-xargs.1.bin,42467,3,1,12902,1730,6,7,14632,0,1831,1829
+xargs.1.bin-alice29.txt.bin,156316,1,1,1730,54405,7,1,56134,1,7018,7017

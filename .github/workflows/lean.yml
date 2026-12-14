@@ -430,3 +430,11 @@ jobs:
       - name: Compare deferred pricing with eager materialization across suffix cuts
         run: |
           lake exe SharingStudy --quick | grep '11 split prices, 18 menu comparisons, 8 empty parser calls avoided'
+      - name: Check direct DEFLATE joins and the minimum number of word insertions
+        run: |
+          lake exe SpliceStudy --oracle | grep '2056 packing optima, 288 payload joins, 112 savings on 256 phase cases'
+          lake exe SpliceStudy .lake/splice | cmp - Research/Data/SpliceTests.csv
+          for f in .lake/splice/*.gz
+          do
+            .lake/build/bin/Pipe gzip 8192 65536 < "$f" | cmp - "${f%.gz}.bin"
+          done

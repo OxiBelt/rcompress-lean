@@ -134,6 +134,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Dictionary removal](Research/PresetRemoval.md) translates genuinely preset-dependent zlib to gzip with sharp growth bounds.
 [Minimum prefix replacement](Research/PrefixRefresh.md) retains the longest reusable suffix and bounds regeneration by 33025 bytes.
 [Pricing a common suffix](Research/Sharing.md) proves byte-identical deferred selection and exact token contributions.
+[Raw DEFLATE joins](Research/Splice.md) proves the exact byte saving and an optimal field packing schedule across block boundaries.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible
