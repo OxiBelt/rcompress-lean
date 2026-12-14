@@ -1427,3 +1427,11 @@ import RCompress.Algorithms.PatchPolicy
 import RCompress.Algorithms.PatchRun
 import RCompress.Cost.PatchPrice
 import RCompress.Formats.Deflate.PatchLink
+import RCompress.Formats.Deflate.MemberCursor
+import RCompress.Formats.Deflate.MemberSpan
+import RCompress.Formats.Deflate.MemberEdges
+import RCompress.Formats.Deflate.MemberSeries
+import RCompress.Cost.MemberLower
+import RCompress.Formats.Deflate.MemberScan
+import RCompress.Cost.MemberRestart
+import RCompress.Cost.MemberCost

@@ -514,3 +514,7 @@ jobs:
           do
             gzip -dc < "$f" | cmp - "${f%-*}.bin"
           done
+      - name: Compare shared member cursors with independent gzip parses
+        run: |
+          lake exe MemberStudy --oracle | grep '96 exact triples, 578 rejections'
+          lake exe MemberStudy | cmp - Research/Data/MemberCases.csv

@@ -145,6 +145,7 @@ The [sparse FSE optimizer](Research/SparseFSE.md) minimizes serialized Huffman w
 [Constrained dynamic fillers](Research/DynamicFillers.md) realizes all 128 combinations of opening bits and alignment in two inserts.
 [Padding reuse](Research/PaddingReuse.md) classifies all 255 phase and tail combinations and minimizes compatible aligned joins.
 [Byte edit certificates](Research/ByteEdit.md) proves exactly one or two changed left bytes and emits a checked range descriptor.
+[Reusable member parsing](Research/MemberCursor.md) checks entire gzip sequences and eliminates repeated suffix bit conversion.
 
 See the [standards ledger](Research/Standards.md)
 for the exact scope and [journal](Research/Journal.md) for reproducible

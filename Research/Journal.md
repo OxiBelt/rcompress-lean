@@ -2376,3 +2376,19 @@ preserved all data. [Costs and handoff](ByteEdit.md).
 **Next.** Parse an entire gzip member sequence once
 while validating each independent token history, CRC
 and output size for reuse.
+
+## 143 · Share byte and bit tails across a gzip file
+
+**Proof.** A single bit expansion and synchronized
+cursors produce reusable compressed pieces with exact
+record and admission equivalence. The 20-byte member
+minimum is sharp. Repeated bit conversion reaches a
+quadratic lower bound on minimal members.
+
+**Evidence.** The two paths matched on the 96 valid
+triples, rejected 578 inputs and agreed on 13 file
+workloads. [Traffic model and replay](MemberCursor.md).
+
+**Next.** Use validated entries to assemble single
+gzip and zlib outputs and prove their exact costs
+and minimum required window.
