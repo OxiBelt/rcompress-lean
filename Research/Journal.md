@@ -3765,3 +3765,16 @@ singleton checks retained the exception.
 
 **Next.** Use strict support to settle the missing mixed
 optima in the assignment experiment.
+
+## 206k.2 · Resolve the mixed-spelling conjecture
+
+**Proof.** Every compatible payload optimum with a 284
+alias omits 285. Fixed-book mixed optima instead occur
+precisely at equal immediate prices.
+
+**Evidence.** Out of 1,976 mixed schedules, 988 tied on
+fixed books. None tied globally. A one-bit loss occurs.
+[Proof and tight case](DeflateNoMix.md).
+
+**Next.** Charge fully optimized headers and compare
+decisions before and after final byte rounding.

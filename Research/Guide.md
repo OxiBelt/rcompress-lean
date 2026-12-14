@@ -311,3 +311,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Two training cases](DeflateAliasTraining.md) optimize all dynamic payload books and all compatible spellings for a fixed parse.
 - [Independent DEFLATE alias oracles](DeflateAliasOracle.md) compare all schedules and small Kraft-complete trees against the optimized trainer.
 - [Unused prefix leaves](PrefixUnusedCost.md) proves a sharp minimum-frequency penalty and the singleton exception.
+- [No mixed global payload minima](DeflateNoMix.md) proves strict domination, characterizes fixed-book ties and exhibits a one-bit loss.

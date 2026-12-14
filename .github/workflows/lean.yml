@@ -929,3 +929,6 @@ jobs:
       - name: Check unused-leaf penalties, sharpness and the singleton exception
         run: |
           .lake/build/bin/DSlackStudy | cmp - Research/Data/DSlack.csv
+      - name: Check strict exclusion of mixed spelling minima and fixed-tree ties
+        run: |
+          .lake/build/bin/DOnlyStudy | cmp - Research/Data/DOnly.csv

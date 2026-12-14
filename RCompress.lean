@@ -448,3 +448,8 @@ import RCompress.Prefix.UnusedMass
 import RCompress.Prefix.SupportDrop
 import RCompress.Prefix.StrictSupport
 import RCompress.Experiments.SupportTies
+import RCompress.Cost.UnusedAlias
+import RCompress.Formats.Deflate.AliasTag
+import RCompress.Algorithms.AliasExtreme
+import RCompress.Cost.NoAliasMix
+import RCompress.Experiments.MixedAlias
