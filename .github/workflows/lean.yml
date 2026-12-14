@@ -858,3 +858,7 @@ jobs:
         run: |
           .lake/build/bin/CProbeStudy --oracle | cmp - Research/Data/CProbe.txt
           .lake/build/bin/CProbeStudy | cmp - Research/Data/CProbe.csv
+      - name: Check directory cursor stopping, visited rows and exact credit
+        run: |
+          .lake/build/bin/CDebitStudy --oracle | cmp - Research/Data/CDebit.txt
+          .lake/build/bin/CDebitStudy | cmp - Research/Data/CDebit.csv

@@ -3513,3 +3513,15 @@ agreed. [Schedules](ContainerEntryProbes.md).
 
 **Next.** Scan the directory up to the first
 over-budget or malformed item.
+
+## 205i · Stop on the first excessive charge
+
+**Proof.** A bounded-sample cursor matches a full list
+of interpreted entries. The attempted rows are exactly
+those whose preceding charges fit.
+
+**Evidence.** 16,912 credit checks matched, including
+maximal headers and short reads. [Stop law](ContainerDebit.md).
+
+**Next.** Integrate the prefix scan with direct directory
+access and preserve full extraction on every input.

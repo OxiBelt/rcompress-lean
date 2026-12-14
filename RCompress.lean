@@ -362,3 +362,6 @@ import RCompress.Formats.Container.IndexProbe
 import RCompress.Algorithms.EntryPeek
 import RCompress.Algorithms.EntryRetain
 import RCompress.Cost.EntryPeeks
+import RCompress.Formats.Container.DirectoryItems
+import RCompress.Algorithms.EntryDebit
+import RCompress.Cost.EntryStop

@@ -1,0 +1,1 @@
+16912 checks, 2009 successful, 16170 below attempt bound
