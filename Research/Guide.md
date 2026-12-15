@@ -335,3 +335,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Zero-run price differences](DeflatePriceSlopes.md) prove concavity and three simultaneous bounds on the first increment.
 - [A sharp 26-bit price increment](DeflateSlopeMaximum.md) uses run separation and a complete cross-alphabet witness.
 - [Forty-bit header cost records](DeflatePricePacking.md) rank an explicit envelope, prove both inverses and recover all query answers.
+- [Packed all-alphabet optimizer](DeflatePackedBank.md) proves byte identity with a 320-byte price bank and at most 25 tail probes.

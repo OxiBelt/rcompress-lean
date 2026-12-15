@@ -1,0 +1,5 @@
+case,runs,distinct,available,decode_tail,peak_tail,header
+attained,54,27,4088,6623,25,320
+peak,318,8,3584,0,0,573
+empty,3,256,3584,4480,10,88
+dense,4,1,4096,0,0,224

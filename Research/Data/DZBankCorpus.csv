@@ -1,0 +1,12 @@
+case,runs,distinct,available,decode_tail,peak_tail,header
+alice29.txt.bin,103,252,3584,3592,10,625
+asyoulik.txt.bin,97,215,3584,4320,10,591
+cp.html.bin,111,267,3584,4320,10,584
+fields.c.bin,99,215,3584,4320,10,524
+grammar.lsp.bin,105,223,3584,4320,10,514
+kennedy.xls.bin,91,8,3584,0,0,659
+lcet10.txt.bin,103,257,3584,3943,10,616
+plrabn12.txt.bin,108,257,3584,3592,10,627
+ptt5.bin,229,258,3584,1584,5,1081
+sum.bin,229,8,3584,0,0,971
+xargs.1.bin,96,216,3584,4320,10,493

@@ -980,3 +980,6 @@ jobs:
         run: |
           .lake/build/bin/DZAreaStudy | cmp - Research/Data/DZArea.csv
           .lake/build/bin/DZRankStudy | cmp - Research/Data/DZRank.csv
+      - name: Verify the 320-byte price bank inside the all-alphabet header optimizer
+        run: |
+          .lake/build/bin/DZBankStudy | cmp - Research/Data/DZBank.csv

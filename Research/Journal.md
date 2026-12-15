@@ -4045,3 +4045,16 @@ for the stated record envelope.
 
 **Next.** Substitute the packed bank inside complete
 header selection and count storage and lookup work.
+
+## 206l.20 · Use the packed bank in the full header optimizer
+
+**Proof.** All 64 cells preserve every queried price.
+The resulting raw bytes agree with the uncached arithmetic
+implementation. Each bank has a 320-byte packed payload.
+
+**Evidence.** The tail decoder used at most ten coefficient
+probes on the corpus and 25 on the constructed limit.
+[Work and storage costs](DeflatePackedBank.md).
+
+**Next.** Return to the opt-in length experiment and
+check complete wrapper decisions.

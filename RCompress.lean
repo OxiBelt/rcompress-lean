@@ -550,3 +550,7 @@ import RCompress.Core.CurveOrder
 import RCompress.Algorithms.CurvePacking
 import RCompress.Cost.CurveEnvelope
 import RCompress.Cost.CurveRanks
+import RCompress.Algorithms.CompactResponses
+import RCompress.Algorithms.CompactSearch
+import RCompress.Formats.Deflate.PackedColumns
+import RCompress.Cost.CompactColumnSpace
