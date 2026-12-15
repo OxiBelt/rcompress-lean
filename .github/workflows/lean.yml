@@ -1175,3 +1175,6 @@ jobs:
         run: |
           .lake/build/bin/CReachStudy | cmp - Research/Data/CReach.csv
           .lake/build/bin/CMinStudy | cmp - Research/Data/CMin.csv
+      - name: Check independent lane restoration and exact checkpoint width thresholds
+        run: |
+          .lake/build/bin/CPackStudy | cmp - Research/Data/CPack.csv

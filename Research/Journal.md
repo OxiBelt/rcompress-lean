@@ -4838,3 +4838,19 @@ on all 140,152 packet partitions.
 
 **Next.** Pack several independent header states
 jointly and identify the exact bit thresholds.
+
+## 223 · Jointly optimal header checkpoints
+
+**Proof.** The ordered product requires the exact
+width of the population raised to the lane count.
+Random access and updating one lane preserve every
+other lane. Both alphabets need 49n+1 bits through
+117 positive lanes.
+
+**Evidence.** The experiments check 205,526 unaffected
+lane pairs. Packing nine states saves one 64-bit
+word. Packing 64 saves bits but no words.
+[Derivation and limits](GzipHeaderPacking.md).
+
+**Next.** Exploit minimum continuation lengths to
+minimize polling subject to bounded overread.

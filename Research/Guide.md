@@ -409,3 +409,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Exactly when a running CRC can shrink](GzipHeaderQuotient.md) distinguishes full-state phases from a final fixed countdown that needs only a projected half.
 - [Dense numbering of distinguished header states](GzipHeaderNumbering.md) uses disjoint phase ranges and a CRC projection to reduce the live codebook to 566,291,572,919,328 indices.
 - [The exact live gzip header population](GzipHeaderMinimum.md) gives a prefix of at most 13 bytes for each of the 566,291,572,919,328 required states.
+- [Jointly optimal header checkpoints](GzipHeaderPacking.md) packs ordered lanes at their counting bound and proves the 117-lane transition.
