@@ -316,3 +316,4 @@ Each study gives its own model, scope and reproducible checks.
 - [DEFLATE header query order](DeflateHeaderGate.md) proves an exact one-call test and pointwise optimal ordering for the two-book writer.
 - [Mandatory run starts](DeflateWidthLower.md) derive a per-book header floor with fewer exact searches on the synthetic grid.
 - [Zero-run representation](DeflateRunFloor.md) strengthens the header floor and proves a one-training shortcut for identical inputs.
+- [Short width runs](DeflateShortRuns.md) strengthen the price certificate and reduce corpus header queries to one per file.

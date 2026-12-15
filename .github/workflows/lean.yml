@@ -949,3 +949,7 @@ jobs:
         run: |
           awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DHPair.csv > .lake/DHPairQuick.csv
           .lake/build/bin/DHPairStudy --quick | cmp - .lake/DHPairQuick.csv
+      - name: Check short-run header bounds and exact search decisions on the corpus
+        run: |
+          awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DHeavy.csv > .lake/DHeavyQuick.csv
+          .lake/build/bin/DHeavyStudy --quick | cmp - .lake/DHeavyQuick.csv

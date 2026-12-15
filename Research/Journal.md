@@ -3833,3 +3833,16 @@ one needed just one call. [Comparison](DeflateRunFloor.md).
 
 **Next.** Charge all mandatory direct occurrences within
 short runs and revisit the remaining corpus pair.
+
+## 206l.4 · Exploit all forced symbols inside short runs
+
+**Proof.** Direct coding is mandatory up to length three
+on positive widths and length two on zero. Higher sound
+floors never increase the best request count.
+
+**Evidence.** All eleven corpus inputs needed just one
+query each under the new model. The sixty synthetic
+pairs needed 68 in total. [Thresholds and costs](DeflateShortRuns.md).
+
+**Next.** Replace the remaining run-length dynamic program
+with a bounded arithmetic search.

@@ -474,3 +474,9 @@ import RCompress.Cost.ZeroStartWidth
 import RCompress.Cost.BoundaryLedger
 import RCompress.Formats.Deflate.BoundaryFloor
 import RCompress.Formats.Deflate.QuietGate
+import RCompress.Spec.HeaderObligations
+import RCompress.Cost.ObligatoryWords
+import RCompress.Cost.ObligatoryRuns
+import RCompress.Formats.Deflate.ShortFloor
+import RCompress.Cost.RequestMonotone
+import RCompress.Formats.Deflate.ShortGate
