@@ -609,3 +609,11 @@ Each study gives its own model, scope and reproducible checks.
 - [When one snapshot gather suffices](WaveSymbolicLanes.md) compiles the operations into literals, history addresses and internal lane references.
 - [Parallel lane resolution by table doubling](WavePointerDoubling.md) turns any legal short issue into independent gathers using powers of the dependency map.
 - [Exact shuffle depth and the sharp width limit](WaveSeparation.md) converts synchronization to a numerical predecessor test with a tight uniform-family solution.
+- [Executing a partition across token boundaries](WaveExecution.md) composes arbitrary mixed-depth issues into a checked decoder.
+- [Skipping the longest universally resolved prefix](WaveDoublingWork.md) proves an exact shortcut and a matching worst-case lookup count.
+
+## Exact schedule synthesis for mixed LZ waves
+
+- [A monotone lower endpoint for every legal start](WaveLimits.md) reduces the set of legal cuts to one prefix maximum per mode.
+- [An exhaustive oracle for weighted issues](WaveOracle.md) enumerates all allowed ordered partitions and checks each piece by descriptor substitution.
+- [Moving the last issue to its earliest legal start](WavePrefix.md) eliminates all other final cut positions for nonnegative per-mode prices.

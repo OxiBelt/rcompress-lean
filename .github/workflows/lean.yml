@@ -1658,3 +1658,18 @@ jobs:
       - name: Check exact forwarding thresholds against smaller stage budgets
         run: |
           .lake/build/bin/WDepthStudy | cmp - Research/Data/WDepth.csv
+      - name: Compare cross-token issue plans and reject invalid schedules
+        run: |
+          .lake/build/bin/WExecStudy | cmp - Research/Data/WExec.csv
+      - name: Compare dense, prefix-trimmed and active table substitutions
+        run: |
+          .lake/build/bin/WCostStudy | cmp - Research/Data/WCost.csv
+      - name: Check all wave intervals against fresh table execution
+        run: |
+          .lake/build/bin/WLimitsStudy | cmp - Research/Data/WLimits.csv
+      - name: Compare every legal small partition with actual issued bytes
+        run: |
+          .lake/build/bin/WOracleStudy | cmp - Research/Data/WOracle.csv
+      - name: Test prefix contraction and start relocation against all small schedules
+        run: |
+          .lake/build/bin/WPrefixStudy | cmp - Research/Data/WPrefix.csv

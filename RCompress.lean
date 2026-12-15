@@ -847,3 +847,8 @@ import RCompress.Algorithms.Waves.ByteProgram
 import RCompress.Algorithms.Waves.SymbolicLanes
 import RCompress.Algorithms.Waves.PointerDoubling
 import RCompress.Algorithms.Waves.WaveSeparation
+import RCompress.Algorithms.Waves.WaveExecution
+import RCompress.Algorithms.Waves.DoublingWork
+import RCompress.Algorithms.Waves.WaveLimits
+import RCompress.Algorithms.Waves.WaveOracle
+import RCompress.Algorithms.Waves.WavePrefix

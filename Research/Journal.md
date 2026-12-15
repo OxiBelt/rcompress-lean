@@ -6946,3 +6946,48 @@ the same workload and each directory placement.
 [Derivation and limits](WaveSeparation.md).
 
 **Next.** Compose legal issues into a complete byte program with an exact independent partition relation.
+
+## 246.4 · Executing a partition across token boundaries
+
+**Proof.** The executable succeeds exactly for the declared legal schedules and token expansions within credit. A mode with enough forwarding depth for its width reaches the minimum possible number of issues.
+
+**Evidence.** At width 32, 256 synthetic six-token programs need 444 grouped issues against 1,536 separate issues. Direct gathers alone cannot execute those grouped plans. All invalid schedule controls are refused.
+[Derivation and limits](WaveExecution.md).
+
+**Next.** Account for the inactive lanes and stage depth before comparing work, and look for schedules that adapt to actual dependency chains.
+
+## 246.5 · Skipping the longest universally resolved prefix
+
+**Proof.** After r stages the first min(n,2^r) entries require no more updates. No larger prefix can be ignored uniformly. The trimmed work sum bounds active references and is attained on distance-one runs.
+
+**Evidence.** 253 width and distance pairs compare full tables with prefix trimming. At width 256, distance one reduces 2,048 dense lane updates to 1,793, all active.
+[Derivation and limits](WaveDoublingWork.md).
+
+**Next.** Use numerical dependencies to compute every legal issue start for a chosen end without trying each slice.
+
+## 247 · A monotone lower endpoint for every legal start
+
+**Proof.** For end e, mode width w and r stages, legal starts form an interval up to e−1. The lower endpoint is the maximum of e−w and all 2^r-hop ancestors through e. It never moves backwards. All nonempty subintervals are legal in the same mode.
+
+**Evidence.** Every boundary on six patterns under 36 width and stage settings agrees with executing the isolated wave on its committed history. There are 39,627 legal intervals out of 114,048 trials.
+[Derivation and limits](WaveLimits.md).
+
+**Next.** Construct a complete partition oracle and prove a faster recurrence charged by mode.
+
+## 247.1 · An exhaustive oracle for weighted issues
+
+**Proof.** The listed schedules and the independent partition relation coincide. The oracle minimizes any nonnegative integral mode fee, including zero prices and cases without a feasible plan.
+
+**Evidence.** Every ternary operation string through length five under four menus gives 1,456 cases, 730 solvable. All 179,890 schedules replay to the scalar result.
+[Derivation and limits](WaveOracle.md).
+
+**Next.** Prove the cheapest prefix value is nondecreasing, then price only the earliest feasible predecessor under each mode.
+
+## 247.1.1 · Moving the last issue to its earliest legal start
+
+**Proof.** Every legal schedule can end its final mode at the same endpoint but start it at the earliest feasible cut, at no greater price simultaneously for every fee function on modes.
+
+**Evidence.** For length five, 138,750 of 162,315 tested partitions can increase the final width. Of these, 130,194 delete at least one earlier issue.
+[Derivation and limits](WavePrefix.md).
+
+**Next.** Use the replacement lemma as the completeness direction of an executable dynamic program.
