@@ -1147,3 +1147,6 @@ jobs:
       - name: Check interruption after a fixed probe count including duplicate requests
         run: |
           .lake/build/bin/GPrefixStudy | cmp - Research/Data/GPrefix.csv
+      - name: Change an interior answer and preserve earlier probes across surrounding records
+        run: |
+          .lake/build/bin/GSwitchStudy | cmp - Research/Data/GSwitch.csv

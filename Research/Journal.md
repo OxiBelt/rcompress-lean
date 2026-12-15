@@ -4718,3 +4718,18 @@ exhibit an unseen rejection witness.
 
 **Next.** Turn a rejected continuation into a legal
 large-jump input with the same earlier answers.
+
+## 217.8 · Changing an adaptive path inside a valid region
+
+**Proof.** Any omitted high byte admits a same-length
+legal alternative at the same record start. It
+preserves the earlier records, forces the high-byte
+probe and retains the interior requests.
+
+**Evidence.** 56 combinations of surrounding records
+exercise absolute offsets through 249 and exact
+tail preservation in 65,535-byte inputs.
+[Derivation and limits](GzipValidationSwitch.md).
+
+**Next.** Account separately for observations needed
+by every retained record outside the jump.
