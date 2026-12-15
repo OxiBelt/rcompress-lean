@@ -1895,3 +1895,12 @@ jobs:
       - name: Compare actual sink delays with the exact task-length criterion
         run: |
           .lake/build/bin/WDelayStudy | cmp - Research/Data/WDelay.csv
+      - name: Check collapsed modes, original-price recovery and lag-constrained plan minima
+        run: |
+          .lake/build/bin/WMenuStudy | cmp - Research/Data/WMenu.csv
+      - name: Compare all lag, fee and actual history thresholds with the joint short oracle
+        run: |
+          .lake/build/bin/WLagChoiceStudy | cmp - Research/Data/WLagChoice.csv
+      - name: Compare checked sink and byte outcomes against scalar expansion at every lag
+        run: |
+          .lake/build/bin/WConsumeStudy | cmp - Research/Data/WConsume.csv

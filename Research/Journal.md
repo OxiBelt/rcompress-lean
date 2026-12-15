@@ -7657,3 +7657,30 @@ the same workload and each directory placement.
 [Derivation and limits](WaveIssueLatency.md).
 
 **Next.** Transform issue modes to enforce lag without losing the original fees when two transformed modes coincide.
+
+## 247.7.6.6.4 · Issue clipping with physical fee recovery
+
+**Proof.** The budget decision on the narrowed menu is equivalent to the existence of a real plan meeting the observed lag contract. Every narrowed plan lifts without changing its billed price.
+
+**Evidence.** All 240 minimum queries matched exhaustive filtering and all 76,890 transformed plans replayed. Directly charging the artificial modes missed 120 minima.
+[Derivation and limits](WaveDelayMenu.md).
+
+**Next.** Use this transformation in minimum-history selection and prove minimality against all actual lag-constrained schedules.
+
+## 247.7.6.6.5 · Joint history, fee and observed latency selection
+
+**Proof.** Given a validated parse the planner either proves infeasibility or returns a byte-correct witness satisfying observable lag, history and fee limits. It minimizes actual demand then the fee at that demand. Its decision work depends on the lag ceiling.
+
+**Evidence.** 3,276 queries on six workloads matched the complete short oracle with 2,064 selected plans. The folded search made 3,879 price probes.
+[Derivation and limits](WaveDelaySearch.md).
+
+**Next.** Execute the selected addresses through the bounded issue machine and expose the output fold under preflight.
+
+## 247.7.6.7 · Checked run replay into an arbitrary consumer
+
+**Proof.** Consumer success is equivalent to a legal expansion, sufficient output credit, a feasible observed lag and fee policy, and the exact scalar fold. The byte collector has a scalar-equivalent fallback for every lag.
+
+**Evidence.** 8,960 policy calls, 3,080 well-formed and credit-admissible controls, 2,262 successful constrained reads and 256 separate fallback tests.
+[Derivation and limits](WaveBandExecution.md).
+
+**Next.** Price cross-token direct scheduling inside a parse, where history and pending capacity affect candidate selection.

@@ -926,3 +926,6 @@ import RCompress.Algorithms.Waves.BoundedIssue
 import RCompress.Algorithms.Waves.IssueFold
 import RCompress.Algorithms.Waves.IssuePrefix
 import RCompress.Algorithms.Waves.IssueLatency
+import RCompress.Algorithms.Waves.DelayMenu
+import RCompress.Algorithms.Waves.DelaySearch
+import RCompress.Algorithms.Waves.BandExecution
