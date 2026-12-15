@@ -444,3 +444,5 @@ Each study gives its own model, scope and reproducible checks.
 - [Sharp work bounds for the release calendar](ContainerActivationTraffic.md) counts each removed threshold once and bounds unsuccessful probes across queries.
 - [Remove thresholds already reflected at zero shift](ContainerPositiveCrossings.md) separates fixed address widths from the events that can still grow as a directory moves.
 - [Release addresses at the exact source cut](ContainerAddressStamps.md) represents directory movement by one stamp per copied row and at most one more for repeated metadata.
+- [Merge release-stamped price columns](ContainerClockMerge.md) combines ordered radix streams and the calendar with a linear comparison bound.
+- [Compute all placed directory spans together](ContainerAllPlacements.md) produces one price per physical gap and preserves every fixed-gap selection and refusal.

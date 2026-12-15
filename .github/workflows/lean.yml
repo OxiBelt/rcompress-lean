@@ -1253,3 +1253,9 @@ jobs:
       - name: Check pointer release against recomputed values
         run: |
           .lake/build/bin/DLocusStudy | cmp - Research/Data/DLocus.csv
+      - name: Compare merged price columns with direct evaluation
+        run: |
+          .lake/build/bin/DPassStudy | cmp - Research/Data/DPass.csv
+      - name: Replay complete size vectors across all insertion gaps
+        run: |
+          .lake/build/bin/DSizeStudy | cmp - Research/Data/DSize.csv

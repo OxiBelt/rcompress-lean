@@ -712,3 +712,5 @@ import RCompress.Formats.Container.ActivationArray
 import RCompress.Formats.Container.ActivationWork
 import RCompress.Formats.Container.PositiveThreshold
 import RCompress.Formats.Container.PointerRelease
+import RCompress.Formats.Container.PriceColumns
+import RCompress.Formats.Container.AllSizes

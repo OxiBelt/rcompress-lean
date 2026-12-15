@@ -5224,3 +5224,34 @@ exercise metadata, padding and physical positions.
 
 **Next.** Merge the release-stamped columns and
 bound total comparisons over all candidate gaps.
+
+## 233.86 · Merge release-stamped price columns
+
+**Proof.** Ordering the events preserves every
+eligible subset's price. Merging and processing
+the stream costs at most 33r+n tests for r
+address records and n queries.
+
+**Evidence.** Forty configurations produce 2,084
+queries. The shared comparison count is 15,214
+versus 1,452,911 independent-sweep comparisons.
+[Derivation and limits](ContainerClockMerge.md).
+
+**Next.** Expose a vector interface with the same
+choices and failures as individual placed writers.
+
+## 233.87 · Compute all placed directory spans together
+
+**Proof.** The vector has one more entry than the
+source has chunks. In-range indexing and writing
+refine the individual gap solver. The full comparison
+bound is 33 times the row count plus chunk count
+plus 34.
+
+**Evidence.** Across 18 workloads, 282 gaps give
+273 admitted placements. The 64-resource case
+ranges from 436 to 452 directory bytes.
+[Derivation and limits](ContainerAllPlacements.md).
+
+**Next.** Include queue pressure and file cost
+in a separate Pareto frontier for each source.
