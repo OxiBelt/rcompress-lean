@@ -1118,3 +1118,7 @@ jobs:
           .lake/build/bin/GTurnStudy | cmp - Research/Data/GTurn.csv
           .lake/build/bin/GTurnStudy --oracle | cmp - Research/Data/GTurn.txt
           .lake/build/bin/GRatioStudy | cmp - Research/Data/GRatio.csv
+      - name: Compare validation-only reads with forced-position and mutation oracles
+        run: |
+          .lake/build/bin/GFlagStudy | cmp - Research/Data/GFlag.csv
+          .lake/build/bin/GHighStudy | cmp - Research/Data/GHigh.csv

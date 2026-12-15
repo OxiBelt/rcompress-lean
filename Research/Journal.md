@@ -4581,3 +4581,18 @@ The variable layout has a single cluster at width
 **Next.** Change the observable from full directory
 recovery to validation alone and rederive required
 byte positions.
+
+## 215 · Three probes for validation and a sharp size threshold
+
+**Proof.** Omitting the first identifier byte preserves
+Boolean validation. The three-probe baseline is
+pointwise optimal below 65,284 bytes. On any valid
+extra region it exceeds certificate cost by at most 63.
+
+**Evidence.** 218,880 single-byte substitutions check
+the validator. A forcing oracle classifies 979,185
+position masks on small layouts.
+[Derivation and limits](GzipSubfieldValidation.md).
+
+**Next.** Look for a legal region attaining the full
+63-read saving.
