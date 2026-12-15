@@ -492,3 +492,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Appendable checkpoints at the counting bound](ContainerTileRank.md) ranks reversed histories to update a compact index with no replay of preceding tiles.
 - [Reaching the exact one-word limit](ContainerTileRegister.md) shifts the count window backward to fit the entire 103-byte checkpoint domain.
 - [Invert the lagged count window](ContainerTileUnpack.md) restores a compact checkpoint with four 64-bit count lanes and an index.
+- [Bounding rank width with one finite certificate](ContainerTileDensity.md) bounds the checkpoint size at every extent from two recurrence values.
+- [Jumping to an arbitrary count with four coefficients](ContainerTileDoubling.md) replaces linear replay of individual extent changes with one composition per binary digit.
+- [Outward rounding for binary count jumps](ContainerTileRounding.md) encloses every shifted count using small coefficients and a shared exponent.

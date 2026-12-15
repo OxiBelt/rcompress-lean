@@ -1370,3 +1370,12 @@ jobs:
       - name: Check reverse window arithmetic and both rejection boundaries
         run: |
           .lake/build/bin/TReadStudy | cmp - Research/Data/TRead.csv
+      - name: Bound rank bits by translated counts over multiple block lengths
+        run: |
+          .lake/build/bin/TDensityStudy | cmp - Research/Data/TDensity.csv
+      - name: Compare binary shift powers with a linear count oracle
+        run: |
+          .lake/build/bin/TDoubleStudy | cmp - Research/Data/TDouble.csv
+      - name: Cross-check quantized shifts and expose precision failures
+        run: |
+          .lake/build/bin/TRoundStudy | cmp - Research/Data/TRound.csv

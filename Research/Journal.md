@@ -5746,3 +5746,47 @@ its original extent and rank.
 
 **Next.** Quantify how quickly the exact checkpoint
 requirement grows for larger extents.
+
+## 242.6 · Bounding rank width with one finite certificate
+
+**Proof.** A(n)A(m) ≤ A(n+m) ≤ A(n+3)A(m).
+Counting a product extent in the two possible orders
+turns a finite calculation into a global bit bound.
+
+**Evidence.** A kernel check at 1,024 gives rates
+640/1,024 and 643/1,024. Testing larger strides
+reveals a useful reduction in slack.
+[Derivation and limits](ContainerTileDensity.md).
+
+**Next.** Square the transition in coefficient form to
+avoid linear scans for a large stride.
+
+## 242.61 · Jumping to an arbitrary count with four coefficients
+
+**Proof.** Translated counts form a positive linear
+operator. Squaring and optionally shifting the operator
+preserves its action at every base index. The iteration
+count equals the binary length.
+
+**Evidence.** All four entries matched across 4,112
+extents, including 262,147. The largest count took
+164,204 bits.
+[Derivation and limits](ContainerTileDoubling.md).
+
+**Next.** Round coefficients outward while preserving
+the operator inequalities for every base index.
+
+## 242.62 · Outward rounding for binary count jumps
+
+**Proof.** Nonnegative composition transports the row
+inequalities. Dividing the two rows outward and adjusting
+the exponent encloses every translated count. Each
+stored row sum stays below 2^p+4.
+
+**Evidence.** At 48-bit precision the lower estimate vanishes
+on the power-of-two sweep starting at exponent 57.
+Larger precision preserved positive bounds.
+[Derivation and limits](ContainerTileRounding.md).
+
+**Next.** Extract a uniform width certificate without
+expanding the potentially enormous counts.
