@@ -378,3 +378,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Overlapping run edits](DeflatePairCorrection.md) correct a swapped pair in constant local work under fixed metadata prices.
 - [Strict tree transpositions](DeflateExchangePrice.md) price both payload and header and certify the best single exchange under frozen metadata prices.
 - [Monotone exchange scan](DeflateExchangeWindow.md) preserves the best single swap score with at most 17 candidates per width on average.
+- [Bounded exchange training](DeflateExchangeTraining.md) certifies a non-growing raw stream and compares per-input cost frontiers for four search budgets.

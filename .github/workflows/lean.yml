@@ -1081,3 +1081,6 @@ jobs:
         run: |
           .lake/build/bin/XWindowStudy | cmp - Research/Data/XWindow.csv
           .lake/build/bin/XSearchStudy | cmp - Research/Data/XSearch.csv
+      - name: Check exchange stopping, wire savings and two wrapper round trips
+        run: |
+          .lake/build/bin/XChooseStudy .lake/xchoose | cmp - Research/Data/XChoose.csv

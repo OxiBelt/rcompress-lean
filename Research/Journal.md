@@ -4460,3 +4460,18 @@ different tickets. [Sweep and limits](DeflateExchangeWindow.md).
 
 **Next.** Iterate the update with a strict stopping rule
 and check serialized final blocks against external readers.
+
+## 206zh · Reuse prices across a sequence of strict swaps
+
+**Proof.** Each accepted move drops the original-price
+objective by at least one bit. Its value plus one calls
+suffice to certify stationarity. The bounded writer
+retains the predicted reduction on the final wire and
+round trips through both wrappers.
+
+**Evidence.** The largest tested budget saved ten bytes
+over eleven corpus files. Six files saved no bytes.
+[Training and replay](DeflateExchangeTraining.md).
+
+**Next.** Study the information a gzip header reader
+must preserve across a stream interruption.
