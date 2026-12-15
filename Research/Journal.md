@@ -4389,3 +4389,18 @@ did not improve any of the 21 writer cases.
 
 **Next.** Determine which donors can share work before
 materializing a complete key or revised book.
+
+## 206zc · Classify the remaining run fragments before editing
+
+**Proof.** An internal change in a nonzero run leaves two
+positive fragments with at most six distinct price signatures.
+The terminal run descriptor must include the following vector
+before using this equivalence.
+
+**Evidence.** 147,904 site and replacement checks retained
+128,917 representatives. Ignoring the extension produced
+516 groups of tests with collisions.
+[Key and counterexample](DeflateFlankClasses.md).
+
+**Next.** Screen candidate groups before the expensive legal
+header-key computation.

@@ -1060,3 +1060,8 @@ jobs:
         run: |
           .lake/build/bin/DCompactStudy --quick | cmp - <(head -8 Research/Data/DCompact.csv)
           .lake/build/bin/DRepairStudy .lake/drepair | cmp - Research/Data/DRepair.csv
+      - name: Check localized run edits, boundary extension and stale index collisions
+        run: |
+          .lake/build/bin/DSideStudy | cmp - Research/Data/DSide.csv
+          .lake/build/bin/DLocateStudy | cmp - Research/Data/DLocate.csv
+          .lake/build/bin/DSiteStudy | cmp - Research/Data/DSite.csv
