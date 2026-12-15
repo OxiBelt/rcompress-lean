@@ -495,3 +495,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Bounding rank width with one finite certificate](ContainerTileDensity.md) bounds the checkpoint size at every extent from two recurrence values.
 - [Jumping to an arbitrary count with four coefficients](ContainerTileDoubling.md) replaces linear replay of individual extent changes with one composition per binary digit.
 - [Outward rounding for binary count jumps](ContainerTileRounding.md) encloses every shifted count using small coefficients and a shared exponent.
+- [A fixed arithmetic reservation within two bits](ContainerTileEstimate.md) bounds every serializable tile family instance using one multiplication and a power-of-two division.
+- [A sixteen-cell certificate for joining extents](ContainerTileProducts.md) controls the correction for tiles crossing a proposed block boundary.
+- [Certifying the block correction at large exponents](ContainerTilePowers.md) computes the intercept in a log-width bound while keeping the huge powers symbolic.

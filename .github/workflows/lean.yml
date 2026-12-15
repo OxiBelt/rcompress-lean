@@ -1379,3 +1379,12 @@ jobs:
       - name: Cross-check quantized shifts and expose precision failures
         run: |
           .lake/build/bin/TRoundStudy | cmp - Research/Data/TRound.csv
+      - name: Compare the constant arithmetic reservation with exact tile populations
+        run: |
+          .lake/build/bin/TEstimateStudy | cmp - Research/Data/TEstimate.csv
+      - name: Search product seeds and recheck their inequalities against exact recurrence values
+        run: |
+          .lake/build/bin/TProductStudy | cmp - Research/Data/TProduct.csv
+      - name: Validate scaled power certificates and recover the intercept precision threshold
+        run: |
+          .lake/build/bin/TPowersStudy | cmp - Research/Data/TPowers.csv

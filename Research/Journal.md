@@ -5790,3 +5790,47 @@ Larger precision preserved positive bounds.
 
 **Next.** Extract a uniform width certificate without
 expanding the potentially enormous counts.
+
+## 242.63 · A fixed arithmetic reservation within two bits
+
+**Proof.** The rounded jump at stride 2^66 and precision
+80 certifies two slopes. The gap in required rank width
+is at most two bits over the whole Room domain.
+
+**Evidence.** A three-byte all-padding history attains
+the gap. At 103 bytes the estimate reserves 65 bits,
+one above the minimum.
+[Derivation and limits](ContainerTileEstimate.md).
+
+**Next.** Recover the constant factor lost by multiplying
+independent block counts.
+
+## 242.64 · A sixteen-cell certificate for joining extents
+
+**Proof.** Four consecutive seeds in each direction
+suffice to bound the product ratio at all greater
+indices. The kernel checks adjacent numerators over
+2^200 starting at extent 463.
+
+**Evidence.** The search over thirteen precisions finds
+the first admissible 200-bit seed at 463. At 64
+fractional bits the corresponding start is 157.
+[Derivation and limits](ContainerTileProducts.md).
+
+**Next.** Enclose high powers of these constants using
+finite integer certificates.
+
+## 242.65 · Certifying the block correction at large exponents
+
+**Proof.** Outward rounding after each scalar squaring
+contains both powered endpoints. A checked certificate
+gives consecutive powers of two enclosing the normalized
+correction raised to 2^156.
+
+**Evidence.** Seventeen tested precisions include loss
+of the lower endpoint through 150 bits and a one-unit
+gap from 160 bits in this sweep.
+[Derivation and limits](ContainerTilePowers.md).
+
+**Next.** Combine the correction and recurrence
+certificates into two affine width tests.

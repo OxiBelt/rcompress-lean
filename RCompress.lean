@@ -754,3 +754,6 @@ import RCompress.Formats.Container.TileUnpack
 import RCompress.Formats.Container.TileDensity
 import RCompress.Formats.Container.TileDoubling
 import RCompress.Formats.Container.TileRounding
+import RCompress.Formats.Container.TileEstimate
+import RCompress.Formats.Container.TileProducts
+import RCompress.Formats.Container.TilePowers
