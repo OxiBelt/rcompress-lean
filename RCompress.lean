@@ -627,3 +627,6 @@ import RCompress.Formats.Deflate.TariffMinimum
 import RCompress.Core.WeightedNumbering
 import RCompress.Formats.Deflate.DRangeModel
 import RCompress.Formats.Deflate.PriceStatistics
+import RCompress.Formats.Deflate.DTilesModel
+import RCompress.Formats.Deflate.DFillModel
+import RCompress.Formats.Deflate.PricePopulation

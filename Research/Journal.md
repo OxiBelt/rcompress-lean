@@ -4322,3 +4322,17 @@ count is 943,071,714.
 
 **Next.** Determine whether the thirty-bit upper bound is
 necessary on a set of real complete width vectors.
+
+## 206x · Turn a cardinality envelope into a sharp wire result
+
+**Proof.** A parameterized family of complete DEFLATE codebooks
+preserves the selected width-nine response. Even a conservative
+count after removing exceptional tuples exceeds 2^29. Together
+with the prior upper bound this proves the thirty-bit minimum.
+
+**Evidence.** A separate count retained 548,503,644 tuples.
+A smaller fixture suite exercised 2,763 explicit layouts.
+[Proof versus enumeration](DeflateStatisticMinimum.md).
+
+**Next.** Price several widths together and exploit their
+shared total budget.

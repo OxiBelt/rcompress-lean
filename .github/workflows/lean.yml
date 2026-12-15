@@ -1039,3 +1039,8 @@ jobs:
         run: |
           .lake/build/bin/DRangeStudy | cmp - Research/Data/DRange.csv
           .lake/build/bin/DGuardStudy | cmp - Research/Data/DGuard.csv
+      - name: Build and count complete DEFLATE alphabets separating width-nine price functions
+        run: |
+          .lake/build/bin/DTilesStudy | cmp - Research/Data/DTiles.csv
+          .lake/build/bin/DFillStudy .lake/dfill | cmp - Research/Data/DFill.csv
+          .lake/build/bin/DCountStudy | cmp - Research/Data/DCount.csv
