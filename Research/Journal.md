@@ -4657,3 +4657,18 @@ a change at the last probe escapes the trace.
 
 **Next.** Determine the mandatory positions on the
 chosen template, including its low length bytes.
+
+## 217.4 · Every indispensable probe on the chain template
+
+**Proof.** Each of the 767 fixed sites has a same-length
+rejection witness differing nowhere else. The full
+set forces acceptance. A strict saving leaves no
+room to query the first high byte.
+
+**Evidence.** 7,670 single-byte rejection tests passed.
+Changing the initial high byte to 255 turned every
+one of 7,650 interior changes into valid data.
+[Derivation and limits](GzipValidationTemplate.md).
+
+**Next.** Follow a correct decision tree to its last
+interior question and force a costly fallback.

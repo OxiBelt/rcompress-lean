@@ -1135,3 +1135,6 @@ jobs:
       - name: Test 252 lengths and all initial high-byte choices against the jump baseline
         run: |
           .lake/build/bin/GFanStudy | cmp - Research/Data/GFan.csv
+      - name: Verify all critical field changes and their single-record alternatives
+        run: |
+          .lake/build/bin/GTemplateStudy | cmp - Research/Data/GTemplate.csv
