@@ -1144,3 +1144,6 @@ jobs:
       - name: Match the decision tree minimax bound on every eligible gzip region size
         run: |
           .lake/build/bin/GReuseStudy | cmp - Research/Data/GReuse.csv
+      - name: Check interruption after a fixed probe count including duplicate requests
+        run: |
+          .lake/build/bin/GPrefixStudy | cmp - Research/Data/GPrefix.csv

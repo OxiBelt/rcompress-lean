@@ -4703,3 +4703,18 @@ The target saving remains one.
 
 **Next.** Study the information carried by an
 unfinished length field in the gzip header machine.
+
+## 217.7 · A lower bound with the exterior supplied for free
+
+**Proof.** Even when all other exterior bytes are
+available, 764 interior requests cannot force
+acceptance without the initial high byte. Matching
+answers preserve the next request, including repeats.
+
+**Evidence.** Exhaustive short traces give 263,672
+cuts at interior requests. Eighteen longer cases
+exhibit an unseen rejection witness.
+[Derivation and limits](GzipValidationPrefix.md).
+
+**Next.** Turn a rejected continuation into a legal
+large-jump input with the same earlier answers.

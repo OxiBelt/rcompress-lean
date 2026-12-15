@@ -397,3 +397,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Every indispensable probe on the chain template](GzipValidationTemplate.md) establishes the exact observation set of every improving reader on the 256-record example.
 - [What a late mismatch costs on a valid region](GzipValidationWorst.md) forces a 765-probe penalty somewhere on the full decision tree of any template-improving reader.
 - [A matching minimax reader by reusing two answers](GzipValidationReuse.md) attains a uniform loss of 765 on all valid alternatives while saving one probe on the required template.
+- [A lower bound with the exterior supplied for free](GzipValidationPrefix.md) compares adaptive query prefixes using only reads strictly inside the possible jump.
