@@ -682,3 +682,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Single-traversal pruning with interchangeable witnesses](WavePreorderPruning.md) keeps one witness per efficient equivalence class with a sharp comparison bound.
 - [Pareto mixtures of address generators](WaveSetupPareto.md) keeps all efficient endpoint regrets and a concrete per-copy decision for each.
 - [Certified minimax setup assignment](WaveSetupRobust.md) selects a least-worst-regret policy and proves pointwise coverage throughout the fee interval.
+- [An exponential frontier on copy streams](WaveSetupExplosion.md) realizes binary endpoint penalties with legal distance-four copies.
+- [An implicit frontier for complete symmetric weights](WaveSetupBalance.md) represents a potentially exponential frontier by one sum and reconstructs any desired point.
+- [Sharp greedy error on incomplete weights](WaveSetupApproximation.md) quantifies incomplete coverage and a family approaching twice optimal regret.
+- [Balancing symmetric setup regret](WaveSetupListSchedule.md) combines the compact selector with a tight list-scheduling bound on arbitrary symmetric costs.

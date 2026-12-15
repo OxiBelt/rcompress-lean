@@ -7576,3 +7576,39 @@ the same workload and each directory placement.
 [Derivation and limits](WaveSetupRobust.md).
 
 **Next.** Identify inputs on which exact endpoint fronts grow exponentially and exploit the structure of their rates.
+
+## 247.7.6.4.5 · An exponential frontier on copy streams
+
+**Proof.** A family of n copies realizes every pair of nonnegative losses summing to 2^n−1, giving exactly 2^n efficient points. Seven copies are certified under DEFLATE token limits.
+
+**Evidence.** Through nine copies, every surviving mask was bound to the original token stream and reproduced the exact operands. The seven-copy case has 508 output bytes and 128 efficient points.
+[Derivation and limits](WaveSetupExplosion.md).
+
+**Next.** Replace explicit enumeration by a symbolic frontier and a direct balanced assignment on complete weight systems.
+
+## 247.7.6.4.6 · An implicit frontier for complete symmetric weights
+
+**Proof.** For symmetric weights with each entry at most one plus the suffix sum, every split of the total weight is attainable. A single pass constructs a minimax mask with regret ⌈sum/2⌉.
+
+**Evidence.** 1,701 direct selections include 1,477 comparisons to explicit short frontiers. A 256-weight arithmetic case addresses points of a 2²⁵⁶-element logical frontier.
+[Derivation and limits](WaveSetupBalance.md).
+
+**Next.** Quantify the loss of balance when the weight condition fails and seek an approximation for more general costs.
+
+## 247.7.6.4.7 · Sharp greedy error on incomplete weights
+
+**Proof.** The largest first-coordinate shortfall over all targets equals the largest excess of a weight over one plus its suffix sum. The midpoint strategy can incur 2q against optimum q+1.
+
+**Evidence.** 41,016 target tests across 3,906 systems matched the exact deficit. The balanced greedy rule missed the minimax answer on 912 systems.
+[Derivation and limits](WaveSetupApproximation.md).
+
+**Next.** Try list scheduling on symmetric costs to bound the ratio on incomplete systems.
+
+## 247.7.6.4.8 · Balancing symmetric setup regret
+
+**Proof.** List scheduling on two endpoint losses achieves a 3/2 bound with equality on weights [2,1,1] processed from the tail. The hybrid preserves both that ratio and the greedy gap bound.
+
+**Evidence.** On 19,531 systems, digit selection was optimal on 14,505 and list scheduling on 12,445. The hybrid was optimal on 17,999 and missed 1,532.
+[Derivation and limits](WaveSetupListSchedule.md).
+
+**Next.** Return to execution and fuse witness generation and bounded replay with operand runs.

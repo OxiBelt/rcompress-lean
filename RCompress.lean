@@ -917,3 +917,7 @@ import RCompress.Algorithms.Waves.SetupEnvelope
 import RCompress.Algorithms.Waves.PreorderPruning
 import RCompress.Algorithms.Waves.SetupPareto
 import RCompress.Algorithms.Waves.SetupRobust
+import RCompress.Algorithms.Waves.SetupExplosion
+import RCompress.Algorithms.Waves.SetupBalance
+import RCompress.Algorithms.Waves.SetupApproximation
+import RCompress.Algorithms.Waves.SetupListSchedule

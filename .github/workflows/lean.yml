@@ -1868,3 +1868,15 @@ jobs:
       - name: Check robust cost and all-rate dominance for every assignment
         run: |
           .lake/build/bin/WGuardStudy | cmp - Research/Data/WGuard.csv
+      - name: Replay all binary-weight survivor masks and check the full loss spectrum
+        run: |
+          .lake/build/bin/WHardStudy | cmp - Research/Data/WHard.csv
+      - name: Check complete weight systems and direct access to exponentially large assignment sets
+        run: |
+          .lake/build/bin/WBalanceStudy | cmp - Research/Data/WBalance.csv
+      - name: Cross-check every reachable target and exact minimax cost on small weight lists
+        run: |
+          .lake/build/bin/WSpaceBoundStudy | cmp - Research/Data/WSpaceBound.csv
+      - name: Check the hybrid regret guarantee on every short weight vector
+        run: |
+          .lake/build/bin/WLightStudy | cmp - Research/Data/WLight.csv
