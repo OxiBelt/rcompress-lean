@@ -6658,3 +6658,21 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerRawPeak.md).
 
 **Next.** Compose all three ledgers over actual accepted archives and aggregate the local savings correctly.
+
+## 244.5 · Peak budgets without byte replay
+
+**Proof.** On every accepted packetization all three maxima equal a fold on the parsed chunks. For the packed consumer the resulting budget is necessary and sufficient at every reachable byte cut.
+
+**Evidence.** 422 admissible placements cover 378,700 bytes. Streaming gives a strict additional reduction at 360 of them and the maximum reduction over the fixed-field control is 293 bytes.
+[Derivation and limits](ContainerPeakReplay.md).
+
+**Next.** Prove global dominance and find sharp worst cases as a function of the permitted body size.
+
+## 244.6 · When both peak reductions are simultaneously tight
+
+**Proof.** For effective cap B and field bound W the two reductions are bounded by B−1 and W. For B at least two their sum is attained exactly when a full-size fully extended field has no streaming payload charge and its incoming debt already attains the streamed maximum.
+
+**Evidence.** Across 108 constructed archives, all 54 late placements meet the criterion and no early placement does.
+[Derivation and limits](ContainerPeakOrder.md).
+
+**Next.** Make every directory body size of at least eight bytes realizable and prove the cap bound is sharp on the full range.

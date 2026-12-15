@@ -815,3 +815,5 @@ import RCompress.Formats.Container.SegmentPeak
 import RCompress.Formats.Container.BodyPeak
 import RCompress.Formats.Container.PackedPeak
 import RCompress.Formats.Container.RawPeak
+import RCompress.Formats.Container.PeakReplay
+import RCompress.Formats.Container.PeakOrder

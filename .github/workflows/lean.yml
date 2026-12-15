@@ -1562,3 +1562,9 @@ jobs:
       - name: Separate length storage from streamed body occupancy
         run: |
           .lake/build/bin/KRawStudy | cmp - Research/Data/KRaw.csv
+      - name: Reproduce all three byte-cut peak measurements across accepted frames
+        run: |
+          .lake/build/bin/KChainStudy | cmp - Research/Data/KChain.csv
+      - name: Test the peak savings criterion on early and late directory pairs
+        run: |
+          .lake/build/bin/KOrderStudy | cmp - Research/Data/KOrder.csv

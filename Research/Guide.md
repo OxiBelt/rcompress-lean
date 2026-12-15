@@ -571,3 +571,5 @@ Each study gives its own model, scope and reproducible checks.
 - [A scalar peak formula for each accepted body](ContainerBodyPeak.md) uses the actual incoming and outgoing layout states and the chunk type.
 - [The full packed chunk envelope](ContainerPackedPeak.md) accounts for the entire length spelling and committed state.
 - [Isolating byte savings from fixed register costs](ContainerRawPeak.md) gives the buffered reader its own exact peak and separates two sources of savings.
+- [Peak budgets without byte replay](ContainerPeakReplay.md) prices an entire parsed frame for the two decoders and a fixed-field control.
+- [When both peak reductions are simultaneously tight](ContainerPeakOrder.md) characterizes exact equality by one critical visit in the layout walk.
