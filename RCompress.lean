@@ -886,3 +886,6 @@ import RCompress.Algorithms.Waves.ShortcutIndices
 import RCompress.Algorithms.Waves.ShortcutLimit
 import RCompress.Algorithms.Waves.ChainOrder
 import RCompress.Algorithms.Waves.PeriodicOrder
+import RCompress.Algorithms.Waves.RebaseFamily
+import RCompress.Algorithms.Waves.RebaseOptimum
+import RCompress.Algorithms.Waves.RebaseOracle

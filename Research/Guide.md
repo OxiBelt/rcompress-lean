@@ -651,3 +651,6 @@ Each study gives its own model, scope and reproducible checks.
 - [How much periodic history matters](WaveShortcutLimit.md) derives the smallest planning ceiling per match and a sharp universal allowance.
 - [When farther shortcuts preserve the ordering of chains](WaveChainOrder.md) derives a sufficient test for comparing two rewrites of the same program.
 - [Periodic jumps preserve ancestor order](WavePeriodicOrder.md) certifies monotonic improvement of available schedules when the ceiling rises.
+- [Whole-period choices for individual lanes](WaveRebaseFamily.md) characterizes the full independent family at a hard history limit.
+- [One maximal program covers every schedule](WaveRebaseOptimum.md) collapses the full independent lane family to a single schedule language.
+- [Joint operand and issue oracle](WaveRebaseOracle.md) tests the single-program reduction against two nested exact enumerators.

@@ -1775,3 +1775,12 @@ jobs:
       - name: Compare stepwise schedule and frontier preservation as shortcut allowances grow
         run: |
           .lake/build/bin/WMonStudy | cmp - Research/Data/WMon.csv
+      - name: Check independent lane choices, family sizes and actual history requirements
+        run: |
+          .lake/build/bin/WFamilyStudy | cmp - Research/Data/WFamily.csv
+      - name: Compare the maximal schedule frontier against irregular independent rewrites
+        run: |
+          .lake/build/bin/WOptStudy | cmp - Research/Data/WOpt.csv
+      - name: Compare paired operand and schedule enumeration with one maximal program
+        run: |
+          .lake/build/bin/WListStudy | cmp - Research/Data/WList.csv

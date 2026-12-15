@@ -7297,3 +7297,30 @@ the same workload and each directory placement.
 [Derivation and limits](WavePeriodicOrder.md).
 
 **Next.** Test which other legal rebasing policies are covered by the maximal whole-period rule, and exploit the price plateaus.
+
+## 247.7.4.3 · Whole-period choices for individual lanes
+
+**Proof.** Every independently admissible rewriting replays the same valid source. Such a program exists exactly when the cap covers the largest original distance.
+
+**Evidence.** 144 controls include 77 feasible cases and 4,915 single-lane probes. Twenty-four distance-one bytes already admit 24! spellings with cap 24.
+[Derivation and limits](WaveRebaseFamily.md).
+
+**Next.** Compare this family against a single maximal program without assuming that the rival preserves order.
+
+## 247.7.4.4 · One maximal program covers every schedule
+
+**Proof.** At a feasible cap, the union of the schedules of all independent programs equals the schedules of the maximal periodic program. Metric minimization and byte replay commute with this reduction.
+
+**Evidence.** 1,680 irregular comparisons transported 10,260 frontier plans. The maximal program strictly lowered the sample weighted minimum in 1,498 comparisons.
+[Derivation and limits](WaveRebaseOptimum.md).
+
+**Next.** Cross-check by enumerating both the operand family and every legal issue partition.
+
+## 247.7.4.5 · Joint operand and issue oracle
+
+**Proof.** The list generators enumerate exactly the admissible operand streams and schedules. The joint minimum includes the infeasible case. A four-byte witness refutes arbitrary single-lane improvement.
+
+**Evidence.** 69 cases produced 2,521 programs and 786,458 program and schedule pairs. Their representatives had 11,462 schedules in total.
+[Derivation and limits](WaveRebaseOracle.md).
+
+**Next.** Use the monotone joint feasibility predicate to search the history and fee tradeoff.
