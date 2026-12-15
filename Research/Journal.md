@@ -6910,3 +6910,39 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerArchiveSelection.md).
 
 **Next.** Compare refinements in other codecs with equally explicit execution and cost boundaries.
+
+## 246 · A common byte program for cross-token replay
+
+**Proof.** Token preflight is equivalent to the existence of a legal expansion within credit. The byte program returns exactly the original scalar result including refusal, with one operation per output byte.
+
+**Evidence.** 333,330 combinations of token sequences, windows, presets and credits give 9,917 accepted, 13,953 valid but over credit and 309,460 malformed. A separate enormous-length case refuses before expansion.
+[Derivation and limits](WaveByteProgram.md).
+
+**Next.** Compile an issue window to literals, external history and internal lane indices. No token-boundary barrier is assumed.
+
+## 246.1 · When one snapshot gather suffices
+
+**Proof.** The triangular lane equations are equivalent to the original byte program. On legal input the final independent gather succeeds exactly when each backward distance exceeds its lane index.
+
+**Evidence.** Among 390,624 tiny programs and presets, 178,176 are legal. Of those 1,562 allow a single independent gather without prior resolution.
+[Derivation and limits](WaveSymbolicLanes.md).
+
+**Next.** Resolve chains inside an issue using parallel table substitution and prove its exact stage count.
+
+## 246.2 · Parallel lane resolution by table doubling
+
+**Proof.** Every stage composes the same old table with itself. After r stages this implements exactly 2^r serial predecessor steps. The lane invariant is preserved and 2^r at least the issue length always suffices.
+
+**Evidence.** 114 patterns and widths through 256 check nine stage counts. At 256 bytes, distance one takes eight stages while distance 17 takes four and each mixed pattern takes three.
+[Derivation and limits](WavePointerDoubling.md).
+
+**Next.** Derive the exact necessary number of stages and the sharp adversarial width limit.
+
+## 246.3 · Exact shuffle depth and the sharp width limit
+
+**Proof.** After r doubling stages all lanes are ready exactly when 2^r predecessors reach zero from every position. A distance-d run has capacity 2^r times d. The worst case permits width at most 2^r.
+
+**Evidence.** 380 cases at fifteen distances through 128 and output lengths through 258 verify the stage threshold and compare both replay paths.
+[Derivation and limits](WaveSeparation.md).
+
+**Next.** Compose legal issues into a complete byte program with an exact independent partition relation.

@@ -843,3 +843,7 @@ import RCompress.Formats.Container.SemanticGaps
 import RCompress.Formats.Container.SafeFrontier
 import RCompress.Formats.Container.AddressAlias
 import RCompress.Formats.Container.ArchiveSelection
+import RCompress.Algorithms.Waves.ByteProgram
+import RCompress.Algorithms.Waves.SymbolicLanes
+import RCompress.Algorithms.Waves.PointerDoubling
+import RCompress.Algorithms.Waves.WaveSeparation

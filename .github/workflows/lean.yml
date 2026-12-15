@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     defaults:
       run:
         shell: bash
@@ -1646,3 +1646,15 @@ jobs:
       - name: Check retained source menus, refusal classes and emitted packet budgets
         run: |
           .lake/build/bin/NWriteStudy | cmp - Research/Data/NWrite.csv
+      - name: Cross-check validated byte programs with independent scalar replay
+        run: |
+          .lake/build/bin/WOpStudy | cmp - Research/Data/WOp.csv
+      - name: Compare symbolic lane equations with direct reads and scalar execution
+        run: |
+          .lake/build/bin/WLaneStudy | cmp - Research/Data/WLane.csv
+      - name: Check pointer powers and gather completion across mixed lane patterns
+        run: |
+          .lake/build/bin/WJumpStudy | cmp - Research/Data/WJump.csv
+      - name: Check exact forwarding thresholds against smaller stage budgets
+        run: |
+          .lake/build/bin/WDepthStudy | cmp - Research/Data/WDepth.csv

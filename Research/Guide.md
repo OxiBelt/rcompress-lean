@@ -602,3 +602,10 @@ Each study gives its own model, scope and reproducible checks.
 - [The target-preserving execution frontier](ContainerSafeFrontier.md) synthesizes the exact plan against explicit successful reads of arbitrary metadata spellings.
 - [Two successful archives with different visible bytes](ContainerAddressAlias.md) proves a stale pointer can resolve to the wrong hidden resource.
 - [Checked archive planning and emission](ContainerArchiveSelection.md) packages validated source execution, safe gap selection, exact pressure and reader recovery.
+
+## LZ replay and parsing across token boundaries
+
+- [A common byte program for cross-token replay](WaveByteProgram.md) separates token validation from byte-level dependencies and grouped execution.
+- [When one snapshot gather suffices](WaveSymbolicLanes.md) compiles the operations into literals, history addresses and internal lane references.
+- [Parallel lane resolution by table doubling](WavePointerDoubling.md) turns any legal short issue into independent gathers using powers of the dependency map.
+- [Exact shuffle depth and the sharp width limit](WaveSeparation.md) converts synchronization to a numerical predecessor test with a tight uniform-family solution.
