@@ -6865,3 +6865,48 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerGapSemantics.md).
 
 **Next.** Replace per-encoding target equality checks by a single limit on directory position.
+
+## 245.3.5 · One pointer threshold for all positive insertions
+
+**Proof.** A positive insertion fixes all explicit source references exactly when its position reaches the maximum successor of any internal target. External hashes do not constrain the bound. Writable chunks contribute at most 16 references each.
+
+**Evidence.** 6,768 direct comparisons vary positions, positive insertion widths, full lists and the greatest possible internal pointer. The scalar test agrees in every case.
+[Derivation and limits](ContainerSourceLimit.md).
+
+**Next.** Compute the independent decoder-channel gate in one reverse scan and combine the two tests.
+
+## 245.3.6 · Every executable target-preserving placement
+
+**Proof.** Given a successful source, a legal spelling preserves all internal target identities and decodes if and only if the position and continuation tests pass. The exact archive and credit are determined, and the filtered list retains the ordered-scan invariants.
+
+**Evidence.** 492 spelling checks cover 164 structural candidates. In the 48-chunk continuation example, only 17 of 49 gaps qualify per convention.
+[Derivation and limits](ContainerSemanticGaps.md).
+
+**Next.** Prove a complete frontier over precisely these executable alternatives without assuming structural dominance survives filtering.
+
+## 245.3.7 · The target-preserving execution frontier
+
+**Proof.** After validating the original source, filter eligible gaps before Pareto selection. The resulting cost set equals the nondominated target-preserving execution set, including redundant metadata spellings. Rendering preserves the full mapped archive and residual credit.
+
+**Evidence.** On 17 workloads, 91 of 160 structural gaps qualify. Early filtering finds 68 survivors. Filtering the structural frontier afterwards misses eleven and erases all choices on five workloads.
+[Derivation and limits](ContainerSafeFrontier.md).
+
+**Next.** Exhibit what can go wrong if a stale absolute pointer still resolves, then package a checked writer.
+
+## 245.3.8 · Two successful archives with different visible bytes
+
+**Proof.** Two 82-byte archives contain identical original chunks and a 25-byte directory. Both decode. The early layout returns AB and the late layout returns CD under every modeled policy and standard. The explicit target threshold excludes the former.
+
+**Evidence.** The emitted hex covers both footer conventions, two pointer kinds, two output lengths and both positions. All 1,344 split checks preserve the respective outcomes.
+[Derivation and limits](ContainerAddressAlias.md).
+
+**Next.** Package prevalidation, target filtering, pressure planning, emission and verification as a single checked research writer.
+
+## 245.3.9 · Checked archive planning and emission
+
+**Proof.** A prepared menu carries the checked source relation. Rendering any valid index gives an optimal target-preserving file, with visible data and residual credit unchanged at every partition and an exact bound on variable octets. Every optimum price is offered.
+
+**Evidence.** 118 selections are emitted under the two conventions. The suite also distinguishes bad source chunks, insufficient credit, an empty menu and an unavailable index.
+[Derivation and limits](ContainerArchiveSelection.md).
+
+**Next.** Compare refinements in other codecs with equally explicit execution and cost boundaries.

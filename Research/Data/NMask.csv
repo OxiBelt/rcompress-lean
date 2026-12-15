@@ -1,0 +1,13 @@
+source,ordering,chunks,threshold,structural,eligible,spelling_checks,moved_targets,blocked
+raw,false,8,0,9,9,27,0,0
+previous,false,3,0,4,2,12,0,6
+shared,false,2,6,3,2,9,3,0
+combination,false,6,6,7,3,21,3,9
+many,false,48,0,49,17,147,0,96
+mixed,false,11,0,10,6,30,0,12
+raw,true,8,0,9,9,27,0,0
+previous,true,3,0,4,2,12,0,6
+shared,true,2,6,3,2,9,3,0
+combination,true,6,6,7,3,21,3,9
+many,true,48,0,49,17,147,0,96
+mixed,true,11,0,10,6,30,0,12

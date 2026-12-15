@@ -838,3 +838,8 @@ import RCompress.Formats.Container.ResourceTransfer
 import RCompress.Formats.Container.RunTransfer
 import RCompress.Formats.Container.ChannelCuts
 import RCompress.Formats.Container.GapSemantics
+import RCompress.Formats.Container.SourceLimit
+import RCompress.Formats.Container.SemanticGaps
+import RCompress.Formats.Container.SafeFrontier
+import RCompress.Formats.Container.AddressAlias
+import RCompress.Formats.Container.ArchiveSelection

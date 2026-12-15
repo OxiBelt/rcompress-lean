@@ -1631,3 +1631,18 @@ jobs:
       - name: Check complete archive outcomes at continued and reference-bearing gaps
         run: |
           .lake/build/bin/NGapStudy | cmp - Research/Data/NGap.csv
+      - name: Check threshold stability across positive insertion widths
+        run: |
+          .lake/build/bin/NBoundStudy | cmp - Research/Data/NBound.csv
+      - name: Check the source mask against actual execution and pointer identity
+        run: |
+          .lake/build/bin/NMaskStudy | cmp - Research/Data/NMask.csv
+      - name: Compare filtered placement plans with all-pairs execution and spelling costs
+        run: |
+          .lake/build/bin/NFrontStudy | cmp - Research/Data/NFront.csv
+      - name: Verify relocation alias vectors across both pointer types and all cuts
+        run: |
+          .lake/build/bin/NAliasStudy | cmp - Research/Data/NAlias.csv
+      - name: Check retained source menus, refusal classes and emitted packet budgets
+        run: |
+          .lake/build/bin/NWriteStudy | cmp - Research/Data/NWrite.csv

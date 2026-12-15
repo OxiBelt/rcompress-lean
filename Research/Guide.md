@@ -597,3 +597,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Whole-execution relocation with residual credit](ContainerRunTransfer.md) preserves successful outputs, resource metadata and refusal under consistent relabeling.
 - [Which gaps break a continued decoder](ContainerChannelCuts.md) proves an exact execution equation and explains the role of intervening padding.
 - [Directory placement and actual packet semantics](ContainerGapSemantics.md) applies position and continuation proofs to emitted archive bytes.
+- [One pointer threshold for all positive insertions](ContainerSourceLimit.md) replaces repeated reference rewrites with a source-wide scalar calculation.
+- [Every executable target-preserving placement](ContainerSemanticGaps.md) classifies all structurally eligible gaps with one positional limit and a backwards Boolean scan.
+- [The target-preserving execution frontier](ContainerSafeFrontier.md) synthesizes the exact plan against explicit successful reads of arbitrary metadata spellings.
+- [Two successful archives with different visible bytes](ContainerAddressAlias.md) proves a stale pointer can resolve to the wrong hidden resource.
+- [Checked archive planning and emission](ContainerArchiveSelection.md) packages validated source execution, safe gap selection, exact pressure and reader recovery.
