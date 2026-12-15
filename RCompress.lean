@@ -732,3 +732,6 @@ import RCompress.Formats.Container.PacketLayout
 import RCompress.Formats.Container.LayoutRefusal
 import RCompress.Formats.Container.ValidatedSink
 import RCompress.Formats.Container.PacketExecution
+import RCompress.Formats.Container.PacketCredit
+import RCompress.Formats.Container.FramePauses
+import RCompress.Formats.Container.ActiveChunk

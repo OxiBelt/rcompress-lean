@@ -1,0 +1,10 @@
+case,wire,total,body_max,resources,visible,tests,accepted
+compact,9,0,3,0,0,150,90
+indexed,25,3,8,3,3,650,234
+hidden,24,2,8,2,0,625,225
+annotated,244,56,92,7,5,6125,2205
+dictionary,58,132,20,132,128,1475,531
+interrupted,27,5,14,5,5,700,252
+sibling,48,5,16,5,5,1225,441
+earlier,25,0,9,0,0,390,234
+long-pad,284,1,256,1,1,5700,2565

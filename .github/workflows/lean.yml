@@ -1313,3 +1313,12 @@ jobs:
       - name: Compare packet archives and chunk caps across codec and continuation fixtures
         run: |
           .lake/build/bin/LExecStudy | cmp - Research/Data/LExec.csv
+      - name: Check two independent packet budgets, residuals and arbitrary-cut round trips
+        run: |
+          .lake/build/bin/LCreditStudy | cmp - Research/Data/LCredit.csv
+      - name: Compare private states with complete prefix parsing at each possible pause
+        run: |
+          .lake/build/bin/LPauseStudy | cmp - Research/Data/LPause.csv
+      - name: Recover the exact delivered prefix and partial chunk at arbitrary cuts
+        run: |
+          .lake/build/bin/LActiveStudy | cmp - Research/Data/LActive.csv

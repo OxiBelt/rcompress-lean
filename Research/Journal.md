@@ -5495,3 +5495,42 @@ both padding profiles and both checksum-key settings.
 
 **Next.** Derive the exact allowance, including the price of
 hidden, compressed and repeated metadata resources.
+
+## 236 · Separate the two independent limits
+
+**Proof.** The output record and its two prices are unique.
+For a valid archive, arbitrary repacketization preserves
+acceptance precisely when both thresholds fit. Additional
+credit passes through to the reported refund unchanged.
+
+**Evidence.** 17,040 budget and cut combinations matched.
+[Threshold cases and round trips](ContainerPacketCredit.md).
+
+**Next.** Characterize the live state before EOF and
+bound the retained data at every successful suspension.
+
+## 236.1 · Observe the pre-close machine without weakening the final checks
+
+**Proof.** At a clean chunk boundary the consumed bytes form
+a complete syntactic frame. Its located chunks have been
+delivered to the consumer in order with the exact cursor.
+
+**Evidence.** 196 boundaries appeared among 1,660 prefixes.
+Only 46 of the prefixes passed structural inspection.
+[Private state and close](ContainerFramePauses.md).
+
+**Next.** Describe exactly the in-flight nonempty prefix of
+a chunk when the reader is away from a clean boundary.
+
+## 236.2 · Recover both parts of a pause during a chunk
+
+**Proof.** A nonempty pending word follows an exact boundary
+transcript if and only if the consumer is suspended in that
+chunk. Stored byte counts and the uncommitted span are bounded.
+
+**Evidence.** The 6,700 checkpoints included 1,888 active
+chunks, 40 still in the length field.
+[Pending gates and reconstruction](ContainerActiveChunk.md).
+
+**Next.** Use that transcript to prove credit conservation
+before resource or layout closure.

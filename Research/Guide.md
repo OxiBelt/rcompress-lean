@@ -470,3 +470,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Permanent layout failure](ContainerEarlyLayout.md) stops irreparable inputs before all chunk callbacks while preserving inspection.
 - [Validated consumer fusion](ContainerValidatedSink.md) interleaves structure and arbitrary resource operations with exact success and failure semantics.
 - [Packet extraction](ContainerPacketExecution.md) proves archive, remaining credit and body-cap semantics without a required frame list.
+- [Two exact packet thresholds](ContainerPacketCredit.md) determine acceptance, decoded charge, largest body and exact refund under any cuts.
+- [Boundary checkpoints](ContainerFramePauses.md) separate private state recovery from final consumer approval.
+- [An exact in-flight decomposition](ContainerActiveChunk.md) reconstructs the completed transcript and the one unfinished word.
