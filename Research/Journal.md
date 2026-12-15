@@ -3926,3 +3926,17 @@ the separate recurrence, including 8,272 failures.
 
 **Next.** Connect the arithmetic to transmitted metadata
 and complete dynamic block descriptions.
+
+## 206l.11 · Implement the complete header and block writer
+
+**Proof.** Per-run optima compose and give the same
+success or failure and length as the bit solver.
+All attempts are bounded by 1,113. The bound is attained.
+
+**Evidence.** All sixteen gzip outputs passed both
+external readers. Four of eleven corpus headers changed
+their bits with no length change.
+[Corpus comparison](DeflateArithmeticHeader.md).
+
+**Next.** Skip candidate rows that require too many
+widths even at their minimum consumption.

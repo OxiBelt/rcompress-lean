@@ -326,3 +326,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Six-row width optimizer](DeflateFixedLong.md) proves exact minima for any fixed count of long zero commands.
 - [Long-command bracketing](DeflateLongBracket.md) proves a sharp 31-zero cutoff using the prefix capacity of the header tree.
 - [Seven-candidate DEFLATE run solver](DeflateRunArithmetic.md) proves exact price and failure agreement for arbitrary run lengths.
+- [Arithmetic DEFLATE headers](DeflateArithmeticHeader.md) integrate delayed run emission and prove a sharp 1,113-attempt bound.

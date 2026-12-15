@@ -510,3 +510,9 @@ import RCompress.Algorithms.NumberSearch
 import RCompress.Cost.SevenOptions
 import RCompress.Algorithms.ArithmeticQuote
 import RCompress.Cost.QuoteArithmetic
+import RCompress.Algorithms.BatchQuote
+import RCompress.Cost.BatchPrice
+import RCompress.Formats.Deflate.BatchHeader
+import RCompress.Formats.Deflate.ArithmeticWriter
+import RCompress.Cost.BatchBounds
+import RCompress.Experiments.BatchPeak

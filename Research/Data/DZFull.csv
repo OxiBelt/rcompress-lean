@@ -1,0 +1,6 @@
+input,bytes,tokens,widths,runs,dp_trials,formula_trials,header,same_bits,raw
+empty,0,0,258,3,79884,19,101,false,14
+tiny,1,1,258,5,79044,35,111,false,15
+flat,1024,5,287,7,78723,37,133,false,20
+all,256,256,258,3,3780,19,267,false,291
+lopsided,573,194,266,33,39603,111,334,false,203
