@@ -6363,3 +6363,51 @@ comparisons against 2,981,628 in the full scan.
 **Next.** Explore the complete tradeoff between
 restart storage and the dependency cap with
 precomputed opening fees.
+
+## 242.874 · Prepare two prices once per policy
+
+**Proof.** The prepared transition equals the reference
+step for every nonempty block. It selects an optimal
+subdivision of the greedy groups and decodes exactly
+before an arbitrary suffix.
+
+**Evidence.** 1,488 round trips cover 5,442 groups.
+At cap 103, increasing the depth to 32 raises
+the sampled bit count despite fewer restarts.
+[Derivation and limits](ContainerPreparedRestart.md).
+
+**Next.** Compare complete storage and dependency
+costs over a menu of extent and depth limits.
+
+## 242.8745 · Pricing the policy and run count
+
+**Proof.** The reader recognizes exactly the permitted
+plans followed by the reported suffix. Every source
+whose extent fits the count field is encodable
+at any supported profile. The fixed overhead
+preserves placement optimality.
+
+**Evidence.** Nine count widths test every raw policy
+word. The payload study records 1,219 round trips
+and 221 guarded refusals.
+[Derivation and limits](ContainerRestartEnvelope.md).
+
+**Next.** Compare framed bit counts with working
+storage and dependency costs on separate workloads.
+
+## 242.875 · The complete framed restart frontier
+
+**Proof.** Pruning within extent classes and merging
+the survivors preserves the exact frontier.
+The chosen plans cover every feasible subdivision
+for these three coordinates. Each retained row
+is realized by the writer on the stated domain.
+
+**Evidence.** 76,800 settings produce 57 retained
+rows. At fixed inputs the best bit counts may
+or may not benefit from a depth greater than one.
+[Derivation and limits](ContainerRestartMenu.md).
+
+**Next.** Connect the checkpoint model to pending
+directory comparisons and distinguish working
+state from a serialized checkpoint.

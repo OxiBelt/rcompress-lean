@@ -539,3 +539,6 @@ Each study gives its own model, scope and reproducible checks.
 - [One ordered queue per opening fee](ContainerRestartQueues.md) reduces minimum selection to two heads while preserving full candidate coverage.
 - [Maintain the candidates with two FIFO lists](ContainerRestartFIFO.md) checks a queue implementation that expires only its oldest entry and reverses delayed insertions when needed.
 - [Linear queue work and reconstruction](ContainerRestartWork.md) charges reversals explicitly and replaces repeated prefix slicing with one backward pass.
+- [Prepare two prices once per policy](ContainerPreparedRestart.md) hoists recurrence widths out of queue updates and composes grouping, planning and rank I/O.
+- [Pricing the policy and run count](ContainerRestartEnvelope.md) adds a checked fixed-width configuration header to the internal checkpoint format.
+- [The complete framed restart frontier](ContainerRestartMenu.md) retains nondominated profiles using total rank bits, group count and restart depth.

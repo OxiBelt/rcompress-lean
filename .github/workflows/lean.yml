@@ -1493,3 +1493,12 @@ jobs:
       - name: Charge queue reversals, expiry tests and one-pass plan reconstruction
         run: |
           .lake/build/bin/TMeterStudy | cmp - Research/Data/TMeter.csv
+      - name: Verify prepared transitions and end-to-end rank partitioning
+        run: |
+          .lake/build/bin/TPreparedStudy | cmp - Research/Data/TPrepared.csv
+      - name: Check all configuration fields and resume width guards on the checkpoint stream
+        run: |
+          .lake/build/bin/TEnvelopeStudy | cmp - Research/Data/TEnvelope.csv
+      - name: Check all 12800 profiles per input and serialize every surviving plan
+        run: |
+          .lake/build/bin/TMenuStudy | cmp - Research/Data/TMenu.csv

@@ -792,3 +792,6 @@ import RCompress.Formats.Container.TileRestartPlan
 import RCompress.Formats.Container.TileQueues
 import RCompress.Formats.Container.TileLinear
 import RCompress.Formats.Container.TileQueueCost
+import RCompress.Formats.Container.TilePrepared
+import RCompress.Formats.Container.TileEnvelope
+import RCompress.Formats.Container.TileMenu
