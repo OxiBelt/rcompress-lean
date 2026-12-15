@@ -4565,3 +4565,19 @@ instances. An independent aligned oracle checks
 
 **Next.** Compute totals over every alignment without
 rescanning all records once per phase.
+
+## 214.3 · All alignment prices in one descriptor pass
+
+**Proof.** The sum over phases is determined by
+capped gaps. Three signed updates per cluster
+recover the complete price vector by prefix sum.
+Both mean and worst-phase bounds are sharp.
+
+**Evidence.** 49,140 vectors cover 319,410 phase prices.
+The variable layout has a single cluster at width
+128 despite having 1,536 descriptors.
+[Derivation and limits](GzipAlignedSubfields.md).
+
+**Next.** Change the observable from full directory
+recovery to validation alone and rederive required
+byte positions.

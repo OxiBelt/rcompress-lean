@@ -388,3 +388,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Structured extra fields and checked metadata writes](GzipExtraWriter.md) proves sequence parsing, sharp capacity bounds and preservation of structured member metadata.
 - [Which bytes must a subfield index read?](GzipExtraIndex.md) proves the exact byte probes for obtaining every identifier and payload length.
 - [Optimal descriptor reads at fixed transfer width](GzipSubfieldIntervals.md) separates freely positioned intervals from reads constrained to aligned blocks.
+- [All alignment prices in one descriptor pass](GzipAlignedSubfields.md) replaces repeated scans with a gap sum or a short difference array, with sharp phase bounds.

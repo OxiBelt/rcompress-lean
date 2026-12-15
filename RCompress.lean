@@ -660,3 +660,6 @@ import RCompress.Formats.Gzip.GIndexModel
 import RCompress.Formats.Gzip.ExtraIndex
 import RCompress.Formats.Gzip.GIntervalModel
 import RCompress.Formats.Gzip.SubfieldIntervals
+import RCompress.Formats.Gzip.GPhaseModel
+import RCompress.Formats.Gzip.GTurnModel
+import RCompress.Formats.Gzip.AlignedSubfields

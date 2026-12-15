@@ -1111,3 +1111,10 @@ jobs:
           .lake/build/bin/GIntervalStudy --oracle | cmp - Research/Data/GInterval.txt
           .lake/build/bin/GLineStudy | cmp - Research/Data/GLine.csv
           .lake/build/bin/GLineStudy --oracle | cmp - Research/Data/GLine.txt
+      - name: Check alignment totals, sparse phase updates and sharp transfer bounds
+        run: |
+          .lake/build/bin/GPhaseStudy | cmp - Research/Data/GPhase.csv
+          .lake/build/bin/GPhaseStudy --oracle | cmp - Research/Data/GPhase.txt
+          .lake/build/bin/GTurnStudy | cmp - Research/Data/GTurn.csv
+          .lake/build/bin/GTurnStudy --oracle | cmp - Research/Data/GTurn.txt
+          .lake/build/bin/GRatioStudy | cmp - Research/Data/GRatio.csv
