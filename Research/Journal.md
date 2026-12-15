@@ -5984,3 +5984,48 @@ the joint representation saves up to 18 bits.
 
 **Next.** Compute the mixed index directly from the
 existing lagged window.
+
+## 242.723 · Recover the mixed index from the live window
+
+**Proof.** Three forward recurrence identities reduce
+the offset to a sum of existing lanes and half the
+current count. Both inverse laws hold on canonical
+prefixes through extent 103.
+
+**Evidence.** 892 rank probes covered all 104 extents.
+Every interval's upper endpoint was checked along
+with the final unused range.
+[Derivation and limits](ContainerTileMixed.md).
+
+**Next.** Predict the extent from the leading bit
+of the mixed index.
+
+## 242.724 · Predict the mixed extent from two leading bits
+
+**Proof.** A kernel certificate covers both halves of
+every binary interval. One comparison with the next
+boundary selects the exact extent and detects the
+unused high range.
+
+**Evidence.** The 547 boundary probes match a full
+offset scan. A single leading position permits three
+answers in 37 buckets.
+[Derivation and limits](ContainerTilePredict.md).
+
+**Next.** Use a reconstructed count window to supply
+the boundary and perform inverse ranking.
+
+## 242.725 · Restoring a mixed index from one window
+
+**Proof.** Any correct provider of the predicted window
+gives the same response on all 65-bit codes as the
+exhaustive mixed reader. The specialized byte reader
+preserves both inverse laws.
+
+**Evidence.** 1,658 inverses agreed. Of 1,654 predicted
+cases only 631 needed one further advance. Building
+the first window still required 90,071 steps.
+[Derivation and limits](ContainerTileLookup.md).
+
+**Next.** Find the memory and reconstruction frontier
+for small caches of bidirectional seeds.

@@ -1418,3 +1418,12 @@ jobs:
       - name: Compare aggregate reservation arithmetic with exact cumulative counts
         run: |
           .lake/build/bin/TAWidthStudy | cmp - Research/Data/TAWidth.csv
+      - name: Check all aggregate endpoints and recover ranks from the live window
+        run: |
+          .lake/build/bin/TMixedStudy | cmp - Research/Data/TMixed.csv
+      - name: Probe every transition and recover bounded leading-bit coefficients
+        run: |
+          .lake/build/bin/TPredictStudy | cmp - Research/Data/TPredict.csv
+      - name: Check shared-boundary inverse ranking and record window reconstruction work
+        run: |
+          .lake/build/bin/TLookupStudy | cmp - Research/Data/TLookup.csv

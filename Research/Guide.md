@@ -508,3 +508,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Distinguishing extents through the final pointer](ContainerTileExtent.md) proves rejection even when histories differ only in trailing padding.
 - [The exact cost of an unknown extent](ContainerTileAggregate.md) places all extents up to a bound in one dense disjoint union of ranks.
 - [Exact width for the mixed-length index](ContainerTileAggregateWidth.md) recovers cumulative capacity using the fixed-extent quotient and three exceptions.
+- [Recover the mixed index from the live window](ContainerTileMixed.md) folds the unknown extent into a 65-bit value without a second scan.
+- [Predict the mixed extent from two leading bits](ContainerTilePredict.md) narrows each 65-bit code to two adjacent extents using a shift and a short exception mask.
+- [Restoring a mixed index from one window](ContainerTileLookup.md) uses the same count state for the last extent decision and the first inverse step.
