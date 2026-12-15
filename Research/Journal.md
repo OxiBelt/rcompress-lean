@@ -4307,3 +4307,18 @@ prepared table.
 
 **Next.** Map the actual DEFLATE response coordinates into a
 weighted budget and account for separators between runs.
+
+## 206w · Refine the weighted envelope by removing holes and charging gaps
+
+**Proof.** Without separating widths the valid counter count
+has a closed correction to the weighted count. Charging one
+separator per nonzero residual gives a new envelope at budget
+319. Its dense index recovers all positive-width prices.
+
+**Evidence.** At budget 318 the unrestricted count exceeds
+one billion. At budget 319 with separators the corrected
+count is 943,071,714.
+[Proof, implementation and witnesses](DeflateStatisticPacking.md).
+
+**Next.** Determine whether the thirty-bit upper bound is
+necessary on a set of real complete width vectors.

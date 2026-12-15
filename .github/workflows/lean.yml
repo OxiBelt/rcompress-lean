@@ -1035,3 +1035,7 @@ jobs:
       - name: Recover weighted vectors from dense indices and verify the table dimensions
         run: |
           .lake/build/bin/DPoolStudy | cmp - Research/Data/DPool.csv
+      - name: Validate weighted response encoding and separator-aware capacity bounds
+        run: |
+          .lake/build/bin/DRangeStudy | cmp - Research/Data/DRange.csv
+          .lake/build/bin/DGuardStudy | cmp - Research/Data/DGuard.csv
