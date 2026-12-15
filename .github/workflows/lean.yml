@@ -1475,3 +1475,12 @@ jobs:
       - name: Check triangular rank codes, reserved fields and partial tags
         run: |
           .lake/build/bin/TTagStudy | cmp - Research/Data/TTag.csv
+      - name: Decode selected ranges and check altered headers against exact re-emission
+        run: |
+          .lake/build/bin/TRestartStudy | cmp - Research/Data/TRestart.csv
+      - name: Compare reset prices with actual bit lengths on every small cut pattern
+        run: |
+          .lake/build/bin/TFeeStudy | cmp - Research/Data/TFee.csv
+      - name: Compare the selected run directory with all supported cut masks
+        run: |
+          .lake/build/bin/TOptStudy | cmp - Research/Data/TOpt.csv

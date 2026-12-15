@@ -6272,3 +6272,48 @@ rejects 16,002 unused patterns and refuses all
 
 **Next.** Connect the tags to independently addressed
 rank payloads and require their claims to match.
+
+## 242.85 · A directory for independent rank runs
+
+**Proof.** The complete reader accepts exactly legal
+plans followed by the reported bits. The charged
+price equals serialization length. Slicing at
+the declared boundaries recovers each selected run.
+
+**Evidence.** 192 independent slices match, including
+reverse-order queries. Of 1,013 mutations, 599
+form different accepted streams.
+[Derivation and limits](ContainerRestartCodec.md).
+
+**Next.** Price internal cut positions and optimize
+placement under a maximum dependency depth.
+
+## 242.86 · A fixed payload and two opening fees
+
+**Proof.** At fixed cap and depth, every placement
+pays the same conditional payload price plus a
+fee per run start. Every subdivision of an admitted
+greedy block list remains encodable.
+
+**Evidence.** An exhaustive comparison of 64,668
+legal partitions finds 680 cases where regularly
+spaced resets lose. The largest gap is six bits.
+[Derivation and limits](ContainerRestartFees.md).
+
+**Next.** Solve the resulting ordered optimization
+and exploit the two possible opening fees.
+
+## 242.87 · Optimal runs by an exact cut recurrence
+
+**Proof.** One candidate per possible start of the
+last run gives a sufficient and complete search
+set. The chosen cuts are legal and minimize the
+emitted stream length.
+
+**Evidence.** All 3,060 queries matched the minimum of
+64,680 fully serialized candidates. There were
+1,044 cases with multiple best answers.
+[Derivation and limits](ContainerRestartPlan.md).
+
+**Next.** Replace the depth-wide candidate scan by
+two ordered queues of possible starts.

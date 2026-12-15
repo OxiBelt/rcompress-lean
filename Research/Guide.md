@@ -533,3 +533,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Use the next tile to shorten the preceding rank](ContainerTileBlockTrade.md) narrows each block alphabet without a new marker and proves canonical decoding.
 - [Exact bit lengths for independent restart runs](ContainerRestartLengths.md) counts the possible bit lengths of a chain of rank blocks and proves a tight field-size bound.
 - [Joint count and span tags](ContainerRestartTags.md) numbers the restart directory at minimum cardinality when both block count and run length are requested.
+- [A directory for independent rank runs](ContainerRestartCodec.md) writes exact count and price tags before rank payloads and proves local access by a prefix sum.
+- [A fixed payload and two opening fees](ContainerRestartFees.md) turns rank restart placement into an ordered cut problem with an exact price and a counterexample to regular spacing.
+- [Optimal runs by an exact cut recurrence](ContainerRestartPlan.md) minimizes the measured wire bits, including the directory, over all subdivisions of the given blocks.
