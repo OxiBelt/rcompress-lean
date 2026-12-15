@@ -873,3 +873,9 @@ import RCompress.Algorithms.Waves.BoundaryScan
 import RCompress.Algorithms.Waves.BoundaryEngine
 import RCompress.Algorithms.Waves.ScheduleTable
 import RCompress.Algorithms.Waves.ModeTraffic
+import RCompress.Algorithms.Waves.WaveWindow
+import RCompress.Algorithms.Waves.NormalizedPrices
+import RCompress.Algorithms.Waves.PriceCells
+import RCompress.Algorithms.Waves.ModePruning
+import RCompress.Algorithms.Waves.ModeScan
+import RCompress.Algorithms.Waves.WavePackets

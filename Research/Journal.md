@@ -7180,3 +7180,57 @@ the same workload and each directory placement.
 [Derivation and limits](WaveModeTraffic.md).
 
 **Next.** Retain a window of weighted answers and derive smaller exact mode sets when reaches coincide.
+
+## 247.5 · An exact price window without traceback
+
+**Proof.** Removing tracebacks preserves the full prefix price. A ring initialized with the empty-prefix result is sufficient, including absent prices in menus with no positive widths. The final answer agrees with both the table and the exhaustive oracle.
+
+**Evidence.** 1,440 checks at lengths through 4,096 cover empty, zero-width, irregular and dyadic menus. There are 990 successful answers and 450 infeasible cases.
+[Derivation and limits](WavePriceWindow.md).
+
+**Next.** Bound the number of bits per retained price by using relative comparisons across wrap.
+
+## 247.5.1 · Recovering discounts from wrapped prices
+
+**Proof.** A legal predecessor's price can trail the previous prefix by at most its own mode fee. The modular subtraction is exact when that fee fits. A two-literal example attains the inclusive limit and defeats a one-bit-shorter word.
+
+**Evidence.** 201,537 comparisons include 36,578 residue wraparounds. Truncating the proved word width by one incorrectly reconstructs 12,642 differences.
+[Derivation and limits](WaveNormalizedPrices.md).
+
+**Next.** Build an endpoint estimator whose retained price history contains only width-bounded residues.
+
+## 247.5.2 · A streaming estimator with bounded residue cells
+
+**Proof.** A ring of W residues, one current word and the relative reach engine suffice to emit bounded price increments. Summing them recovers the unrestricted price. Automatic width selection includes zero prices and ignores zero-width modes.
+
+**Evidence.** 200 configurations cover five menus, lengths through 16,384, and zero through 31 fee scales. Sixteen 8-bit slots recover a total price of 72,571 in the mixed example.
+[Derivation and limits](WavePriceCells.md).
+
+**Next.** Reduce redundant mode proposals and compare that work to the extra tests on each workload.
+
+## 247.5.3 · Skipping redundant price lookups
+
+**Proof.** The ordered record scan preserves the minimum for every compatible quote function. A strict-fee record is individually necessary under a general nonincreasing age price. Reversing fees gives a two-mode counterexample.
+
+**Evidence.** 195,312 synthetic reach vectors include tied and strictly ordered fees. Of 1,054,688 positive entries, 359,756 remain after reach pruning.
+[Derivation and limits](WaveModePruning.md).
+
+**Next.** Transfer the criterion to the actual price ring and measure savings against the extra comparisons.
+
+## 247.5.4 · When the price scan pays for itself
+
+**Proof.** Every positive mode quote is comparable by fee and reach. Filtering ordered rows preserves the entire register update. The unsorted branch falls back to the original estimator. Strict cost improvement needs savings greater than the charged scan overhead.
+
+**Evidence.** Across 420 tests, 192 reduce query counts. At width 64, length 2,048 the first winning lookup price varies from two comparisons on literals to 228 on a distance-one stream.
+[Derivation and limits](WaveModeScan.md).
+
+**Next.** Expose this choice in packetized token processing without allocating the expanded operation list.
+
+## 247.6 · Pricing token packets without an expanded list
+
+**Proof.** The counter-driven processor matches expansion followed by a generic byte fold, at every token packetization. Successful results contain exact remaining credit and the minimum schedule price. Attempted token checks plus generated operations are bounded by twice the credit plus one.
+
+**Evidence.** 576 packet cuts cover nine fixtures, two menus and six credits. Forty configurations have valid sources, of which 26 have a schedulable output under the chosen menu.
+[Derivation and limits](WavePackets.md).
+
+**Next.** Investigate bounded shortcuts inside overlaps and their interaction with cross-token scheduling.

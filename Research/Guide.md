@@ -638,3 +638,9 @@ Each study gives its own model, scope and reproducible checks.
 - [A resumable boundary engine with bounded state](WaveBoundaryEngine.md) exposes a packet state for all modes and distinguishes memory invariants from valid-input equations.
 - [Fusing the relative sweep with schedule reconstruction](WaveScheduleTable.md) reproduces every weighted and Pareto traceback from one pass over the operations.
 - [Exact historical request and weighted extension budgets](WaveModeTraffic.md) measures dependency lookup work separately from trying each mode.
+- [An exact price window without traceback](WavePriceWindow.md) retains only the latest W prices for a width-W scheduler.
+- [Recovering discounts from wrapped prices](WaveNormalizedPrices.md) bounds each difference by the proposed mode fee and verifies wrapping subtraction.
+- [A streaming estimator with bounded residue cells](WavePriceCells.md) recovers the exact minimum price without retaining full prefix prices.
+- [Skipping redundant price lookups](WaveModePruning.md) selects record reach lengths under fee order before reading the price cache.
+- [When the price scan pays for itself](WaveModeScan.md) certifies the filtered residue estimator and measures the value of skipping queries.
+- [Pricing token packets without an expanded list](WavePackets.md) fuses validated per-token expansion with the bounded scheduler state.

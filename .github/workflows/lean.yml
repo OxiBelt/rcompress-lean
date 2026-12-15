@@ -1736,3 +1736,21 @@ jobs:
       - name: Check warm-up costs and tight relative table traffic on long traces
         run: |
           .lake/build/bin/WTrafficStudy | cmp - Research/Data/WTraffic.csv
+      - name: Compare a bounded price history with the reconstructed tables through multiple wraps
+        run: |
+          .lake/build/bin/WWindowStudy | cmp - Research/Data/WWindow.csv
+      - name: Verify inclusive mode price bounds and retain short-word failures
+        run: |
+          .lake/build/bin/WNormStudy | cmp - Research/Data/WNorm.csv
+      - name: Check automatic price widths and totals through repeated wraps
+        run: |
+          .lake/build/bin/WBitsStudy | cmp - Research/Data/WBits.csv
+      - name: Check record coverage, exposed candidates and equal-fee behavior
+        run: |
+          .lake/build/bin/WPruneStudy | cmp - Research/Data/WPrune.csv
+      - name: Compare full and filtered residue prices and derive per-input break-even charges
+        run: |
+          .lake/build/bin/WScanStudy | cmp - Research/Data/WScan.csv
+      - name: Check exact operation counts and packetized price results before length expansion
+        run: |
+          .lake/build/bin/WTokenStudy | cmp - Research/Data/WToken.csv
