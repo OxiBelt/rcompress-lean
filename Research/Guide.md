@@ -515,3 +515,5 @@ Each study gives its own model, scope and reproducible checks.
 - [An indexed inverse with reusable count windows](ContainerTileAnchored.md) instantiates the cache frontier with a verified array and two directional recurrence loops.
 - [Ranking histories across partial byte packets](ContainerTilePackets.md) consumes canonical prefixes at arbitrary byte boundaries with early overflow refusal.
 - [A complete numbering of live packet cuts](ContainerTileCutCount.md) combines incomplete introductions, tile boundaries and three partial resource phases.
+- [How many states does the packet ranker need?](ContainerTileCutMinimum.md) proves an exact 66-bit requirement and constructs shortest witnesses for all distinct live prefixes.
+- [Direct restoration from a 66-bit checkpoint](ContainerTileCutRegister.md) restores the incomplete phase and all live rank lanes without replaying the old bytes.

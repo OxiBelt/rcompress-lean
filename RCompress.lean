@@ -774,3 +774,5 @@ import RCompress.Formats.Container.TileAnchors
 import RCompress.Formats.Container.TileAnchored
 import RCompress.Formats.Container.TilePackets
 import RCompress.Formats.Container.TileCutCount
+import RCompress.Formats.Container.TileCutMinimum
+import RCompress.Formats.Container.TileCutRegister

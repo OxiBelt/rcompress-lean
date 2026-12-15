@@ -1439,3 +1439,9 @@ jobs:
       - name: Recover all five checkpoint ranges and their live machine states
         run: |
           .lake/build/bin/TCutStudy | cmp - Research/Data/TCut.csv
+      - name: Verify shortest separating continuations for packet checkpoint states
+        run: |
+          .lake/build/bin/TMinCutStudy | cmp - Research/Data/TMinCut.csv
+      - name: Check every byte restart against direct and cached window reconstruction
+        run: |
+          .lake/build/bin/TCutRegStudy | cmp - Research/Data/TCutReg.csv

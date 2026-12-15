@@ -6090,3 +6090,33 @@ indices under the two conventions.
 
 **Next.** Show that any two of the reachable prefixes
 have distinguishable mixed-rank continuations.
+
+## 242.732 · How many states does the packet ranker need?
+
+**Proof.** Injectivity of the completed mixed code
+makes a successful continuation distinguish its
+prefix from every other one. The shortest completion
+on either side is a shortest separating suffix.
+
+**Evidence.** All 6,384 ordered live pairs agree with
+the finite pool of endings. A further 114 checks
+distinguish the rejected state.
+[Derivation and limits](ContainerTileCutMinimum.md).
+
+**Next.** Implement a compact register with direct
+restoration of the four count lanes and phase.
+
+## 242.733 · Direct restoration from a 66-bit checkpoint
+
+**Proof.** The saved register and phase round-trip on
+every reachable state. A fold over packed checkpoints
+gives the original mixed encoding of concatenated
+input. The rejected and unused codes are exact.
+
+**Evidence.** 73,556 byte restarts agree under both
+window providers. They include 32,466 pending
+resource positions and 286 rejected positions.
+[Derivation and limits](ContainerTileCutRegister.md).
+
+**Next.** Compare longer histories assembled from
+bounded checkpoint blocks with explicit boundary costs.
