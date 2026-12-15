@@ -1511,3 +1511,12 @@ jobs:
       - name: Compare state-dependent directory scanning with whole-sequence parsing
         run: |
           .lake/build/bin/QSeriesStudy | cmp - Research/Data/QSeries.csv
+      - name: Cross-check the streamed directory across redundant fields and packet splits
+        run: |
+          .lake/build/bin/QDirStudy | cmp - Research/Data/QDir.csv
+      - name: Check on-time finalization and pause counters at every declared size
+        run: |
+          .lake/build/bin/QLimitStudy | cmp - Research/Data/QLimit.csv
+      - name: Exercise tag selection and exact segment consumption on all body paths
+        run: |
+          .lake/build/bin/QBodyStudy | cmp - Research/Data/QBody.csv

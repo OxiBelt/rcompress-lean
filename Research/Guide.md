@@ -548,3 +548,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Reconcile directory rows as they arrive](ContainerDirectoryKeys.md) holds only unmatched source rows or unmatched advertised rows at complete-row boundaries.
 - [Compare copied headers while reading the row](ContainerDirectoryScanner.md) specializes the byte scanner to the next pending entry and keeps only new promises as data.
 - [Select the next scanner from the last result](ContainerRowSeries.md) allows a whole sequence of rows to be consumed without a temporary parsed entry list.
+- [Consume a directory without assembling its body](ContainerDirectoryFeed.md) hands the repeat pointer to the state-dependent entry series and discharges the final row obligation.
+- [A hard byte boundary for a streaming consumer](ContainerActionScan.md) finalizes a subparser at its declared length and preserves the complete outer suffix.
+- [Route directory and padding bytes before assembly](ContainerPayloadRoute.md) checks padding online and hands directory rows directly to the live comparator.

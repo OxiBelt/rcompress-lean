@@ -6457,3 +6457,49 @@ earlier rows were still unmatched.
 
 **Next.** Consume the initial repeat pointer and
 distinguish row completion from directory completion.
+
+## 243.3 · Consume a directory without assembling its body
+
+**Proof.** The streamed directory result equals the
+independent directory parser followed by the
+ordinary announcement and mismatch check. This
+includes every packetization and all failures.
+
+**Evidence.** 280 streams and 6,564 packet splits
+exercise nonminimal fields, duplicate announcements,
+empty headers and truncations.
+[Derivation and limits](ContainerDirectoryFeed.md).
+
+**Next.** Connect the consumer to a byte-counted
+segment so that no field borrows from a later
+chunk.
+
+## 243.4 · A hard byte boundary for a streaming consumer
+
+**Proof.** Success requires exactly n consumed bytes
+and successful inner finalization. An active state
+identifies the inner prefix state and the exact
+number of bytes still missing.
+
+**Evidence.** 798 declared-length cases and 60,150
+splits agree with an independently sliced
+directory oracle.
+[Derivation and limits](ContainerActionScan.md).
+
+**Next.** Route ordinary, padding and directory
+payloads to separate body states.
+
+## 243.5 · Route directory and padding bytes before assembly
+
+**Proof.** At a fixed byte boundary, dispatch and
+finalization agree exactly with the original piece
+grammar followed by directory reconciliation.
+A duplicate directory fails at its type byte.
+
+**Evidence.** 11,244 cases include 2,501 early stops,
+zero runs of length 65,536 and complete or altered
+directory payloads.
+[Derivation and limits](ContainerPayloadRoute.md).
+
+**Next.** Apply these actions to the actual layout
+and resource execution states.
