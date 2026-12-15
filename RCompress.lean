@@ -656,3 +656,5 @@ import RCompress.Formats.Gzip.GScanModel
 import RCompress.Formats.Gzip.HeaderResumption
 import RCompress.Formats.Gzip.GExtraModel
 import RCompress.Formats.Gzip.ExtraWriter
+import RCompress.Formats.Gzip.GIndexModel
+import RCompress.Formats.Gzip.ExtraIndex

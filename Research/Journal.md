@@ -4535,3 +4535,18 @@ extreme uses of XLEN.
 
 **Next.** Count exactly how much index information
 is needed to locate the subfields.
+
+## 213 · Which bytes must a subfield index read?
+
+**Proof.** The indexed fold agrees with fully parsing the
+declared region. On each legal input a directory
+certificate must contain all four descriptor bytes
+of every subfield. These positions suffice.
+
+**Evidence.** 113,176 slice queries and 979,185 masks
+on small layouts check behavior and minimality.
+The validation-only witnesses are fewer.
+[Derivation and limits](GzipExtraIndex.md).
+
+**Next.** Price the decision in contiguous reads and
+consider aligned memory transfers.

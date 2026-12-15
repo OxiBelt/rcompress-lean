@@ -1,0 +1,1 @@
+113176 queries, 12127 accepted, 82006 reached rounded input bound

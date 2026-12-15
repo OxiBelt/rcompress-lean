@@ -1100,3 +1100,8 @@ jobs:
         run: |
           .lake/build/bin/GExtraStudy | cmp - Research/Data/GExtra.csv
           .lake/build/bin/GRecordStudy .lake/grecord | cmp - Research/Data/GRecord.csv
+      - name: Check descriptor-only traversal and exact pointwise probe certificates
+        run: |
+          .lake/build/bin/GIndexStudy | cmp - Research/Data/GIndex.csv
+          .lake/build/bin/GIndexStudy --oracle | cmp - Research/Data/GIndex.txt
+          .lake/build/bin/GMarksStudy | cmp - Research/Data/GMarks.csv
