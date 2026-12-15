@@ -4490,3 +4490,18 @@ gap misses a real distinction.
 
 **Next.** Combine the checksum distinction with the
 length and flag obligations of a resumable reader.
+
+## 208 · Shortest distinguishing gzip completions
+
+**Proof.** A reachable product of remaining extra bytes,
+comment flag and CRC states, plus a shorter base
+header, forces 50 saved bits. Each pair of distinct
+product states has an optimal separating continuation.
+
+**Evidence.** All 2,256 ordered pairs match the minimum
+length in an independent finite test pool. Twenty-four
+need the two-byte extension.
+[Derivation and limits](GzipHeaderPairBound.md).
+
+**Next.** Implement the matching resumable reader
+upper bound and test packet boundary behavior.

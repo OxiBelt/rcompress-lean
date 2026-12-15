@@ -383,3 +383,4 @@ Each study gives its own model, scope and reproducible checks.
 ## Gzip header resumption and extra fields
 
 - [How much state survives two header checks?](GzipHeaderCRCState.md) proves the exact 16, 24 and 32-bit observation widths and constructs reachable gzip prefixes.
+- [Shortest distinguishing gzip completions](GzipHeaderPairBound.md) exhibits more than 2^49 live residuals and chooses a provably shortest suffix between unequal constructed points.

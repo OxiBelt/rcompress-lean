@@ -1088,3 +1088,6 @@ jobs:
         run: |
           .lake/build/bin/GCrcStudy | cmp - Research/Data/GCrc.csv
           .lake/build/bin/GCrcStudy .lake/gcrc | cmp - Research/Data/GCrcVectors.csv
+      - name: Compare minimum gzip header witnesses with a finite completion oracle
+        run: |
+          .lake/build/bin/GPairStudy | cmp - Research/Data/GPair.csv

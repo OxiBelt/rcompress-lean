@@ -651,3 +651,4 @@ import RCompress.Formats.Deflate.XWindowModel
 import RCompress.Formats.Deflate.ExchangeWindow
 import RCompress.Formats.Deflate.ExchangeTraining
 import RCompress.Formats.Gzip.HeaderCRCState
+import RCompress.Formats.Gzip.HeaderPairBound
