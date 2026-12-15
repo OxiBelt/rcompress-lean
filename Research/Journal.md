@@ -5611,3 +5611,41 @@ pairs under four profiles.
 
 **Next.** Count the minimum capacity for an exact resumer
 that must decide all suffixes without access to the prefix.
+
+## 240 · Count all distinguishable checkpoints in the region family
+
+**Proof.** At radix k with n regions, exactly k^n values are
+necessary and sufficient even for the Boolean success result.
+The lower bound applies to every universal reader without
+outside storage under the same observation contract.
+
+**Evidence.** 11,026 rank checks passed across 63 grids.
+[Bounds and the finite address constraint](ContainerPrefixMinimum.md).
+
+**Next.** Derive the compact state from actual bytes and reject
+prefixes not having the promised exact representation.
+
+## 241 · Encode from the actual received prefix
+
+**Proof.** The recovered rows determine the indices and the
+checked encoder accepts exactly the canonical family words.
+Every valid index reconstructs the precise input bytes.
+
+**Evidence.** 3,048 prefix checks and 9,144 suffix challenges
+matched. Redundant padding can leave all rows unchanged.
+[Representation and checks](ContainerGapPacking.md).
+
+**Next.** Compose independent groups of digits without first
+expanding them back into padding and resource bytes.
+
+## 242 · Combine compact histories in either parenthesization
+
+**Proof.** Block ranks form an ordered associative composition.
+For a power-of-two radix the guarded register operation preserves
+the exact number under the stated size condition.
+
+**Evidence.** 40,608 split experiments passed including
+13,440 register cases. [Arithmetic and transfer](ContainerOffsetBatch.md).
+
+**Next.** Remove the fixed regional structure from the
+distinguishing family by admitting arbitrary runs of padding.

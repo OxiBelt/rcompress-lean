@@ -1340,3 +1340,12 @@ jobs:
       - name: Check all crossed zero-byte extractions in both whole and packetized modes
         run: |
           .lake/build/bin/LEmptyStudy | cmp - Research/Data/LEmpty.csv
+      - name: Verify checkpoint capacities and dense inverses under the RFC address cap
+        run: |
+          .lake/build/bin/LCountStudy | cmp - Research/Data/LCount.csv
+      - name: Verify packed offset records and reject noncanonical equal-row inputs
+        run: |
+          .lake/build/bin/LPackStudy | cmp - Research/Data/LPack.csv
+      - name: Verify order-preserving checkpoint concatenation and shift boundaries
+        run: |
+          .lake/build/bin/LBatchStudy | cmp - Research/Data/LBatch.csv

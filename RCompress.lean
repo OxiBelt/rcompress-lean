@@ -741,3 +741,6 @@ import RCompress.Formats.Container.PacketRetention
 import RCompress.Formats.Container.DirectoryGaps
 import RCompress.Formats.Container.DirectorySeparation
 import RCompress.Formats.Container.EmptySeparation
+import RCompress.Formats.Container.DirectoryMinimum
+import RCompress.Formats.Container.PackedGaps
+import RCompress.Formats.Container.OffsetBatch

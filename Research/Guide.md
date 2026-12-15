@@ -482,3 +482,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Equal-length address families](ContainerAddressFamily.md) encode independent gaps without introducing decoded payload.
 - [Directory suffix separation](ContainerDirectorySeparation.md) distinguishes all equal-length histories while preserving frame syntax for every crossing.
 - [Separation at zero credit](ContainerZeroCreditSeparation.md) transfers the directory argument through the complete extraction semantics.
+- [An exact checkpoint minimum](ContainerPrefixMinimum.md) counts the saved states required to decide arbitrary suffixes on equal-length prefixes.
+- [Byte-exact gap checkpoints](ContainerGapPacking.md) recover indices from received words and distinguish noncanonical padding with identical rows.
+- [Batched checkpoint digits](ContainerOffsetBatch.md) combine exact prefix records by rank arithmetic and certify fixed-width shifts.
