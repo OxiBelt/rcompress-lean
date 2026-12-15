@@ -6150,3 +6150,50 @@ a wider field than the unconstrained writer.
 
 **Next.** Prove when different padding spellings
 have equal effects on container readers.
+
+## 242.76 · Replacing equal spans of padding
+
+**Proof.** The padding transition depends only on
+the incoming state. Applying it twice is equivalent
+to applying it once. Thus two positive admitted
+runs of equal byte length are interchangeable.
+
+**Evidence.** 648 comparisons before the directory and
+72 after a footer agree. Without the cap premise
+there are 48 disagreements.
+[Derivation and limits](ContainerPaddingReplacement.md).
+
+**Next.** Normalize the one-byte padding runs in the
+tiling family and prove the directory offsets stay fixed.
+
+## 242.77 · Coalesce the one-byte stress language
+
+**Proof.** Expanding the writer plan gives the original
+tile word. It minimizes the number of chunks among
+plans with that expansion. Extraction before any
+suffix agrees under the full input limit.
+
+**Evidence.** 934 histories went from 42,964 to 15,168
+variable chunks. All 5,604 closing tests preserve
+the archive or failure.
+[Derivation and limits](ContainerPaddingCoalesce.md).
+
+**Next.** Check the normalized directory directly
+and transfer the checkpoint lower bound to this
+writer profile.
+
+## 242.78 · The coalesced writer retains the exact minimum
+
+**Proof.** Parsing the coalesced prefix recovers the
+original tile history and its complete directory.
+Exact acceptance after every suffix still requires
+the full cumulative state count, even if the encoder
+receives only the emitted bytes.
+
+**Evidence.** 48,148 cross checks have exactly 868
+successful pairings. Among the tested prefixes
+704 differ from the original stress spelling.
+[Derivation and limits](ContainerPaddingMinimum.md).
+
+**Next.** Compare bounded checkpoint blocks on
+longer histories, including the cost of their cuts.

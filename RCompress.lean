@@ -778,3 +778,6 @@ import RCompress.Formats.Container.TileCutMinimum
 import RCompress.Formats.Container.TileCutRegister
 import RCompress.Formats.Container.PaddingSize
 import RCompress.Formats.Container.PaddingLengths
+import RCompress.Formats.Container.PaddingReplace
+import RCompress.Formats.Container.PaddingCoalesce
+import RCompress.Formats.Container.PaddingMinimum

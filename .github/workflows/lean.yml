@@ -1451,3 +1451,12 @@ jobs:
       - name: Check width selection under independent payload budgets
         run: |
           .lake/build/bin/PChoiceStudy | cmp - Research/Data/PChoice.csv
+      - name: Check padding replacement, terminal policies and the payload cap counterexample
+        run: |
+          .lake/build/bin/PSwapStudy | cmp - Research/Data/PSwap.csv
+      - name: Compare packed and expanded resource prefixes on all closing variants
+        run: |
+          .lake/build/bin/PRunsStudy | cmp - Research/Data/PRuns.csv
+      - name: Check normalized directories and cross every sampled pair of histories
+        run: |
+          .lake/build/bin/PStatesStudy | cmp - Research/Data/PStates.csv

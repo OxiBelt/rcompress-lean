@@ -522,3 +522,6 @@ Each study gives its own model, scope and reproducible checks.
 
 - [Every gap in shortest-field padding sizes](ContainerPaddingSize.md) proves exactly which physical lengths need a redundant varint group in one padding chunk.
 - [An exact padding frontier under payload caps](ContainerPaddingBudget.md) characterizes every one-chunk spelling at a given span and buffering limit.
+- [Replacing equal spans of padding](ContainerPaddingReplacement.md) preserves packet extraction under any continuation when both spellings satisfy the chunk limit.
+- [Coalesce the one-byte stress language](ContainerPaddingCoalesce.md) writes one padding chunk per positive gap while keeping every later extraction result.
+- [The coalesced writer retains the exact minimum](ContainerPaddingMinimum.md) transfers the variable-extent checkpoint lower bound to histories using one pad per gap.
