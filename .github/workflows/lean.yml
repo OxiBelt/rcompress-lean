@@ -953,3 +953,8 @@ jobs:
         run: |
           awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DHeavy.csv > .lake/DHeavyQuick.csv
           .lake/build/bin/DHeavyStudy --quick | cmp - .lake/DHeavyQuick.csv
+      - name: Verify DEFLATE run counts, repeat exchanges and three-corner selection
+        run: |
+          .lake/build/bin/DZShapeStudy | cmp - Research/Data/DZShape.csv
+          .lake/build/bin/DZCouponStudy | cmp - Research/Data/DZCoupon.csv
+          .lake/build/bin/DZLineStudy | cmp - Research/Data/DZLine.csv

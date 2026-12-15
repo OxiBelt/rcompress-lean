@@ -3846,3 +3846,43 @@ pairs needed 68 in total. [Thresholds and costs](DeflateShortRuns.md).
 
 **Next.** Replace the remaining run-length dynamic program
 with a bounded arithmetic search.
+
+## 206l.5 · Replace a width-run path by four counts
+
+**Proof.** Count intervals, active prices and a predecessor
+condition are necessary and sufficient. Greedy expansion
+of the surplus recovers the exact charge.
+
+**Evidence.** All 960 comparisons against explicit command
+choices agreed, including missing prices and both initial
+states. [Derivation and reconstruction](DeflateRunCounts.md).
+
+**Next.** Bound the number of 16s or 17s in a cost
+minimizer by an exchange using their common capacity.
+
+## 206l.6 · Exchange equal capacities at unequal prices
+
+**Proof.** Optimizing repeat counts can leave at most
+four 16s or at most three 17s, according to prices.
+Both limits are forced by complete code-length trees.
+
+**Evidence.** Among 1,145,392 legal samples, 658,176
+saved bits. Some transformations increased the number
+of commands. [Corrections and witnesses](DeflateRepeatExchange.md).
+
+**Next.** Bound the remaining repeat count search by
+a constant set of arithmetic candidates.
+
+## 206l.7 · Solve each two-command remainder analytically
+
+**Proof.** Zero, floor and ceiling cover the minimum.
+A price comparison and availability test give a single
+candidate including the no-solution case.
+
+**Evidence.** The formula and three-way selection matched
+all 144,000 exhaustive comparisons. Always rounding up
+missed 44,372 feasible minima.
+[Feasibility and prices](DeflateCountLine.md).
+
+**Next.** Reserve the enabling command and combine this
+formula with the exchange argument.

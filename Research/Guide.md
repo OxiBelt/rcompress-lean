@@ -317,3 +317,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Mandatory run starts](DeflateWidthLower.md) derive a per-book header floor with fewer exact searches on the synthetic grid.
 - [Zero-run representation](DeflateRunFloor.md) strengthens the header floor and proves a one-training shortcut for identical inputs.
 - [Short width runs](DeflateShortRuns.md) strengthen the price certificate and reduce corpus header queries to one per file.
+
+## DEFLATE run optimization by arithmetic
+
+- [Four-count DEFLATE run grammar](DeflateRunCounts.md) proves exact price-set equality and bounded constructive expansion.
+- [Zero-repeat exchange](DeflateRepeatExchange.md) proves a sharp four-or-three count bound with a constant-operation bulk edit.
+- [Bounded repeat arithmetic](DeflateCountLine.md) reduces a two-variable price problem to three corners and a single formula.
