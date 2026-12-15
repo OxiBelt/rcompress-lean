@@ -971,3 +971,9 @@ import RCompress.Algorithms.Waves.SpanFilter
 import RCompress.Algorithms.Waves.SpanCost
 import RCompress.Algorithms.Waves.FilteredTable
 import RCompress.Algorithms.Waves.MatchWitness
+import RCompress.Formats.Deflate.FusedParse
+import RCompress.Formats.Deflate.JointWire
+import RCompress.Formats.Deflate.JointBits
+import RCompress.Algorithms.Waves.PriceProjection
+import RCompress.Formats.Deflate.JointBytes
+import RCompress.Formats.Deflate.JointBudget

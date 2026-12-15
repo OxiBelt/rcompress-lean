@@ -8062,3 +8062,48 @@ the same workload and each directory placement.
 [Derivation and limits](DirectMatchWitness.md).
 
 **Next.** Apply the new selectors to fixed DEFLATE with exact serialized size and round-trip proofs.
+
+## 249 · Fixed DEFLATE with a joint replay objective
+
+**Proof.** All three methods return exactly the efficient fixed-bit and direct-issue pairs on the requested graph. At full depth the comparison is against every admitted parse under the history cap.
+
+**Evidence.** 294 workloads compared all three solvers with projections of 7,692 legal parses. 417 prices survived. Five alternative witnesses changed without changing the selected price.
+[Derivation and limits](DeflateFusedParse.md).
+
+**Next.** Prove byte serialization, round trips and exact comparison with arbitrary fixed-stream padding.
+
+## 249.1 · Exact bit paths for selected DEFLATE blocks
+
+**Proof.** Projection of Spelling gives the existing fixed grammar with arbitrary high padding. Each emitted block has the quoted consumed length, exact byte count and correct scalar, suffix and sink replay.
+
+**Evidence.** 194 emitted blocks used 13,284 meaningful bits and 732 padding bits. All 1,752 bytes of serialized data passed the applicable round-trip checks.
+[Derivation and limits](DeflateJointWire.md).
+
+**Next.** Establish optimal bit prices against every spelling and compute the separate byte frontier after rounding.
+
+## 249.2 · Optimal bit prices across all fixed-block spellings
+
+**Proof.** At full graph coverage, the returned price set equals the efficient physical bit and issue pairs. With full history the least bit price equals the unrestricted bit-only optimum.
+
+**Evidence.** 32 workloads generated 39 solutions. All 1,146 padded forms, including 1,107 differing from the writer output, decoded correctly.
+[Derivation and limits](DeflateJointBits.md).
+
+**Next.** Quantize to actual bytes, prune again and prove the byte frontier complete.
+
+## 249.3 · Optimal stored-byte and issue frontiers
+
+**Proof.** The rounded and re-pruned set is exactly the efficient stored-length and issue set. At full history its shortest output matches the independent fixed-stream optimum.
+
+**Evidence.** All 6,138 binary input and width settings agreed with direct serialization of 28,866 admitted paths. Rounding removed 82 of 7,684 bit-efficient points.
+[Derivation and limits](DeflateJointBytes.md).
+
+**Next.** Support queries for the fewest bytes under an explicit replay budget, with a physical attaining block.
+
+## 249.4 · The least fixed block under a replay ceiling
+
+**Proof.** At full search depth the selected block is byte-minimal among all fixed spellings meeting the issue ceiling. Failure is equivalent to budget times width being smaller than output length.
+
+**Evidence.** 1,620 budget queries matched direct enumeration. 1,075 returned blocks, 545 were infeasible and 71 budget increases strictly reduced length.
+[Derivation and limits](DeflateJointBudget.md).
+
+**Next.** Supply independently checked wire vectors and keep separate price fronts across workloads.

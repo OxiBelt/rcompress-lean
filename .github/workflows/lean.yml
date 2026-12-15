@@ -2030,3 +2030,18 @@ jobs:
       - name: Recover a missing 63-bit two-issue stream and count binary counterexamples
         run: |
           .lake/build/bin/PExistingStudy | cmp - Research/Data/PExisting.csv
+      - name: Check fixed price frontiers across raw and filtered joint parser backends
+        run: |
+          .lake/build/bin/FParseStudy | cmp - Research/Data/FParse.csv
+      - name: Roundtrip every selected fixed block through raw and suffix-preserving readers
+        run: |
+          .lake/build/bin/FWireStudy | cmp - Research/Data/FWire.csv
+      - name: Enumerate every permitted tail padding and compare global fixed-bit minima
+        run: |
+          .lake/build/bin/FBitsStudy | cmp - Research/Data/FBits.csv
+      - name: Compare rounded frontiers with explicit serializers and exact schedules
+        run: |
+          .lake/build/bin/FBytesStudy | cmp - Research/Data/FBytes.csv
+      - name: Check budget thresholds, early rejection and exact stored sizes on every admissible parse
+        run: |
+          .lake/build/bin/FBudgetStudy | cmp - Research/Data/FBudget.csv

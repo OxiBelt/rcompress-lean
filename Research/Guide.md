@@ -742,3 +742,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Bounding the work of interval filtering](DirectSpanCost.md) proves nonincreasing expanded edge count and compares filtering with avoided label extensions.
 - [A circular parser with certified match filters](DirectFilteredTable.md) integrates reduced edge selectors into the backward search without changing the price frontier.
 - [A concrete fixed DEFLATE frontier loss](DirectMatchWitness.md) proves an 11-bit penalty at a two-issue budget when a standalone pruning theorem is applied outside its assumptions.
+
+## DEFLATE and direct execution
+
+- [Fixed DEFLATE with a joint replay objective](DeflateFusedParse.md) specializes shared token and schedule search to actual fixed DEFLATE bit charges, with original, token and span selectors.
+- [Exact bit paths for selected DEFLATE blocks](DeflateJointWire.md) binds parser witnesses to independent fixed stream syntax, suffix reads and observed byte output.
+- [Optimal bit prices across all fixed-block spellings](DeflateJointBits.md) establishes joint efficiency against independent physical block and scheduling witnesses.
+- [Optimal stored-byte and issue frontiers](DeflateJointBytes.md) prunes once more after byte rounding and certifies the minimum across every fixed-stream spelling.
+- [The least fixed block under a replay ceiling](DeflateJointBudget.md) returns a minimum-byte fixed block from a supplied issue budget and proves early infeasibility.
