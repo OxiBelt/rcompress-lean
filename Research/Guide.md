@@ -401,3 +401,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Changing an adaptive path inside a valid region](GzipValidationSwitch.md) turns a skipped high byte into a compulsory read after at least 765 interior observations.
 - [Separating the remaining record charges](GzipValidationExterior.md) proves an additive accounting rule for high-byte observations before and at a long jump.
 - [The exact minimax cost of any validation gain](GzipValidationMinimax.md) eliminates the gain-template assumption and characterizes all feasible size and loss pairs.
+
+## Minimizing and scheduling gzip header readers
+
+- [Recovering the pending-length checksum state](GzipHeaderPending.md) proves full CRC observability across a 256-byte gap and exhibits a collision at 768 bytes.

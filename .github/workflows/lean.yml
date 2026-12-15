@@ -1156,3 +1156,6 @@ jobs:
       - name: Test the complete feasible size range and compare per-layout probe counts
         run: |
           .lake/build/bin/GMinimaxStudy | cmp - Research/Data/GMinimax.csv
+      - name: Check observation ranks across possible unfinished length continuations
+        run: |
+          .lake/build/bin/CWidthStudy | cmp - Research/Data/CWidth.csv

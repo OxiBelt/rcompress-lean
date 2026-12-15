@@ -4763,3 +4763,18 @@ one and a single-record alternative loses 765.
 
 **Next.** Use the header language to investigate
 memory and polling separately from region probes.
+
+## 218 · Recovering the pending-length checksum state
+
+**Proof.** A binary inverse checked on 32 basis
+vectors recovers an arbitrary register from the
+two observed fields after lengths differing by 256.
+A longer gap of 768 can lose information.
+
+**Evidence.** A rank sweep examined 258 gaps, with
+independent high-half enumeration for nine controls.
+All 2,048 inverse trials passed.
+[Derivation and limits](GzipHeaderPending.md).
+
+**Next.** Derive the language of all valid suffixes
+at each phase of a gzip header.
