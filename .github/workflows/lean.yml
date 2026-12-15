@@ -1301,3 +1301,12 @@ jobs:
       - name: Check all retained placements against extraction and independent selection
         run: |
           .lake/build/bin/TPlanStudy | cmp - Research/Data/TPlan.csv
+      - name: Compare packet layout validation with inspection at every cut and bit change
+        run: |
+          .lake/build/bin/LCheckStudy | cmp - Research/Data/LCheck.csv
+      - name: Verify early rejection without confusing an incomplete directory with a mismatch
+        run: |
+          .lake/build/bin/LDeadStudy | cmp - Research/Data/LDead.csv
+      - name: Verify consumer admission and all complete-frame results with packet caps
+        run: |
+          .lake/build/bin/LPairStudy | cmp - Research/Data/LPair.csv

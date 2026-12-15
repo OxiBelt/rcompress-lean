@@ -463,3 +463,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Tight linear comparison charges](ContainerTradeWork.md) prove the two-list upper bounds and matching families for all positive side lengths.
 - [Linear Pareto filtering](ContainerPlacementWings.md) obtains the two ordered lists directly from header weights and proves global equality.
 - [Exact placement planner](ContainerPlacementPlanner.md) returns every efficient cut and serializes a retained one without rerunning price search.
+
+## Streaming layout and resource validation
+
+- [Packet layout validation](PacketLayout.md) combines compact or extended order checking, the directory queue, the first repeat and the final footer.
+- [Permanent layout failure](ContainerEarlyLayout.md) stops irreparable inputs before all chunk callbacks while preserving inspection.
+- [Validated consumer fusion](ContainerValidatedSink.md) interleaves structure and arbitrary resource operations with exact success and failure semantics.

@@ -5442,3 +5442,42 @@ resource extraction, including visibility and metadata checks.
 **Next.** Fuse frame validation with the fallible packet sink.
 Keep repeated metadata and directory validation independent
 of the resource consumer.
+
+## 234 · Refine batch inspection into a packet sink
+
+**Proof.** One fallible consumer validates a complete sequence
+of packets exactly when the original frame inspector accepts
+their concatenation. Both footer conventions and placement
+policies are preserved.
+
+**Evidence.** 16,216 checks agreed across valid, truncated
+and modified inputs. [State layout and boundaries](PacketLayout.md).
+
+**Next.** Detect permanently dead states before end of input,
+then combine validation with arbitrary resource consumers.
+
+## 234.1 · Reject three permanent failure states early
+
+**Proof.** A failed order code, invalid end state or directory
+mismatch is absorbing. Stopping there cannot suppress an
+accepted suffix. The result still equals frame inspection.
+
+**Evidence.** On 12,944 tests with profile variations and
+single-bit changes, 2,308 syntactically complete frames
+reached a permanent failure.
+[Failure and work accounting](ContainerEarlyLayout.md).
+
+**Next.** Place any resource callback behind that guard and
+validate its final close only after complete layout approval.
+
+## 234.2 · Fuse a fallible consumer behind the structural guard
+
+**Proof.** Interleaved per-chunk transitions equal inspection
+followed by batch consumer processing, including failures,
+closing and the optional per-body cap.
+
+**Evidence.** 13,280 cuts matched across 384 input and limit
+combinations. [Fusion law and transaction boundary](ContainerValidatedSink.md).
+
+**Next.** Use the resource machine as the consumer and retain
+the exact unused output allowance.
