@@ -647,3 +647,5 @@ import RCompress.Formats.Deflate.XLocalModel
 import RCompress.Formats.Deflate.ExchangePairs
 import RCompress.Formats.Deflate.XTreeModel
 import RCompress.Formats.Deflate.ExchangePrice
+import RCompress.Formats.Deflate.XWindowModel
+import RCompress.Formats.Deflate.ExchangeWindow

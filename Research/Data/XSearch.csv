@@ -1,0 +1,13 @@
+book,widths,legal,scored,entered,frozen_saving,same_ticket
+dense,316,13616,400,226,0,true
+trained-0,259,2,2,256,0,true
+trained-1,274,4,4,256,0,false
+trained-2,277,19,18,271,0,false
+trained-4,281,43,28,271,3,true
+trained-8,287,105,56,274,0,true
+trained-16,293,381,134,284,2,false
+trained-32,299,1029,265,291,3,true
+trained-64,305,2837,475,297,6,true
+trained-128,311,8684,862,303,4,true
+trained-192,314,18212,1225,309,8,true
+trained-255,316,28970,1610,308,4,true

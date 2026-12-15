@@ -1077,3 +1077,7 @@ jobs:
         run: |
           .lake/build/bin/XTreeStudy | cmp - Research/Data/XTree.csv
           .lake/build/bin/XPriceStudy | cmp - Research/Data/XPrice.csv
+      - name: Compare the bounded exchange search with all legal one-step alternatives
+        run: |
+          .lake/build/bin/XWindowStudy | cmp - Research/Data/XWindow.csv
+          .lake/build/bin/XSearchStudy | cmp - Research/Data/XSearch.csv

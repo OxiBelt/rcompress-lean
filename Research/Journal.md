@@ -4445,3 +4445,18 @@ None improved the original nine trained cases.
 
 **Next.** Remove most pair evaluations by identifying
 independent and interacting sites.
+
+## 206zg · Search both alphabets with a monotone cut
+
+**Proof.** Split each partner range into an additive prefix
+and a coupled fringe. Prefix minima dominate every excluded
+partner and the accumulated fringe is at most twice the
+alphabet length. On a valid expansion with sendable books,
+the committed objective equals exhaustive search.
+
+**Evidence.** All 12 scores agree, with 5,079 candidates
+against 73,902 legal pairs. Three tied searches return
+different tickets. [Sweep and limits](DeflateExchangeWindow.md).
+
+**Next.** Iterate the update with a strict stopping rule
+and check serialized final blocks against external readers.
