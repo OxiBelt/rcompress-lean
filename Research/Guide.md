@@ -536,3 +536,6 @@ Each study gives its own model, scope and reproducible checks.
 - [A directory for independent rank runs](ContainerRestartCodec.md) writes exact count and price tags before rank payloads and proves local access by a prefix sum.
 - [A fixed payload and two opening fees](ContainerRestartFees.md) turns rank restart placement into an ordered cut problem with an exact price and a counterexample to regular spacing.
 - [Optimal runs by an exact cut recurrence](ContainerRestartPlan.md) minimizes the measured wire bits, including the directory, over all subdivisions of the given blocks.
+- [One ordered queue per opening fee](ContainerRestartQueues.md) reduces minimum selection to two heads while preserving full candidate coverage.
+- [Maintain the candidates with two FIFO lists](ContainerRestartFIFO.md) checks a queue implementation that expires only its oldest entry and reverses delayed insertions when needed.
+- [Linear queue work and reconstruction](ContainerRestartWork.md) charges reversals explicitly and replaces repeated prefix slicing with one backward pass.

@@ -6317,3 +6317,49 @@ emitted stream length.
 
 **Next.** Replace the depth-wide candidate scan by
 two ordered queues of possible starts.
+
+## 242.871 · One ordered queue per opening fee
+
+**Proof.** The cost of the best processed prefix
+never falls. Candidates in a given class are
+ordered by both start and price. A minimum over
+their heads refines the full recurrence.
+
+**Evidence.** 21,483 comparisons agree on price,
+including 7,402 cases that select different
+minimum cut lists.
+[Derivation and limits](ContainerRestartQueues.md).
+
+**Next.** Remove full candidate filtering from the
+queue update and account for reversals.
+
+## 242.872 · Maintain the candidates with two FIFO lists
+
+**Proof.** One expired head removal on each side
+refines full membership filtering. Every valid
+execution gives the same state and selected cuts
+as the abstract two-queue algorithm.
+
+**Evidence.** 37,008 updates agree at every position.
+The older full scan agrees on prices but selects
+the identical final cuts only 20 times in 144 runs.
+[Derivation and limits](ContainerRestartFIFO.md).
+
+**Next.** Count reversals, candidate tests and the
+space cost of returning an actual plan.
+
+## 242.873 · Linear queue work and reconstruction
+
+**Proof.** Delayed entries are a potential for the
+total number of list reversals measured in moved
+elements. Over n inputs at most n entries move,
+with at most 3n decision tests and n split visits.
+
+**Evidence.** 100,149 block updates incur 99,049 moves,
+226,423 tests including expiry, and 63,215 price
+comparisons against 2,981,628 in the full scan.
+[Derivation and limits](ContainerRestartWork.md).
+
+**Next.** Explore the complete tradeoff between
+restart storage and the dependency cap with
+precomputed opening fees.

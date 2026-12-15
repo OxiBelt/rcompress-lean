@@ -1484,3 +1484,12 @@ jobs:
       - name: Compare the selected run directory with all supported cut masks
         run: |
           .lake/build/bin/TOptStudy | cmp - Research/Data/TOpt.csv
+      - name: Compare queue minima with all active starts including tied plans
+        run: |
+          .lake/build/bin/TQueueStudy | cmp - Research/Data/TQueue.csv
+      - name: Replay every state of the two-class restart queues
+        run: |
+          .lake/build/bin/TFifoStudy | cmp - Research/Data/TFifo.csv
+      - name: Charge queue reversals, expiry tests and one-pass plan reconstruction
+        run: |
+          .lake/build/bin/TMeterStudy | cmp - Research/Data/TMeter.csv
