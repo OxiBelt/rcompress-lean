@@ -4404,3 +4404,16 @@ before using this equivalence.
 
 **Next.** Screen candidate groups before the expensive legal
 header-key computation.
+
+## 206zd · Filter once before constructing the expensive signatures
+
+**Proof.** The local site partition refines the joint equivalence.
+The final number of leaders is unchanged. The first stage cannot
+increase any additive nonnegative work over surviving candidates.
+
+**Evidence.** In the nine-book comparison the first partition
+left 101 of 1,134 edits and preserved all 80 final classes.
+[Skew and costs](DeflateDonorPartition.md).
+
+**Next.** Explore strict tree transpositions that change two
+positions and account for overlaps between their effects.

@@ -1065,3 +1065,6 @@ jobs:
           .lake/build/bin/DSideStudy | cmp - Research/Data/DSide.csv
           .lake/build/bin/DLocateStudy | cmp - Research/Data/DLocate.csv
           .lake/build/bin/DSiteStudy | cmp - Research/Data/DSite.csv
+      - name: Check retained donor leaders, lookup counts and original wire prices
+        run: |
+          .lake/build/bin/DPreStudy | cmp - Research/Data/DPre.csv
