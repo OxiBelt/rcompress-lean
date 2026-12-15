@@ -4266,3 +4266,17 @@ table. Under a combined cap of 318, 25,281 run pairs reduced to
 
 **Next.** Distinguish numerical queries from prices attainable in a
 single complete metadata tree.
+
+## 206t · Use the transmitted width count to remove a probe
+
+**Proof.** An unrestricted collection needs seven numerical
+observations even with adaptive tariffs. For DEFLATE's bounded
+inputs a particular six suffice. A collision at 358 widths
+explains where the bounded argument breaks.
+
+**Evidence.** All 54,241 generated lists through four runs had the
+same partition under the six, the seven and the original counters.
+[Assumptions and constructions](DeflateSixQueries.md).
+
+**Next.** Require realizable input books and obtain an adaptive lower
+bound for resolving a positive-width price function.

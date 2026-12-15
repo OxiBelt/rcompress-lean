@@ -1024,3 +1024,7 @@ jobs:
         run: |
           .lake/build/bin/DPerStudy | cmp - Research/Data/DPer.csv
           .lake/build/bin/DStatStudy | cmp - Research/Data/DStat.csv
+      - name: Contrast seven adaptive measurements with six bounded header tariffs
+        run: |
+          .lake/build/bin/DInfoStudy | cmp - Research/Data/DInfo.csv
+          .lake/build/bin/DSixStudy | cmp - Research/Data/DSix.csv

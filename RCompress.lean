@@ -620,3 +620,5 @@ import RCompress.Formats.Deflate.DPartsModel
 import RCompress.Formats.Deflate.DonorGrouping
 import RCompress.Formats.Deflate.DPerModel
 import RCompress.Formats.Deflate.PriceQueries
+import RCompress.Formats.Deflate.DInfoModel
+import RCompress.Formats.Deflate.ReducedTariff
