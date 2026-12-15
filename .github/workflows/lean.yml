@@ -1829,3 +1829,12 @@ jobs:
       - name: Check streaming collection, comparison budgets and ordered replay
         run: |
           .lake/build/bin/WBatchStudy | cmp - Research/Data/WBatch.csv
+      - name: Verify cap truncation and width-only bounds for weighted planning
+        run: |
+          .lake/build/bin/WDecideStudy | cmp - Research/Data/WDecide.csv
+      - name: Compare exact demand and tie prices with every program and schedule
+        run: |
+          .lake/build/bin/WChoiceStudy | cmp - Research/Data/WChoice.csv
+      - name: Separate source refusal, policy infeasibility and exact execution under credit
+        run: |
+          .lake/build/bin/WReadStudy | cmp - Research/Data/WRead.csv

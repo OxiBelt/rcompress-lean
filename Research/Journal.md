@@ -7459,3 +7459,30 @@ the same workload and each directory placement.
 [Derivation and limits](WaveHistorySpace.md).
 
 **Next.** Wrap history selection and replay in a checked weighted policy and optimize generation of the operands.
+
+## 247.7.5 · A weighted query with a width-only probe bound
+
+**Proof.** The query returns the minimum feasible cap, including infeasibility below the mandatory distance. If max(1,w) < 2^k the decision requires at most k schedule probes.
+
+**Evidence.** 4,536 budget queries spanned allowed histories from zero through 2³². 2,202 were feasible with 5,290 schedule probes across all queries.
+[Derivation and limits](WaveShortcutPlan.md).
+
+**Next.** Recover an execution plan, prove exact address demand and handle source preflight separately from infeasibility.
+
+## 247.7.5.1 · An executable minimum-history witness
+
+**Proof.** For a validated source, choice failure is equivalent to infeasibility. A successful choice meets both limits, has tight demand, attains minimum demand and minimizes cost within that demand. Its task list replays the original bytes.
+
+**Evidence.** 3,528 choices matched exhaustive lexicographic comparisons, with 1,594 replayable successes and 2,720 emitted tasks.
+[Derivation and limits](WaveVerifiedChoice.md).
+
+**Next.** Validate source legality, output credit and format window on the outer path.
+
+## 247.7.5.2 · Checked history-aware replay
+
+**Proof.** Successful reads are equivalent to a legal expansion within credit and existence of an admissible schedule under the capped history and fee budget. A positive-width mode supplies a scalar-equivalent fallback.
+
+**Evidence.** 24,300 policy cases include 18,036 source refusals, 1,436 infeasible policies and 4,828 successful reads, with 450 separate scalar controls.
+[Derivation and limits](WaveCheckedChoice.md).
+
+**Next.** Lower period generation to constant-distance runs before the scheduling fold.

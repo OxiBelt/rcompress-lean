@@ -904,3 +904,6 @@ import RCompress.Algorithms.Waves.QuotientFrontier
 import RCompress.Algorithms.Waves.HistoryFrontier
 import RCompress.Algorithms.Waves.HistorySweep
 import RCompress.Algorithms.Waves.HistorySpace
+import RCompress.Algorithms.Waves.ShortcutPlan
+import RCompress.Algorithms.Waves.VerifiedChoice
+import RCompress.Algorithms.Waves.CheckedChoice

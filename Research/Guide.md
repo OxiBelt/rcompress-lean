@@ -669,3 +669,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Only adjacent frontier equality matters](WaveHistoryFrontier.md) characterizes efficient history and schedule prices by testing membership in the previous antichain.
 - [A complete mixed-token history sweep](WaveHistorySweep.md) emits exact Pareto labels for any admissible scheduler metric with decidable price equality.
 - [Bounded adjacent price storage](WaveHistorySpace.md) refines the history sweep into a fold retaining only prior prices for comparisons.
+- [A weighted query with a width-only probe bound](WaveShortcutPlan.md) combines mandatory distances, useful limits and class skipping under an external history ceiling.
+- [An executable minimum-history witness](WaveVerifiedChoice.md) recovers and certifies a least-demand plan with a minimum fee at that demand.
+- [Checked history-aware replay](WaveCheckedChoice.md) distinguishes preflight refusal and policy failure and supplies a universal fallback budget.
