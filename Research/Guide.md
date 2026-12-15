@@ -393,3 +393,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Attaining the 63-read validation gap](GzipValidationBounds.md) constructs maximum-density regions admitting smaller validation certificates.
 - [An unavoidable penalty for adaptive validators](GzipValidationCharge.md) proves that a strict saving on one valid layout forces a loss of at least 508 probes on another.
 - [Counting all forced landing sites](GzipValidationLandings.md) raises the interior lower bound from 509 to 765 distinct byte positions.
+- [Exact loss along an improving probe trace](GzipValidationTradeoff.md) proves a 764-probe minimum for indistinguishable legal alternatives and constructs a matching reader at every relevant length.

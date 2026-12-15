@@ -1132,3 +1132,6 @@ jobs:
       - name: Check overlapping length obligations and interior probe witnesses
         run: |
           .lake/build/bin/GLandStudy | cmp - Research/Data/GLand.csv
+      - name: Test 252 lengths and all initial high-byte choices against the jump baseline
+        run: |
+          .lake/build/bin/GFanStudy | cmp - Research/Data/GFan.csv

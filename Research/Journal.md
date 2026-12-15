@@ -4642,3 +4642,18 @@ rejection witnesses cover ten layouts including a
 
 **Next.** Carry the larger disjoint set through the
 reader comparison and find a matching trace.
+
+## 217.3 · Exact loss along an improving probe trace
+
+**Proof.** Combining the stronger 765-site interior
+bound with the decision-tree theorem gives a loss
+of at least 764. An explicit chain of equal-width
+records realizes this optimum on one trace.
+
+**Evidence.** All 64,512 jump variants matched. One
+saves a probe at each size, 255 cost extra, and
+a change at the last probe escapes the trace.
+[Derivation and limits](GzipValidationTradeoff.md).
+
+**Next.** Determine the mandatory positions on the
+chosen template, including its low length bytes.
