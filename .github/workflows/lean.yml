@@ -1904,3 +1904,15 @@ jobs:
       - name: Compare checked sink and byte outcomes against scalar expansion at every lag
         run: |
           .lake/build/bin/WConsumeStudy | cmp - Research/Data/WConsume.csv
+      - name: Check raw descriptor feasibility against the occupancy rule on short streams
+        run: |
+          .lake/build/bin/DUnitStudy | cmp - Research/Data/DUnit.csv
+      - name: Check all occupancy pairs against distinguishing literals and mixed continuations
+        run: |
+          .lake/build/bin/DOrderStudy | cmp - Research/Data/DOrder.csv
+      - name: Compare minimum issues and task replay with every legal short partition
+        run: |
+          .lake/build/bin/DGreedyStudy | cmp - Research/Data/DGreedy.csv
+      - name: Separate tied partitions by literal continuations and check task logs
+        run: |
+          .lake/build/bin/DTieStudy | cmp - Research/Data/DTie.csv

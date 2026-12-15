@@ -694,3 +694,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Issue clipping with physical fee recovery](WaveDelayMenu.md) enforces an exact lag limit without assuming width-independent fees.
 - [Joint history, fee and observed latency selection](WaveDelaySearch.md) chooses real executable modes under three independent constraints.
 - [Checked run replay into an arbitrary consumer](WaveBandExecution.md) connects minimum-demand scheduling and sink latency to token-native execution.
+
+## Direct issue carry and joint parse research
+
+- [A scalar carry for direct cross-token issues](DirectCarry.md) reduces zero-forwarding issue legality to one local comparison per operand.
+- [Exact continuation order for direct carries](DirectOrder.md) proves lexicographic dominance and constructs short distinguishing suffixes.
+- [Optimal direct packing with an executable witness](DirectGreedy.md) proves optimal issue count across arbitrary literal and copy boundaries.
+- [Tied schedules can differ on the next byte](DirectWitness.md) identifies the best ending occupancy and certifies the task witness for every continuation.

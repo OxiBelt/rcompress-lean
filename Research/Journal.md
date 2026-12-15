@@ -7684,3 +7684,39 @@ the same workload and each directory placement.
 [Derivation and limits](WaveBandExecution.md).
 
 **Next.** Price cross-token direct scheduling inside a parse, where history and pending capacity affect candidate selection.
+
+## 248 · A scalar carry for direct cross-token issues
+
+**Proof.** A nonempty chunk admits a direct issue exactly when every lane fits its local capacity. The scan updates a bounded occupied-lane count on any executable input at positive width.
+
+**Evidence.** 117,186 combinations compared the descriptor evaluator, capacity predicate and single-issue scan result.
+[Derivation and limits](DirectCarry.md).
+
+**Next.** Prove a continuation order over carry states and the exact maximum cost of ignoring an incoming occupancy.
+
+## 248.1 · Exact continuation order for direct carries
+
+**Proof.** A carry no worse on all common continuations is exactly one with fewer charged issues, or equal charges and no greater occupancy. At a tie the possible suffix penalty is at most one issue and can be forced by literals.
+
+**Evidence.** 22,049 equal-charge pairs include 21,768 distinct occupancy pairs, each separated by one issue. A further 220,490 mixed tests checked the cost gap.
+[Derivation and limits](DirectOrder.md).
+
+**Next.** Use the continuation order to compare the scan to every legal partition and then construct replay witnesses.
+
+## 248.2 · Optimal direct packing with an executable witness
+
+**Proof.** Every legal partition has at least the scan's issue count. The log-based constructor emits a legal partition meeting that bound on active streams.
+
+**Evidence.** All 32,766 short cases passed the oracle. The oracle listed 290,346 partitions and 13,032 streams had multiple minimum-count partitions.
+[Derivation and limits](DirectGreedy.md).
+
+**Next.** Compare the ending occupancy with tied partitions and test continuation-sensitive costs.
+
+## 248.3 · Tied schedules can differ on the next byte
+
+**Proof.** Against every valid partition of a prefix, the greedy state is lexicographically minimal. At equal charge it has the smallest open occupancy and keeps this advantage under any common continuation.
+
+**Evidence.** The oracle checked 239,538 partitions. Among 6,768 tied inputs, 3,588 have an optimum with a strictly worse carry. All 7,500 such alternatives were separated by literals.
+[Derivation and limits](DirectWitness.md).
+
+**Next.** Skip every lane in constant-distance runs by a single exact transfer.

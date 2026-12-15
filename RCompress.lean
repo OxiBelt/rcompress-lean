@@ -929,3 +929,7 @@ import RCompress.Algorithms.Waves.IssueLatency
 import RCompress.Algorithms.Waves.DelayMenu
 import RCompress.Algorithms.Waves.DelaySearch
 import RCompress.Algorithms.Waves.BandExecution
+import RCompress.Algorithms.Waves.DirectCarry
+import RCompress.Algorithms.Waves.CarryOrder
+import RCompress.Algorithms.Waves.DirectGreedy
+import RCompress.Algorithms.Waves.DirectWitness
