@@ -758,3 +758,8 @@ Each study gives its own model, scope and reproducible checks.
 - [One array update per offered distance](DeflateJointBuckets.md) constructs a covering set directly by price and clipped-distance class.
 - [Indexing matches by their longest length](DeflateJointEdgeScan.md) stores each available distance once at its activation length.
 - [One descending sweep of match lengths](DeflateJointActivation.md) maintains a shared representative array by activating each eligible distance once.
+- [A certified descending selector](DeflateJointSelector.md) proves that the activation bank covers every eligible match in the real indexed graph.
+- [Work bounds for the length sweep](DeflateJointScanBound.md) counts activations exactly and bounds emission by price slots per length.
+- [Remove the remaining boundary overlap](DeflateJointOverlap.md) uses the far-cell fee to discard redundant short-distance keys before emission.
+- [Compact emission with unchanged activations](DeflateJointCompact.md) removes overlapping price classes at emission and preserves the complete graph opportunity set.
+- [Joint DEFLATE search with a guarded length sweep](DeflateJointBandSearch.md) integrates the active distance bank with an exact unsaturated fallback.

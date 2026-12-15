@@ -2081,3 +2081,18 @@ jobs:
       - name: Compare activation order, active sets and output at every length
         run: |
           .lake/build/bin/FActiveStudy | cmp - Research/Data/FActive.csv
+      - name: Check covered copies, physical distance prices and remaining redundant edge counts
+        run: |
+          .lake/build/bin/FSelectStudy | cmp - Research/Data/FSelect.csv
+      - name: Check exact activation counts and price array utilization on mixed match workloads
+        run: |
+          .lake/build/bin/FScanBoundStudy | cmp - Research/Data/FScanBound.csv
+      - name: Check trimmed distance representatives against quadratic and exact per-token filters
+        run: |
+          .lake/build/bin/FOverlapStudy | cmp - Research/Data/FOverlap.csv
+      - name: Count removed edge and extension work after suppressing equal-price overlap
+        run: |
+          .lake/build/bin/FCompactStudy | cmp - Research/Data/FCompact.csv
+      - name: Compare adaptive and original bit and byte frontiers with wire recovery
+        run: |
+          .lake/build/bin/FPolicyStudy | cmp - Research/Data/FPolicy.csv

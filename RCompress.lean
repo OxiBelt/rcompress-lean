@@ -985,3 +985,8 @@ import RCompress.Formats.Deflate.JointBandLimit
 import RCompress.Formats.Deflate.JointBuckets
 import RCompress.Formats.Deflate.JointEdgeScan
 import RCompress.Formats.Deflate.JointActivation
+import RCompress.Formats.Deflate.JointSelector
+import RCompress.Formats.Deflate.JointScanBound
+import RCompress.Formats.Deflate.JointOverlap
+import RCompress.Formats.Deflate.JointCompact
+import RCompress.Formats.Deflate.JointBandSearch

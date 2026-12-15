@@ -8179,3 +8179,48 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateJointActivation.md).
 
 **Next.** Lift the scan from synthetic spans to a certified graph selector and bound the emitted work.
+
+## 249.6.5.2 · A certified descending selector
+
+**Proof.** The fixed graph supplies intervals starting at three and ending by 258. At saturation the scan's output is a certified covering selector for exact joint parsing.
+
+**Evidence.** 84 graph controls gave 89,577 bank edges and 82,726 pairwise-span edges from 206,708 admitted edges. The bank emits more at 430 positions.
+[Derivation and limits](DeflateJointSelector.md).
+
+**Next.** Bound total emitted work and test removal of overlap between short and far price classes.
+
+## 249.6.5.3 · Work bounds for the length sweep
+
+**Proof.** With H the longest active span and B price cells, the scan makes exactly one insertion per span and emits at most 1+max(H−2,0)B edges, including the possible literal.
+
+**Evidence.** 48 settings used 12,432 insertions and 305,214 per-length price slots, of which 141,012 emitted copies. The original intervals contain 298,236 copy tokens.
+[Derivation and limits](DeflateJointScanBound.md).
+
+**Next.** Remove overlap between the far cell and equal-priced short cells without losing a necessary representative.
+
+## 249.6.5.4 · Remove the remaining boundary overlap
+
+**Proof.** The filtered bank contains exactly the nondominated pairs of extra bit count and clipped distance. Every discarded distance is still covered by an input representative.
+
+**Evidence.** On 432 distance lists the bank holds 1,465 entries before the extra comparison and 1,268 after. All trimmed sets agree with both exhaustive and pairwise comparisons.
+[Derivation and limits](DeflateJointOverlap.md).
+
+**Next.** Carry the filtered emission through the descending sweep without resetting the bank.
+
+## 249.6.5.5 · Compact emission with unchanged activations
+
+**Proof.** The compact scan has the identical bank at every step and emits a sublist of the untrimmed candidates. At saturation it still satisfies the full replacement contract.
+
+**Evidence.** On 70 graph workloads, 60,152 edge occurrences reduced to 56,142. Using the same successor rows, 122,418 proposals reduced to 116,204.
+[Derivation and limits](DeflateJointCompact.md).
+
+**Next.** Apply the compact scan to complete workloads with a general fallback and verify physical wire results.
+
+## 249.6.6 · Joint DEFLATE search with a guarded length sweep
+
+**Proof.** At positive width the guard preserves the original bit frontier at every graph depth. On complete graphs the re-pruned byte frontier has the exact physical grammar contract. Both wire and direct replay recover the source.
+
+**Evidence.** 180 controls make 78 guarded bank choices and 102 fallback choices. All 251 bit pairs and 237 byte pairs agree with the original solver. 502 physical witnesses decode correctly.
+[Derivation and limits](DeflateJointBandSearch.md).
+
+**Next.** Carry the shared continuation algebra into a state-dependent Zstandard entropy tariff.
