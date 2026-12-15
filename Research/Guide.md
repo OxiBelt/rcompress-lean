@@ -327,3 +327,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Long-command bracketing](DeflateLongBracket.md) proves a sharp 31-zero cutoff using the prefix capacity of the header tree.
 - [Seven-candidate DEFLATE run solver](DeflateRunArithmetic.md) proves exact price and failure agreement for arbitrary run lengths.
 - [Arithmetic DEFLATE headers](DeflateArithmeticHeader.md) integrate delayed run emission and prove a sharp 1,113-attempt bound.
+- [Early width feasibility](DeflateEarlyWidth.md) cuts the sharp arithmetic pass limit from 1,113 to 318 with the same ordered candidates.
+- [All-alphabet arithmetic pricing](DeflatePriceProfile.md) preserves exact metadata selection and the minimum complete header cost.
+- [Two endpoint observations](DeflateHeaderEndpoints.md) recover every price for code 18 with a proof for all zero-run lengths.

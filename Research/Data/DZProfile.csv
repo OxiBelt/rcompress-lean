@@ -1,0 +1,6 @@
+input,output,widths,positive,zero_runs,heads,dp_trials,arithmetic,header,same_bits,raw
+empty,0,258,1,2,3684,98093932,9386,88,false,12
+tiny,1,258,2,3,3684,97058792,13134,92,false,13
+flat,1024,287,4,3,3684,96653744,28177,112,false,17
+all,256,258,2,1,3684,84260,3812,174,false,280
+lopsided,573,266,32,1,3684,47720244,22088,250,false,193

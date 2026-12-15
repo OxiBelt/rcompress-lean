@@ -3940,3 +3940,42 @@ their bits with no length change.
 
 **Next.** Skip candidate rows that require too many
 widths even at their minimum consumption.
+
+## 206l.12 · Reject impossible rows before count arithmetic
+
+**Proof.** The j-th row needs at least 11t+3j positions.
+The exact filtered lists agree after the cut. One pricing
+pass needs at most 318 attempts, a sharp limit.
+
+**Evidence.** Across 33 corpus price tables the cut
+removed 1,204 attempts. The unit-price relaxed solver
+also agrees exactly. [Costs and parity](DeflateEarlyWidth.md).
+
+**Next.** Use the bounded prices inside the exact
+all-alphabet header search.
+
+## 206l.13 · Integrate count arithmetic into all metadata choices
+
+**Proof.** Replacing all run-price calls preserves the
+exact alphabet choice. The emitted header remains
+minimum for the given data books.
+
+**Evidence.** All eleven corpus optima and five synthetic
+checks matched. Each complete gzip file passed two
+independent decoders. [Counts and caveats](DeflatePriceProfile.md).
+
+**Next.** Recover the entire long-price function from
+a small number of observed values.
+
+## 206l.14 · Compress the long-command price function
+
+**Proof.** Disabled and maximum code prices determine
+all eight answers, including failure. Neither alone
+suffices in general, even at length 141.
+
+**Evidence.** The complete grid produced 21,801 classes
+summed over lengths. At 53 lengths the disabled-only
+observation lost information. [Formula and checks](DeflateHeaderEndpoints.md).
+
+**Next.** Determine when the second solve can be omitted
+and bound the exceptions in a whole header.

@@ -966,3 +966,8 @@ jobs:
       - name: Verify bounded arithmetic headers and compare the complete dynamic blocks
         run: |
           .lake/build/bin/DZFullStudy .lake/dzfull | cmp - Research/Data/DZFull.csv
+      - name: Prove early width pruning and exact price profiles including the two endpoint identity
+        run: |
+          .lake/build/bin/DZThinStudy | cmp - Research/Data/DZThin.csv
+          .lake/build/bin/DZProfileStudy .lake/dzprofile | cmp - Research/Data/DZProfile.csv
+          .lake/build/bin/DZCacheStudy --quick | cmp - Research/Data/DZCacheQuick.csv

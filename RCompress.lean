@@ -516,3 +516,17 @@ import RCompress.Formats.Deflate.BatchHeader
 import RCompress.Formats.Deflate.ArithmeticWriter
 import RCompress.Cost.BatchBounds
 import RCompress.Experiments.BatchPeak
+import RCompress.Algorithms.FeasibleRows
+import RCompress.Algorithms.CutArithmetic
+import RCompress.Cost.TrimmedCounts
+import RCompress.Formats.Deflate.TrimmedPrices
+import RCompress.Cost.UnitScreening
+import RCompress.Algorithms.RunColumns
+import RCompress.Algorithms.OptimalArithmetic
+import RCompress.Formats.Deflate.OptimalBatch
+import RCompress.Cost.ArithmeticProfile
+import RCompress.Cost.BatchTotal
+import RCompress.Spec.LongPrices
+import RCompress.Cost.CurveBounds
+import RCompress.Algorithms.PriceEndpoints
+import RCompress.Cost.EndpointRuns
