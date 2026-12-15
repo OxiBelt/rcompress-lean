@@ -6568,3 +6568,48 @@ and fail later. The other 24 pass extraction.
 
 **Next.** Compare queue and active-body storage on
 the same workload and each directory placement.
+
+## 243.9.1 · A complete length spelling in one 64-bit word
+
+**Proof.** A legal spelling is exactly a positive width through nine and a base-128 value fitting that width. Setting a final sentinel reaches the 64-bit minimum for closed recovery of the bytes.
+
+**Evidence.** 73,947 checks include 593 nonminimal fields. The maximum code is the all-ones word.
+[Derivation and limits](ContainerVarintTerminal.md).
+
+**Next.** Put pending prefixes and an error tag in unused sentinel ranges.
+
+## 243.9.2 · One word for partial, complete and failed fields
+
+**Proof.** A gap above the eight-digit band holds every pending register. Zero signals rejection. A checked inverse accepts exactly the image and a dense enumeration supplies the exact state floor.
+
+**Evidence.** Independent range checks classify 131,328 samples. Of these 111,825 are holes and 19,503 are legitimate sparse patterns, including one rejection.
+[Derivation and limits](ContainerVarintUnion.md).
+
+**Next.** Update the joint word directly and preserve residuals at arbitrary packet cuts.
+
+## 243.9.3 · Updating the combined field register in place
+
+**Proof.** Every sparse status is reachable from the initial state. Direct updates preserve the decoded value, terminal spelling, remaining suffix and number of calls. No more than nine transfers are needed.
+
+**Evidence.** 18,432 trajectories and 147,456 packet cuts check failures at the ninth group and empty packets alongside successful reads.
+[Derivation and limits](ContainerVarintRelay.md).
+
+**Next.** Use a fixed register for the active length and model simultaneous pending headers and partial chunk bodies.
+
+## 243.9.4 · Carrying the field register into the chunk body
+
+**Proof.** The packed dispatch step refines each fused step, preserving rejection and the canonical spelling invariant of the saved word. A body pause stores a 64-bit field instead of a list.
+
+**Evidence.** 106 combinations cover all nine input widths and a one-byte reduction of the body cap. They include 1,913 paused body states and 10,409 length byte positions across cuts.
+[Derivation and limits](ContainerPackedDispatch.md).
+
+**Next.** Lift the transition relation to the full packet decoder and its resource and layout policies.
+
+## 243.9.5 · Packed archive reading under both admission policies
+
+**Proof.** Both packed policies simulate their original drivers after every byte. Final results preserve the structural and resource relation. The stored writers and wrapped Brotli stream round trip across arbitrary partitions under their respective hypotheses.
+
+**Evidence.** Of 648 constructed containers, only the 72 matching byte copies pass. All 24,624 packet cuts reproduce the independent file and prefix results.
+[Derivation and limits](ContainerPackedArchive.md).
+
+**Next.** Derive the actual variable byte peak when a field register and a partially received chunk coexist with the directory backlog.

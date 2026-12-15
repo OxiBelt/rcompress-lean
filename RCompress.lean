@@ -805,3 +805,8 @@ import RCompress.Formats.Container.ArchiveDispatch
 import RCompress.Formats.Container.FusedArchive
 import RCompress.Formats.Container.FusedRetention
 import RCompress.Formats.Container.HeaderAdmission
+import RCompress.Formats.Container.VarintTerminal
+import RCompress.Formats.Container.VarintUnion
+import RCompress.Formats.Container.VarintRelay
+import RCompress.Formats.Container.PackedDispatch
+import RCompress.Formats.Container.PackedArchive

@@ -555,3 +555,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Erase the old queue from active chunk state](ContainerFusedArchive.md) keeps the full packet interface while replacing the generic selector by a smaller explicit machine.
 - [Peak header storage at every directory byte](ContainerFusedRetention.md) includes unfinished copies, exact comparison and input that never reaches a valid directory boundary.
 - [Reject impossible future directory rows](ContainerHeaderAdmission.md) recognizes exactly the promised row lists realizable by a syntactic chunk suffix under the payload cap.
+
+## Completed lengths and packet storage
+
+- [A complete length spelling in one 64-bit word](ContainerVarintTerminal.md) derives the exact terminal range and eliminates a variable-length echo buffer.
+- [One word for partial, complete and failed fields](ContainerVarintUnion.md) proves which register patterns correspond to legitimate parser states.
+- [Updating the combined field register in place](ContainerVarintRelay.md) refines the independent scanner on arbitrary packets, overflow and unread suffixes.
+- [Carrying the field register into the chunk body](ContainerPackedDispatch.md) eliminates active copies of length octets while preserving raw header equality.
+- [Packed archive reading under both admission policies](ContainerPackedArchive.md) carries the register refinement through whole downloads and partial packets.

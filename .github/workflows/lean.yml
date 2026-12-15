@@ -1532,3 +1532,18 @@ jobs:
       - name: Validate promised offsets, copied length fields and full extraction after admission
         run: |
           .lake/build/bin/QGuardStudy | cmp - Research/Data/QGuard.csv
+      - name: Check the minimal complete spelling register
+        run: |
+          .lake/build/bin/JFieldStudy | cmp - Research/Data/JField.csv
+      - name: Check complete, partial and invalid sparse register images
+        run: |
+          .lake/build/bin/JUnionStudy | cmp - Research/Data/JUnion.csv
+      - name: Check packed varint updates and every workload cut
+        run: |
+          .lake/build/bin/JRelayStudy | cmp - Research/Data/JRelay.csv
+      - name: Inspect delayed length materialization after every byte
+        run: |
+          .lake/build/bin/JPackedStudy | cmp - Research/Data/JPacked.csv
+      - name: Check exact byte echoes and packed archive refusal boundaries
+        run: |
+          .lake/build/bin/JFileStudy | cmp - Research/Data/JFile.csv
