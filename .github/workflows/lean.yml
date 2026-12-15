@@ -1073,3 +1073,7 @@ jobs:
           .lake/build/bin/XRunStudy | cmp - Research/Data/XRun.csv
           .lake/build/bin/XLocalStudy | cmp - Research/Data/XLocal.csv
           .lake/build/bin/XPairStudy | cmp - Research/Data/XPair.csv
+      - name: Compare strict tree edits with complete body and metadata repricing
+        run: |
+          .lake/build/bin/XTreeStudy | cmp - Research/Data/XTree.csv
+          .lake/build/bin/XPriceStudy | cmp - Research/Data/XPrice.csv

@@ -645,3 +645,5 @@ import RCompress.Formats.Deflate.DonorPartition
 import RCompress.Formats.Deflate.XRunModel
 import RCompress.Formats.Deflate.XLocalModel
 import RCompress.Formats.Deflate.ExchangePairs
+import RCompress.Formats.Deflate.XTreeModel
+import RCompress.Formats.Deflate.ExchangePrice

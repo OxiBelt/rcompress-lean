@@ -4431,3 +4431,17 @@ fixed-tariff run cost.
 
 **Next.** Connect the price change to a legal edit of the
 literal or distance tree and include the payload.
+
+## 206zf · Optimize one legal transposition at the original header prices
+
+**Proof.** A within-alphabet swap of unequal active depths
+preserves validity, support and code space. The signed objective
+gives exact fixed-price deltas. Repricing after a strict
+improvement retains at least the predicted bit saving.
+
+**Evidence.** All 5,666 compared pairs matched full rescoring.
+None improved the original nine trained cases.
+[Conditions, adverse inputs and baseline](DeflateExchangePrice.md).
+
+**Next.** Remove most pair evaluations by identifying
+independent and interacting sites.

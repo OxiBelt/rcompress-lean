@@ -1,0 +1,15 @@
+case,side,tokens,widths,swaps,payload_ties,max_loss
+0,literal,1,257,0,0,0
+0,distance,1,1,0,0,0
+1,literal,6,258,5,2,6
+1,distance,6,1,0,0,0
+3,literal,21,283,20,0,12
+3,distance,21,23,2,0,2
+5,literal,34,285,51,0,18
+5,distance,34,25,5,0,8
+8,literal,53,285,93,5,18
+8,distance,53,27,8,0,6
+12,literal,81,285,144,3,24
+12,distance,81,28,16,1,16
+19,literal,125,285,320,11,33
+19,distance,125,30,30,1,36

@@ -376,3 +376,4 @@ Each study gives its own model, scope and reproducible checks.
 ## Optimizing strict DEFLATE trees by legal transpositions
 
 - [Overlapping run edits](DeflatePairCorrection.md) correct a swapped pair in constant local work under fixed metadata prices.
+- [Strict tree transpositions](DeflateExchangePrice.md) price both payload and header and certify the best single exchange under frozen metadata prices.
