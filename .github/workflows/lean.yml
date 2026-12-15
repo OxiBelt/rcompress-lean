@@ -1964,3 +1964,24 @@ jobs:
       - name: Compare independent four-way products with certified projections and byte witnesses
         run: |
           .lake/build/bin/PProjectStudy | cmp - Research/Data/PProject.csv
+      - name: Compare bounded graph suffix domains with independent expansion paths
+        run: |
+          .lake/build/bin/PPathsStudy | cmp - Research/Data/PPaths.csv
+      - name: Compare graph expansions against all path and code labels at each position
+        run: |
+          .lake/build/bin/PPoolStudy | cmp - Research/Data/PPool.csv
+      - name: Compare recursive suffix answers with graph products and fuel-invariant witnesses
+        run: |
+          .lake/build/bin/PRowsStudy | cmp - Research/Data/PRows.csv
+      - name: Verify table cells, replay and all short product prices with longer workloads
+        run: |
+          .lake/build/bin/PTableStudy | cmp - Research/Data/PTable.csv
+      - name: Compare every live ring cell, terminal label and task to the full table
+        run: |
+          .lake/build/bin/PRingStudy | cmp - Research/Data/PRing.csv
+      - name: Compare the actual graph horizon to edge maxima and undersized storage
+        run: |
+          .lake/build/bin/PHorizonStudy | cmp - Research/Data/PHorizon.csv
+      - name: Compare original and history-limited visits, horizons, routes and prices
+        run: |
+          .lake/build/bin/PHistoryStudy | cmp - Research/Data/PHistory.csv

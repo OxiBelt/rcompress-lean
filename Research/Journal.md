@@ -7864,3 +7864,66 @@ the same workload and each directory placement.
 [Derivation and limits](DirectAssignments.md).
 
 **Next.** Replace the remaining parse and code enumeration by backward label propagation on the indexed graph.
+
+## 248.30 · Exact label decomposition on a bounded graph
+
+**Proof.** Every viable suffix at a live position factors into one allowed edge, a viable continuation and a real coding offer. The end row is unique. Filtering the independent parse oracle identifies the graph domain exactly.
+
+**Evidence.** 256 graph settings yielded 4,914 initial routes and 12,626 suffix routes. 93 settings restricted the full parse set. All 32 full-depth controls matched it.
+[Derivation and limits](DirectPaths.md).
+
+**Next.** Generate predecessor pools directly from later frontiers and graph edges.
+
+## 248.31 · Expanding only surviving successors
+
+**Proof.** Every predecessor is viable and every viable predecessor has a dominating proposal from a stored successor. With E edges, R later rows per position and B coding choices per transition the proposal pool has size at most ERB.
+
+**Evidence.** At the tested source positions 2,315 proposals cover 15,588 legal labels. 192 positions have a strictly smaller pool.
+[Derivation and limits](DirectExpansion.md).
+
+**Next.** Prove the induction invariant for the pruned dynamic-programming step and eliminate full suffix enumeration.
+
+## 248.32 · A certified backward recurrence
+
+**Proof.** Each recursive row is a covering antichain over all viable suffixes with sufficient fuel. Extra fuel leaves the exact row unchanged. Agreement just through the maximum token span suffices to reproduce it.
+
+**Evidence.** 384 controls generated 698 initial rows and 426 terminal solutions. Every frontier matched the oracle over 105,194 joint outcomes.
+[Derivation and limits](DirectRows.md).
+
+**Next.** Share successor results in a reverse-indexed table with explicit bounds on calls.
+
+## 248.33 · A shared backward table for joint parsing
+
+**Proof.** Each filled position reads exactly the list from the uncached recurrence. The final antichain equals the independent oracle's price set. Every returned solution replays the requested bytes within the history cap.
+
+**Evidence.** 60 short controls with 62,600 oracle records and 36 longer controls returned 126 executable solutions. The maximum observed suffix row contained 22 witnesses.
+[Derivation and limits](DirectTable.md).
+
+**Next.** Replace the full table by a bounded row horizon and derive candidate and witness bounds.
+
+## 248.34 · Rolling suffix storage for the joint parser
+
+**Proof.** A ring covering all possible successor displacements returns the identical row and final solution list. It requires at most the smaller of the maximum token span and remaining input length in row slots.
+
+**Evidence.** Every retained cell matched its full-table counterpart across 144 controls. Ring cells held 2,076 labels against 29,252 in the reference tables.
+[Derivation and limits](DirectRing.md).
+
+**Next.** Adapt the horizon to actual available graph edges and account separately for variable label counts.
+
+## 248.35 · The exact row horizon of a candidate graph
+
+**Proof.** The largest actual edge displacement equals the largest span endpoint or literal length at all live positions. This exactly characterizes the contiguous age contract, including empty input.
+
+**Evidence.** On 35 controls, 2,197 span endpoints summarized 41,818 expanded edges. The horizon fell from 1,980 default slots to 621 total. One fewer slot changed 27 returned lists.
+[Derivation and limits](DirectGraphHorizon.md).
+
+**Next.** Filter the source graph by permitted history while keeping the independent parse domain and original policy.
+
+## 248.35.1 · Restricting the source graph before match search
+
+**Proof.** Clipping both the indexed window and visit depth preserves exactly all routes with feasible mandatory history and all joint prices. The required storage horizon cannot grow.
+
+**Evidence.** Across 216 controls there were 78,282 original and 37,292 restricted visits. Totals of 337,860 and 117,538 edge occurrences gave identical efficient prices.
+[Derivation and limits](DirectHistoryGraph.md).
+
+**Next.** Expose the workload-specific search entry point, distinguishing exact depth from an intentionally restricted graph.

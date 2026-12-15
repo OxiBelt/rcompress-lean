@@ -949,3 +949,10 @@ import RCompress.Algorithms.Waves.DirectLabels
 import RCompress.Algorithms.Waves.DirectObjective
 import RCompress.Algorithms.Waves.DirectOracle
 import RCompress.Algorithms.Waves.DirectAssignments
+import RCompress.Algorithms.Waves.DirectPaths
+import RCompress.Algorithms.Waves.LabelExpansion
+import RCompress.Algorithms.Waves.DirectRows
+import RCompress.Algorithms.Waves.DirectTable
+import RCompress.Algorithms.Waves.SuffixRing
+import RCompress.Algorithms.Waves.GraphHorizon
+import RCompress.Algorithms.Waves.HistoryGraph

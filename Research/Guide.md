@@ -720,3 +720,10 @@ Each study gives its own model, scope and reproducible checks.
 - [An independent specification for joint search](DirectObjective.md) defines the exact two-price frontier over token paths, codes, operand programs and legal direct issues.
 - [An exact four-way product oracle](DirectOracle.md) enumerates every admitted code, operand and issue choice on every parse before dominance filtering.
 - [Eliminating two dimensions of the joint oracle](DirectAssignments.md) reduces each parse and code assignment to a canonical direct continuation before closing prices.
+- [Exact label decomposition on a bounded graph](DirectPaths.md) links coding, cap feasibility and continuation prices to independent indexed graph routes.
+- [Expanding only surviving successors](DirectExpansion.md) propagates suffix domination through actual coding alternatives on the candidate graph.
+- [A certified backward recurrence](DirectRows.md) proves parser-row correctness and bounds the exact range of successor lookups.
+- [A shared backward table for joint parsing](DirectTable.md) stores each suffix antichain once and proves exact equivalence to the four-way product at the graph root.
+- [Rolling suffix storage for the joint parser](DirectRing.md) refines the backward dynamic program to circular storage with certified slot reuse.
+- [The exact row horizon of a candidate graph](DirectGraphHorizon.md) finds the minimum complete age range by inspecting interval endpoints.
+- [Restricting the source graph before match search](DirectHistoryGraph.md) pushes the history cap into the match window and the maximum number of candidate visits.
