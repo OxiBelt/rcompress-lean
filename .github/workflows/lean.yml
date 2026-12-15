@@ -1150,3 +1150,6 @@ jobs:
       - name: Change an interior answer and preserve earlier probes across surrounding records
         run: |
           .lake/build/bin/GSwitchStudy | cmp - Research/Data/GSwitch.csv
+      - name: Check exterior counts and repeated query charges on long-record layouts
+        run: |
+          .lake/build/bin/GExteriorStudy | cmp - Research/Data/GExterior.csv

@@ -4733,3 +4733,18 @@ tail preservation in 65,535-byte inputs.
 
 **Next.** Account separately for observations needed
 by every retained record outside the jump.
+
+## 217.9 · Separating the remaining record charges
+
+**Proof.** For a valid large-jump layout whose earlier
+and current high bytes are probed, the outside list
+contains at least three observations per record.
+The internal request count is additional.
+
+**Evidence.** 1,112 layouts check exact separation,
+including repeated positions, all possible positions
+of the large record and as many as 63 records.
+[Derivation and limits](GzipValidationExterior.md).
+
+**Next.** Show by induction that limiting uniform
+loss below 765 precludes any omitted high byte.

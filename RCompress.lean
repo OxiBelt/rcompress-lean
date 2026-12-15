@@ -675,3 +675,4 @@ import RCompress.Formats.Gzip.ValidationWorst
 import RCompress.Formats.Gzip.ValidationReuse
 import RCompress.Formats.Gzip.ValidationPrefix
 import RCompress.Formats.Gzip.ValidationSwitch
+import RCompress.Formats.Gzip.ValidationExterior
