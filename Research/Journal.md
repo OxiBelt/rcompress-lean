@@ -4550,3 +4550,18 @@ The validation-only witnesses are fewer.
 
 **Next.** Price the decision in contiguous reads and
 consider aligned memory transfers.
+
+## 214.1 · Optimal descriptor reads at fixed transfer width
+
+**Proof.** Selecting the first uncovered descriptor
+byte gives both a cover and a matching lower bound.
+Under a monotone block map, each distinct demanded
+block is necessary and sufficient.
+
+**Evidence.** The free interval oracle checks 6,138
+instances. An independent aligned oracle checks
+18,396 minima.
+[Derivation and limits](GzipSubfieldIntervals.md).
+
+**Next.** Compute totals over every alignment without
+rescanning all records once per phase.

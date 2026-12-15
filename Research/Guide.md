@@ -387,3 +387,4 @@ Each study gives its own model, scope and reproducible checks.
 - [An optimal-width packet header reader](GzipHeaderResumption.md) fits live header validation in 50 bits and refines whole-member parsing at arbitrary packet cuts.
 - [Structured extra fields and checked metadata writes](GzipExtraWriter.md) proves sequence parsing, sharp capacity bounds and preservation of structured member metadata.
 - [Which bytes must a subfield index read?](GzipExtraIndex.md) proves the exact byte probes for obtaining every identifier and payload length.
+- [Optimal descriptor reads at fixed transfer width](GzipSubfieldIntervals.md) separates freely positioned intervals from reads constrained to aligned blocks.

@@ -1105,3 +1105,9 @@ jobs:
           .lake/build/bin/GIndexStudy | cmp - Research/Data/GIndex.csv
           .lake/build/bin/GIndexStudy --oracle | cmp - Research/Data/GIndex.txt
           .lake/build/bin/GMarksStudy | cmp - Research/Data/GMarks.csv
+      - name: Cross-check descriptor intervals against exhaustive cover oracles
+        run: |
+          .lake/build/bin/GIntervalStudy | cmp - Research/Data/GInterval.csv
+          .lake/build/bin/GIntervalStudy --oracle | cmp - Research/Data/GInterval.txt
+          .lake/build/bin/GLineStudy | cmp - Research/Data/GLine.csv
+          .lake/build/bin/GLineStudy --oracle | cmp - Research/Data/GLine.txt

@@ -658,3 +658,5 @@ import RCompress.Formats.Gzip.GExtraModel
 import RCompress.Formats.Gzip.ExtraWriter
 import RCompress.Formats.Gzip.GIndexModel
 import RCompress.Formats.Gzip.ExtraIndex
+import RCompress.Formats.Gzip.GIntervalModel
+import RCompress.Formats.Gzip.SubfieldIntervals
