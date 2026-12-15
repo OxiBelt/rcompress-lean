@@ -1298,3 +1298,6 @@ jobs:
       - name: Verify global frontier order and traffic on real placement scores
         run: |
           .lake/build/bin/TWingStudy | cmp - Research/Data/TWing.csv
+      - name: Check all retained placements against extraction and independent selection
+        run: |
+          .lake/build/bin/TPlanStudy | cmp - Research/Data/TPlan.csv

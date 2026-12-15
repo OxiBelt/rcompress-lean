@@ -5426,3 +5426,19 @@ the 2,048 head-test limit.
 
 **Next.** State the final optimum directly over the
 independently materialized wire examples.
+
+## 233.8.8m · Join shared sizing, selection and rendering
+
+**Proof.** For any writable source without a directory or
+footer, membership in the result is equivalent to nondominance
+over the separately materialized admissible cuts. A selected
+record determines the bytes and exact cost. Every discarded
+record is covered by some survivor.
+
+**Evidence.** 161 files on eight separate frontiers underwent
+resource extraction, including visibility and metadata checks.
+[Interface, work and limits](ContainerPlacementPlanner.md).
+
+**Next.** Fuse frame validation with the fallible packet sink.
+Keep repeated metadata and directory validation independent
+of the resource consumer.

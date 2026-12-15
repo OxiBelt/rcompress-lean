@@ -462,3 +462,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Joint Pareto selection](ContainerTradeDuality.md) unites both sides of a queue minimum and preserves the exact list, with ties.
 - [Tight linear comparison charges](ContainerTradeWork.md) prove the two-list upper bounds and matching families for all positive side lengths.
 - [Linear Pareto filtering](ContainerPlacementWings.md) obtains the two ordered lists directly from header weights and proves global equality.
+- [Exact placement planner](ContainerPlacementPlanner.md) returns every efficient cut and serializes a retained one without rerunning price search.

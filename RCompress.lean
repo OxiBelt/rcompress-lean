@@ -727,3 +727,4 @@ import RCompress.Formats.Container.TradeScan
 import RCompress.Formats.Container.TradeDuality
 import RCompress.Formats.Container.TradeWork
 import RCompress.Formats.Container.PlacementWings
+import RCompress.Formats.Container.PlacementPlanner
