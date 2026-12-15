@@ -4688,3 +4688,18 @@ to 767 byte probes.
 
 **Next.** Construct a strategy with no more than
 765 extra probes on any legal region of that size.
+
+## 217.6 · A matching minimax reader by reusing two answers
+
+**Proof.** A specialized decision tree preserves the
+ordinary answer on every input. Continuing the
+original baseline after two saved answers meets
+the late-mismatch lower bound exactly.
+
+**Evidence.** 66,024 checks span all 252 lengths.
+The previous fallback loss of 767 becomes 765.
+The target saving remains one.
+[Derivation and limits](GzipValidationReuse.md).
+
+**Next.** Study the information carried by an
+unfinished length field in the gzip header machine.

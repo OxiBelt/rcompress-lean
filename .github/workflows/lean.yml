@@ -1141,3 +1141,6 @@ jobs:
       - name: Move the last interior query and compare valid and invalid alternatives
         run: |
           .lake/build/bin/GWorstStudy | cmp - Research/Data/GWorst.csv
+      - name: Match the decision tree minimax bound on every eligible gzip region size
+        run: |
+          .lake/build/bin/GReuseStudy | cmp - Research/Data/GReuse.csv
