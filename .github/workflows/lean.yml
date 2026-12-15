@@ -1208,3 +1208,12 @@ jobs:
       - name: Compare framing under every selected segmentation
         run: |
           .lake/build/bin/OFrameStudy | cmp - Research/Data/OFrame.csv
+      - name: Check ordered role transitions and malformed event traces
+        run: |
+          .lake/build/bin/OOrderStudy | cmp - Research/Data/OOrder.csv
+      - name: Compare compact profile recognition and separating suffixes
+        run: |
+          .lake/build/bin/ORoleStudy | cmp - Research/Data/ORole.csv
+      - name: Check footer promises and terminal padding behavior
+        run: |
+          .lake/build/bin/OCloseStudy | cmp - Research/Data/OClose.csv

@@ -697,3 +697,6 @@ import RCompress.Formats.Container.VarintSchedule
 import RCompress.Formats.Container.ChunkFeed
 import RCompress.Formats.Container.ChunkFold
 import RCompress.Formats.Container.FrameFeed
+import RCompress.Formats.Container.StreamOrder
+import RCompress.Formats.Container.ProfileOrder
+import RCompress.Formats.Container.FooterCarry

@@ -1,0 +1,15 @@
+padding_after,chunks,lists,permitted,invalid,echo_seen
+false,0,1,0,0,0
+false,1,5,1,0,1
+false,2,25,3,10,9
+false,3,125,9,80,61
+false,4,625,27,490,369
+false,5,3125,81,2720,2101
+false,6,15625,243,14410,11529
+true,0,1,0,0,0
+true,1,5,1,0,1
+true,2,25,4,8,9
+true,3,125,13,72,61
+true,4,625,40,464,369
+true,5,3125,121,2640,2101
+true,6,15625,364,14168,11529

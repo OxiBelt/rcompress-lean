@@ -423,3 +423,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Bounded chunk delivery at any packet cut](ContainerChunkFeed.md) enforces a payload cap after the length and keeps the original header bytes.
 - [Delivering chunk series without an intermediate list](ContainerChunkFold.md) fuses repeated scanning with an ordered state update and exact absolute offsets.
 - [Packetized frame syntax with a reusable sink](ContainerFrameFeed.md) combines incremental signature and flag checks with ordered chunk delivery and a final callback.
+- [Five states for the resource order language](ContainerOrderState.md) removes the event list and proves the exact state count for order acceptance alone.
+- [Minimizing compact and extended order states](ContainerOrderMinimum.md) adds resource presence while keeping only four or six distinct continuation classes.
+- [One-pass footer and repeat tracking](ContainerFooterState.md) drops the stored footer position when the location stream has distinct offsets.

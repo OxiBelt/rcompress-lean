@@ -5002,3 +5002,46 @@ themselves syntactically complete frames.
 
 **Next.** Recognize resource ordering without
 materializing the event list.
+
+## 232 · Five states for the resource order language
+
+**Proof.** Four live modes and one rejection mode
+classify all continuations. A finite set of
+distinguishing suffixes rules out fewer states.
+
+**Evidence.** 137,257 traces through six events
+include 1,633 valid strings and 1,727 unfinished
+strings still admitting a completion.
+[Derivation and limits](ContainerOrderState.md).
+
+**Next.** Combine the order residual with the
+resource requirement for each footer profile.
+
+## 232.1 · Minimizing compact and extended order states
+
+**Proof.** The compact profile needs exactly four
+residuals and the extended one needs six.
+The packed transitions attain the corresponding
+two- and three-bit minima.
+
+**Evidence.** 274,514 profile and event combinations
+agree with the ordinary ordering and count rules.
+[Derivation and limits](ContainerOrderMinimum.md).
+
+**Next.** Track the last footer and repeat position
+without retaining the complete location list.
+
+## 233 · One-pass footer and repeat tracking
+
+**Proof.** The compressed finality tracker agrees
+with the full summary on physical frame locations.
+A repeated-offset example disproves the law on
+arbitrary location lists.
+
+**Evidence.** 39,062 traces test both trailing-padding
+policies, three size and pointer probes and
+the first repeated-metadata location.
+[Derivation and limits](ContainerFooterState.md).
+
+**Next.** Compare an advertised directory with
+headers arriving on either side of it.
