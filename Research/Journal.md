@@ -4793,3 +4793,19 @@ positions including checksum and flag failures.
 
 **Next.** Identify when two of the resulting states
 accept exactly the same suffixes.
+
+## 220 · Exactly when a running CRC can shrink
+
+**Proof.** For bodies with at most two remaining
+strings, equivalent suffix languages force equal
+skip lengths and phases. A fixed final countdown
+needs only a 16-bit CRC projection. All other
+CRC-bearing phases retain the full register.
+
+**Evidence.** 3,583 changed representative registers
+passed the projected update checks. Extending the
+observation beyond the countdown exposes differences.
+[Derivation and limits](GzipHeaderQuotient.md).
+
+**Next.** Number the reachable control and checksum
+combinations without allocating unreachable products.

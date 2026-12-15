@@ -680,3 +680,5 @@ import RCompress.Formats.Gzip.ValidationMinimax
 import RCompress.Formats.Gzip.HeaderPending
 import RCompress.Formats.Gzip.CTagsModel
 import RCompress.Formats.Gzip.HeaderStates
+import RCompress.Formats.Gzip.CClueModel
+import RCompress.Formats.Gzip.HeaderQuotient

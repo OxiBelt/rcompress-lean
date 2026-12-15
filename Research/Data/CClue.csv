@@ -1,0 +1,7 @@
+crc,strings,states,distinct_minima,probes,maximum
+false,0,271,257,810,256
+false,1,271,257,813,257
+false,2,271,257,813,258
+true,0,271,257,810,258
+true,1,271,257,813,259
+true,2,271,257,813,260
