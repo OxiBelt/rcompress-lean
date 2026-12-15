@@ -4175,3 +4175,28 @@ with both symbol orders. [Remaining gaps](PrefixCapacityPass.md).
 
 **Next.** Integrate sparse alphabets and measure
 complete DEFLATE prices on the corpus.
+
+## 206q.5 · Check the alternative trainer in a full writer
+
+**Proof.** Both sparse codebooks preserve support and
+satisfy separate additive bounds. The combined writer
+retains the smaller of the complete encodings.
+
+**Negative evidence.** Eight corpus headers improved
+but no total file improved. The [observed price increase](PrefixApproximation.md)
+was 1,879 bytes in aggregate.
+
+**Next.** Stress the gap guarantee with a family far
+outside the small histogram grid.
+
+## 206q.6 · Expose a first-symbol fill failure
+
+**Proof.** A one-slot-overfull trial certifies the
+optimal cost. The candidate wastes M−b bits, forcing
+coefficient one in a uniform additive guarantee.
+
+**Evidence.** At depth 15 the gap was 16,368 bits.
+The reverse order lost 16,356. [Adverse family](PrefixBidSharp.md).
+
+**Next.** Try the cheapest single lengthening starting
+from the other side of the slot threshold.

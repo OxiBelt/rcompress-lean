@@ -594,3 +594,14 @@ import RCompress.Cost.SlackPass
 import RCompress.Prefix.NoRoom
 import RCompress.Prefix.FilledBid
 import RCompress.Cost.GapDecision
+import RCompress.Prefix.SparseBid
+import RCompress.Prefix.BidQuality
+import RCompress.Formats.Deflate.BidBooks
+import RCompress.Cost.BidCharge
+import RCompress.Formats.Deflate.BidWriter
+import RCompress.Experiments.BidComb
+import RCompress.Cost.CombThreshold
+import RCompress.Cost.CombChoices
+import RCompress.Cost.CombFill
+import RCompress.Cost.CombOptimum
+import RCompress.Cost.CombSharp

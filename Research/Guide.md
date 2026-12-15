@@ -351,3 +351,5 @@ Each study gives its own model, scope and reproducible checks.
 - [First feasible prefix price](PrefixBidSearch.md) proves a logarithmic probe bound and equivalent shift-based depth calculation.
 - [Tie resolution](PrefixTieMix.md) obtains a Kraft-feasible book with loss below the largest individual frequency.
 - [Capacity filling](PrefixCapacityPass.md) proves a single ordered pass closes the gap and strictly improves every incomplete result.
+- [Approximate DEFLATE training](PrefixApproximation.md) composes two sparse error bounds and measures the complete header and payload tradeoff.
+- [Sharp additive loss](PrefixBidSharp.md) constructs a family with exact gap equal to maximum frequency minus depth.

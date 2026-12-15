@@ -1004,3 +1004,7 @@ jobs:
         run: |
           .lake/build/bin/PMixStudy | cmp - Research/Data/PMix.csv
           .lake/build/bin/PSealStudy | cmp - Research/Data/PSeal.csv
+      - name: Bound approximate prefix training and construct a sharp additive-loss family
+        run: |
+          .lake/build/bin/PNearStudy .lake/pnear | cmp - Research/Data/PNear.csv
+          .lake/build/bin/PSharpStudy | cmp - Research/Data/PSharp.csv
