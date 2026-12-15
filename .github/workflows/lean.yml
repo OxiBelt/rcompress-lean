@@ -1223,3 +1223,12 @@ jobs:
       - name: Test continuation witnesses and entry accounting
         run: |
           .lake/build/bin/OProofStudy | cmp - Research/Data/OProof.csv
+      - name: Compare sorted activation sweeps with exhaustive roots
+        run: |
+          .lake/build/bin/DFlowStudy | cmp - Research/Data/DFlow.csv
+      - name: Compare self-consistent spans and single-step repricing
+        run: |
+          .lake/build/bin/DWidthStudy | cmp - Research/Data/DWidth.csv
+      - name: Check bounded placement selection against exhaustive candidates
+        run: |
+          .lake/build/bin/DPlaceStudy | cmp - Research/Data/DPlace.csv

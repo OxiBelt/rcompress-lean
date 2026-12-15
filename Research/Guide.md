@@ -431,3 +431,6 @@ Each study gives its own model, scope and reproducible checks.
 
 - [Reconcile directory rows on either side of the index](ContainerDirectoryMerge.md) folds extracted headers into pending observations or unmet directory promises.
 - [The exact peak of unmatched directory rows](ContainerDirectoryResiduals.md) prices row comparisons, proves mismatch irreversibility and derives the balanced-placement criterion.
+- [The least self-consistent size from threshold events](ContainerSizeSweep.md) solves a monotone size equation exactly, even when several roots exist.
+- [Directory spans as moving address events](ContainerDirectoryPrice.md) accounts for later entries, repeated metadata and the outer length varint.
+- [A minimum directory among all legal spellings](ContainerDirectoryMinimum.md) checks the least price for writability and proves that failure rules out every valid candidate.

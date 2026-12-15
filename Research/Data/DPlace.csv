@@ -1,0 +1,12 @@
+template,accepted,minimum,spellings_tried,matching_proposals,longer_matches
+ambiguous,true,9,2048,17,16
+empty,true,3,2048,16,12
+nested,true,30,2048,19,18
+short,true,17,2048,16,15
+mixed,true,16,2048,16,15
+boundary,true,21,2048,16,15
+top,true,17,2048,16,14
+past,true,17,2048,16,14
+cross,false,0,2048,0,0
+repeat,false,0,2048,0,0
+invalid,false,0,2048,0,0

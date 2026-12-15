@@ -5073,3 +5073,48 @@ A mismatching prefix cannot be repaired by appending.
 
 **Next.** Find an exact directory span when inserting
 it changes the lengths of its own address fields.
+
+## 233.3 · The least self-consistent size from threshold events
+
+**Proof.** Sorted unit events are consumed while their
+thresholds are reached. The returned value is fixed
+and no larger than any pre-fixed point. The exact
+probe count includes at most one failed test.
+
+**Evidence.** 176,472 vectors include 30,957 with
+multiple roots. The unsorted early exit gives
+a wrong answer in 129,000 cases.
+[Derivation and limits](ContainerSizeSweep.md).
+
+**Next.** Express the complete directory size as
+a base and a list of pointer-width events.
+
+## 233.4 · Directory spans as moving address events
+
+**Proof.** Each moving varint can be charged by
+at most eight thresholds. Under shifted directory
+validity the least activation solution has its
+predicted serialized length.
+
+**Evidence.** 10,320 cases include 273 ambiguous
+solutions and 536 failures of one-shot repricing.
+Growth reaches 17 bytes in the sample.
+[Derivation and limits](ContainerDirectoryPrice.md).
+
+**Next.** Decide whether the least span is writable
+and compare with every legal spelling.
+
+## 233.5 · A minimum directory among all legal spellings
+
+**Proof.** Every possible spelling is at least as
+long as the least activation result. A valid
+larger solution implies a valid least one,
+including address and payload bounds.
+
+**Evidence.** Eleven templates and 22,528 proposals
+include 132 self-consistent cases. The three
+invalid templates have no solution.
+[Derivation and limits](ContainerDirectoryMinimum.md).
+
+**Next.** Avoid sorting all address thresholds from
+scratch when the physical rows are ordered.

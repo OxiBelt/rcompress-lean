@@ -702,3 +702,6 @@ import RCompress.Formats.Container.ProfileOrder
 import RCompress.Formats.Container.FooterCarry
 import RCompress.Formats.Container.DirectoryDebt
 import RCompress.Formats.Container.DirectoryCredit
+import RCompress.Formats.Container.DirectorySweep
+import RCompress.Formats.Container.DirectoryPrice
+import RCompress.Formats.Container.DirectoryChoice
