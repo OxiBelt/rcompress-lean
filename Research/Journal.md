@@ -5348,3 +5348,41 @@ and 49,529 pairs against the original per-cut construction.
 
 **Next.** Convert directional dominance into a lexicographic
 comparison without losing cost ties.
+
+## 233.8.8g · Separate the two directions of dominance
+
+**Proof.** Under the position inequality the cheaper side wins
+only after a queue test. With nondecreasing queue weights, the
+opposite decision can use a queue-first minimum.
+
+**Evidence.** At extent eight, ignoring the queue produced 12,936
+errors. [Conditions and comparison keys](ContainerTradeOrder.md).
+
+**Next.** Avoid rescanning the eligible set as the queue limit
+increases.
+
+## 233.8.8h · Advance a queue threshold through the opposing candidates
+
+**Proof.** Once the query queue reaches a candidate's weight,
+its lexicographic contribution can be folded into one best
+value for every later query. An out-of-order counterexample
+explains why an early stop needs the sorted premise.
+
+**Evidence.** 19,544 requests agreed with the direct history.
+[Cursor and comparator](ContainerTradeStream.md).
+
+**Next.** Combine this operation with a second minimum for
+candidates later in the same list.
+
+## 233.8.8i · Check the suffix with a queue-first minimum
+
+**Proof.** Each loss has a witness among admitted competitors,
+earlier targets or the remaining suffix. Two minima detect
+the union of these cases and preserve equal-score positions.
+
+**Evidence.** 1,296 deterministic combinations compared exact
+lists with and without external competitors.
+[Filter equality](ContainerTradeScan.md).
+
+**Next.** Derive the two required orderings from actual file
+positions and combine the scans.

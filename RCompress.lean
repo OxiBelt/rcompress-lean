@@ -721,3 +721,6 @@ import RCompress.Formats.Container.PlacementLimits
 import RCompress.Formats.Container.PlacementCursor
 import RCompress.Formats.Container.PlacementPrices
 import RCompress.Formats.Container.PlacementVector
+import RCompress.Formats.Container.TradeOrder
+import RCompress.Formats.Container.TradeStream
+import RCompress.Formats.Container.TradeScan

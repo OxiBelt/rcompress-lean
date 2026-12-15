@@ -456,3 +456,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Two metadata scans](ContainerPlacementCursor.md) compute each cut's position, queue weights, neighbors and largest shifted pointer.
 - [Exact placement costs](ContainerCandidatePrices.md) combine numerical feasibility, order and all three candidate objectives.
 - [Indexed candidate vector](ContainerPlacementVector.md) proves exact coverage and order of physically admissible placements.
+- [Directional comparisons](ContainerTradeOrder.md) reduce strict dominance to oriented lexicographic tests and preserve tied placements.
+- [Streaming dominance queries](ContainerTradeStream.md) share one eligible minimum across increasing queue limits.
+- [Ordered Pareto scan](ContainerTradeScan.md) returns exactly the nondominated target rows in input order, even with external competitors.

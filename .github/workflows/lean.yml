@@ -1280,3 +1280,12 @@ jobs:
       - name: Verify candidate completeness and geometric order at every split
         run: |
           .lake/build/bin/OVectorStudy | cmp - Research/Data/OVector.csv
+      - name: Check directional comparisons and tie preservation against strict dominance
+        run: |
+          .lake/build/bin/TLexStudy | cmp - Research/Data/TLex.csv
+      - name: Validate the streaming comparison and its ordering premise
+        run: |
+          .lake/build/bin/TStreamStudy | cmp - Research/Data/TStream.csv
+      - name: Compare the bidirectional eligibility scan with an all-pairs filter
+        run: |
+          .lake/build/bin/TScanStudy | cmp - Research/Data/TScan.csv
