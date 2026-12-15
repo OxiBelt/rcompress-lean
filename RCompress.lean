@@ -577,3 +577,11 @@ import RCompress.Formats.Deflate.LastAvailable
 import RCompress.Cost.EndpointCharge
 import RCompress.Experiments.ReparseScript
 import RCompress.Cost.RepairLimit
+import RCompress.Prefix.SlotDepth
+import RCompress.Prefix.PriceInterval
+import RCompress.Prefix.StepCrossing
+import RCompress.Cost.SlotProbes
+import RCompress.Algorithms.BidSearch
+import RCompress.Prefix.FirstPrice
+import RCompress.Cost.BidCount
+import RCompress.Experiments.BidCut

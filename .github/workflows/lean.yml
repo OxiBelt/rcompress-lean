@@ -996,3 +996,7 @@ jobs:
           awk -F, 'NR==1 || $1==1 || $1==8' Research/Data/DGap.csv > .lake/DGapQuick.csv
           .lake/build/bin/DGapStudy .lake/dgap-fast --quick | cmp - .lake/DGapQuick.csv
           .lake/build/bin/DSmallStudy .lake/dsmall | cmp - Research/Data/DSmall.csv
+      - name: Invert prefix depth prices and bisect the first feasible slot multiplier
+        run: |
+          .lake/build/bin/PThresholdStudy | cmp - Research/Data/PThreshold.csv
+          .lake/build/bin/PCutStudy | cmp - Research/Data/PCut.csv

@@ -344,3 +344,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Depth-15 support penalty](DeflateSlotPenalty.md) exhibits an exact 2k-bit price difference from one extra symbol.
 - [Unbounded fixed-token saving](DeflateUnbounded.md) proves that one alternate match changes both optimal payload and complete-block costs without a constant bound.
 - [Literal-end repair](DeflateLiteralRepair.md) proves a single-token change limits the previous growth to two bytes for the constructed family.
+
+## Constructing complete length-limited books by slot price
+
+- [Slot-price depth selection](PrefixBidDepth.md) computes independent capped lengths and proves the exact tie at a one-step crossing.
+- [First feasible prefix price](PrefixBidSearch.md) proves a logarithmic probe bound and equivalent shift-based depth calculation.

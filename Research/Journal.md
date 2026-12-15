@@ -4125,3 +4125,28 @@ readers. [Boundary and rejected cases](DeflateLiteralRepair.md).
 
 **Next.** Explore bounded alternatives to full codebook
 training and repeated header optimization.
+
+## 206q.1 · Invert the per-leaf certificate
+
+**Proof.** The deepest minimizing depth follows from
+integer logarithms. Adjacent prices move a symbol at
+most one level, at exactly equal augmented cost.
+
+**Evidence.** Exhaustive local scans matched 11,986
+threshold probes. [Arithmetic and prices](PrefixBidDepth.md).
+
+**Next.** Find the first feasible price and remove
+per-frequency division from the search.
+
+## 206q.2 · Bisect the feasible price interval
+
+**Proof.** The least price is found in at most the
+depth cap plus the bit length of the maximum weight
+in probes. An integer shift test replaces division.
+
+**Evidence.** The [3,393 profiles](PrefixBidSearch.md)
+used 18,429 bisection probes. Spare capacity remained
+on 2,278 tentative trees.
+
+**Next.** Resolve ties while preserving local optimality
+and derive a bound from an unaffordable move.
