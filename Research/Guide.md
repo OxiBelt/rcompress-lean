@@ -436,3 +436,9 @@ Each study gives its own model, scope and reproducible checks.
 - [A minimum directory among all legal spellings](ContainerDirectoryMinimum.md) checks the least price for writability and proves that failure rules out every valid candidate.
 - [Merge eight ordered threshold columns](ContainerThresholdMerge.md) uses physical pointer order for a linear comparison bound at a fixed insertion gap.
 - [Writing a directory at a selected physical gap](ContainerDirectoryWriter.md) checks the emitted frame, directory copies and pointer under explicit order and writability assumptions.
+
+## Shared work across directory placements
+
+- [One monotone sweep across delayed events](ContainerActivationClock.md) separates threshold eligibility from the query at which its charge takes effect.
+- [A finite release calendar for directory prices](ContainerActivationCalendar.md) replaces a chain of future payment functions with one running total and an indexed array.
+- [Sharp work bounds for the release calendar](ContainerActivationTraffic.md) counts each removed threshold once and bounds unsuccessful probes across queries.

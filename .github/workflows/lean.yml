@@ -1238,3 +1238,12 @@ jobs:
       - name: Exercise placed writers and complete layout checks
         run: |
           .lake/build/bin/DFrontStudy | cmp - Research/Data/DFront.csv
+      - name: Cross-check event positions and width transitions
+        run: |
+          .lake/build/bin/DTimeStudy | cmp - Research/Data/DTime.csv
+      - name: Compare array queries and reference schedules
+        run: |
+          .lake/build/bin/DBumpStudy | cmp - Research/Data/DBump.csv
+      - name: Check activation work and placement costs independently
+        run: |
+          .lake/build/bin/DStepsStudy | cmp - Research/Data/DSteps.csv

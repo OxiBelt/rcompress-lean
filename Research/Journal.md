@@ -5149,3 +5149,48 @@ for the same gap differ by one byte.
 
 **Next.** Share threshold work across a sequence
 of candidate insertion positions.
+
+## 233.81 · One monotone sweep across delayed events
+
+**Proof.** Settling an ordered threshold stream
+preserves the answer for the current and every
+later query. The vector equals independent
+least fixed-point solutions.
+
+**Evidence.** Across 279,620 event lists, charging
+every reached threshold immediately changes
+180,735 answer vectors.
+[Derivation and limits](ContainerActivationClock.md).
+
+**Next.** Refine the pending payment function
+to an indexed array with a bounded horizon.
+
+## 233.82 · A finite release calendar for directory prices
+
+**Proof.** The array state agrees with the functional
+payment model on every remaining in-range query.
+Each returned entry is the least solution at that
+query under sorted input and monotone charge.
+
+**Evidence.** 36,144 priced queries agree with the
+functional sweep. A separate 65,536-step delayed
+sequence exercises the full calendar.
+[Derivation and limits](ContainerActivationCalendar.md).
+
+**Next.** Bound the total number of threshold tests
+and attempted deferrals across the horizon.
+
+## 233.83 · Sharp work bounds for the release calendar
+
+**Proof.** With m events and n queries the number
+of threshold tests is at most max(0,m+n−1).
+At most m deferral attempts are made. Separate
+families attain both bounds.
+
+**Evidence.** The largest test family uses 2,047 tests
+instead of 1,048,576 independent checks. A never
+activated family gives no savings.
+[Derivation and limits](ContainerActivationTraffic.md).
+
+**Next.** Avoid scheduling varint costs already
+present at zero shift.

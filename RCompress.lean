@@ -707,3 +707,6 @@ import RCompress.Formats.Container.DirectoryPrice
 import RCompress.Formats.Container.DirectoryChoice
 import RCompress.Formats.Container.DirectoryMerge
 import RCompress.Formats.Container.PlacedFrame
+import RCompress.Formats.Container.ActivationClock
+import RCompress.Formats.Container.ActivationArray
+import RCompress.Formats.Container.ActivationWork
