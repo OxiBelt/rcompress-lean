@@ -1159,3 +1159,7 @@ jobs:
       - name: Check observation ranks across possible unfinished length continuations
         run: |
           .lake/build/bin/CWidthStudy | cmp - Research/Data/CWidth.csv
+      - name: Compare header transitions with the wire parser and all flag combinations
+        run: |
+          .lake/build/bin/CTagsStudy | cmp - Research/Data/CTags.csv
+          .lake/build/bin/CReadStudy | cmp - Research/Data/CRead.csv

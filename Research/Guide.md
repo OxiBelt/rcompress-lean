@@ -405,3 +405,4 @@ Each study gives its own model, scope and reproducible checks.
 ## Minimizing and scheduling gzip header readers
 
 - [Recovering the pending-length checksum state](GzipHeaderPending.md) proves full CRC observability across a 256-byte gap and exhibits a collision at 768 bytes.
+- [Deriving a scanner from legal header suffixes](GzipHeaderStates.md) connects a phase-specific continuation language to wire parsing and packet resumption.

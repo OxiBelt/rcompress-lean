@@ -4778,3 +4778,18 @@ All 2,048 inverse trials passed.
 
 **Next.** Derive the language of all valid suffixes
 at each phase of a gzip header.
+
+## 219 · Deriving a scanner from legal header suffixes
+
+**Proof.** Each byte derivative preserves exactly the
+remaining suffix obligation. The resulting scanner
+agrees with the metadata-projecting ordinary reader,
+including the unread tail.
+
+**Evidence.** The flag partition covers 32 patterns and
+160 generated headers. The cut study compares 9,280
+positions including checksum and flag failures.
+[Derivation and limits](GzipHeaderStates.md).
+
+**Next.** Identify when two of the resulting states
+accept exactly the same suffixes.
