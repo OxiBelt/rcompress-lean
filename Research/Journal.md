@@ -8008,3 +8008,57 @@ the same workload and each directory placement.
 [Derivation and limits](DirectTransferWitness.md).
 
 **Next.** Use the exact test to prune match edges with compatible coding transitions before forming predecessor labels.
+
+## 248.44.5 · When a coding offer can replace a match
+
+**Proof.** A replacement must consume the same bytes, match every coding offer with the same prior state at no greater charge and preserve every scheduler profile. The two endpoint probes decide the last condition. Finite state enumeration decides coding simulation.
+
+**Evidence.** Of 76,528 pairs in a synthetic two-state model, 9,997 pass both conditions. Checking only the initial code state would add 5,296 unsupported replacements.
+[Derivation and limits](DirectMatchOrder.md).
+
+**Next.** Build a certified order over actual source edges before expanding the continuation pool.
+
+## 248.44.6 · Filter matches before suffix lookup
+
+**Proof.** The resulting selector admits only graph edges within the history cap. Every admitted original edge has a replacement with compatible coding and no worse direct continuation. Its size never exceeds the admitted edge count.
+
+**Evidence.** On 77,968 admitted occurrences, 43,488 survive an additive model and 23,739 a separate synthetic stateful model. Each original was checked for a replacement.
+[Derivation and limits](DirectMatchFilter.md).
+
+**Next.** Use match spans to avoid repeated pairwise comparisons across lengths, then prove the filtered parser price contract.
+
+## 248.44.7 · Discarding whole match intervals
+
+**Proof.** For an additive tariff with consistent distance ordering, every eligible token covered by a removed interval has a legal, no-worse counterpart in a surviving interval of the same graph.
+
+**Evidence.** 15,667 candidate intervals reduced to 6,818. The surviving lists produced 162,836 token edges against 348,185, charging 33,032 interval comparisons.
+[Derivation and limits](DirectSpanFilter.md).
+
+**Next.** Prove a bound on expanded branch work and integrate the selector into the joint dynamic program.
+
+## 248.44.8 · Bounding the work of interval filtering
+
+**Proof.** Pruning cannot increase any nonnegative additive mass of the retained candidates. With visit bound D at most D² directional tests are needed. Expanded admitted edges number at most 1+D times maximum length when the literal is counted separately.
+
+**Evidence.** On 64 workloads 12,666 comparisons eliminated 50,441 successor extensions. At equal unit charges, 24 workloads improved, 12 regressed and 28 tied.
+[Derivation and limits](DirectSpanCost.md).
+
+**Next.** Use a selector-aware circular recurrence and certify the final solution set.
+
+## 248.44.9 · A circular parser with certified match filters
+
+**Proof.** Every sound covering selector yields an exact answer on the original route domain. The ring only needs the successor labels of retained edges. All returned task and code witnesses remain executable.
+
+**Evidence.** 96 controls per coding model retained the same price sets. Replacing equal-price alternatives changed 78 additive token-filter witnesses, one interval-filter witness and 109 stateful witnesses.
+[Derivation and limits](DirectFilteredTable.md).
+
+**Next.** Exhibit concrete cost changes caused by transferring a simpler pruning policy beyond its assumptions.
+
+## 248.44.10 · A concrete fixed DEFLATE frontier loss
+
+**Proof.** On the eight-byte witness the full fixed-block price set is {(63,2),(50,3)} and standalone pruning leaves {(74,2),(50,3)}. The missing 63-bit option is globally efficient and serializes to eight decodable bytes.
+
+**Evidence.** Across 14,329 binary controls, 74 lose a distinct joint price. The largest observed extra cost at the same issue ceiling is eleven bits. The bit-only minima all agree.
+[Derivation and limits](DirectMatchWitness.md).
+
+**Next.** Apply the new selectors to fixed DEFLATE with exact serialized size and round-trip proofs.

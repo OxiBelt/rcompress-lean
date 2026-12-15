@@ -965,3 +965,9 @@ import RCompress.Algorithms.Waves.TransferShape
 import RCompress.Algorithms.Waves.TwoSamples
 import RCompress.Algorithms.Waves.TransferEquivalence
 import RCompress.Algorithms.Waves.TransferWitness
+import RCompress.Algorithms.Waves.MatchOrder
+import RCompress.Algorithms.Waves.MatchFilter
+import RCompress.Algorithms.Waves.SpanFilter
+import RCompress.Algorithms.Waves.SpanCost
+import RCompress.Algorithms.Waves.FilteredTable
+import RCompress.Algorithms.Waves.MatchWitness

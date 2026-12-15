@@ -736,3 +736,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Two samples decide universal transfer dominance](DirectTwoSamples.md) replaces a sweep over all incoming occupancies by two endpoint queries.
 - [Universal dominance and literal obstructions](DirectTransferEquivalence.md) identifies successful matches by suffix profiles and failed substitutions by literal continuations.
 - [Every rejection has a legal same-source witness](DirectTransferWitness.md) turns the failure of carry dominance into legal parses with different minimum issue counts.
+- [When a coding offer can replace a match](DirectMatchOrder.md) combines universal scheduler dominance and right-to-left coding simulation.
+- [Filter matches before suffix lookup](DirectMatchFilter.md) uses a decidable coding test and the exact transfer order to limit edge expansion.
+- [Discarding whole match intervals](DirectSpanFilter.md) certifies length ranges using distance price, interval containment and two capacity comparisons.
+- [Bounding the work of interval filtering](DirectSpanCost.md) proves nonincreasing expanded edge count and compares filtering with avoided label extensions.
+- [A circular parser with certified match filters](DirectFilteredTable.md) integrates reduced edge selectors into the backward search without changing the price frontier.
+- [A concrete fixed DEFLATE frontier loss](DirectMatchWitness.md) proves an 11-bit penalty at a two-issue budget when a standalone pruning theorem is applied outside its assumptions.

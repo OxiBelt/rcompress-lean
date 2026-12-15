@@ -2012,3 +2012,21 @@ jobs:
       - name: Realize rejected directions as legal token streams with different issue minima
         run: |
           .lake/build/bin/PBadStudy | cmp - Research/Data/PBad.csv
+      - name: Measure unsafe matches admitted by checking only the initial coding state
+        run: |
+          .lake/build/bin/POrderMatchStudy | cmp - Research/Data/POrderMatch.csv
+      - name: Check legal surviving edges and replacement coverage on two coding models
+        run: |
+          .lake/build/bin/PFilterStudy | cmp - Research/Data/PFilter.csv
+      - name: Check interval coverage, proposal counts and directional comparison work
+        run: |
+          .lake/build/bin/PSpanStudy | cmp - Research/Data/PSpan.csv
+      - name: Compare span comparisons and avoided coding transitions on identical rows
+        run: |
+          .lake/build/bin/PSpanCostStudy | cmp - Research/Data/PSpanCost.csv
+      - name: Compare token and span selectors with the full graph including tied witnesses
+        run: |
+          .lake/build/bin/PSelectedStudy | cmp - Research/Data/PSelected.csv
+      - name: Recover a missing 63-bit two-issue stream and count binary counterexamples
+        run: |
+          .lake/build/bin/PExistingStudy | cmp - Research/Data/PExisting.csv
