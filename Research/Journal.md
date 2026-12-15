@@ -7828,3 +7828,39 @@ the same workload and each directory placement.
 [Derivation and limits](DirectReversePackets.md).
 
 **Next.** Use the two-number representation in exact encoder frontiers with explicit bit-state compatibility.
+
+## 248.20 · Joint encoder labels with coding context
+
+**Proof.** Each encoding in the enumerator corresponds exactly to a legal transducer path. State equality, no greater bit charge and suffix-profile dominance preserve all earlier choices and terminal prices.
+
+**Evidence.** An intentionally context-dependent two-state model gives 968 losses on 1,023 inputs if only a locally cheapest suffix is kept.
+[Derivation and limits](DirectLabels.md).
+
+**Next.** Define the independent joint outcome using all legal token, coding, operand and issue choices.
+
+## 248.21 · An independent specification for joint search
+
+**Proof.** A valid covering antichain is exactly the efficient price set, with a replayable witness per price. There are at most output length plus one labels on a common source.
+
+**Evidence.** 360 synthetic comparisons tested 3,750 candidates and 929 survivors. A 32-byte case reached 31 survivors.
+[Derivation and limits](DirectObjective.md).
+
+**Next.** Enumerate the full product of alternatives on small inputs without invoking the greedy carry recurrence.
+
+## 248.22 · An exact four-way product oracle
+
+**Proof.** The product is extensionally complete for any exact path list. The unrestricted reference covers the independent overlapping expansion relation and all coding and scheduling alternatives.
+
+**Evidence.** 945 workload queries over binary inputs through five bytes generated 34,811 product records. A total of 1,062 prices survived, with 102 multipoint frontiers.
+[Derivation and limits](DirectOracle.md).
+
+**Next.** Eliminate exhaustive schedule and operand enumeration as a first refinement, leaving path and code choices explicit.
+
+## 248.23 · Eliminating two dimensions of the joint oracle
+
+**Proof.** Any covering antichain of legal suffix labels yields a complete price frontier with encodings and executable witnesses. Projecting all token and code paths satisfies that contract.
+
+**Evidence.** 70,316 product records compared to 1,840 admitted coding witnesses, 635 intermediate survivors and 312 final labels. Every returned label replayed.
+[Derivation and limits](DirectAssignments.md).
+
+**Next.** Replace the remaining parse and code enumeration by backward label propagation on the indexed graph.

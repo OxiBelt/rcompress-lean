@@ -713,3 +713,10 @@ Each study gives its own model, scope and reproducible checks.
 - [One backward transfer for a whole match](DirectReverseJump.md) updates an entire continuation function in constant arithmetic work per copy.
 - [Canonical suffix labels for whole parses](DirectReverseTokens.md) makes backward token pricing equivalent to forward replay costs for every incoming state.
 - [Constant-time joins of priced token regions](DirectReversePackets.md) prices an interior replacement from a forward carry and a backward summary.
+
+## Exact joint encoder and decoder search
+
+- [Joint encoder labels with coding context](DirectLabels.md) preserves coding and direct-schedule information across alternative legal representations.
+- [An independent specification for joint search](DirectObjective.md) defines the exact two-price frontier over token paths, codes, operand programs and legal direct issues.
+- [An exact four-way product oracle](DirectOracle.md) enumerates every admitted code, operand and issue choice on every parse before dominance filtering.
+- [Eliminating two dimensions of the joint oracle](DirectAssignments.md) reduces each parse and code assignment to a canonical direct continuation before closing prices.

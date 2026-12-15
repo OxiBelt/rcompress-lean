@@ -945,3 +945,7 @@ import RCompress.Algorithms.Waves.ResidueShift
 import RCompress.Algorithms.Waves.ReverseJump
 import RCompress.Algorithms.Waves.ReverseTokens
 import RCompress.Algorithms.Waves.ReversePackets
+import RCompress.Algorithms.Waves.DirectLabels
+import RCompress.Algorithms.Waves.DirectObjective
+import RCompress.Algorithms.Waves.DirectOracle
+import RCompress.Algorithms.Waves.DirectAssignments

@@ -1952,3 +1952,15 @@ jobs:
       - name: Check constant-cost joins and interior-fragment prices at all cuts
         run: |
           .lake/build/bin/DSeamStudy | cmp - Research/Data/DSeam.csv
+      - name: Expose the cost of erasing distinct entropy continuation states
+        run: |
+          .lake/build/bin/PModelStudy | cmp - Research/Data/PModel.csv
+      - name: Check joint price pruning against quadratic dominance and executable schedules
+        run: |
+          .lake/build/bin/PObjStudy | cmp - Research/Data/PObj.csv
+      - name: Compare joint products with profile projections over short binary inputs
+        run: |
+          .lake/build/bin/POracleStudy | cmp - Research/Data/POracle.csv
+      - name: Compare independent four-way products with certified projections and byte witnesses
+        run: |
+          .lake/build/bin/PProjectStudy | cmp - Research/Data/PProject.csv
