@@ -4294,3 +4294,16 @@ agreement masks. Every five-mask intersection is nonempty.
 
 **Next.** Rank the bounded family to reduce the space used by
 six numerical answers.
+
+## 206v · Price storage by exact cardinality
+
+**Proof.** Splitting on a zero or positive leading coordinate
+gives the recurrence. Row differences skip an entire interval.
+The encoder needs two indexed counts per coordinate in a
+prepared table.
+
+**Evidence.** 5,667 exhaustive or sampled vector checks passed.
+[Representation limits and replay](WeightedCompositionRanks.md).
+
+**Next.** Map the actual DEFLATE response coordinates into a
+weighted budget and account for separators between runs.

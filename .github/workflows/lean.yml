@@ -1032,3 +1032,6 @@ jobs:
         run: |
           .lake/build/bin/DSharpStudy .lake/dsharp | cmp - Research/Data/DSharp.csv
           .lake/build/bin/DMinStudy | cmp - Research/Data/DMin.csv
+      - name: Recover weighted vectors from dense indices and verify the table dimensions
+        run: |
+          .lake/build/bin/DPoolStudy | cmp - Research/Data/DPool.csv

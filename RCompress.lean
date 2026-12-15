@@ -624,3 +624,4 @@ import RCompress.Formats.Deflate.DInfoModel
 import RCompress.Formats.Deflate.ReducedTariff
 import RCompress.Formats.Deflate.DSharpModel
 import RCompress.Formats.Deflate.TariffMinimum
+import RCompress.Core.WeightedNumbering
