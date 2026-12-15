@@ -2096,3 +2096,12 @@ jobs:
       - name: Compare adaptive and original bit and byte frontiers with wire recovery
         run: |
           .lake/build/bin/FPolicyStudy | cmp - Research/Data/FPolicy.csv
+      - name: Check split FSE prices across classes, last sequences and boundary fields
+        run: |
+          .lake/build/bin/ZDelayStudy | cmp - Research/Data/ZDelay.csv
+      - name: Compare deferred pricing with full FSE paths and outstanding literal counts
+        run: |
+          .lake/build/bin/ZFoldStudy | cmp - Research/Data/ZFold.csv
+      - name: Compare every small-path transducer charge with the grouped block score
+        run: |
+          .lake/build/bin/ZBitStudy | cmp - Research/Data/ZBit.csv

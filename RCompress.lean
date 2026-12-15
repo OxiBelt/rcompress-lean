@@ -990,3 +990,6 @@ import RCompress.Formats.Deflate.JointScanBound
 import RCompress.Formats.Deflate.JointOverlap
 import RCompress.Formats.Deflate.JointCompact
 import RCompress.Formats.Deflate.JointBandSearch
+import RCompress.Formats.Zstd.Joint.FusedParseZstd
+import RCompress.Formats.Zstd.Joint.DeferredLiterals
+import RCompress.Formats.Zstd.Joint.BitTariff

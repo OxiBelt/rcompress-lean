@@ -8224,3 +8224,30 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateJointBandSearch.md).
 
 **Next.** Carry the shared continuation algebra into a state-dependent Zstandard entropy tariff.
+
+## 250 · Deferred literal pricing for Zstandard
+
+**Proof.** Splitting a predefined sequence into an eager match component and a delayed literal component gives exactly the class, raw variable bit count and sequence count of the original sizing transducer.
+
+**Evidence.** 276,480 controls covered all twelve class pairs, four suffix counts and boundary values for match, offset and literal fields.
+[Derivation and limits](ZstdJointSplit.md).
+
+**Next.** Fold the split updates across tokens and prove equality with the sequence-list definition for arbitrary outstanding literals.
+
+## 250.1 · Closing deferred literal counts on whole paths
+
+**Proof.** For every token stream and any additional literal count, the pending-state price, final class and sequence count equal the independently grouped definition. The block-local bit score follows as a corollary.
+
+**Evidence.** 540 sequence-summary comparisons include 480 nonempty encoded FSE chains comprising 477,473 checked variable bits.
+[Derivation and limits](ZstdJointLiterals.md).
+
+**Next.** Install this exact recurrence as a shared joint tariff and compare with the four-way parse oracle.
+
+## 250.2 · A token-native exact bit tariff
+
+**Proof.** The weighted transducer has a unique price witness and its terminal charge equals the explicit predefined block score on every token list. Projection preserves the optimal direct cost.
+
+**Evidence.** All 1,917 enumerated parses on nine sources agreed with independent grouping and scalar output. 1,908 cases had at least one match.
+[Derivation and limits](ZstdJointTariff.md).
+
+**Next.** Prove full and bounded graph price coverage and compare the minimum with the earlier exact bit solver.
