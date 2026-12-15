@@ -1706,3 +1706,18 @@ jobs:
       - name: Compare direct depth spectra on unit chains and mixed operations
         run: |
           .lake/build/bin/WPeakStudy | cmp - Research/Data/WPeak.csv
+      - name: Compare local lag arithmetic and archive cutoffs with absolute predecessor powers
+        run: |
+          .lake/build/bin/WLagStudy | cmp - Research/Data/WLag.csv
+      - name: Check paired traces whose oldest useful predecessor controls full-width readiness
+        run: |
+          .lake/build/bin/WAgeStudy | cmp - Research/Data/WAge.csv
+      - name: Check circular slot addresses and oldest-before-write ordering
+        run: |
+          .lake/build/bin/WIndexStudy | cmp - Research/Data/WIndex.csv
+      - name: Compare every tested age observation and valid fixed-width image
+        run: |
+          .lake/build/bin/WCodeStudy | cmp - Research/Data/WCode.csv
+      - name: Verify slot savings separately from per-cell alphabet reductions
+        run: |
+          .lake/build/bin/WDyadStudy | cmp - Research/Data/WDyad.csv

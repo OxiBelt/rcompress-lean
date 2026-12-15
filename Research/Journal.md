@@ -7090,3 +7090,48 @@ the same workload and each directory placement.
 [Derivation and limits](WaveDepthSpectrum.md).
 
 **Next.** Replace global prefix and ancestor scans with bounded relative distances.
+
+## 247.4 · Bounded relative predecessor updates
+
+**Proof.** Composing two equal jumps uses a saturating sum of relative distances. The second lookup is required only within a depth-dependent age range. At or beyond the width limit an entire historical level can be omitted.
+
+**Evidence.** 46,592 local checks under thirteen widths and seven levels need 3,484 historical queries on the selected inputs and reproduce the absolute model throughout.
+[Derivation and limits](WaveRollingLimits.md).
+
+**Next.** Construct an input attaining the oldest retained lookup, then verify a bounded ring implementation.
+
+## 247.4.0.1 · A pair that needs the oldest permitted lookup
+
+**Proof.** At every level with 2×2^j < W, the paired traces have the same scalar output and identical first half-jump at the final byte, yet their next earliest starts are zero and one. The common lookup age is exactly W−2^j−1.
+
+**Evidence.** Eighty width and level pairs through width 257 distinguish both outcomes by actual table execution.
+[Derivation and limits](WaveRelativeWitness.md).
+
+**Next.** Implement relative jumps with only the useful historical ranges and prove the bounds on live state.
+
+## 247.4.1 · Physical slots for relative lookups
+
+**Proof.** Each in-range age returns the exact on-trace value after any number of wraps. In a nonempty full ring the next write slot contains the oldest live entry. Capacity zero is permitted.
+
+**Evidence.** 3,402 writes, 362,161 relative lookups and 2,597 full overwrites are checked over 18 slot counts.
+[Derivation and limits](WaveRelativeIndex.md).
+
+**Next.** Reduce each stored value to an equivalence class for the future second-jump observation.
+
+## 247.4.1.1 · The exact observable alphabet of a cached jump
+
+**Proof.** At level j a cell needs exactly 1+max(0,W−2^(j+1)) values under the full numerical age-test contract. The packed implementation validates its representation and returns the correct saturated sum.
+
+**Evidence.** 225 combinations give 971,199 direct comparisons with independently enumerated functions. At width 64 the five useful levels all need six bits per slot.
+[Derivation and limits](WaveLagAlphabet.md).
+
+**Next.** Separate widths where reducing the alphabet saves bits from those where the only saving is fewer historical slots.
+
+## 247.4.1.2 · Why a smaller alphabet may save no cell bits
+
+**Proof.** At W = 2^R each live historical column requires R bits per independent cell. The total slot count across all levels is (R−1)(W−1)−(2^(R−1)−1), saturating differences at zero.
+
+**Evidence.** From width 64, 31 slots or 186 payload bits are removed by the age cutoff relative to five complete width-minus-one arrays. Alphabet clipping saves zero further bits under independent fixed-width packing.
+[Derivation and limits](WaveDyadicStorage.md).
+
+**Next.** Implement an actual multi-level store with one ring per retained depth and check every jump and overwrite.

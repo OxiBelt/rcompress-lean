@@ -863,3 +863,8 @@ import RCompress.Algorithms.Waves.StageWitness
 import RCompress.Algorithms.Waves.StageGroups
 import RCompress.Algorithms.Waves.StageSpectrum
 import RCompress.Algorithms.Waves.DepthSpectrum
+import RCompress.Algorithms.Waves.RollingLimits
+import RCompress.Algorithms.Waves.RelativeWitness
+import RCompress.Algorithms.Waves.RelativeIndex
+import RCompress.Algorithms.Waves.LagAlphabet
+import RCompress.Algorithms.Waves.DyadicStorage

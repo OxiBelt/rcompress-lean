@@ -628,3 +628,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Three descriptors for a whole unit chain](WaveStageGroups.md) stores the witness with at most two mode changes regardless of length.
 - [The exact unit-chain Pareto set without a DP table](WaveStageSpectrum.md) derives every surviving cost and answers constrained queries in constant descriptor space.
 - [Exact frontier when depth is a peak](WaveDepthSpectrum.md) solves peak-constrained scheduling on unit chains and bounds it on every admitted trace.
+- [Bounded relative predecessor updates](WaveRollingLimits.md) clips each predecessor level to a width-dependent lookback and removes all absolute positions from the update rule.
+- [A pair that needs the oldest permitted lookup](WaveRelativeWitness.md) reaches the lag cutoff and changes actual full-width admission.
+- [Physical slots for relative lookups](WaveRelativeIndex.md) refines recent-position histories to a bounded circular array whose next write has a precise age.
+- [The exact observable alphabet of a cached jump](WaveLagAlphabet.md) proves a minimal independent fixed-width representation for future second-hop queries.
+- [Why a smaller alphabet may save no cell bits](WaveDyadicStorage.md) derives an exact closed form for all dyadic-width history payloads.
