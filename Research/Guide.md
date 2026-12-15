@@ -754,3 +754,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Bounds on retained fixed-price distances](DeflateJointPruning.md) limits the number of surviving alternatives at one length before consulting suffix rows.
 - [Disjoint comparison groups by match length](DeflateJointLengths.md) preserves exact witness order when pruning each length group independently.
 - [Exact dominance above a sharp saturation threshold](DeflateJointSaturation.md) reduces direct substitution to clipped distance order and fixed bit charge at sufficient history.
+- [A logarithmic bound from the fixed distance alphabet](DeflateJointBandLimit.md) computes extra bits arithmetically and bounds survivors by issue-width classes.
+- [One array update per offered distance](DeflateJointBuckets.md) constructs a covering set directly by price and clipped-distance class.
+- [Indexing matches by their longest length](DeflateJointEdgeScan.md) stores each available distance once at its activation length.
+- [One descending sweep of match lengths](DeflateJointActivation.md) maintains a shared representative array by activating each eligible distance once.

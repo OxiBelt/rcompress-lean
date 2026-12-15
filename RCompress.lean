@@ -981,3 +981,7 @@ import RCompress.Formats.Deflate.JointVectors
 import RCompress.Formats.Deflate.JointPruning
 import RCompress.Formats.Deflate.JointLengths
 import RCompress.Formats.Deflate.JointSaturation
+import RCompress.Formats.Deflate.JointBandLimit
+import RCompress.Formats.Deflate.JointBuckets
+import RCompress.Formats.Deflate.JointEdgeScan
+import RCompress.Formats.Deflate.JointActivation

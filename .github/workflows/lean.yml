@@ -2069,3 +2069,15 @@ jobs:
       - name: Check exact saturated price classes and failures below the threshold
         run: |
           .lake/build/bin/FSatStudy | cmp - Research/Data/FSat.csv
+      - name: Check all fixed distance charge classes and short-prefix retention limits
+        run: |
+          .lake/build/bin/FBandLimitStudy | cmp - Research/Data/FBandLimit.csv
+      - name: Verify per-class array representatives on the full distance alphabet
+        run: |
+          .lake/build/bin/FBucketStudy | cmp - Research/Data/FBucket.csv
+      - name: Compare exact span endpoint buckets, size and activation counts
+        run: |
+          .lake/build/bin/FCalendarStudy | cmp - Research/Data/FCalendar.csv
+      - name: Compare activation order, active sets and output at every length
+        run: |
+          .lake/build/bin/FActiveStudy | cmp - Research/Data/FActive.csv

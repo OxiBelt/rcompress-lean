@@ -8143,3 +8143,39 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateJointSaturation.md).
 
 **Next.** Bound the remaining price classes by a logarithmic function of issue width and reduce them without all-pairs comparison.
+
+## 249.6.3 · A logarithmic bound from the fixed distance alphabet
+
+**Proof.** Every positive DEFLATE distance has extra width (log₂(d−1)−1)₊ in the Lean natural convention. A price key for short distances plus one far key bounds the exact saturated frontier by a logarithmic function of width.
+
+**Evidence.** All 32,768 distances agreed with the arithmetic formula. The proved limits include four survivors at width sixteen, six at width 64 and fourteen at width 16,384.
+[Derivation and limits](DeflateJointBandLimit.md).
+
+**Next.** Implement streaming per-length bucketing with a direct array of representatives.
+
+## 249.6.4 · One array update per offered distance
+
+**Proof.** Every stored representative belongs to the offered set and every input distance is covered by its final cell. The scan allocates farKey(w)+1 cells and makes one update per distance.
+
+**Evidence.** 90 lists with 509,460 offered distance occurrences produced 198 representatives. Reversing or doubling each list left the output unchanged in the experiment.
+[Derivation and limits](DeflateJointBuckets.md).
+
+**Next.** Lift per-length distance summaries to a complete graph selector without a quadratic edge filter.
+
+## 249.6.5 · Indexing matches by their longest length
+
+**Proof.** The array has top+1 cells. Reading a cell yields the distances at exactly that upper endpoint, in order. With all upper endpoints covered, the sum of the list lengths equals the number of offered intervals.
+
+**Evidence.** 9,420 match spans cover 984,821 individual copy lengths. The test grid allocates 169,599 index cells in aggregate and includes length 258.
+[Derivation and limits](DeflateJointEdgeScan.md).
+
+**Next.** Carry the price-keyed distance array down through the activation lengths and prove coverage of every legal copy.
+
+## 249.6.5.1 · One descending sweep of match lengths
+
+**Proof.** The table at each sweep step equals construction over its full activation history. Its active set and emitted choices are characterized exactly for every length.
+
+**Evidence.** 80 synthetic controls need 9,216 single activations compared with 259,416 offers for reconstructing each group separately. The sweep emits 11,586 copy candidates.
+[Derivation and limits](DeflateJointActivation.md).
+
+**Next.** Lift the scan from synthetic spans to a certified graph selector and bound the emitted work.
