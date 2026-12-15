@@ -5308,3 +5308,43 @@ failures and 1,223 additional shift failures.
 
 **Next.** Share the metadata required for all admissibility
 and score computations across positions.
+
+## 233.8.8d · Compute all cut metadata without materializing every split
+
+**Proof.** Forward and reverse accumulators produce exactly the
+two independently reconstructed sides. Counting lengths directly
+eliminates concatenation of copied headers during these scans.
+
+**Evidence.** All 1,299 positions agreed. At 256 chunks, the
+two scans visit 512 chunks against 65,792 in the split model.
+[Traversal contract](ContainerPlacementCursor.md).
+
+**Next.** Fuse the size vector and position summaries, including
+all failure paths, and compare to the measured file costs.
+
+## 233.8.8e · Score cuts before creating their bytes
+
+**Proof.** The shared basis, cut summary and length vector
+preserve the original choice, including rejection. Admitted
+scores agree across the four profile settings.
+
+**Evidence.** 1,128 profile comparisons agreed at all 282 positions.
+The full-file cost dropped in three transitions to earlier
+positions. [Contracts and examples](ContainerCandidatePrices.md).
+
+**Next.** Obtain one complete candidate list in a single
+traversal and prove monotonicity of its two side weights.
+
+## 233.8.8f · Assemble every surviving query and its cost
+
+**Proof.** The vector contains all admitted placements with
+their actual indices. The header weights on opposite sides
+move in opposite directions. The file and availability
+inequality holds for every pair.
+
+**Evidence.** On 25 inputs we checked 783 successful indices
+and 49,529 pairs against the original per-cut construction.
+[Interface contract](ContainerPlacementVector.md).
+
+**Next.** Convert directional dominance into a lexicographic
+comparison without losing cost ties.

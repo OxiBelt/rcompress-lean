@@ -453,3 +453,6 @@ Each study gives its own model, scope and reproducible checks.
 - [A four-byte shift with a five-byte saving](ContainerPlacementCascade.md) exhibits a directory that finishes sooner when moved later.
 - [Legal insertion positions](ContainerOrderGaps.md) reduce repeated ordering checks to a shared scan and two neighboring events.
 - [Suffix extrema](ContainerPlacementLimits.md) test displacement and payload feasibility without rechecking every address at every cut.
+- [Two metadata scans](ContainerPlacementCursor.md) compute each cut's position, queue weights, neighbors and largest shifted pointer.
+- [Exact placement costs](ContainerCandidatePrices.md) combine numerical feasibility, order and all three candidate objectives.
+- [Indexed candidate vector](ContainerPlacementVector.md) proves exact coverage and order of physically admissible placements.

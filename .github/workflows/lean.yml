@@ -1271,3 +1271,12 @@ jobs:
       - name: Compare suffix address and length guards at the nine-group limit
         run: |
           .lake/build/bin/OLimitStudy | cmp - Research/Data/OLimit.csv
+      - name: Compare placement cursors at every cut without assembling header copies
+        run: |
+          .lake/build/bin/OCursorStudy | cmp - Research/Data/OCursor.csv
+      - name: Check profile independence and full file costs for every directory candidate
+        run: |
+          .lake/build/bin/OPriceStudy | cmp - Research/Data/OPrice.csv
+      - name: Verify candidate completeness and geometric order at every split
+        run: |
+          .lake/build/bin/OVectorStudy | cmp - Research/Data/OVector.csv

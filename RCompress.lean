@@ -718,3 +718,6 @@ import RCompress.Formats.Container.PlacementTrade
 import RCompress.Formats.Container.PlacementCascade
 import RCompress.Formats.Container.OrderGaps
 import RCompress.Formats.Container.PlacementLimits
+import RCompress.Formats.Container.PlacementCursor
+import RCompress.Formats.Container.PlacementPrices
+import RCompress.Formats.Container.PlacementVector
