@@ -4362,3 +4362,16 @@ grid cases. [Threshold model](DeflateSparsePrices.md).
 
 **Next.** Use full alphabet feasibility to tighten the bound
 for encodable books.
+
+## 206za · Tighten the read bound on legal alphabets
+
+**Proof.** A combined slot and width relaxation gives at most
+71 active coordinates. Residue restrictions at depths 13–15
+exclude 71. A complete witness has 70 and therefore 140 reads.
+
+**Evidence.** A 674-bit dynamic header produces the observed
+maximum in a 108-byte gzip member.
+[Dual certificate and fixture](DeflatePhysicalReads.md).
+
+**Next.** Use the encoded equivalence in the complete donor
+search and compare its survivors with the previous partition.

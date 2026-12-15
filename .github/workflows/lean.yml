@@ -1052,3 +1052,7 @@ jobs:
       - name: Prove sparse rank equality and test the exact threshold for saving modeled work
         run: |
           .lake/build/bin/DSparseStudy | cmp - Research/Data/DSparse.csv
+      - name: Check Kraft multipliers and the tight complete header witness
+        run: |
+          .lake/build/bin/DPenaltyStudy | cmp - Research/Data/DPenalty.csv
+          .lake/build/bin/DTightStudy .lake/dtight | cmp - Research/Data/DTight.csv
