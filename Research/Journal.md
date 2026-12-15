@@ -7324,3 +7324,39 @@ the same workload and each directory placement.
 [Derivation and limits](WaveRebaseOracle.md).
 
 **Next.** Use the monotone joint feasibility predicate to search the history and fee tradeoff.
+
+## 247.7.4.6 · Searching the history threshold
+
+**Proof.** A decision from the maximal price scan is equivalent to existence over all independent rewrites and schedules. Bisection uses at most k decisions for fewer than 2^k test positions. Any adaptive binary comparison tree distinguishing every cutoff must have at least as many leaves as outcomes.
+
+**Evidence.** 1,440 codec thresholds were compared to exact joint minima. The study also checks every abstract cutoff for each interval size through 256.
+[Derivation and limits](WaveBudgetSearch.md).
+
+**Next.** Exploit equal schedule languages over intervals of caps. The black-box tree bound permits this acceleration when additional structure is available.
+
+## 247.7.4.7 · History classes of one match
+
+**Proof.** For positive distance d, the distinct views at caps at least d have canonical keys d, 2d, …, Kd with K = 1+⌊(min(w,n)−1)₊/d⌋. Each key is the least cap realizing its view.
+
+**Evidence.** 3,707,184 ordered pairs of caps on the bounded grid had exactly the predicted equality relation.
+[Derivation and limits](WaveCeilingClasses.md).
+
+**Next.** Intersect classes across tokens and compare the resulting address requirement against all independent lane choices.
+
+## 247.7.4.8 · Minimum history for a whole scheduler view
+
+**Proof.** The interval of caps producing a given clipped maximal stream has lower endpoint equal to the least actual distance demand among all independent rewrites with that view. One maximal program attains the bound.
+
+**Evidence.** 2,412 cap cases collapsed to 295 per-input classes. The short oracle checked 18,214 matching rewrites and the canonical demand was strictly lower in 1,839 cap cases overall.
+[Derivation and limits](WaveCeilingIntervals.md).
+
+**Next.** Search by whole equal-view intervals and retain a separate frontier of history versus price.
+
+## 247.7.4.9 · Bisection with equal-view intervals
+
+**Proof.** The interval algorithm terminates with the correct cutoff. Its binary worst-case probe bound matches regular bisection. A verified 20-position example needs five probes against four.
+
+**Evidence.** On 10,032 paired queries the interval search used 21,053 schedule probes against 31,112, with seven regressions.
+[Derivation and limits](WaveCeilingSearch.md).
+
+**Next.** Enumerate the interval endpoints when all nondominated history and schedule choices are needed.

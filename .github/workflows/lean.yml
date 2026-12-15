@@ -1784,3 +1784,15 @@ jobs:
       - name: Compare paired operand and schedule enumeration with one maximal program
         run: |
           .lake/build/bin/WListStudy | cmp - Research/Data/WList.csv
+      - name: Verify history thresholds against the joint oracle and a comparison lower bound
+        run: |
+          .lake/build/bin/WSearchStudy | cmp - Research/Data/WSearch.csv
+      - name: Check equal-view intervals and exact counts for each copy distance
+        run: |
+          .lake/build/bin/WClassStudy | cmp - Research/Data/WClass.csv
+      - name: Compare the least history of entire signatures with exhaustive program demand
+        run: |
+          .lake/build/bin/WAxisStudy | cmp - Research/Data/WAxis.csv
+      - name: Compare regular and class-skipping decision costs with every price threshold
+        run: |
+          .lake/build/bin/WSkipStudy | cmp - Research/Data/WSkip.csv

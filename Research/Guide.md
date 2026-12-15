@@ -654,3 +654,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Whole-period choices for individual lanes](WaveRebaseFamily.md) characterizes the full independent family at a hard history limit.
 - [One maximal program covers every schedule](WaveRebaseOptimum.md) collapses the full independent lane family to a single schedule language.
 - [Joint operand and issue oracle](WaveRebaseOracle.md) tests the single-program reduction against two nested exact enumerators.
+- [Searching the history threshold](WaveBudgetSearch.md) locates the least history that can meet a schedule budget.
+- [History classes of one match](WaveCeilingClasses.md) identifies every distinct clipped view and each exact interval of equivalent history limits.
+- [Minimum history for a whole scheduler view](WaveCeilingIntervals.md) intersects exact token classes and proves a tight logical history bound.
+- [Bisection with equal-view intervals](WaveCeilingSearch.md) skips provably equivalent caps and records a counterexample to pointwise probe savings.

@@ -889,3 +889,7 @@ import RCompress.Algorithms.Waves.PeriodicOrder
 import RCompress.Algorithms.Waves.RebaseFamily
 import RCompress.Algorithms.Waves.RebaseOptimum
 import RCompress.Algorithms.Waves.RebaseOracle
+import RCompress.Algorithms.Waves.BudgetSearch
+import RCompress.Algorithms.Waves.CeilingClasses
+import RCompress.Algorithms.Waves.CeilingIntervals
+import RCompress.Algorithms.Waves.CeilingSearch
