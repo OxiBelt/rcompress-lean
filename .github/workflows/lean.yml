@@ -1595,3 +1595,15 @@ jobs:
       - name: Validate split summaries against full archive replays
         run: |
           .lake/build/bin/MPairStudy | cmp - Research/Data/MPair.csv
+      - name: Compare direct peak planning with repricing a restricted queue frontier
+        run: |
+          .lake/build/bin/MRoleStudy | cmp - Research/Data/MRole.csv
+      - name: Check three empty resource placements and export counterexample bytes
+        run: |
+          .lake/build/bin/MTrueStudy | cmp - Research/Data/MTrue.csv
+      - name: Compare complete pressure vectors and directional work counts
+        run: |
+          .lake/build/bin/MScanStudy | cmp - Research/Data/MScan.csv
+      - name: Emit every jointly selected archive and compare charges with direct reads
+        run: |
+          .lake/build/bin/MPlanStudy | cmp - Research/Data/MPlan.csv

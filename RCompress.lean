@@ -826,3 +826,7 @@ import RCompress.Formats.Container.SparsePeak
 import RCompress.Formats.Container.SavingsEnvelope
 import RCompress.Formats.Container.PeakSummary
 import RCompress.Formats.Container.PeakComposition
+import RCompress.Formats.Container.PeakPlacement
+import RCompress.Formats.Container.PeakCounterexample
+import RCompress.Formats.Container.PeakColumns
+import RCompress.Formats.Container.PeakPlanner

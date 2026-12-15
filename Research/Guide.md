@@ -582,3 +582,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Exact greatest reductions over all body caps](ContainerSavingsEnvelope.md) gives the piecewise optimum, feasibility cutoff and a witness constructor.
 - [A composable summary for both sides of a directory](ContainerPeakSummary.md) measures a run of chunks with three associative aggregate values.
 - [Composing pressure through an inserted directory](ContainerPeakComposition.md) eliminates the full layout walk given two directional summaries and the charged directory and footer.
+- [Why the header-only frontier loses placements](ContainerArchiveProfileOrder.md) derives the packed pressure coordinate and checks a weaker pruning rule.
+- [A 42-byte certificate against queue-first pruning](ContainerPeakCounterexample.md) proves the counterexample with three empty resources and no changed content.
+- [Fusing pressure into the placement cursors](ContainerPeakColumns.md) adds one scalar per direction and proves exact agreement with independent repricing.
+- [Direct emission from the packed peak frontier](ContainerPeakPlanner.md) proves the optimal set against single-placement observations and exact live packet budgets.

@@ -6757,3 +6757,39 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerPeakComposition.md).
 
 **Next.** Remove the last two charge lookups for the packed reader and prove the required monotone order.
+
+## 245 · Why the header-only frontier loses placements
+
+**Proof.** Replacing the queue coordinate by the packed peak preserves the ordered two-sided scan hypotheses. The result matches an independent file, charge and availability observation at each eligible split.
+
+**Evidence.** Repricing only the old queue frontier drops a needed placement in 54 of 175 settings and worsens the minimum in 53. The largest tested difference is five variable bytes.
+[Derivation and limits](ContainerArchiveProfileOrder.md).
+
+**Next.** Generate pressure for every cut by two summary scans, then compose selection and direct wire emission.
+
+## 245.0.1 · A 42-byte certificate against queue-first pruning
+
+**Proof.** The old planner and direct pressure planner select different frontiers. The missing candidate is the unique peak minimum. All placements unpack to three empty resources for every modeled policy.
+
+**Evidence.** Eight wire images cover four gaps and both conventions, with all 344 two-part split checks on the guarded reader.
+[Derivation and limits](ContainerPeakCounterexample.md).
+
+**Next.** Keep all valid candidates until the packed pressure is available, using directional summaries shared by the whole source.
+
+## 245.1 · Fusing pressure into the placement cursors
+
+**Proof.** One forward maximum and one backward maximum suffice alongside the ordinary legality cursors. The complete vector, including refusals, equals individual repricing at every gap. The pressure visit count changes from nm to 2n for n chunks and m admitted placements.
+
+**Evidence.** At 512 alternating resources and padding chunks the reference uses 262,656 row visits and the two fused scans use 1,024. They agree on all 513 accepted positions and 53 survivors.
+[Derivation and limits](ContainerPeakColumns.md).
+
+**Next.** Verify the end-to-end frontier relative to file and packet observations and give selected-site emission laws.
+
+## 245.2 · Direct emission from the packed peak frontier
+
+**Proof.** The joint plan selects exactly the nondominated structural candidates. Its site certifies the actual size, directory availability and folded storage. Successful extraction identifies the cost with all reachable packet cuts.
+
+**Evidence.** The seven workload frontiers retain 127 of 273 eligible positions. Every selected wire parses and extracts, and the suite checks coverage of every admissible alternative.
+[Derivation and limits](ContainerPeakPlanner.md).
+
+**Next.** Consider the full spelling alternatives at each gap, including intentionally widened lengths and footer fields.
