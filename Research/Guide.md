@@ -323,3 +323,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Four-count DEFLATE run grammar](DeflateRunCounts.md) proves exact price-set equality and bounded constructive expansion.
 - [Zero-repeat exchange](DeflateRepeatExchange.md) proves a sharp four-or-three count bound with a constant-operation bulk edit.
 - [Bounded repeat arithmetic](DeflateCountLine.md) reduces a two-variable price problem to three corners and a single formula.
+- [Six-row width optimizer](DeflateFixedLong.md) proves exact minima for any fixed count of long zero commands.
+- [Long-command bracketing](DeflateLongBracket.md) proves a sharp 31-zero cutoff using the prefix capacity of the header tree.
+- [Seven-candidate DEFLATE run solver](DeflateRunArithmetic.md) proves exact price and failure agreement for arbitrary run lengths.

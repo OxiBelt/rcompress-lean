@@ -958,3 +958,8 @@ jobs:
           .lake/build/bin/DZShapeStudy | cmp - Research/Data/DZShape.csv
           .lake/build/bin/DZCouponStudy | cmp - Research/Data/DZCoupon.csv
           .lake/build/bin/DZLineStudy | cmp - Research/Data/DZLine.csv
+      - name: Verify exact short and long run minima with bounded command-count search
+        run: |
+          .lake/build/bin/DZSmallStudy | cmp - Research/Data/DZSmall.csv
+          .lake/build/bin/DZLongStudy | cmp - Research/Data/DZLong.csv
+          .lake/build/bin/DZSolveStudy --quick | cmp - Research/Data/DZSolveQuick.csv

@@ -496,3 +496,17 @@ import RCompress.Cost.LineLimits
 import RCompress.Algorithms.RepeatFormula
 import RCompress.Cost.LineMinimum
 import RCompress.Experiments.LineCases
+import RCompress.Spec.RepeatLane
+import RCompress.Cost.RepeatLaneCost
+import RCompress.Algorithms.RunLines
+import RCompress.Cost.FixedLong
+import RCompress.Experiments.SixRows
+import RCompress.Cost.DirectDensity
+import RCompress.Algorithms.LongBracket
+import RCompress.Cost.ResidualCut
+import RCompress.Cost.TariffCut
+import RCompress.Experiments.ResidualLimit
+import RCompress.Algorithms.NumberSearch
+import RCompress.Cost.SevenOptions
+import RCompress.Algorithms.ArithmeticQuote
+import RCompress.Cost.QuoteArithmetic

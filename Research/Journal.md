@@ -3886,3 +3886,43 @@ missed 44,372 feasible minima.
 
 **Next.** Reserve the enabling command and combine this
 formula with the exchange argument.
+
+## 206l.8 · Cover every short-command assignment with six rows
+
+**Proof.** A direct or explicit zero seed resolves the
+initial predecessor. No more than six rows are needed.
+Each wins somewhere for a single complete metadata tree.
+
+**Evidence.** All 151,552 problems agreed with enumeration
+of 11,396,954 feasible tuples.
+[Search limits and oracle](DeflateFixedLong.md).
+
+**Next.** Bound the long-command count as a function of
+run length and price.
+
+## 206l.9 · Eliminate long-run counts outside the two endpoints
+
+**Proof.** Only floor and ceiling long counts can be
+needed. At residues 31 and higher every transmitted
+tariff with 18 active admits the all-long optimum.
+
+**Evidence.** Numerical tariffs allowing two one-bit
+leaves alongside 18 require a cutoff of 32. Over two
+million tests retained both boundaries.
+[Derivation and ties](DeflateLongBracket.md).
+
+**Next.** Compare the resulting arithmetic solver with
+the full command grammar and serialize its optimum.
+
+## 206l.10 · Replace run-length DP with bounded arithmetic
+
+**Proof.** Seven candidate counts for zeros or one for
+a positive value suffice. Count expansion preserves the
+price, with one step per emitted command.
+
+**Evidence.** All 2,654,080 numerical decisions matched
+the separate recurrence, including 8,272 failures.
+[Bounds and independent checks](DeflateRunArithmetic.md).
+
+**Next.** Connect the arithmetic to transmitted metadata
+and complete dynamic block descriptions.
