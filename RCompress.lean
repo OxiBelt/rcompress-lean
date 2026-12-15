@@ -542,3 +542,11 @@ import RCompress.Spec.PriceCurves
 import RCompress.Cost.LongGradient
 import RCompress.Cost.LongConcavity
 import RCompress.Algorithms.ResponseSum
+import RCompress.Cost.GapArea
+import RCompress.Cost.AllowedSlope
+import RCompress.Experiments.SharpColumn
+import RCompress.Algorithms.CurveVector
+import RCompress.Core.CurveOrder
+import RCompress.Algorithms.CurvePacking
+import RCompress.Cost.CurveEnvelope
+import RCompress.Cost.CurveRanks

@@ -4019,3 +4019,29 @@ open. [Equations and cases](DeflatePriceSlopes.md).
 
 **Next.** Use spacing between runs and construct a
 legal alphabet pair at the sharp limit.
+
+## 206l.18 · Give a tight maximum for the price increments
+
+**Proof.** Separator credits force a first increment
+of at most 26. Twenty-six eleven-zero runs attain it
+with a live end marker.
+
+**Evidence.** Both complete headers parsed. All sampled
+difference records reproduced the eight answers.
+[Construction](DeflateSlopeMaximum.md).
+
+**Next.** Rank the decreasing increments and starting
+price jointly in a fixed-size code.
+
+## 206l.19 · Rank an entire zero group in forty bits
+
+**Proof.** The 27 possible first slopes delimit disjoint
+bands. Mixed-radix packing is optimal in fixed width
+for the stated record envelope.
+
+**Evidence.** Endpoint and midpoint probes include all
+27 bands. The sharp workload retained every query answer.
+[Index and limits](DeflatePricePacking.md).
+
+**Next.** Substitute the packed bank inside complete
+header selection and count storage and lookup work.

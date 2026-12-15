@@ -976,3 +976,7 @@ jobs:
           .lake/build/bin/DZCurveStudy --quick | cmp - Research/Data/DZCurveQuick.csv
           .lake/build/bin/DZPairStudy .lake/dzpair | cmp - Research/Data/DZPair.csv
           .lake/build/bin/DZLocalStudy | cmp - Research/Data/DZLocal.csv
+      - name: Prove the sharp first-increment bound and lossless forty-bit group price records
+        run: |
+          .lake/build/bin/DZAreaStudy | cmp - Research/Data/DZArea.csv
+          .lake/build/bin/DZRankStudy | cmp - Research/Data/DZRank.csv

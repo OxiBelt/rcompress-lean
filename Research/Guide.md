@@ -333,3 +333,5 @@ Each study gives its own model, scope and reproducible checks.
 - [One exceptional run](DeflateOneException.md) uses the mandatory end marker to limit second endpoint calculations.
 - [Endpoint table integration](DeflateEndpointTable.md) preserves the exact arithmetic writer bytes and bounds zero-run solver requests.
 - [Zero-run price differences](DeflatePriceSlopes.md) prove concavity and three simultaneous bounds on the first increment.
+- [A sharp 26-bit price increment](DeflateSlopeMaximum.md) uses run separation and a complete cross-alphabet witness.
+- [Forty-bit header cost records](DeflatePricePacking.md) rank an explicit envelope, prove both inverses and recover all query answers.

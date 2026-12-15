@@ -1,0 +1,14 @@
+name,zero_positions,zero_runs,impossible,requires_long,slopes,maximum
+attained,286,26,0,8,7,26
+one,256,3,64,0,5,3
+gaps1,317,1,0,8,1,3
+gaps2,316,2,0,8,5,4
+gaps3,315,3,0,8,1,3
+gaps5,310,5,0,8,1,5
+gaps9,306,9,0,8,1,9
+gaps11,297,11,0,8,2,11
+gaps12,300,12,0,8,4,12
+gaps15,300,15,0,8,6,15
+gaps17,289,17,0,8,7,17
+gaps21,294,21,0,8,7,21
+gaps26,286,26,0,8,7,26
