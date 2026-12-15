@@ -442,3 +442,5 @@ Each study gives its own model, scope and reproducible checks.
 - [One monotone sweep across delayed events](ContainerActivationClock.md) separates threshold eligibility from the query at which its charge takes effect.
 - [A finite release calendar for directory prices](ContainerActivationCalendar.md) replaces a chain of future payment functions with one running total and an indexed array.
 - [Sharp work bounds for the release calendar](ContainerActivationTraffic.md) counts each removed threshold once and bounds unsuccessful probes across queries.
+- [Remove thresholds already reflected at zero shift](ContainerPositiveCrossings.md) separates fixed address widths from the events that can still grow as a directory moves.
+- [Release addresses at the exact source cut](ContainerAddressStamps.md) represents directory movement by one stamp per copied row and at most one more for repeated metadata.

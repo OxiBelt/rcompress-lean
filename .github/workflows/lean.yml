@@ -1247,3 +1247,9 @@ jobs:
       - name: Check activation work and placement costs independently
         run: |
           .lake/build/bin/DStepsStudy | cmp - Research/Data/DSteps.csv
+      - name: Verify positive-size thresholds and initial charges
+        run: |
+          .lake/build/bin/DBaseStudy | cmp - Research/Data/DBase.csv
+      - name: Check pointer release against recomputed values
+        run: |
+          .lake/build/bin/DLocusStudy | cmp - Research/Data/DLocus.csv

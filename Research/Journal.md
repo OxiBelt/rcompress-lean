@@ -5194,3 +5194,33 @@ activated family gives no savings.
 
 **Next.** Avoid scheduling varint costs already
 present at zero shift.
+
+## 233.84 · Remove thresholds already reflected at zero shift
+
+**Proof.** Folding the zero-threshold events into
+the base preserves the least solution. Remaining
+changes are positive and monotone as moving
+positions become eligible.
+
+**Evidence.** Across 54 templates the event set shrinks
+from 24,288 thresholds to 16,233 positive ones.
+All 3,090 predicted spans agree.
+[Derivation and limits](ContainerPositiveCrossings.md).
+
+**Next.** Attach releases to actual source positions
+including the first repeated metadata chunk.
+
+## 233.85 · Release addresses at the exact source cut
+
+**Proof.** At every insertion gap, exactly the
+released addresses move. A common unshifted
+directory and the stamped crossings reproduce
+the least price at that gap.
+
+**Evidence.** 9,331 source lists and 54,121 cuts
+exercise metadata, padding and physical positions.
+7,966 lists include repeated metadata.
+[Derivation and limits](ContainerAddressStamps.md).
+
+**Next.** Merge the release-stamped columns and
+bound total comparisons over all candidate gaps.

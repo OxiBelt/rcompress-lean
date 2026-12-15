@@ -710,3 +710,5 @@ import RCompress.Formats.Container.PlacedFrame
 import RCompress.Formats.Container.ActivationClock
 import RCompress.Formats.Container.ActivationArray
 import RCompress.Formats.Container.ActivationWork
+import RCompress.Formats.Container.PositiveThreshold
+import RCompress.Formats.Container.PointerRelease
