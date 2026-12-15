@@ -761,3 +761,6 @@ import RCompress.Formats.Container.TilePlane
 import RCompress.Formats.Container.TileExact
 import RCompress.Formats.Container.TileShift
 import RCompress.Formats.Container.TileBudget
+import RCompress.Formats.Container.TileCodec
+import RCompress.Formats.Container.TileScanner
+import RCompress.Formats.Container.TileFusion

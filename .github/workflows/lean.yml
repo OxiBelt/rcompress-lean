@@ -1400,3 +1400,12 @@ jobs:
       - name: Compare direct products, cached prices and reusable admission cutoffs
         run: |
           .lake/build/bin/TBudgetStudy | cmp - Research/Data/TBudget.csv
+      - name: Check checkpoint language, every suffix law and normalization boundaries
+        run: |
+          .lake/build/bin/TCodecStudy | cmp - Research/Data/TCodec.csv
+      - name: Cross-check the specialized byte scanner and its exact fuel threshold
+        run: |
+          .lake/build/bin/TScannerStudy | cmp - Research/Data/TScanner.csv
+      - name: Check exact acceptance, refused ranks and valid byte mutations
+        run: |
+          .lake/build/bin/TFuseStudy | cmp - Research/Data/TFuse.csv

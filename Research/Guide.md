@@ -502,3 +502,6 @@ Each study gives its own model, scope and reproducible checks.
 - [An exact rank width in one integer quotient](ContainerTileExact.md) computes the family minimum for all 63-bit extents using three 64-bit constants.
 - [An exact division-free capacity query](ContainerTileShift.md) replaces the quotient with two independent wide products and two upper-half extractions.
 - [Inverting checkpoint budgets](ContainerTileBudget.md) proves an exact extent cutoff and the Pareto choices for repeated decisions.
+- [Checkpointing canonical byte prefixes](ContainerTileCodec.md) bridges the rank construction to the frame parser and to continuation acceptance on wire bytes.
+- [A direct scanner with an exact tile budget](ContainerTileScanner.md) recognizes the compact language and folds arbitrary consumers without a general chunk parser.
+- [Fusing canonical scans and rank updates](ContainerTileFusion.md) stores the one-word index without first building a frame or tile list.

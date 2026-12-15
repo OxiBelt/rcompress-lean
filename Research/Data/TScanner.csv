@@ -1,0 +1,15 @@
+ordering_bit,length,inputs,framed,canonical,exact_fuel,negative_fuel
+false,0,1,1,1,1,0
+false,1,6,1,1,1,1
+false,2,36,3,1,1,1
+false,3,216,8,1,1,1
+false,4,1296,37,3,3,3
+false,5,7776,83,5,5,5
+false,6,46656,243,7,7,7
+true,0,1,1,1,1,0
+true,1,6,1,1,1,1
+true,2,36,3,1,1,1
+true,3,216,8,1,1,1
+true,4,1296,37,3,3,3
+true,5,7776,83,5,5,5
+true,6,46656,243,7,7,7

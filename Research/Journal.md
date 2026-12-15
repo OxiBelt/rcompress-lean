@@ -5895,3 +5895,48 @@ the boundary is 103 and with 128 bits it is 206.
 **Next.** Connect word histories to canonical bytes
 and test that restoring a rank preserves every future
 acceptance decision.
+
+## 242.7 · Checkpointing canonical byte prefixes
+
+**Proof.** The reference codec recognizes exactly the
+canonical image. Both inverse laws hold. Every allowed
+rank occurs and the restored prefix gives the original
+decision on every future suffix.
+
+**Evidence.** 2,422 successful byte round trips also
+reject 2,422 nonminimal extensions. Flipping all
+resource visibility flags changes 2,376 histories.
+[Derivation and limits](ContainerTileCodec.md).
+
+**Next.** Recognize the same language directly from
+the small set of tile byte patterns.
+
+## 242.71 · A direct scanner with an exact tile budget
+
+**Proof.** Each tile consumes its exact canonical byte
+pattern and returns the unread suffix. A successful
+walk corresponds precisely to a spelling with at most
+the supplied number of tiles and a successful fold.
+
+**Evidence.** All 111,974 suffixes and 4,608 prefix
+substitutions agree with the ordinary parser plus
+canonical image check.
+[Derivation and limits](ContainerTileScanner.md).
+
+**Next.** Fuse the scanner with a rolling ranker
+and account for the live and intermediate states.
+
+## 242.72 · Fusing canonical scans and rank updates
+
+**Proof.** On inputs up to 112 total bytes the writer
+agrees with the canonical codec. The guarded inverse
+accepts exactly the used ranks through extent 103.
+Both inverse laws and suffix preservation hold.
+
+**Evidence.** 1,060 canonical prefixes fit. Among 87,020
+single-bit edits 9,078 also form admitted histories.
+The invalid-index check runs before any narrowing.
+[Derivation and limits](ContainerTileFusion.md).
+
+**Next.** Determine the cost of storing the extent
+jointly with the rank.
