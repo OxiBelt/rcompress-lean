@@ -700,3 +700,5 @@ import RCompress.Formats.Container.FrameFeed
 import RCompress.Formats.Container.StreamOrder
 import RCompress.Formats.Container.ProfileOrder
 import RCompress.Formats.Container.FooterCarry
+import RCompress.Formats.Container.DirectoryDebt
+import RCompress.Formats.Container.DirectoryCredit

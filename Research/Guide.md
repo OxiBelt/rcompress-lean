@@ -426,3 +426,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Five states for the resource order language](ContainerOrderState.md) removes the event list and proves the exact state count for order acceptance alone.
 - [Minimizing compact and extended order states](ContainerOrderMinimum.md) adds resource presence while keeping only four or six distinct continuation classes.
 - [One-pass footer and repeat tracking](ContainerFooterState.md) drops the stored footer position when the location stream has distinct offsets.
+
+## Shared Brotli directory validation and placement
+
+- [Reconcile directory rows on either side of the index](ContainerDirectoryMerge.md) folds extracted headers into pending observations or unmet directory promises.
+- [The exact peak of unmatched directory rows](ContainerDirectoryResiduals.md) prices row comparisons, proves mismatch irreversibility and derives the balanced-placement criterion.

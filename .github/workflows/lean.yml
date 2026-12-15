@@ -1217,3 +1217,9 @@ jobs:
       - name: Check footer promises and terminal padding behavior
         run: |
           .lake/build/bin/OCloseStudy | cmp - Research/Data/OClose.csv
+      - name: Compare both directory orders and row mismatch detection
+        run: |
+          .lake/build/bin/ODebtStudy | cmp - Research/Data/ODebt.csv
+      - name: Test continuation witnesses and entry accounting
+        run: |
+          .lake/build/bin/OProofStudy | cmp - Research/Data/OProof.csv

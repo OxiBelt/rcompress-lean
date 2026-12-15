@@ -5045,3 +5045,31 @@ the first repeated-metadata location.
 
 **Next.** Compare an advertised directory with
 headers arriving on either side of it.
+
+## 233.1 · Reconcile directory rows on either side of the index
+
+**Proof.** One pass checks exactly the ordered rows,
+repeat pointer and directory multiplicity required
+by the independent directory predicate.
+
+**Evidence.** All 94 placements matched and all 4,432
+altered cases were rejected.
+[Derivation and limits](ContainerDirectoryMerge.md).
+
+**Next.** Bound the retained work queue and determine
+which placement minimizes its peak.
+
+## 233.2 · The exact peak of unmatched directory rows
+
+**Proof.** The retained side is the observed prefix
+or the advertised suffix. At an aligned directory
+the peak is exactly the larger side weight.
+A mismatching prefix cannot be repaired by appending.
+
+**Evidence.** Moving the directory to the middle of
+32 equal headers reduces peak queue weight from
+128 to 64 bytes, with 32 row comparisons in both.
+[Derivation and limits](ContainerDirectoryResiduals.md).
+
+**Next.** Find an exact directory span when inserting
+it changes the lengths of its own address fields.
