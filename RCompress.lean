@@ -781,3 +781,6 @@ import RCompress.Formats.Container.PaddingLengths
 import RCompress.Formats.Container.PaddingReplace
 import RCompress.Formats.Container.PaddingCoalesce
 import RCompress.Formats.Container.PaddingMinimum
+import RCompress.Formats.Container.TileSchedule
+import RCompress.Formats.Container.TileBlockCodec
+import RCompress.Formats.Container.TileBlockTrade

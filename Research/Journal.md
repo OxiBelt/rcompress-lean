@@ -6197,3 +6197,48 @@ successful pairings. Among the tested prefixes
 
 **Next.** Compare bounded checkpoint blocks on
 longer histories, including the cost of their cuts.
+
+## 242.8 · Minimum-count cuts for long rank histories
+
+**Proof.** An order on block count and used extent
+is monotone under the longest-fitting transition.
+The resulting partition minimizes the number of
+blocks at every fixed cap of at least four.
+
+**Evidence.** All 7,839 queries over 603 words and
+13 caps matched the exhaustive partition minimum.
+Of these, 3,024 have tied optima.
+[Derivation and limits](ContainerTileSchedule.md).
+
+**Next.** Encode and restore each bounded group and
+charge the width of every independent index.
+
+## 242.81 · A bit codec for bounded rank intervals
+
+**Proof.** The index interval is dense and its width
+is minimal for an independently decodable group.
+A decoder given the group count inverts emission
+and recognizes exactly admitted group sequences.
+
+**Evidence.** 1,887 streams and 1,870 truncations
+passed. The 4,010 groups used 68,330 rank bits
+across the tested caps.
+[Derivation and limits](ContainerTileBlockCodec.md).
+
+**Next.** Exploit the next tile to narrow the permitted
+extent of each preceding group.
+
+## 242.82 · Use the next tile to shorten the preceding rank
+
+**Proof.** The lower extent cap+1−nextSize
+characterizes greedy cuts exactly. In reverse order
+the next tile is already decoded. Rank bits never
+exceed the optimum fixed-width cost at that cap.
+
+**Evidence.** 483 of 600 cap and workload combinations
+save bits. Both methods have nondominated cases
+when rank dependency depth is included.
+[Derivation and limits](ContainerTileBlockTrade.md).
+
+**Next.** Determine exactly how much information
+is needed to locate independently decodable runs.

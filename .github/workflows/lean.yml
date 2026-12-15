@@ -1460,3 +1460,12 @@ jobs:
       - name: Check normalized directories and cross every sampled pair of histories
         run: |
           .lake/build/bin/PStatesStudy | cmp - Research/Data/PStates.csv
+      - name: Verify ordered partitions against exhaustive cuts and the slack bound
+        run: |
+          .lake/build/bin/TScheduleStudy | cmp - Research/Data/TSchedule.csv
+      - name: Cross-check block bits, unused codes and one-bit truncation
+        run: |
+          .lake/build/bin/TBlockStudy | cmp - Research/Data/TBlock.csv
+      - name: Compare dependency depth, peak extent and bit counts per workload
+        run: |
+          .lake/build/bin/TTradeStudy | cmp - Research/Data/TTrade.csv

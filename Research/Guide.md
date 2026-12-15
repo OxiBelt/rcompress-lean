@@ -525,3 +525,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Replacing equal spans of padding](ContainerPaddingReplacement.md) preserves packet extraction under any continuation when both spellings satisfy the chunk limit.
 - [Coalesce the one-byte stress language](ContainerPaddingCoalesce.md) writes one padding chunk per positive gap while keeping every later extraction result.
 - [The coalesced writer retains the exact minimum](ContainerPaddingMinimum.md) transfers the variable-extent checkpoint lower bound to histories using one pad per gap.
+
+## Bounded checkpoint blocks and independent restarts
+
+- [Minimum-count cuts for long rank histories](ContainerTileSchedule.md) splits in order at whole tiles and proves a count bound from the maximum unused extent.
+- [A bit codec for bounded rank intervals](ContainerTileBlockCodec.md) encodes a series of bounded groups and leaves trailing bits available to the caller.
+- [Use the next tile to shorten the preceding rank](ContainerTileBlockTrade.md) narrows each block alphabet without a new marker and proves canonical decoding.
