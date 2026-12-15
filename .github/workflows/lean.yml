@@ -1361,3 +1361,12 @@ jobs:
       - name: Use directory continuations to distinguish visibility and padding histories
         run: |
           .lake/build/bin/TZeroStudy | cmp - Research/Data/TZero.csv
+      - name: Compare rolling ranks, checkpoint resumption and the exact inverse
+        run: |
+          .lake/build/bin/TRankStudy | cmp - Research/Data/TRank.csv
+      - name: Test packed count windows and checkpoint validity across the exact capacity boundary
+        run: |
+          .lake/build/bin/TRegStudy | cmp - Research/Data/TReg.csv
+      - name: Check reverse window arithmetic and both rejection boundaries
+        run: |
+          .lake/build/bin/TReadStudy | cmp - Research/Data/TRead.csv

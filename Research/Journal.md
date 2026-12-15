@@ -5702,3 +5702,47 @@ independent acceptance test, including 736 successes.
 
 **Next.** Construct incremental ranking and resumption
 without a table of all histories.
+
+## 242.5 · Appendable checkpoints at the counting bound
+
+**Proof.** A single fold equals the rank of the reversed
+tile word. Rebuilding the four counts from the extent
+suffices for resumption. A reverse recurrence reconstructs
+the word in forward order.
+
+**Evidence.** All 1,269 ranks and 8,165 cuts passed,
+including a 4,096-byte extent with a 2,565-bit index
+space.
+[Derivation and limits](ContainerTileRank.md).
+
+**Next.** Find the maximal extent at which both the rank
+and every live count can be held in 64-bit words.
+
+## 242.51 · Reaching the exact one-word limit
+
+**Proof.** A lagged window simulates the rank update modulo
+2^64. Its reported counts and index are exact up to
+103 bytes. No one-word scheme suffices at 104 bytes
+under the family assumptions.
+
+**Evidence.** 4,187 probes fit and 1,280 overflow cases
+were refused. The leading window loses three bytes.
+[Derivation and limits](ContainerTileRegister.md).
+
+**Next.** Invert the lagged recurrence without a stored
+lookup table.
+
+## 242.52 · Invert the lagged count window
+
+**Proof.** Subtracting adjacent counts cannot underflow
+on the guarded interval. A right shift recovers the
+previous count. Both inverse laws and the complete
+refusal condition hold.
+
+**Evidence.** All 16,476 cases agreed with the independent
+decoder and every successful word encoded back to
+its original extent and rank.
+[Derivation and limits](ContainerTileUnpack.md).
+
+**Next.** Quantify how quickly the exact checkpoint
+requirement grows for larger extents.

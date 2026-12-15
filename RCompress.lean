@@ -748,3 +748,6 @@ import RCompress.Formats.Container.TileWords
 import RCompress.Formats.Container.TileCounting
 import RCompress.Formats.Container.TileSeparation
 import RCompress.Formats.Container.TileMinimum
+import RCompress.Formats.Container.TileRank
+import RCompress.Formats.Container.TileRegister
+import RCompress.Formats.Container.TileUnpack

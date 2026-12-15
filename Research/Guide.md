@@ -489,3 +489,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Dense mixed-length ranks](ContainerTileCounting.md) count all padding and visibility choices using a four-number recurrence.
 - [Distinguishing histories by trailing directories](ContainerTileSeparation.md) shows why a list of resource addresses alone cannot decide a later directory.
 - [Exact checkpoint capacity at zero output](ContainerTileMinimum.md) separates even histories that cost nothing in decoded payload bytes.
+- [Appendable checkpoints at the counting bound](ContainerTileRank.md) ranks reversed histories to update a compact index with no replay of preceding tiles.
+- [Reaching the exact one-word limit](ContainerTileRegister.md) shifts the count window backward to fit the entire 103-byte checkpoint domain.
+- [Invert the lagged count window](ContainerTileUnpack.md) restores a compact checkpoint with four 64-bit count lanes and an index.
