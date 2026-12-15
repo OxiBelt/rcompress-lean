@@ -701,3 +701,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Exact continuation order for direct carries](DirectOrder.md) proves lexicographic dominance and constructs short distinguishing suffixes.
 - [Optimal direct packing with an executable witness](DirectGreedy.md) proves optimal issue count across arbitrary literal and copy boundaries.
 - [Tied schedules can differ on the next byte](DirectWitness.md) identifies the best ending occupancy and certifies the task witness for every continuation.
+- [One transfer for a constant-distance run](DirectJump.md) computes issue count and terminal carry from one quotient and remainder.
+- [A whole-copy jump across a live issue](DirectPeriodJump.md) skips the entire periodic ramp without erasing dependencies entering the match.
+- [A tight one-copy optimism bound](DirectPeriodEnvelope.md) proves an additive continuation bound for a tempting but inexact uniform estimate.
+- [Direct issue pricing in one token pass](DirectTokenJump.md) computes exact issue count and ending carry in one transfer per original token.
+- [A direct history query in token time](DirectPolicy.md) solves the unit-fee decision over all independent programs in logarithmically many token passes.
+- [A checked direct reader without path tables](DirectReplay.md) combines token-only history selection, greedy task construction and a bounded byte consumer.

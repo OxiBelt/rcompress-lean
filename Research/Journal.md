@@ -7720,3 +7720,57 @@ the same workload and each directory placement.
 [Derivation and limits](DirectWitness.md).
 
 **Next.** Skip every lane in constant-distance runs by a single exact transfer.
+
+## 248.10 · One transfer for a constant-distance run
+
+**Proof.** At any incoming occupancy, the run jump equals the full lane scan. It composes under splitting and is exact when used as the consumer of generated distance runs.
+
+**Evidence.** 75,312 constant-run controls included 13,476 free continuations. Periodic grouping replaced 561,504 lane steps with 25,933 run callbacks on this grid.
+[Derivation and limits](DirectJump.md).
+
+**Next.** Remove the remaining traversal of the periodic ramp and calculate one transfer per original match.
+
+## 248.11 · A whole-copy jump across a live issue
+
+**Proof.** For every positive width, distance and starting occupancy, one arithmetic transfer gives exactly the issue count and occupancy computed by the full maximal byte program.
+
+**Evidence.** 80,271 transfers matched 3,777,114 individual lane visits and 145,505 run visits. Treating the entire copy as uniform at entry gave 15,327 wrong counts and 32,321 wrong states.
+[Derivation and limits](DirectPeriodJump.md).
+
+**Next.** Bound the optimistic uniform estimate for every continuation and retain its failures as regression cases.
+
+## 248.11.1 · A tight one-copy optimism bound
+
+**Proof.** Replacing one true copy by the uniform capacity transfer can underestimate the issue count by at most one after any common suffix. A four-byte copy can hide the loss until the next literal.
+
+**Evidence.** 449,264 paired scenarios had 55,947 delayed losses and 93,786 cases where an immediate loss disappeared.
+[Derivation and limits](DirectPeriodEnvelope.md).
+
+**Next.** Use the exact transfer in a token-only online fold and compare against the whole-family oracle.
+
+## 248.12 · Direct issue pricing in one token pass
+
+**Proof.** For any valid parse, token folding agrees with the maximal byte program. It composes across arbitrary packets and preserves carry domination on a common continuation. Cap zero selects the raw operand formula.
+
+**Evidence.** 480 controls across twelve widths made 7,800 token transfers instead of 65,640 operand visits. Exact weighted scan costs and greedy byte replay agree.
+[Derivation and limits](DirectTokenJump.md).
+
+**Next.** Prove the direct count optimal across every independent program and use it inside a history query.
+
+## 248.13 · A direct history query in token time
+
+**Proof.** The transfer count is minimal over every allowed lane rewriting and every direct schedule. The least-cap search has exactly the same outcome and probe count as the general policy and uses at most 1+⌊log₂ w⌋ probes.
+
+**Evidence.** 3,072 queries matched the full scheduling policy and a separate exhaustive oracle with 33,280 program and partition pairs. 2,000 queries were feasible.
+[Derivation and limits](DirectPolicy.md).
+
+**Next.** Preserve the token-only cost as a label in a parse optimizer and reconstruct selected plans separately.
+
+## 248.14 · A checked direct reader without path tables
+
+**Proof.** The direct choice meets the minimum-demand and unit-fee contract. Sink success exactly matches source validity, positive width, credit, budget feasibility and the actual fold value.
+
+**Evidence.** 8,640 checks include 2,028 successes. The two exact solvers selected different but equivalent task lists in 373 cases.
+[Derivation and limits](DirectReplay.md).
+
+**Next.** Lift the carry into encoder labels, preserving the independent validity and scheduling specifications.

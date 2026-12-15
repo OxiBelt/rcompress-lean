@@ -1916,3 +1916,21 @@ jobs:
       - name: Separate tied partitions by literal continuations and check task logs
         run: |
           .lake/build/bin/DTieStudy | cmp - Research/Data/DTie.csv
+      - name: Compare arithmetic occupancy transfers, split runs and periodic callbacks
+        run: |
+          .lake/build/bin/DJumpStudy | cmp - Research/Data/DJump.csv
+      - name: Compare whole-copy transfers to all byte steps, run scans and naive uniform capacity
+        run: |
+          .lake/build/bin/DPeriodStudy | cmp - Research/Data/DPeriod.csv
+      - name: Check visible and delayed carry errors for uniform shortcut estimates
+        run: |
+          .lake/build/bin/DEnvelopeStudy | cmp - Research/Data/DEnvelope.csv
+      - name: Compare token transfers against per-byte estimators, packet cuts and replay
+        run: |
+          .lake/build/bin/DTokenStudy | cmp - Research/Data/DToken.csv
+      - name: Compare the token-only inverse with all admissible programs and direct schedules
+        run: |
+          .lake/build/bin/DPolicyStudy | cmp - Research/Data/DPolicy.csv
+      - name: Check direct admission, selected costs, alternative ties and scalar replay
+        run: |
+          .lake/build/bin/DReplayStudy | cmp - Research/Data/DReplay.csv

@@ -933,3 +933,9 @@ import RCompress.Algorithms.Waves.DirectCarry
 import RCompress.Algorithms.Waves.CarryOrder
 import RCompress.Algorithms.Waves.DirectGreedy
 import RCompress.Algorithms.Waves.DirectWitness
+import RCompress.Algorithms.Waves.DirectJump
+import RCompress.Algorithms.Waves.PeriodJump
+import RCompress.Algorithms.Waves.PeriodEnvelope
+import RCompress.Algorithms.Waves.TokenJump
+import RCompress.Algorithms.Waves.DirectPolicy
+import RCompress.Algorithms.Waves.DirectReplay
