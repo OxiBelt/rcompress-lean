@@ -4505,3 +4505,18 @@ need the two-byte extension.
 
 **Next.** Implement the matching resumable reader
 upper bound and test packet boundary behavior.
+
+## 209 · An optimal-width packet header reader
+
+**Proof.** Dropping flags after their final use yields a
+numbered scanner with 857,657,741,413,642 waiting
+codes. The implementation attains the 50-bit minimum
+and preserves member behavior after repacking.
+
+**Evidence.** 140,152 three-packet cases and 6,064
+member splits agree with their references. The study
+retains 680 nondominated rows across 99 workloads.
+[Derivation and limits](GzipHeaderResumption.md).
+
+**Next.** Keep the header recognizer separate from
+a writer that enforces structured extra subfields.
