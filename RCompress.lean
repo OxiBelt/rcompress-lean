@@ -801,3 +801,7 @@ import RCompress.Formats.Container.RowSeries
 import RCompress.Formats.Container.DirectoryFeed
 import RCompress.Formats.Container.ActionScan
 import RCompress.Formats.Container.PayloadDispatch
+import RCompress.Formats.Container.ArchiveDispatch
+import RCompress.Formats.Container.FusedArchive
+import RCompress.Formats.Container.FusedRetention
+import RCompress.Formats.Container.HeaderAdmission

@@ -551,3 +551,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Consume a directory without assembling its body](ContainerDirectoryFeed.md) hands the repeat pointer to the state-dependent entry series and discharges the final row obligation.
 - [A hard byte boundary for a streaming consumer](ContainerActionScan.md) finalizes a subparser at its declared length and preserves the complete outer suffix.
 - [Route directory and padding bytes before assembly](ContainerPayloadRoute.md) checks padding online and hands directory rows directly to the live comparator.
+- [Streamed actions preserve archive execution](ContainerArchiveDispatch.md) combines body routing with the real order, footer, directory and resource transitions.
+- [Erase the old queue from active chunk state](ContainerFusedArchive.md) keeps the full packet interface while replacing the generic selector by a smaller explicit machine.
+- [Peak header storage at every directory byte](ContainerFusedRetention.md) includes unfinished copies, exact comparison and input that never reaches a valid directory boundary.
+- [Reject impossible future directory rows](ContainerHeaderAdmission.md) recognizes exactly the promised row lists realizable by a syntactic chunk suffix under the payload cap.

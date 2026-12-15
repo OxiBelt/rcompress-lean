@@ -6503,3 +6503,68 @@ directory payloads.
 
 **Next.** Apply these actions to the actual layout
 and resource execution states.
+
+## 243.6 · Streamed actions preserve archive execution
+
+**Proof.** The abstract per-chunk action has the
+same result as dispatching the parsed piece.
+Repeating the action scanner gives exactly the
+original located series handler at every cap.
+
+**Evidence.** 4,200 streams vary placements, credits,
+payload caps, corruptions and flag conventions.
+232 reach successful finalization.
+[Derivation and limits](ContainerArchiveDispatch.md).
+
+**Next.** Refine the generic state-dependent loop
+to release its saved earlier queue during the
+directory, then attach the frame prefix.
+
+## 243.7 · Erase the old queue from active chunk state
+
+**Proof.** Every byte transition commutes with erasure.
+The packet driver agrees with the prior extractor
+for all input lists, policies, payload caps and
+decoded credits. Full admission recovers the
+independent whole-file archive.
+
+**Evidence.** 6,984 packet cuts and 6,832 input edits
+test success, failure, output and credit. Both
+readers accept 428 of the edits.
+[Derivation and limits](ContainerFusedArchive.md).
+
+**Next.** Bound active directory storage by the
+matched-prefix state and quantify the savings
+over the original whole-body buffer.
+
+## 243.8 · Peak header storage at every directory byte
+
+**Proof.** The earlier header weight can only shrink.
+Future header weight increases by at most one
+per byte. They never coexist. On a successful
+directory the peak equals the larger endpoint.
+
+**Evidence.** 295,828 accepted-input transitions and
+888,469 altered-input steps check the bounds.
+The central 1,024-row example holds 2,048
+header bytes at peak.
+[Derivation and limits](ContainerFusedRetention.md).
+
+**Next.** Test whether outstanding rows can be
+matched by any future sequence of capped chunks.
+
+## 243.9 · Reject impossible future directory rows
+
+**Proof.** The guard is necessary and sufficient for
+a capped sequence of chunks to produce those
+rows from the current offset. Applying it at
+directory completion preserves the full packet
+reader on all inputs.
+
+**Evidence.** Of 220 cases reaching that boundary,
+172 are refused there. Another 24 pass the guard
+and fail later. The other 24 pass extraction.
+[Derivation and limits](ContainerHeaderAdmission.md).
+
+**Next.** Compare queue and active-body storage on
+the same workload and each directory placement.

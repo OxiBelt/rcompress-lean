@@ -1520,3 +1520,15 @@ jobs:
       - name: Exercise tag selection and exact segment consumption on all body paths
         run: |
           .lake/build/bin/QBodyStudy | cmp - Research/Data/QBody.csv
+      - name: Compare routed chunk series and final extraction with the original driver
+        run: |
+          .lake/build/bin/QActionStudy | cmp - Research/Data/QAction.csv
+      - name: Replay archive outputs, checksum profiles, edits and packet cuts
+        run: |
+          .lake/build/bin/QArchiveStudy | cmp - Research/Data/QArchive.csv
+      - name: Check retained header charge including unfinished copies and malformed input
+        run: |
+          .lake/build/bin/QSpaceStudy | cmp - Research/Data/QSpace.csv
+      - name: Validate promised offsets, copied length fields and full extraction after admission
+        run: |
+          .lake/build/bin/QGuardStudy | cmp - Research/Data/QGuard.csv
