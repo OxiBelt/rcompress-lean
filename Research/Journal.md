@@ -4672,3 +4672,19 @@ one of 7,650 interior changes into valid data.
 
 **Next.** Follow a correct decision tree to its last
 interior question and force a costly fallback.
+
+## 217.5 · What a late mismatch costs on a valid region
+
+**Proof.** The last interior question has an adverse
+answer. The changed region can be accepted by
+switching the unobserved high length byte to 255.
+This retains all preceding interior requests and
+forces three additional positions in total at the head.
+
+**Evidence.** Across 1,008 order and length combinations,
+losses on the selected alternative range from 765
+to 767 byte probes.
+[Derivation and limits](GzipValidationWorst.md).
+
+**Next.** Construct a strategy with no more than
+765 extra probes on any legal region of that size.

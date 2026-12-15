@@ -671,3 +671,4 @@ import RCompress.Formats.Gzip.ValidationCharge
 import RCompress.Formats.Gzip.ValidationLandings
 import RCompress.Formats.Gzip.ValidationTradeoff
 import RCompress.Formats.Gzip.ValidationTemplate
+import RCompress.Formats.Gzip.ValidationWorst

@@ -395,3 +395,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Counting all forced landing sites](GzipValidationLandings.md) raises the interior lower bound from 509 to 765 distinct byte positions.
 - [Exact loss along an improving probe trace](GzipValidationTradeoff.md) proves a 764-probe minimum for indistinguishable legal alternatives and constructs a matching reader at every relevant length.
 - [Every indispensable probe on the chain template](GzipValidationTemplate.md) establishes the exact observation set of every improving reader on the 256-record example.
+- [What a late mismatch costs on a valid region](GzipValidationWorst.md) forces a 765-probe penalty somewhere on the full decision tree of any template-improving reader.

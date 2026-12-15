@@ -1138,3 +1138,6 @@ jobs:
       - name: Verify all critical field changes and their single-record alternatives
         run: |
           .lake/build/bin/GTemplateStudy | cmp - Research/Data/GTemplate.csv
+      - name: Move the last interior query and compare valid and invalid alternatives
+        run: |
+          .lake/build/bin/GWorstStudy | cmp - Research/Data/GWorst.csv
