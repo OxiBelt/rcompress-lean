@@ -605,3 +605,12 @@ import RCompress.Cost.CombChoices
 import RCompress.Cost.CombFill
 import RCompress.Cost.CombOptimum
 import RCompress.Cost.CombSharp
+import RCompress.Spec.SingleLength
+import RCompress.Prefix.PayDeficit
+import RCompress.Algorithms.DepthCorrection
+import RCompress.Cost.CorrectionPrice
+import RCompress.Cost.CorrectionBound
+import RCompress.Algorithms.BidAlternative
+import RCompress.Cost.TwoSidedBid
+import RCompress.Cost.CombRepair
+import RCompress.Experiments.PriceCorrection

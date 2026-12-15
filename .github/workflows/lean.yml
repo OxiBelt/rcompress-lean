@@ -1008,3 +1008,7 @@ jobs:
         run: |
           .lake/build/bin/PNearStudy .lake/pnear | cmp - Research/Data/PNear.csv
           .lake/build/bin/PSharpStudy | cmp - Research/Data/PSharp.csv
+      - name: Verify reverse single-leaf repairs and challenge both prefix construction directions
+        run: |
+          .lake/build/bin/PReverseStudy | cmp - Research/Data/PReverse.csv
+          .lake/build/bin/PFixStudy --quick | cmp - Research/Data/PFixQuick.csv

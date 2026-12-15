@@ -4200,3 +4200,28 @@ The reverse order lost 16,356. [Adverse family](PrefixBidSharp.md).
 
 **Next.** Try the cheapest single lengthening starting
 from the other side of the slot threshold.
+
+## 206q.7 · Approach capacity from the opposite side
+
+**Proof.** When a one-leaf repair is feasible, each
+leaf has a least qualifying depth. A single reduction
+finds the smallest unfilled price.
+
+**Evidence.** Only 33,314 of 65,792 profiles permitted
+the change. [All comparisons](PrefixReverse.md).
+
+**Next.** Combine the two feasible paths and repeat
+the adverse family.
+
+## 206q.8 · Solve the adverse family from the other side
+
+**Proof.** Combining the two proposals is exact on the
+constructed family. Four weights [1,6,12,12] at depth
+three still lose five bits.
+
+**Evidence.** 19,794 of 705,135 profiles remained above
+the optimum. Presorting reduced misses to 9,032.
+[Grid and examples](PrefixTwoSides.md).
+
+**Next.** Isolate what sorting can guarantee in the tie
+pass, before any residual filling.
