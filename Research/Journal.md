@@ -5834,3 +5834,33 @@ gap from 160 bits in this sweep.
 
 **Next.** Combine the correction and recurrence
 certificates into two affine width tests.
+
+## 242.66 · Two affine constraints on the exact rank width
+
+**Proof.** The scaled width lies between a corrected
+linear lower bound and a strict affine upper bound.
+The result holds at every n ≥ 463.
+
+**Evidence.** Both rounded endpoints agree on all 32,561
+sampled sizes. The direct recurrence agrees with that
+unique integer.
+[Derivation and limits](ContainerTilePlane.md).
+
+**Next.** Prove uniqueness over the full 63-bit range
+and synthesize smaller arithmetic coefficients.
+
+## 242.67 · An exact rank width in one integer quotient
+
+**Proof.** Two small rational coefficients and an
+offset collapse the affine constraints to one unique
+integer. The tiny cases are checked in the kernel.
+A bounded implementation refines the formula.
+
+**Evidence.** 4,859 settings covered the short correction,
+powers, the largest admitted histories and invalid
+extents. Only sizes two and three need the small-case
+correction to the natural quotient.
+[Derivation and limits](ContainerTileExact.md).
+
+**Next.** Investigate replacing the constant division
+with a short multiply and shift sequence.

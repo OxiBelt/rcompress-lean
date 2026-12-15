@@ -757,3 +757,5 @@ import RCompress.Formats.Container.TileRounding
 import RCompress.Formats.Container.TileEstimate
 import RCompress.Formats.Container.TileProducts
 import RCompress.Formats.Container.TilePowers
+import RCompress.Formats.Container.TilePlane
+import RCompress.Formats.Container.TileExact

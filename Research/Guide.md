@@ -498,3 +498,5 @@ Each study gives its own model, scope and reproducible checks.
 - [A fixed arithmetic reservation within two bits](ContainerTileEstimate.md) bounds every serializable tile family instance using one multiplication and a power-of-two division.
 - [A sixteen-cell certificate for joining extents](ContainerTileProducts.md) controls the correction for tiles crossing a proposed block boundary.
 - [Certifying the block correction at large exponents](ContainerTilePowers.md) computes the intercept in a log-width bound while keeping the huge powers symbolic.
+- [Two affine constraints on the exact rank width](ContainerTilePlane.md) combines a long recurrence jump with the correction for boundary crossings.
+- [An exact rank width in one integer quotient](ContainerTileExact.md) computes the family minimum for all 63-bit extents using three 64-bit constants.

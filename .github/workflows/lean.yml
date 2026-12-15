@@ -1388,3 +1388,9 @@ jobs:
       - name: Validate scaled power certificates and recover the intercept precision threshold
         run: |
           .lake/build/bin/TPowersStudy | cmp - Research/Data/TPowers.csv
+      - name: Check affine width bounds against independent recurrence windows
+        run: |
+          .lake/build/bin/TPlaneStudy | cmp - Research/Data/TPlane.csv
+      - name: Verify compact rational recovery, 128-bit safety and full-domain width boundaries
+        run: |
+          .lake/build/bin/TExactStudy | cmp - Research/Data/TExact.csv

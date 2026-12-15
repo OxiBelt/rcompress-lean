@@ -1,0 +1,8 @@
+sample,cases,in_range,max_bits,coarse_excess,short_corrections
+exceptional,4,4,0,5,2
+short,459,459,289,479,0
+general,4096,4096,2855,4264,0
+powers,153,151,5777355519400793861,158,0
+room,16,16,1650673005543083958,17,0
+large,128,128,5777355519400793861,159,0
+guard,3,0,0,0,0
