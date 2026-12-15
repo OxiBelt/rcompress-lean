@@ -795,3 +795,6 @@ import RCompress.Formats.Container.TileQueueCost
 import RCompress.Formats.Container.TilePrepared
 import RCompress.Formats.Container.TileEnvelope
 import RCompress.Formats.Container.TileMenu
+import RCompress.Formats.Container.DirectoryKeys
+import RCompress.Formats.Container.DirectoryScanner
+import RCompress.Formats.Container.RowSeries

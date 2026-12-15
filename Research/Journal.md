@@ -6411,3 +6411,49 @@ or may not benefit from a depth greater than one.
 **Next.** Connect the checkpoint model to pending
 directory comparisons and distinguish working
 state from a serialized checkpoint.
+
+## 243 · Reconcile directory rows as they arrive
+
+**Proof.** The row fold implements the exact earlier
+directory announcement, with mismatches mapped
+to rejection. On an aligned stream the maximum
+retained row weight is exactly the heavier side.
+
+**Evidence.** 264 positions give 1,584 complete and
+6,336 partial comparisons. All agree with the
+batch model.
+[Derivation and limits](ContainerDirectoryKeys.md).
+
+**Next.** Specialize the byte-level row decoder to
+compare an expected header without allocating
+a second copy.
+
+## 243.1 · Compare copied headers while reading the row
+
+**Proof.** A successful row is exactly an accepted
+entry followed by a successful reconciliation step.
+A wrong pointer or length rejects immediately
+with the unconsumed suffix intact.
+
+**Evidence.** All 86,910 splits agree with ordinary
+parsing. The 1,080 cases include nonminimal lengths,
+future rows and byte mismatches.
+[Derivation and limits](ContainerDirectoryScanner.md).
+
+**Next.** Compose input scanners whose next grammar
+depends on the current pending rows.
+
+## 243.2 · Select the next scanner from the last result
+
+**Proof.** A state-dependent scanner family recognizes
+the same sequences and final folds as the
+independent grammar. Arbitrary packet divisions
+preserve that result.
+
+**Evidence.** 336 streams and 6,950 extra splits agree.
+Fourteen runs ended at row boundaries while some
+earlier rows were still unmatched.
+[Derivation and limits](ContainerRowSeries.md).
+
+**Next.** Consume the initial repeat pointer and
+distinguish row completion from directory completion.

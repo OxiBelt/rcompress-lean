@@ -542,3 +542,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Prepare two prices once per policy](ContainerPreparedRestart.md) hoists recurrence widths out of queue updates and composes grouping, planning and rank I/O.
 - [Pricing the policy and run count](ContainerRestartEnvelope.md) adds a checked fixed-width configuration header to the internal checkpoint format.
 - [The complete framed restart frontier](ContainerRestartMenu.md) retains nondominated profiles using total rank bits, group count and restart depth.
+
+## Streaming comparison inside the directory
+
+- [Reconcile directory rows as they arrive](ContainerDirectoryKeys.md) holds only unmatched source rows or unmatched advertised rows at complete-row boundaries.
+- [Compare copied headers while reading the row](ContainerDirectoryScanner.md) specializes the byte scanner to the next pending entry and keeps only new promises as data.
+- [Select the next scanner from the last result](ContainerRowSeries.md) allows a whole sequence of rows to be consumed without a temporary parsed entry list.

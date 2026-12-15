@@ -1502,3 +1502,12 @@ jobs:
       - name: Check all 12800 profiles per input and serialize every surviving plan
         run: |
           .lake/build/bin/TMenuStudy | cmp - Research/Data/TMenu.csv
+      - name: Check online row reconciliation against whole-directory comparison
+        run: |
+          .lake/build/bin/QMatchStudy | cmp - Research/Data/QMatch.csv
+      - name: Replay pointer, length and payload decisions at every byte split
+        run: |
+          .lake/build/bin/QRowStudy | cmp - Research/Data/QRow.csv
+      - name: Compare state-dependent directory scanning with whole-sequence parsing
+        run: |
+          .lake/build/bin/QSeriesStudy | cmp - Research/Data/QSeries.csv
