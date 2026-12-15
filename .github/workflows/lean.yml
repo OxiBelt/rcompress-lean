@@ -1547,3 +1547,18 @@ jobs:
       - name: Check exact byte echoes and packed archive refusal boundaries
         run: |
           .lake/build/bin/JFileStudy | cmp - Research/Data/JFile.csv
+      - name: Cross-check online occupancy with independent prefix replays
+        run: |
+          .lake/build/bin/KCutStudy | cmp - Research/Data/KCut.csv
+      - name: Check directory peaks at the final segment transition
+        run: |
+          .lake/build/bin/KSegStudy | cmp - Research/Data/KSeg.csv
+      - name: Compare local peak arithmetic at all successful insertion points
+        run: |
+          .lake/build/bin/KBodyStudy | cmp - Research/Data/KBody.csv
+      - name: Test raw spellings against exact packed body and endpoint costs
+        run: |
+          .lake/build/bin/KFieldStudy | cmp - Research/Data/KField.csv
+      - name: Separate length storage from streamed body occupancy
+        run: |
+          .lake/build/bin/KRawStudy | cmp - Research/Data/KRaw.csv

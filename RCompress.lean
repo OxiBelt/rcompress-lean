@@ -810,3 +810,8 @@ import RCompress.Formats.Container.VarintUnion
 import RCompress.Formats.Container.VarintRelay
 import RCompress.Formats.Container.PackedDispatch
 import RCompress.Formats.Container.PackedArchive
+import RCompress.Formats.Container.ArchiveProfile
+import RCompress.Formats.Container.SegmentPeak
+import RCompress.Formats.Container.BodyPeak
+import RCompress.Formats.Container.PackedPeak
+import RCompress.Formats.Container.RawPeak

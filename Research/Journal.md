@@ -6613,3 +6613,48 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerPackedArchive.md).
 
 **Next.** Derive the actual variable byte peak when a field register and a partially received chunk coexist with the directory backlog.
+
+## 244 · Joint pressure at byte boundaries
+
+**Proof.** A calculable maximum is equivalent to a universal bound at every reachable byte cut. On successful segments the peak splits exactly. The raw measure agrees with the existing checkpoint ledger.
+
+**Evidence.** With ten short resources and a middle directory the old reader peaks at 82 variable octets versus 22 with the packed path. The whole-file results agree on all 56 case and cap pairs.
+[Derivation and limits](ContainerArchiveProfile.md).
+
+**Next.** Replace byte replay by segment formulae, starting with each interrupted body.
+
+## 244.1 · The last byte changes the peak
+
+**Proof.** A countdown host that agrees before the last byte preserves the inner precommit maximum. For directory bodies the closed peak includes the newly promised queue and equals the larger endpoint. Padding and ordinary payloads have explicit open-right costs.
+
+**Evidence.** On 256 rows split at 128 the open-right and closed maxima are 767 and 768. Replacing the body with a zero run retains 766, and the ordinary path reaches 3,160.
+[Derivation and limits](ContainerSegmentPeak.md).
+
+**Next.** Derive per-chunk formulas with the directory debt transition and recorded header lengths.
+
+## 244.2 · A scalar peak formula for each accepted body
+
+**Proof.** On a successful layout transition the incoming headers plus interrupted body, joined with the next headers, give an exact closed interval maximum. Directory reconciliation selects precisely that next debt.
+
+**Evidence.** The independent scan over 8,832 chunks at 251 placements shows 1,576 final transitions at which the outgoing charge strictly exceeds every preceding cut of the body.
+[Derivation and limits](ContainerBodyPeak.md).
+
+**Next.** Extend the equality to arbitrary wire spellings of the leading length.
+
+## 244.3 · The full packed chunk envelope
+
+**Proof.** A common field lemma charges all continuation digits at the incoming rate. Every successful chunk transition determines the packed reader destination and the exact peak for every admitted spelling.
+
+**Evidence.** 176 content and profile cases show a fixed interrupted cost but width-sensitive outgoing header pressure in the extended profile.
+[Derivation and limits](ContainerPackedPeak.md).
+
+**Next.** Compare the raw decoder with this result using the same chunk sequence and the existing ledger definition.
+
+## 244.4 · Isolating byte savings from fixed register costs
+
+**Proof.** For each admitted chunk the packed body costs weakly less than the buffered body at equal field treatment. Counting the old field costs at most its width on top, and strict savings have a two-inequality test.
+
+**Evidence.** The 107-byte directory with a nine-byte length falls from 115 to 106 variable octets under a fixed field, then to 64 by streaming. The empty resource has no peak saving.
+[Derivation and limits](ContainerRawPeak.md).
+
+**Next.** Compose all three ledgers over actual accepted archives and aggregate the local savings correctly.

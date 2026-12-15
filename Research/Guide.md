@@ -563,3 +563,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Updating the combined field register in place](ContainerVarintRelay.md) refines the independent scanner on arbitrary packets, overflow and unread suffixes.
 - [Carrying the field register into the chunk body](ContainerPackedDispatch.md) eliminates active copies of length octets while preserving raw header equality.
 - [Packed archive reading under both admission policies](ContainerPackedArchive.md) carries the register refinement through whole downloads and partial packets.
+
+## Joint archive pressure and directory placement
+
+- [Joint pressure at byte boundaries](ContainerArchiveProfile.md) measures coincident active-body and directory bytes under two streaming readers.
+- [The last byte changes the peak](ContainerSegmentPeak.md) derives exact open-right and closed costs for counted segments.
+- [A scalar peak formula for each accepted body](ContainerBodyPeak.md) uses the actual incoming and outgoing layout states and the chunk type.
+- [The full packed chunk envelope](ContainerPackedPeak.md) accounts for the entire length spelling and committed state.
+- [Isolating byte savings from fixed register costs](ContainerRawPeak.md) gives the buffered reader its own exact peak and separates two sources of savings.
