@@ -7234,3 +7234,66 @@ the same workload and each directory placement.
 [Derivation and limits](WavePackets.md).
 
 **Next.** Investigate bounded shortcuts inside overlaps and their interaction with cross-token scheduling.
+
+## 247.7 · Changing distances without losing schedules
+
+**Proof.** A positive walk along the old chain for each new predecessor can only lower the earliest feasible start. Every old schedule is retained and every old price is weakly covered. Equal byte semantics is a separate obligation.
+
+**Evidence.** In 12,032 six-operation changes to greater distances, 448 lose an admissible start. Among the 7,014 same-chain changes none do, and 5,818 permit a strictly earlier start somewhere.
+[Derivation and limits](WaveAncestorShortcuts.md).
+
+**Next.** Construct such shortcuts inside an ordinary match while bounding the additional distance and preserving its exact data.
+
+## 247.7.1 · Jumping by bounded multiples of a match distance
+
+**Proof.** The chosen multiple is maximal among those whose initial skips stay inside the copy and whose distance does not exceed the larger of the ceiling and the original distance. Token output is unchanged and a ceiling within the configured window preserves that bound.
+
+**Evidence.** 234,624 operations are checked against an exhaustive search over 2,477,930 candidate multiples. 56,621 operations change distance.
+[Derivation and limits](WavePeriodicRemap.md).
+
+**Next.** Prove that the largest selected multiple also satisfies the cross-token scheduling criterion.
+
+## 247.7.2 · Periodic distance replacement preserves every wave plan
+
+**Proof.** At each rewritten lane the new predecessor equals a positive number of the original jumps. This lifts to arbitrary programs, preserves all legal schedules and cannot increase the minimum weighted issue cost. Checked replay agrees with the scalar decoder.
+
+**Evidence.** 2,112 cases give 1,342 strict price reductions under the illustrative stage charge. The largest tested configuration at width 32 and allowance 64 reduces an aggregate fee of 1,839 to 785.
+[Derivation and limits](WaveShortcutEquivalence.md).
+
+**Next.** Determine the cap beyond which additional history cannot improve the schedule and charge the extra address work.
+
+## 247.7.3 · A width-limited planning alphabet
+
+**Proof.** Clipping distances at the maximum mode width preserves all legal issue partitions, endpoint boundaries and optimal price sets. An explicit two-byte history shows why the byte reader must use unmodified addresses.
+
+**Evidence.** Across 840 programs, 731 produce different bytes if read from clipped addresses. The original programs accept the planned schedules for all 1,842 tested costs.
+[Derivation and limits](WaveShortcutIndices.md).
+
+**Next.** Use the equivalence to prove a ceiling on useful periodic distances without changing execution bytes.
+
+## 247.7.4 · How much periodic history matters
+
+**Proof.** For width W and length n let e be min(W,n). No additional distance is needed for e ≤ d. Otherwise the least saturating allowance is ceil(e/d) times d. The uniform bound is 2W−2. Reducing each token independently preserves both bytes and schedules.
+
+**Evidence.** 8,648 threshold checks cover widths zero through 64. At width 64 the most demanding distance requires 126 bytes, with 511 tested shape cases below this ceiling.
+[Derivation and limits](WaveShortcutLimit.md).
+
+**Next.** Turn the arithmetic rule into constant-distance bands and compare planning work to the schedule gains.
+
+## 247.7.4.1 · When farther shortcuts preserve the ordering of chains
+
+**Proof.** If the first rewrite preserves ancestry and the second reaches at least as far on each original chain, every original schedule of the first survives on the second. Pointwise improvement alone fails even for two rewrites of the same unit chain.
+
+**Evidence.** Of 56,700 comparable six-position pairs, 1,254 lose a feasible start. None of 18,628 satisfying the sufficient condition loses one.
+[Derivation and limits](WaveChainOrder.md).
+
+**Next.** Prove the condition for clipped whole-period jumps at all match positions.
+
+## 247.7.4.2 · Periodic jumps preserve ancestor order
+
+**Proof.** The number of extra jumps grows by at most one when moving forward one original period. This proves the order condition, preserves schedules and weakly improves prices as the allowance increases.
+
+**Evidence.** The stepwise sweep tests 3,176 prior Pareto prices. All remain covered. Sixteen-lane examples reach their best prices at several distinct allowances.
+[Derivation and limits](WavePeriodicOrder.md).
+
+**Next.** Test which other legal rebasing policies are covered by the maximal whole-period rule, and exploit the price plateaus.

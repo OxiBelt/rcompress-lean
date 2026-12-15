@@ -879,3 +879,10 @@ import RCompress.Algorithms.Waves.PriceCells
 import RCompress.Algorithms.Waves.ModePruning
 import RCompress.Algorithms.Waves.ModeScan
 import RCompress.Algorithms.Waves.WavePackets
+import RCompress.Algorithms.Waves.AncestorShortcuts
+import RCompress.Algorithms.Waves.PeriodicRemap
+import RCompress.Algorithms.Waves.ShortcutEquivalence
+import RCompress.Algorithms.Waves.ShortcutIndices
+import RCompress.Algorithms.Waves.ShortcutLimit
+import RCompress.Algorithms.Waves.ChainOrder
+import RCompress.Algorithms.Waves.PeriodicOrder

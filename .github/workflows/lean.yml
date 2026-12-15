@@ -1754,3 +1754,24 @@ jobs:
       - name: Check exact operation counts and packetized price results before length expansion
         run: |
           .lake/build/bin/WTokenStudy | cmp - Research/Data/WToken.csv
+      - name: Cross-check farther distances and same-chain shortcut eligibility
+        run: |
+          .lake/build/bin/WShortStudy | cmp - Research/Data/WShort.csv
+      - name: Compare maximum eligible periodic shortcuts with exhaustive multiples and scalar bytes
+        run: |
+          .lake/build/bin/WRemapStudy | cmp - Research/Data/WRemap.csv
+      - name: Compare transformed and original legal schedules and exact prices
+        run: |
+          .lake/build/bin/WEquivStudy | cmp - Research/Data/WEquiv.csv
+      - name: Reuse clipped-address schedules only on the original operand streams
+        run: |
+          .lake/build/bin/WClipStudy | cmp - Research/Data/WClip.csv
+      - name: Check sharp history allowances and equivalence across adjacent token programs
+        run: |
+          .lake/build/bin/WSatStudy | cmp - Research/Data/WSat.csv
+      - name: Check increasing jumps against controlled and uncontrolled chain order
+        run: |
+          .lake/build/bin/WOrderChainStudy | cmp - Research/Data/WOrderChain.csv
+      - name: Compare stepwise schedule and frontier preservation as shortcut allowances grow
+        run: |
+          .lake/build/bin/WMonStudy | cmp - Research/Data/WMon.csv

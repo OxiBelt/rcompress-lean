@@ -644,3 +644,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Skipping redundant price lookups](WaveModePruning.md) selects record reach lengths under fee order before reading the price cache.
 - [When the price scan pays for itself](WaveModeScan.md) certifies the filtered residue estimator and measures the value of skipping queries.
 - [Pricing token packets without an expanded list](WavePackets.md) fuses validated per-token expansion with the bounded scheduler state.
+- [Changing distances without losing schedules](WaveAncestorShortcuts.md) derives a transitive criterion for shortcutting byte dependencies and rejects distance-only ordering.
+- [Jumping by bounded multiples of a match distance](WavePeriodicRemap.md) derives the longest safe whole-period shortcut under an additional distance ceiling.
+- [Periodic distance replacement preserves every wave plan](WaveShortcutEquivalence.md) combines byte semantics with the full predecessor relation.
+- [A width-limited planning alphabet](WaveShortcutIndices.md) establishes a safe equivalence for indices used only by the schedule planner.
+- [How much periodic history matters](WaveShortcutLimit.md) derives the smallest planning ceiling per match and a sharp universal allowance.
+- [When farther shortcuts preserve the ordering of chains](WaveChainOrder.md) derives a sufficient test for comparing two rewrites of the same program.
+- [Periodic jumps preserve ancestor order](WavePeriodicOrder.md) certifies monotonic improvement of available schedules when the ceiling rises.
