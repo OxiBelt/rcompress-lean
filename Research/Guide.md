@@ -392,3 +392,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Three probes for validation and a sharp size threshold](GzipSubfieldValidation.md) separates syntactic acceptance from full descriptor recovery and bounds the savings of competing certificates.
 - [Attaining the 63-read validation gap](GzipValidationBounds.md) constructs maximum-density regions admitting smaller validation certificates.
 - [An unavoidable penalty for adaptive validators](GzipValidationCharge.md) proves that a strict saving on one valid layout forces a loss of at least 508 probes on another.
+- [Counting all forced landing sites](GzipValidationLandings.md) raises the interior lower bound from 509 to 765 distinct byte positions.

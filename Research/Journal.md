@@ -4627,3 +4627,18 @@ paired alternative.
 
 **Next.** Return to gzip header checkpoints and
 count which partial lengths can actually be reached.
+
+## 217.2 · Counting all forced landing sites
+
+**Proof.** Leaving a low length byte open forces a
+strip of 258 consecutive probes. Either this supplies
+256 new positions after removing overlaps or the
+observed low bytes and one more position do so.
+
+**Evidence.** 2,560 valid jumps and 7,650 single-byte
+rejection witnesses cover ten layouts including a
+65,535-byte region.
+[Derivation and limits](GzipValidationLandings.md).
+
+**Next.** Carry the larger disjoint set through the
+reader comparison and find a matching trace.

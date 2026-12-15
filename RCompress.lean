@@ -668,3 +668,4 @@ import RCompress.Formats.Gzip.SubfieldValidation
 import RCompress.Formats.Gzip.ValidationBounds
 import RCompress.Formats.Gzip.GJumpModel
 import RCompress.Formats.Gzip.ValidationCharge
+import RCompress.Formats.Gzip.ValidationLandings

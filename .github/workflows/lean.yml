@@ -1129,3 +1129,6 @@ jobs:
         run: |
           .lake/build/bin/GJumpStudy | cmp - Research/Data/GJump.csv
           .lake/build/bin/GPriceStudy | cmp - Research/Data/GPrice.csv
+      - name: Check overlapping length obligations and interior probe witnesses
+        run: |
+          .lake/build/bin/GLandStudy | cmp - Research/Data/GLand.csv
