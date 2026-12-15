@@ -1,0 +1,11 @@
+group,pairs,choices,rejected,wider_than_default,largest_increase
+small,103362,448896,48838,2332,8
+radix-1,825,4777,190,173,8
+radix-2,825,4333,190,149,7
+radix-3,825,3865,190,125,6
+radix-4,825,3373,190,101,5
+radix-5,825,2857,190,78,4
+radix-6,825,2318,190,56,3
+radix-7,825,1757,190,35,2
+radix-8,825,1175,190,15,1
+radix-9,825,573,252,0,0

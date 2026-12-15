@@ -517,3 +517,8 @@ Each study gives its own model, scope and reproducible checks.
 - [A complete numbering of live packet cuts](ContainerTileCutCount.md) combines incomplete introductions, tile boundaries and three partial resource phases.
 - [How many states does the packet ranker need?](ContainerTileCutMinimum.md) proves an exact 66-bit requirement and constructs shortest witnesses for all distinct live prefixes.
 - [Direct restoration from a 66-bit checkpoint](ContainerTileCutRegister.md) restores the incomplete phase and all live rank lanes without replaying the old bytes.
+
+## Exact-size padding and history normalization
+
+- [Every gap in shortest-field padding sizes](ContainerPaddingSize.md) proves exactly which physical lengths need a redundant varint group in one padding chunk.
+- [An exact padding frontier under payload caps](ContainerPaddingBudget.md) characterizes every one-chunk spelling at a given span and buffering limit.

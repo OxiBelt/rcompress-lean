@@ -6120,3 +6120,33 @@ resource positions and 286 rejected positions.
 
 **Next.** Compare longer histories assembled from
 bounded checkpoint blocks with explicit boundary costs.
+
+## 242.74 · Every gap in shortest-field padding sizes
+
+**Proof.** The single-chunk span t has no shortest-field
+representation precisely when t = 128^j+j for some
+j from one to eight. At each exception one additional
+length byte suffices.
+
+**Evidence.** The width oracle checked 66 spans. The
+first two exceptions also passed byte-level parsing
+with arbitrary following data.
+[Derivation and limits](ContainerPaddingSize.md).
+
+**Next.** Optimize the field choice under explicit
+payload storage limits.
+
+## 242.75 · An exact padding frontier under payload caps
+
+**Proof.** The feasible field lengths form an integer
+interval. A max operation finds its least element.
+Every admissible length is nondominated in field
+bytes and declared payload bytes.
+
+**Evidence.** 110,787 size and cap pairs yield 473,924
+feasible choices. In 3,064 cases the cap forces
+a wider field than the unconstrained writer.
+[Derivation and limits](ContainerPaddingBudget.md).
+
+**Next.** Prove when different padding spellings
+have equal effects on container readers.

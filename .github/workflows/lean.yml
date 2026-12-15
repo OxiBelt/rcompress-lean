@@ -1445,3 +1445,9 @@ jobs:
       - name: Check every byte restart against direct and cached window reconstruction
         run: |
           .lake/build/bin/TCutRegStudy | cmp - Research/Data/TCutReg.csv
+      - name: Check the eight exceptional padding spans and the full varint ceiling
+        run: |
+          .lake/build/bin/PWidthStudy | cmp - Research/Data/PWidth.csv
+      - name: Check width selection under independent payload budgets
+        run: |
+          .lake/build/bin/PChoiceStudy | cmp - Research/Data/PChoice.csv
