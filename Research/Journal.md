@@ -4612,3 +4612,18 @@ saving appears at 16,321 records.
 **Next.** Determine whether an adaptive reader can
 take those savings without paying extra on another
 valid input.
+
+## 217.1 · An unavoidable penalty for adaptive validators
+
+**Proof.** A decision tree saving a probe on a legal
+region follows the same trace on an alternative
+legal region of equal size where the baseline
+saves at least 508. Hence no uniform domination.
+
+**Evidence.** A template path saves 63 probes on the
+densest case yet spends 48,897 extra on its
+paired alternative.
+[Derivation and limits](GzipValidationCharge.md).
+
+**Next.** Return to gzip header checkpoints and
+count which partial lengths can actually be reached.

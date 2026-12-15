@@ -666,3 +666,5 @@ import RCompress.Formats.Gzip.AlignedSubfields
 import RCompress.Formats.Gzip.GFlagModel
 import RCompress.Formats.Gzip.SubfieldValidation
 import RCompress.Formats.Gzip.ValidationBounds
+import RCompress.Formats.Gzip.GJumpModel
+import RCompress.Formats.Gzip.ValidationCharge

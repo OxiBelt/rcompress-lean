@@ -1125,3 +1125,7 @@ jobs:
       - name: Check the tight dense certificate and maximal extra payload witnesses
         run: |
           .lake/build/bin/GBoundsStudy | cmp - Research/Data/GBounds.csv
+      - name: Verify adaptive probe penalties and alternative subfield layouts
+        run: |
+          .lake/build/bin/GJumpStudy | cmp - Research/Data/GJump.csv
+          .lake/build/bin/GPriceStudy | cmp - Research/Data/GPrice.csv
