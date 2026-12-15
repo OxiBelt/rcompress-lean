@@ -580,3 +580,5 @@ Each study gives its own model, scope and reproducible checks.
 - [The minimum cap for an indexed file](ContainerSparseDirectory.md) derives three-byte and eight-byte thresholds from required resource and row grammar.
 - [A tighter maximum without directories](ContainerSparsePeak.md) bounds the differential by the unavoidable two bytes above the relevant backlog.
 - [Exact greatest reductions over all body caps](ContainerSavingsEnvelope.md) gives the piecewise optimum, feasibility cutoff and a witness constructor.
+- [A composable summary for both sides of a directory](ContainerPeakSummary.md) measures a run of chunks with three associative aggregate values.
+- [Composing pressure through an inserted directory](ContainerPeakComposition.md) eliminates the full layout walk given two directional summaries and the charged directory and footer.

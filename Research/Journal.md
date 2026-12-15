@@ -6739,3 +6739,21 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerSavingsEnvelope.md).
 
 **Next.** Turn from worst-case gaps to planning the actual peak at every legal directory position.
+
+## 244.8 · A composable summary for both sides of a directory
+
+**Proof.** One summary preserves both directional peaks across joins. Both scans agree, translating offsets preserves the values and sublists cannot increase either peak. Equality is characterized by all abstract right contexts.
+
+**Evidence.** 6,033 split comparisons across 63 inputs and accounting modes check both scan directions and the relocation of suffixes.
+[Derivation and limits](ContainerPeakSummary.md).
+
+**Next.** Connect the summary to the actual prefix and suffix debts and then reuse it across file placements.
+
+## 244.8.1 · Composing pressure through an inserted directory
+
+**Proof.** The composed peak equals the parsed frame bill for all three readers on every selected split with a plain source. Relocation of future rows leaves their storage summary unchanged.
+
+**Evidence.** 230 placements and 331,782 byte cuts cross-check direct observations. The header-only maximum predicts the streamed variable peak exactly in only 19 of the placements.
+[Derivation and limits](ContainerPeakComposition.md).
+
+**Next.** Remove the last two charge lookups for the packed reader and prove the required monotone order.

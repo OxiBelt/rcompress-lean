@@ -824,3 +824,5 @@ import RCompress.Formats.Container.MaximumSavings
 import RCompress.Formats.Container.SparseDirectory
 import RCompress.Formats.Container.SparsePeak
 import RCompress.Formats.Container.SavingsEnvelope
+import RCompress.Formats.Container.PeakSummary
+import RCompress.Formats.Container.PeakComposition

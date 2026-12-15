@@ -1589,3 +1589,9 @@ jobs:
       - name: Check exact peak envelopes and their materialized witnesses
         run: |
           .lake/build/bin/KBestStudy | cmp - Research/Data/KBest.csv
+      - name: Compare associatively merged pressure summaries with independent all-cut queries
+        run: |
+          .lake/build/bin/MPeakStudy | cmp - Research/Data/MPeak.csv
+      - name: Validate split summaries against full archive replays
+        run: |
+          .lake/build/bin/MPairStudy | cmp - Research/Data/MPair.csv
