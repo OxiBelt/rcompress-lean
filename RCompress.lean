@@ -735,3 +735,6 @@ import RCompress.Formats.Container.PacketExecution
 import RCompress.Formats.Container.PacketCredit
 import RCompress.Formats.Container.FramePauses
 import RCompress.Formats.Container.ActiveChunk
+import RCompress.Formats.Container.BacklogCredit
+import RCompress.Formats.Container.DirectoryBuffers
+import RCompress.Formats.Container.PacketRetention

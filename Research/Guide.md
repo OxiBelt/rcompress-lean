@@ -473,3 +473,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Two exact packet thresholds](ContainerPacketCredit.md) determine acceptance, decoded charge, largest body and exact refund under any cuts.
 - [Boundary checkpoints](ContainerFramePauses.md) separate private state recovery from final consumer approval.
 - [An exact in-flight decomposition](ContainerActiveChunk.md) reconstructs the completed transcript and the one unfinished word.
+- [Pre-close credit conservation](ContainerBacklogCredit.md) identifies the resource and layout states of the delivered prefix.
+- [Directory buffers at a pause](ContainerDirectoryBuffers.md) bound both row count and copied byte mass, with a sharp incomplete-file example.
+- [Simultaneous retention bounds](ContainerPacketRetention.md) charge current word, directory rows and decoded bank at the same pause.

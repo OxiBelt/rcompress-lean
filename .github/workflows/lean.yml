@@ -1322,3 +1322,12 @@ jobs:
       - name: Recover the exact delivered prefix and partial chunk at arbitrary cuts
         run: |
           .lake/build/bin/LActiveStudy | cmp - Research/Data/LActive.csv
+      - name: Check paused charge, retained fragments and earlier deliveries at every prefix
+        run: |
+          .lake/build/bin/LBacklogStudy | cmp - Research/Data/LBacklog.csv
+      - name: Test exact row and header limits including a zero-copy advertisement
+        run: |
+          .lake/build/bin/LBufferStudy | cmp - Research/Data/LBuffer.csv
+      - name: Audit logical live storage against the delivered and received byte counts
+        run: |
+          .lake/build/bin/LResidentStudy | cmp - Research/Data/LResident.csv

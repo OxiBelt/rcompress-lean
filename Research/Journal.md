@@ -5534,3 +5534,42 @@ chunks, 40 still in the length field.
 
 **Next.** Use that transcript to prove credit conservation
 before resource or layout closure.
+
+## 236.3 · Preserve the accounting law before EOF
+
+**Proof.** The decoded mass of all committed chunks plus the
+remaining credit equals the original limit, including at an
+interior pause. The partially received body is excluded.
+
+**Evidence.** 5,229 prefixes included 358 boundary and
+3,048 interior observations.
+[Refinement and replay](ContainerBacklogCredit.md).
+
+**Next.** Bound the number and total weight of directory rows
+carried at each of those pauses.
+
+## 236.4 · Bound the directory queue without assuming eventual success
+
+**Proof.** Actual entries need at least three header bytes.
+Advertisements require at least two additional framing bytes
+per row. Both bounds hold even before a valid final footer.
+
+**Evidence.** All 290 complete prefix frames matched the
+queue bounds. An advertised empty header reaches the encoded
+directory-side bound. [Details](ContainerDirectoryBuffers.md).
+
+**Next.** Combine the live queue with the unfinished word and
+decoded-credit invariant.
+
+## 237 · Account for the queue and the incomplete word simultaneously
+
+**Proof.** Every reachable private state has either a signature
+prefix or a ledger whose logical bytes satisfy the encoded and
+decoded conservation laws at the same position.
+
+**Evidence.** On 4,972 tested pauses the inequality for held
+header and encoded bytes was tight 1,187 times.
+[Actual buffer overlap](ContainerPacketRetention.md).
+
+**Next.** Decide what information a directory validator
+fundamentally needs before the directory is seen.
