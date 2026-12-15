@@ -1679,3 +1679,12 @@ jobs:
       - name: Check full antichains, dominated rows and ties under a partial order
         run: |
           .lake/build/bin/WOrderStudy | cmp - Research/Data/WOrder.csv
+      - name: Compare Pareto issue counts and total or peak stages with exhaustive searches
+        run: |
+          .lake/build/bin/WFrontStudy | cmp - Research/Data/WFront.csv
+      - name: Record per-workload schedule frontiers and scalarization misses
+        run: |
+          .lake/build/bin/WProfileStudy | cmp - Research/Data/WProfile.csv
+      - name: Compare constructive frontier capacity with uniform and mixed traces
+        run: |
+          .lake/build/bin/WCapacityStudy | cmp - Research/Data/WCapacity.csv

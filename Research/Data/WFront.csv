@@ -1,0 +1,13 @@
+peak_instead_of_sum,bytes,inputs,all_plans,nondominated,multiple,maximum
+true,0,1,1,1,0,1
+true,1,3,9,3,0,1
+true,2,9,105,12,3,2
+true,3,27,1224,45,15,3
+true,4,81,14262,165,69,3
+true,5,243,165780,369,123,3
+false,0,1,1,1,0,1
+false,1,3,9,3,0,1
+false,2,9,105,12,3,2
+false,3,27,1224,45,15,3
+false,4,81,14262,165,69,3
+false,5,243,165780,381,123,3

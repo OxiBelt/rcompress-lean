@@ -619,3 +619,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Moving the last issue to its earliest legal start](WavePrefix.md) eliminates all other final cut positions for nonnegative per-mode prices.
 - [Exact weighted scheduling with one start per mode](WaveRecurrence.md) builds minimum-fee schedules with a stored price and a shared traceback per prefix.
 - [What a schedule cost must preserve](WaveOrder.md) lifts last-issue pruning to ordered updates and gives a width-dependent counterexample.
+- [Exact Pareto recurrence for issue menus](WaveFrontier.md) keeps the incomparable price set with one executable traceback per price.
+- [A nondominated schedule that no weighted sum selects](WaveProfiles.md) retains separate total-stage and peak-stage families and derives a peak-stage capacity bound.
+- [Bounding the number of retained prices](WaveCapacity.md) constructs a minimum-issue fallback with only the needed final depth.

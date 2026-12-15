@@ -7009,3 +7009,30 @@ the same workload and each directory placement.
 [Derivation and limits](WaveOrder.md).
 
 **Next.** Use the generic reduction and filter in a certified multiobjective recurrence.
+
+## 247.3 · Exact Pareto recurrence for issue menus
+
+**Proof.** The generic dynamic program returns exactly the attainable nondominated prices over all legal schedules. Every stored trace has the reported price, and all schedules are covered.
+
+**Evidence.** Two orderings of stage work on 364 inputs each agree with all-pairs filtering of independently enumerated schedules. They return distinct counts even on length-five examples.
+[Derivation and limits](WaveFrontier.md).
+
+**Next.** Characterize unsupported optima and derive sharper bounds for common two-coordinate models.
+
+## 247.3.1 · A nondominated schedule that no weighted sum selects
+
+**Proof.** For four bytes at distance one and width four, price (3,1) is nondominated but never minimizes any nonzero nonnegative weighted sum of issue count and total stages. For maximum stages, at most one point survives per stage level.
+
+**Evidence.** Across 240 separate frontiers, 89 of the 421 total-stage points lack support within the tested integer price box. All 258 peak-stage points have a witness in that box.
+[Derivation and limits](WaveProfiles.md).
+
+**Next.** Prove a sharp storage envelope and direct synthesis for uniform dependency chains.
+
+## 247.3.2 · Bounding the number of retained prices
+
+**Proof.** For W = 2^R and n = qW+t the total-stage frontier has at most 1+qR+ceil(log2 t) labels, counting the tail depth as zero for t at most one. The peak-stage frontier has at most R+1.
+
+**Evidence.** 408 small tests compare the actual frontier with both bounds. Uniform distance one reaches every tested total-stage bound.
+[Derivation and limits](WaveCapacity.md).
+
+**Next.** Prove a capacity theorem over all issue and stage budgets and investigate when the bounds are exact.

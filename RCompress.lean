@@ -854,3 +854,6 @@ import RCompress.Algorithms.Waves.WaveOracle
 import RCompress.Algorithms.Waves.WavePrefix
 import RCompress.Algorithms.Waves.WaveRecurrence
 import RCompress.Algorithms.Waves.WaveOrder
+import RCompress.Algorithms.Waves.WaveFrontier
+import RCompress.Algorithms.Waves.WaveProfiles
+import RCompress.Algorithms.Waves.WaveCapacity
