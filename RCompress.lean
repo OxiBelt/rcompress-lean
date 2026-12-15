@@ -764,3 +764,6 @@ import RCompress.Formats.Container.TileBudget
 import RCompress.Formats.Container.TileCodec
 import RCompress.Formats.Container.TileScanner
 import RCompress.Formats.Container.TileFusion
+import RCompress.Formats.Container.TileExtent
+import RCompress.Formats.Container.TileAggregate
+import RCompress.Formats.Container.TileAggregateWidth

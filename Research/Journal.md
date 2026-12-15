@@ -5940,3 +5940,47 @@ The invalid-index check runs before any narrowing.
 
 **Next.** Determine the cost of storing the extent
 jointly with the rank.
+
+## 242.721 · Distinguishing extents through the final pointer
+
+**Proof.** A frame spliced to a foreign closing pair
+can pass inspection only if the original cursor
+matches the suffix pointer. Equal-length separation
+then gives exact equality of the histories.
+
+**Evidence.** All 45,796 crossed files parse. In 1,496
+cases the copied directory matches but the pointer
+is stale.
+[Derivation and limits](ContainerTileExtent.md).
+
+**Next.** Count the disjoint union of all extents
+that a single checkpoint must support.
+
+## 242.722 · The exact cost of an unknown extent
+
+**Proof.** A telescoping identity gives the population
+through extent n. The variable-length rank bijection
+and the pointer separation proof give the minimum
+capacity even for decision-only continuations.
+
+**Evidence.** All 8,792 indices matched. A single
+word covers every extent through 101 bytes. Through
+103 bytes exactly 65 bits suffice.
+[Derivation and limits](ContainerTileAggregate.md).
+
+**Next.** Derive the aggregate bit width from the
+fixed-extent formula and characterize rounding edges.
+
+## 242.7221 · Exact width for the mixed-length index
+
+**Proof.** A relative power comparison and the affine
+constraints exclude the only large-size rounding
+hazard. The kernel checks the finite prefix.
+
+**Evidence.** At 32,896 extents the only corrections
+occur at zero, one and three. In the last range
+the joint representation saves up to 18 bits.
+[Derivation and limits](ContainerTileAggregateWidth.md).
+
+**Next.** Compute the mixed index directly from the
+existing lagged window.

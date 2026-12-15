@@ -505,3 +505,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Checkpointing canonical byte prefixes](ContainerTileCodec.md) bridges the rank construction to the frame parser and to continuation acceptance on wire bytes.
 - [A direct scanner with an exact tile budget](ContainerTileScanner.md) recognizes the compact language and folds arbitrary consumers without a general chunk parser.
 - [Fusing canonical scans and rank updates](ContainerTileFusion.md) stores the one-word index without first building a frame or tile list.
+- [Distinguishing extents through the final pointer](ContainerTileExtent.md) proves rejection even when histories differ only in trailing padding.
+- [The exact cost of an unknown extent](ContainerTileAggregate.md) places all extents up to a bound in one dense disjoint union of ranks.
+- [Exact width for the mixed-length index](ContainerTileAggregateWidth.md) recovers cumulative capacity using the fixed-extent quotient and three exceptions.

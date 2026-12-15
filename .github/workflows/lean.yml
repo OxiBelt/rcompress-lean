@@ -1409,3 +1409,12 @@ jobs:
       - name: Check exact acceptance, refused ranks and valid byte mutations
         run: |
           .lake/build/bin/TFuseStudy | cmp - Research/Data/TFuse.csv
+      - name: Cross unequal prefix extents and compare directories with stale pointers
+        run: |
+          .lake/build/bin/TExtentStudy | cmp - Research/Data/TExtent.csv
+      - name: Check the mixed-extent inverse and the one-word transition
+        run: |
+          .lake/build/bin/TAggregateStudy | cmp - Research/Data/TAggregate.csv
+      - name: Compare aggregate reservation arithmetic with exact cumulative counts
+        run: |
+          .lake/build/bin/TAWidthStudy | cmp - Research/Data/TAWidth.csv
