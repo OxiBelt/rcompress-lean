@@ -4520,3 +4520,18 @@ retains 680 nondominated rows across 99 workloads.
 
 **Next.** Keep the header recognizer separate from
 a writer that enforces structured extra subfields.
+
+## 211 · Structured extra fields and checked metadata writes
+
+**Proof.** Each subfield consumes its exact payload.
+The member writer projects to the ordinary gzip
+semantics and preserves the structured metadata,
+decoded bytes and unread suffix.
+
+**Evidence.** A cut oracle checks 88,573 payloads.
+The writer generates 80 members, including both
+extreme uses of XLEN.
+[Derivation and limits](GzipExtraWriter.md).
+
+**Next.** Count exactly how much index information
+is needed to locate the subfields.

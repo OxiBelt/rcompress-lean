@@ -1096,3 +1096,7 @@ jobs:
           .lake/build/bin/GScanStudy | cmp - Research/Data/GScan.csv
           .lake/build/bin/GResumeStudy --oracle | cmp - Research/Data/GResume.txt
           .lake/build/bin/GResumeStudy | cmp - Research/Data/GResume.csv
+      - name: Validate extra subfield sequences and structured member round trips
+        run: |
+          .lake/build/bin/GExtraStudy | cmp - Research/Data/GExtra.csv
+          .lake/build/bin/GRecordStudy .lake/grecord | cmp - Research/Data/GRecord.csv

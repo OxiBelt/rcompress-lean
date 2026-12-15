@@ -654,3 +654,5 @@ import RCompress.Formats.Gzip.HeaderCRCState
 import RCompress.Formats.Gzip.HeaderPairBound
 import RCompress.Formats.Gzip.GScanModel
 import RCompress.Formats.Gzip.HeaderResumption
+import RCompress.Formats.Gzip.GExtraModel
+import RCompress.Formats.Gzip.ExtraWriter

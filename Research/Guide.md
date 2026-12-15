@@ -385,3 +385,4 @@ Each study gives its own model, scope and reproducible checks.
 - [How much state survives two header checks?](GzipHeaderCRCState.md) proves the exact 16, 24 and 32-bit observation widths and constructs reachable gzip prefixes.
 - [Shortest distinguishing gzip completions](GzipHeaderPairBound.md) exhibits more than 2^49 live residuals and chooses a provably shortest suffix between unequal constructed points.
 - [An optimal-width packet header reader](GzipHeaderResumption.md) fits live header validation in 50 bits and refines whole-member parsing at arbitrary packet cuts.
+- [Structured extra fields and checked metadata writes](GzipExtraWriter.md) proves sequence parsing, sharp capacity bounds and preservation of structured member metadata.
