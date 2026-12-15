@@ -7774,3 +7774,57 @@ the same workload and each directory placement.
 [Derivation and limits](DirectReplay.md).
 
 **Next.** Lift the carry into encoder labels, preserving the independent validity and scheduling specifications.
+
+## 248.15 · Two numbers price every incoming occupancy
+
+**Proof.** A right fold of the local rule produces a price and remaining room that reproduce all forward counts for positive incoming occupancies. The closed price is the exact partition minimum.
+
+**Evidence.** 38,227 streams and 158,369 incoming states checked against the forward scan, with all closed prices independently enumerated.
+[Derivation and limits](DirectReverseCarry.md).
+
+**Next.** Prove uniqueness and the strongest safe comparison of summaries across all incoming states.
+
+## 248.15.1 · A canonical suffix order
+
+**Proof.** One good summary is no worse at every live occupancy exactly when it has a lower price or equal price with greater or equal room. Equality of all projections forces identical summaries. Every room is realizable at every positive price.
+
+**Evidence.** 805 realized summaries and 111,225 ordered pairs matched the projection test. Of 22,245 ties in closed price, 10,720 directions were unsafe to prune.
+[Derivation and limits](DirectReverseOrder.md).
+
+**Next.** Use integer residue shifts to prepend a full periodic match with no per-byte evaluation.
+
+## 248.15.2 · When one partial wave saves one charge
+
+**Proof.** For positive n and k, subtracting f ≤ k items from n lowers ⌈n/k⌉ precisely at f ≥ 1+((n−1) mod k), and lowers it by one. This accounts for a suffix saving after a paid jump.
+
+**Evidence.** 538,806 shifts covered 3,524 exact thresholds. 270,188 cases saved a charge.
+[Derivation and limits](DirectResidueShift.md).
+
+**Next.** Apply the shift twice to derive the constant-work backward match update.
+
+## 248.15.3 · One backward transfer for a whole match
+
+**Proof.** The backward transfer agrees with every projection through the forward whole-copy transfer. It preserves the price and room invariant, and treats zero length as identity.
+
+**Evidence.** 124,190 backward updates matched 5,148,570 individual operand steps and 3,038,420 forward projections.
+[Derivation and limits](DirectReverseJump.md).
+
+**Next.** Use the backward update as the parser recurrence, checking price equality across entire tokens and concatenations.
+
+## 248.15.4 · Canonical suffix labels for whole parses
+
+**Proof.** The backward token fold gives exactly the byte-level summary. It preserves comparison under any common valid earlier tokens and its closed price solves the independent operand and issue decision.
+
+**Evidence.** Tests exercised 4,380 token split points, 9,940 forward projections and direct equality to the byte fold.
+[Derivation and limits](DirectReverseTokens.md).
+
+**Next.** Combine a prefix and suffix in constant work and carry these summaries through a parse graph.
+
+## 248.15.5 · Constant-time joins of priced token regions
+
+**Proof.** The exact global price equals the sum of independently closed prefix and suffix prices minus one precisely when the open prefix occupancy is within the suffix room. A replacement between two known summaries needs only its own token fold.
+
+**Evidence.** 1,617 cuts had 345 one-issue savings. All 15,774 interior subpaths matched the whole-stream answer.
+[Derivation and limits](DirectReversePackets.md).
+
+**Next.** Use the two-number representation in exact encoder frontiers with explicit bit-state compatibility.

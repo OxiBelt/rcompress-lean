@@ -707,3 +707,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Direct issue pricing in one token pass](DirectTokenJump.md) computes exact issue count and ending carry in one transfer per original token.
 - [A direct history query in token time](DirectPolicy.md) solves the unit-fee decision over all independent programs in logarithmically many token passes.
 - [A checked direct reader without path tables](DirectReplay.md) combines token-only history selection, greedy task construction and a bounded byte consumer.
+- [Two numbers price every incoming occupancy](DirectReverseCarry.md) summarizes a suffix by its closed-start optimum and the exact threshold for saving one issue.
+- [A canonical suffix order](DirectReverseOrder.md) reduces a universal comparison at every incoming occupancy to two scalars.
+- [When one partial wave saves one charge](DirectResidueShift.md) proves the exact residual test needed by the inverse transfer.
+- [One backward transfer for a whole match](DirectReverseJump.md) updates an entire continuation function in constant arithmetic work per copy.
+- [Canonical suffix labels for whole parses](DirectReverseTokens.md) makes backward token pricing equivalent to forward replay costs for every incoming state.
+- [Constant-time joins of priced token regions](DirectReversePackets.md) prices an interior replacement from a forward carry and a backward summary.

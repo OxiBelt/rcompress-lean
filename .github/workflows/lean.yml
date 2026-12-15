@@ -1934,3 +1934,21 @@ jobs:
       - name: Check direct admission, selected costs, alternative ties and scalar replay
         run: |
           .lake/build/bin/DReplayStudy | cmp - Research/Data/DReplay.csv
+      - name: Check all incoming carries and independent suffix partitions over short words
+        run: |
+          .lake/build/bin/DBackStudy | cmp - Research/Data/DBack.csv
+      - name: Compare every realized profile pair against all incoming occupancies
+        run: |
+          .lake/build/bin/DBackOrderStudy | cmp - Research/Data/DBackOrder.csv
+      - name: Exercise exact residue thresholds, whole issues and large naturals
+        run: |
+          .lake/build/bin/DShiftStudy | cmp - Research/Data/DShift.csv
+      - name: Compare reverse jumps to byte folds and every forward projection
+        run: |
+          .lake/build/bin/DBackJumpStudy | cmp - Research/Data/DBackJump.csv
+      - name: Compare forward and backward projections over all token splits
+        run: |
+          .lake/build/bin/DBackTokenStudy | cmp - Research/Data/DBackToken.csv
+      - name: Check constant-cost joins and interior-fragment prices at all cuts
+        run: |
+          .lake/build/bin/DSeamStudy | cmp - Research/Data/DSeam.csv

@@ -939,3 +939,9 @@ import RCompress.Algorithms.Waves.PeriodEnvelope
 import RCompress.Algorithms.Waves.TokenJump
 import RCompress.Algorithms.Waves.DirectPolicy
 import RCompress.Algorithms.Waves.DirectReplay
+import RCompress.Algorithms.Waves.ReverseCarry
+import RCompress.Algorithms.Waves.ReverseOrder
+import RCompress.Algorithms.Waves.ResidueShift
+import RCompress.Algorithms.Waves.ReverseJump
+import RCompress.Algorithms.Waves.ReverseTokens
+import RCompress.Algorithms.Waves.ReversePackets
