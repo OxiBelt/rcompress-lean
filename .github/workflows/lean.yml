@@ -983,3 +983,7 @@ jobs:
       - name: Verify the 320-byte price bank inside the all-alphabet header optimizer
         run: |
           .lake/build/bin/DZBankStudy | cmp - Research/Data/DZBank.csv
+      - name: Prove trained gzip and zlib frame recovery and check external length-alias behavior
+        run: |
+          awk -F, 'NR==1 || $2~/^(none-1|tail-1|flat-80)$/' Research/Data/DFrame.csv > .lake/DFrameQuick.csv
+          .lake/build/bin/DFrameStudy .lake/dframe-fast --quick | cmp - .lake/DFrameQuick.csv

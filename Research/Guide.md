@@ -336,3 +336,4 @@ Each study gives its own model, scope and reproducible checks.
 - [A sharp 26-bit price increment](DeflateSlopeMaximum.md) uses run separation and a complete cross-alphabet witness.
 - [Forty-bit header cost records](DeflatePricePacking.md) rank an explicit envelope, prove both inverses and recover all query answers.
 - [Packed all-alphabet optimizer](DeflatePackedBank.md) proves byte identity with a 320-byte price bank and at most 25 tail probes.
+- [Trained gzip and zlib choices](DeflateTrainedFrames.md) preserve wrapper semantics, test preset dependencies and prove exact strict rejection on savings.

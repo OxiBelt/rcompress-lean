@@ -4058,3 +4058,16 @@ probes on the corpus and 25 on the constructed limit.
 
 **Next.** Return to the opt-in length experiment and
 check complete wrapper decisions.
+
+## 206m · Release the two-book result through both wrappers
+
+**Proof.** Arbitrary valid gzip metadata, fresh histories
+and zlib presets compose with the two-book decision.
+The strict reader rejects exactly the byte-saving cases.
+
+**Evidence.** All 234 external comparisons agreed with
+fixed-code replay. Ten of 60 bare cases and ten of 54
+preset cases saved bytes. [Evidence](DeflateTrainedFrames.md).
+
+**Next.** Bound how much one extra spelling can matter
+when data codebooks can change.

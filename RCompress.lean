@@ -554,3 +554,7 @@ import RCompress.Algorithms.CompactResponses
 import RCompress.Algorithms.CompactSearch
 import RCompress.Formats.Deflate.PackedColumns
 import RCompress.Cost.CompactColumnSpace
+import RCompress.Formats.Deflate.DualGzip
+import RCompress.Formats.Deflate.DualZlib
+import RCompress.Formats.Deflate.DualWrappers
+import RCompress.Cost.DualChange
