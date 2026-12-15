@@ -1688,3 +1688,18 @@ jobs:
       - name: Compare constructive frontier capacity with uniform and mixed traces
         run: |
           .lake/build/bin/WCapacityStudy | cmp - Research/Data/WCapacity.csv
+      - name: Exhaust small equal-budget allocations against the dyadic capacity formula
+        run: |
+          .lake/build/bin/WConcStudy | cmp - Research/Data/WConc.csv
+      - name: Compare numerical capacity bounds with every DP price at small widths
+        run: |
+          .lake/build/bin/WEnvStudy | cmp - Research/Data/WEnv.csv
+      - name: Replay direct uniform schedules at all retained stage levels
+        run: |
+          .lake/build/bin/WWitnessStudy | cmp - Research/Data/WWitness.csv
+      - name: Check repeated issue groups and large symbolic lengths without expansion
+        run: |
+          .lake/build/bin/WGroupsStudy | cmp - Research/Data/WGroups.csv
+      - name: Check every useful stage limit and compact schedule against Pareto DP
+        run: |
+          .lake/build/bin/WSpectrumStudy | cmp - Research/Data/WSpectrum.csv

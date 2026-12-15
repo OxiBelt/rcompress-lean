@@ -622,3 +622,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Exact Pareto recurrence for issue menus](WaveFrontier.md) keeps the incomparable price set with one executable traceback per price.
 - [A nondominated schedule that no weighted sum selects](WaveProfiles.md) retains separate total-stage and peak-stage families and derives a peak-stage capacity bound.
 - [Bounding the number of retained prices](WaveCapacity.md) constructs a minimum-issue fallback with only the needed final depth.
+- [Concentrating a fixed number of stages](WaveStagePotential.md) proves an exact capacity formula over all allocations to a fixed number of issues.
+- [Where additional stages stop reducing issue count](WaveStageEnvelope.md) derives strict improvement of the lower bound up to the minimum-issue cutoff.
+- [A legal schedule at every useful stage budget](WaveStageWitness.md) constructs unit-distance witnesses matching the analytical issue bound.
+- [Three descriptors for a whole unit chain](WaveStageGroups.md) stores the witness with at most two mode changes regardless of length.
+- [The exact unit-chain Pareto set without a DP table](WaveStageSpectrum.md) derives every surviving cost and answers constrained queries in constant descriptor space.

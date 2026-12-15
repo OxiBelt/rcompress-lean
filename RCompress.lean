@@ -857,3 +857,8 @@ import RCompress.Algorithms.Waves.WaveOrder
 import RCompress.Algorithms.Waves.WaveFrontier
 import RCompress.Algorithms.Waves.WaveProfiles
 import RCompress.Algorithms.Waves.WaveCapacity
+import RCompress.Algorithms.Waves.StagePotential
+import RCompress.Algorithms.Waves.StageEnvelope
+import RCompress.Algorithms.Waves.StageWitness
+import RCompress.Algorithms.Waves.StageGroups
+import RCompress.Algorithms.Waves.StageSpectrum

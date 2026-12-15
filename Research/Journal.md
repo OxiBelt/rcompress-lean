@@ -7036,3 +7036,48 @@ the same workload and each directory placement.
 [Derivation and limits](WaveCapacity.md).
 
 **Next.** Prove a capacity theorem over all issue and stage budgets and investigate when the bounds are exact.
+
+## 247.3.3 · Concentrating a fixed number of stages
+
+**Proof.** With m issues, per-issue limit R and stage sum S ≤ mR, the maximum sum of dyadic capacities is m+B(R,S). An explicit filling order reaches it.
+
+**Evidence.** 82,206 ordered allocations cover 357 budgets. Capacity varies within 220 of them, with a maximum tested spread of 66 bytes.
+[Derivation and limits](WaveStagePotential.md).
+
+**Next.** Connect this numerical limit to actual distance-one schedules and determine which budgets are necessary.
+
+## 247.3.4 · Where additional stages stop reducing issue count
+
+**Proof.** For unit distance, any schedule spending s stages needs at least max(ceil(n/W), n−B(R,s)) issues. The bound strictly decreases to the count limit and first reaches it at the previously derived total-stage budget.
+
+**Evidence.** For 246 combinations of length and exponent, all 1,810 observed budget points match the numerical bound, including the empty program.
+[Derivation and limits](WaveStageEnvelope.md).
+
+**Next.** Synthesize a legal issue sequence for every price and prove attainment without enumeration.
+
+## 247.3.5 · A legal schedule at every useful stage budget
+
+**Proof.** Up to the cutoff, the formula returns both the exact stage sum and the necessary number of issues. Replaying the constructed plan agrees with the scalar run for every nonempty preset.
+
+**Evidence.** 3,855 budgets across 216 parameter combinations exercise 420,911 issued waves. The largest observed number of changes of mode is two.
+[Derivation and limits](WaveStageWitness.md).
+
+**Next.** Compress the witnesses into a bounded number of groups, then prove the entire cost set is nondominated.
+
+## 247.3.5.1 · Three descriptors for a whole unit chain
+
+**Proof.** At most three repeated issue descriptors expand to the exact chosen schedule. Their counts give the original stage total and output extent. At most two changes of mode are required.
+
+**Evidence.** 261 expansions match the compact representation. Another 148 computations check descriptor summaries only, through length 2^120+13.
+[Derivation and limits](WaveStageGroups.md).
+
+**Next.** Deduce exact frontier membership, worst-case label counts and a direct budgeted query algorithm.
+
+## 247.3.6 · The exact unit-chain Pareto set without a DP table
+
+**Proof.** For every depth and input length the distance-one chain reaches the frontier size bound. The spectrum contains exactly one price per useful stage sum. A direct query minimizes issues subject to its stage allowance.
+
+**Evidence.** 119 small frontiers match the general Pareto solver. All 1,094 queried plans also replay to the expected output. Twenty-eight larger cases check the predicted cardinality and selected counts arithmetically.
+[Derivation and limits](WaveStageSpectrum.md).
+
+**Next.** Compare the different objective of capping peak depth, and investigate bounded storage for nonuniform traces.
