@@ -691,3 +691,6 @@ import RCompress.Formats.Gzip.HeaderPolling
 import RCompress.Formats.Container.VarintFeed
 import RCompress.Formats.Container.VarintMinimum
 import RCompress.Formats.Container.VarintRegister
+import RCompress.Formats.Container.VarintTree
+import RCompress.Formats.Container.VarintCircuit
+import RCompress.Formats.Container.VarintSchedule

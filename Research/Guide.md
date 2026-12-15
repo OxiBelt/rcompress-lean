@@ -417,3 +417,6 @@ Each study gives its own model, scope and reproducible checks.
 - [A packet reader for Shared Brotli lengths](ContainerVarintReader.md) recognizes bounded base-128 fields and returns the original bytes, including redundant groups.
 - [Exactly 57 bits for a pending varint](ContainerVarintMinimum.md) counts all partial fields and separates every pair with the same one-byte continuation.
 - [A moving sentinel for the 57-bit register](ContainerVarintStep.md) uses the highest set bit as the next insertion point and validates externally supplied checkpoints.
+- [Associative reduction of varint lanes](ContainerVarintLanes.md) combines speculative input bytes without consuming data beyond the terminating field.
+- [Minimum binary depth for termination detection](ContainerVarintDepth.md) matches all three structural lower bounds for a nine-lane recognition tree.
+- [Pareto schedules for speculative length reads](ContainerVarintPareto.md) optimizes staged grouping for each histogram and allowed overread separately.

@@ -1190,3 +1190,12 @@ jobs:
       - name: Replay the fixed-register transition and overflow cases
         run: |
           .lake/build/bin/VStepStudy | cmp - Research/Data/VStep.csv
+      - name: Compare lane reductions and scalar byte consumption
+        run: |
+          .lake/build/bin/VWordStudy | cmp - Research/Data/VWord.csv
+      - name: Test dependency trees and sensitivity witnesses
+        run: |
+          .lake/build/bin/VDepthStudy | cmp - Research/Data/VDepth.csv
+      - name: Check nondominated probe schedules under separate workloads
+        run: |
+          .lake/build/bin/VCutStudy | cmp - Research/Data/VCut.csv

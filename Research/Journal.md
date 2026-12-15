@@ -4912,3 +4912,48 @@ around every power of two through the register.
 
 **Next.** Explore parallel recognition of the first
 terminating byte and bound speculation.
+
+## 228 · Associative reduction of varint lanes
+
+**Proof.** Joining lane summaries is associative.
+The batch decision and exact remainder agree
+with the sequential register at every live cut.
+The bounded numeric contribution fits 63 bits.
+
+**Evidence.** 59,904 cases distinguish consumed bytes
+from inspected bytes. Batch inspection touches
+122,880 additional lanes.
+[Derivation and limits](ContainerVarintLanes.md).
+
+**Next.** Determine how many binary levels and
+joins a full-width recognition circuit requires.
+
+## 228.1 · Minimum binary depth for termination detection
+
+**Proof.** Every lane can affect the answer. A binary
+tree of depth h covers at most 2^h lane leaves.
+An ordered construction meets the width, depth
+and join bounds simultaneously at nine lanes.
+
+**Evidence.** Among 1,430 ordered nine-leaf shapes,
+94 have optimal depth four. All 512 continuation
+masks agree with the scalar decision.
+[Derivation and limits](ContainerVarintDepth.md).
+
+**Next.** Vary the number of lanes requested at
+each dependent stage and retain workload frontiers.
+
+## 228.2 · Pareto schedules for speculative length reads
+
+**Proof.** Every grouping refines scalar field reading.
+With sufficient available bytes the charged execution
+matches the group prefix through the stop. The menu
+contains precisely nondominated admissible schedules.
+
+**Evidence.** All 256 schedules are exercised against
+512 masks. Thirty workload and limit combinations
+retain 1,580 rows, including equal-cost ties.
+[Derivation and limits](ContainerVarintPareto.md).
+
+**Next.** Use the field scanner to deliver a bounded
+chunk while retaining the exact length spelling.
