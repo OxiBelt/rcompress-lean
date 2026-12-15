@@ -349,3 +349,5 @@ Each study gives its own model, scope and reproducible checks.
 
 - [Slot-price depth selection](PrefixBidDepth.md) computes independent capped lengths and proves the exact tie at a one-step crossing.
 - [First feasible prefix price](PrefixBidSearch.md) proves a logarithmic probe bound and equivalent shift-based depth calculation.
+- [Tie resolution](PrefixTieMix.md) obtains a Kraft-feasible book with loss below the largest individual frequency.
+- [Capacity filling](PrefixCapacityPass.md) proves a single ordered pass closes the gap and strictly improves every incomplete result.

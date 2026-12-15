@@ -4150,3 +4150,28 @@ on 2,278 tentative trees.
 
 **Next.** Resolve ties while preserving local optimality
 and derive a bound from an unaffordable move.
+
+## 206q.3 · Bound the cost of the rejected shortening
+
+**Proof.** Both widths at the crossing have equal
+augmented price. The final gap is smaller than a
+rejected move, giving a strict additive bound.
+
+**Evidence.** The [histogram grid](PrefixTieMix.md)
+gave 53,082 exact results. Reversal changed 4,648
+costs and many more width vectors.
+
+**Next.** Consume all spare capacity without increasing
+the weighted bill.
+
+## 206q.4 · Fill the remaining Kraft capacity
+
+**Proof.** No processed leaf can be shortened again.
+Divisibility forces a zero final residual. The tentative
+book was optimal exactly when already full.
+
+**Evidence.** Filling reached 62,579 optima, or 64,903
+with both symbol orders. [Remaining gaps](PrefixCapacityPass.md).
+
+**Next.** Integrate sparse alphabets and measure
+complete DEFLATE prices on the corpus.

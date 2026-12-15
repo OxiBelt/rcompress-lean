@@ -1000,3 +1000,7 @@ jobs:
         run: |
           .lake/build/bin/PThresholdStudy | cmp - Research/Data/PThreshold.csv
           .lake/build/bin/PCutStudy | cmp - Research/Data/PCut.csv
+      - name: Resolve crossing ties and fill unused prefix capacity in one ordered pass
+        run: |
+          .lake/build/bin/PMixStudy | cmp - Research/Data/PMix.csv
+          .lake/build/bin/PSealStudy | cmp - Research/Data/PSeal.csv

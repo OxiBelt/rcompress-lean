@@ -585,3 +585,12 @@ import RCompress.Algorithms.BidSearch
 import RCompress.Prefix.FirstPrice
 import RCompress.Cost.BidCount
 import RCompress.Experiments.BidCut
+import RCompress.Spec.BidWitness
+import RCompress.Algorithms.BidMix
+import RCompress.Cost.MarginalLoss
+import RCompress.Cost.MixedPrefix
+import RCompress.Algorithms.FillSlack
+import RCompress.Cost.SlackPass
+import RCompress.Prefix.NoRoom
+import RCompress.Prefix.FilledBid
+import RCompress.Cost.GapDecision
