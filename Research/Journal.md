@@ -4897,3 +4897,18 @@ the highest bit produces a collision.
 
 **Next.** Turn the distinguishing observation into
 a fixed-width executable register.
+
+## 227 · A moving sentinel for the 57-bit register
+
+**Proof.** Each 64-bit insert matches the base-128
+value recurrence. Accepted results, original
+spelling, remaining bytes and step counts agree
+with the scalar reader.
+
+**Evidence.** 950,528 next-byte transitions cover 3,713
+waiting prefixes. Marker checks exercise the gaps
+around every power of two through the register.
+[Derivation and limits](ContainerVarintStep.md).
+
+**Next.** Explore parallel recognition of the first
+terminating byte and bound speculation.

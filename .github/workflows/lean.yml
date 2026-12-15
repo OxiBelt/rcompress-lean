@@ -1187,3 +1187,6 @@ jobs:
       - name: Test distinguishing tails and the 57-bit state boundary
         run: |
           .lake/build/bin/VWidthStudy | cmp - Research/Data/VWidth.csv
+      - name: Replay the fixed-register transition and overflow cases
+        run: |
+          .lake/build/bin/VStepStudy | cmp - Research/Data/VStep.csv
