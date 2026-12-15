@@ -862,3 +862,4 @@ import RCompress.Algorithms.Waves.StageEnvelope
 import RCompress.Algorithms.Waves.StageWitness
 import RCompress.Algorithms.Waves.StageGroups
 import RCompress.Algorithms.Waves.StageSpectrum
+import RCompress.Algorithms.Waves.DepthSpectrum

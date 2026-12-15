@@ -1703,3 +1703,6 @@ jobs:
       - name: Check every useful stage limit and compact schedule against Pareto DP
         run: |
           .lake/build/bin/WSpectrumStudy | cmp - Research/Data/WSpectrum.csv
+      - name: Compare direct depth spectra on unit chains and mixed operations
+        run: |
+          .lake/build/bin/WPeakStudy | cmp - Research/Data/WPeak.csv

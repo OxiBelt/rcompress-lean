@@ -7081,3 +7081,12 @@ the same workload and each directory placement.
 [Derivation and limits](WaveStageSpectrum.md).
 
 **Next.** Compare the different objective of capping peak depth, and investigate bounded storage for nonuniform traces.
+
+## 247.3.7 · Exact frontier when depth is a peak
+
+**Proof.** A unit chain contributes exactly one point per level from zero through min(R,l(n)). For every legal trace the same level count bounds the number of distinct peak-price labels.
+
+**Evidence.** 374 budget plans checked on unit and mixed traces agree with the direct formula and general recurrence. At width 64 and length 64 the two examples have seven and six points respectively.
+[Derivation and limits](WaveDepthSpectrum.md).
+
+**Next.** Replace global prefix and ancestor scans with bounded relative distances.

@@ -627,3 +627,4 @@ Each study gives its own model, scope and reproducible checks.
 - [A legal schedule at every useful stage budget](WaveStageWitness.md) constructs unit-distance witnesses matching the analytical issue bound.
 - [Three descriptors for a whole unit chain](WaveStageGroups.md) stores the witness with at most two mode changes regardless of length.
 - [The exact unit-chain Pareto set without a DP table](WaveStageSpectrum.md) derives every surviving cost and answers constrained queries in constant descriptor space.
+- [Exact frontier when depth is a peak](WaveDepthSpectrum.md) solves peak-constrained scheduling on unit chains and bounds it on every admitted trace.
