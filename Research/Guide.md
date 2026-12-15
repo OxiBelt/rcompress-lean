@@ -589,3 +589,11 @@ Each study gives its own model, scope and reproducible checks.
 - [A larger search domain for inserted metadata](ContainerPlacedSpelling.md) defines arbitrary encoded directory and footer choices without changing source chunks.
 - [One spelling covers all rivals at a fixed gap](ContainerSpellingDominance.md) proves size, arrival and pressure dominance under every ledger, with exact tie behavior.
 - [The exact placement frontier across metadata spellings](ContainerSpellingFrontier.md) compares the optimized plan with every legal directory and final footer encoding.
+
+## Address and continuation semantics for archive selection
+
+- [How dictionary references survive relocation](ContainerPositionTransfer.md) establishes decoder and resolver invariance under strictly increasing address changes.
+- [Transporting multipart resources without changing their contents](ContainerResourceTransfer.md) preserves resource and note creation, visibility and the active draft.
+- [Whole-execution relocation with residual credit](ContainerRunTransfer.md) preserves successful outputs, resource metadata and refusal under consistent relabeling.
+- [Which gaps break a continued decoder](ContainerChannelCuts.md) proves an exact execution equation and explains the role of intervening padding.
+- [Directory placement and actual packet semantics](ContainerGapSemantics.md) applies position and continuation proofs to emitted archive bytes.

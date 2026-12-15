@@ -833,3 +833,8 @@ import RCompress.Formats.Container.PeakPlanner
 import RCompress.Formats.Container.PlacedSpelling
 import RCompress.Formats.Container.SpellingDominance
 import RCompress.Formats.Container.SpellingFrontier
+import RCompress.Formats.Container.PositionTransfer
+import RCompress.Formats.Container.ResourceTransfer
+import RCompress.Formats.Container.RunTransfer
+import RCompress.Formats.Container.ChannelCuts
+import RCompress.Formats.Container.GapSemantics

@@ -1,0 +1,13 @@
+ordering,source,gaps,ineligible,fixed_checks,accepted,barriers,stale
+false,continued,5,0,24,12,36,0
+false,multipart,5,0,48,24,0,12
+false,raw,4,0,36,9,0,12
+false,mixed,12,2,72,18,48,0
+false,bad-order,3,3,0,0,0,0
+false,no-channel,3,0,24,0,12,0
+true,continued,5,0,24,12,36,0
+true,multipart,5,0,48,24,0,12
+true,raw,4,0,36,9,0,12
+true,mixed,12,2,72,18,48,0
+true,bad-order,3,3,0,0,0,0
+true,no-channel,3,0,24,0,12,0

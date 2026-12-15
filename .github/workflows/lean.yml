@@ -1616,3 +1616,18 @@ jobs:
       - name: Compare expanded all-pairs spelling oracles with planned cost triples
         run: |
           .lake/build/bin/MFrontStudy | cmp - Research/Data/MFront.csv
+      - name: Compare transported and stale dictionary targets under order-preserving shifts
+        run: |
+          .lake/build/bin/NMoveStudy | cmp - Research/Data/NMove.csv
+      - name: Check multipart drafts and completed resources across inserted spans
+        run: |
+          .lake/build/bin/NResourceStudy | cmp - Research/Data/NResource.csv
+      - name: Cross-check relabeled runs and unadjusted controls on compressed and raw items
+        run: |
+          .lake/build/bin/NRunStudy | cmp - Research/Data/NRun.csv
+      - name: Compare continuation classification across padding and interrupted streams
+        run: |
+          .lake/build/bin/NKeepStudy | cmp - Research/Data/NKeep.csv
+      - name: Check complete archive outcomes at continued and reference-bearing gaps
+        run: |
+          .lake/build/bin/NGapStudy | cmp - Research/Data/NGap.csv

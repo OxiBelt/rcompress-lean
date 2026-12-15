@@ -1,0 +1,15 @@
+case,chunks,key,checks,accepted,stale_changed
+test,2,false,450,200,40
+complete,3,false,450,200,40
+invalid,3,false,450,0,0
+forward,2,false,450,0,0
+dictionary,2,false,450,150,30
+break,1,false,450,0,0
+all,11,false,450,0,0
+test,2,true,450,200,40
+complete,3,true,450,200,40
+invalid,3,true,450,0,0
+forward,2,true,450,0,0
+dictionary,2,true,450,150,30
+break,1,true,450,0,0
+all,11,true,450,50,0

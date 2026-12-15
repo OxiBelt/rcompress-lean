@@ -6820,3 +6820,48 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerSpellingFrontier.md).
 
 **Next.** Identify the execution hypotheses under which relocating chunks preserves the observed application result.
+
+## 245.3 · How dictionary references survive relocation
+
+**Proof.** Map the bank addresses, current position and internal reference addresses together. Lookup, dictionary assembly, channel selection and content decoding remain equal including rejection.
+
+**Evidence.** 81,920 combinations check exact reference transport. Leaving references stale changes 1,876 outcomes on the same fixture.
+[Derivation and limits](ContainerPositionTransfer.md).
+
+**Next.** Transport resource assembly, checksums, visibility and repeated metadata without erasing address changes.
+
+## 245.3.1 · Transporting multipart resources without changing their contents
+
+**Proof.** Address relabeling commutes with every collection update. Visibility, accumulated byte charges, repeated metadata and finalization are preserved. This layer works for any position function.
+
+**Evidence.** 108 cases check each of seven prefixes, including pending drafts, an insertion inside a resource, hidden data, repeated notes and a deliberately wrong final hash.
+[Derivation and limits](ContainerResourceTransfer.md).
+
+**Next.** Combine this law with position-sensitive decoding over the entire execution sequence.
+
+## 245.3.2 · Whole-execution relocation with residual credit
+
+**Proof.** Decoder invariance and collection transfer compose over every list of located records. Before and after finalization the exact result is mapped with the residual credit unchanged.
+
+**Evidence.** 6,300 execution checks include 1,150 successes and 220 differences when only positions are changed. Fixtures include multipart resources, serialized dictionaries and continued streams.
+[Derivation and limits](ContainerRunTransfer.md).
+
+**Next.** Characterize exactly when inserting a directory interrupts a keep-decoder chain.
+
+## 245.3.3 · Which gaps break a continued decoder
+
+**Proof.** The first nonpadding suffix codec determines the effect of an inserted directory. Keeping an old decoder after that record fails, while every other case preserves the original final result. This commutes with address relabeling.
+
+**Evidence.** Out of 136 tested gaps and credit combinations, 52 lead into a keep request. Twenty of those begin with padding. Both originally successful and failed executions are included.
+[Derivation and limits](ContainerChannelCuts.md).
+
+**Next.** Compose address transport and the interruption criterion with actual emitted bytes and explicit dictionary pointers.
+
+## 245.3.4 · Directory placement and actual packet semantics
+
+**Proof.** On a legal spelling with fixed reference targets, packed extraction either rejects a keep barrier or returns the exact moved archive and residual credit of the original source. Barriers force refusal even without the target hypothesis.
+
+**Evidence.** Among 648 structured read trials, 408 qualify for the transfer formula, 192 encounter barriers and 48 have moved reference targets. The 408 include 126 accepted cases.
+[Derivation and limits](ContainerGapSemantics.md).
+
+**Next.** Replace per-encoding target equality checks by a single limit on directory position.
