@@ -1153,3 +1153,6 @@ jobs:
       - name: Check exterior counts and repeated query charges on long-record layouts
         run: |
           .lake/build/bin/GExteriorStudy | cmp - Research/Data/GExterior.csv
+      - name: Test the complete feasible size range and compare per-layout probe counts
+        run: |
+          .lake/build/bin/GMinimaxStudy | cmp - Research/Data/GMinimax.csv

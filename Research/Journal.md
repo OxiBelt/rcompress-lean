@@ -4748,3 +4748,18 @@ of the large record and as many as 63 records.
 
 **Next.** Show by induction that limiting uniform
 loss below 765 precludes any omitted high byte.
+
+## 217.91 · The exact minimax cost of any validation gain
+
+**Proof.** A correct deterministic reader can improve
+on any one legal region while respecting a uniform
+loss allowance exactly for lengths 65,284 through
+65,535 and allowances at least 765 probes.
+
+**Evidence.** 1,530 workload rows compare three
+policies. At every eligible size the template saves
+one and a single-record alternative loses 765.
+[Derivation and limits](GzipValidationMinimax.md).
+
+**Next.** Use the header language to investigate
+memory and polling separately from region probes.

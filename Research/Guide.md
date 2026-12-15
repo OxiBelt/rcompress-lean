@@ -400,3 +400,4 @@ Each study gives its own model, scope and reproducible checks.
 - [A lower bound with the exterior supplied for free](GzipValidationPrefix.md) compares adaptive query prefixes using only reads strictly inside the possible jump.
 - [Changing an adaptive path inside a valid region](GzipValidationSwitch.md) turns a skipped high byte into a compulsory read after at least 765 interior observations.
 - [Separating the remaining record charges](GzipValidationExterior.md) proves an additive accounting rule for high-byte observations before and at a long jump.
+- [The exact minimax cost of any validation gain](GzipValidationMinimax.md) eliminates the gain-template assumption and characterizes all feasible size and loss pairs.
