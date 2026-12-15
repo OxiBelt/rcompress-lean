@@ -577,3 +577,6 @@ Each study gives its own model, scope and reproducible checks.
 - [A framed directory witness at every large cap](ContainerDirectoryWitness.md) adds empty raw resources, a fully extended field and a short footer.
 - [Zero-credit witnesses with exact admission thresholds](ContainerWitnessArchive.md) establishes successful extraction for the exact-size wire family.
 - [Tight archive savings at every body cap from eight](ContainerMaximumSavings.md) attains both storage bounds with the same admitted archive.
+- [The minimum cap for an indexed file](ContainerSparseDirectory.md) derives three-byte and eight-byte thresholds from required resource and row grammar.
+- [A tighter maximum without directories](ContainerSparsePeak.md) bounds the differential by the unavoidable two bytes above the relevant backlog.
+- [Exact greatest reductions over all body caps](ContainerSavingsEnvelope.md) gives the piecewise optimum, feasibility cutoff and a witness constructor.

@@ -1580,3 +1580,12 @@ jobs:
       - name: Verify sharp maxima and their critical packet cuts
         run: |
           .lake/build/bin/KSharpStudy | cmp - Research/Data/KSharp.csv
+      - name: Check the minimum content and directory caps across interpretation profiles
+        run: |
+          .lake/build/bin/KSmallStudy | cmp - Research/Data/KSmall.csv
+      - name: Compare unindexed compact and extended pressure for every small feasible cap
+        run: |
+          .lake/build/bin/KSparseStudy | cmp - Research/Data/KSparse.csv
+      - name: Check exact peak envelopes and their materialized witnesses
+        run: |
+          .lake/build/bin/KBestStudy | cmp - Research/Data/KBest.csv

@@ -6712,3 +6712,30 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerMaximumSavings.md).
 
 **Next.** Determine what changes below eight, where a directory cannot describe even one ordinary empty raw resource.
+
+## 244.6.5 · The minimum cap for an indexed file
+
+**Proof.** Every accepted file starts a resource with at least three header bytes, and an exact directory needs a four-byte copy of at least one such resource. A body cap below eight excludes all directories.
+
+**Evidence.** 308 cap and profile trials cover empty output, optional indexes, misplaced padding, and syntactically readable but incomplete directories.
+[Derivation and limits](ContainerSparseDirectory.md).
+
+**Next.** Exploit the unavoidable extra two bytes at a resource or footer cut to tighten the peak gap for small caps.
+
+## 244.6.6 · A tighter maximum without directories
+
+**Proof.** At caps three through seven, streaming can reduce variable pressure by at most cap minus three. A compact resource with a padded tail and a nine-byte field reaches that difference and the full nine-byte field gap.
+
+**Evidence.** Fifty runs vary small caps, both conventions and five legal positions across compact and extended layouts, including after-footer padding.
+[Derivation and limits](ContainerSparsePeak.md).
+
+**Next.** Combine feasibility, sharp bounds and witness construction into a single maximum theorem.
+
+## 244.6.7 · Exact greatest reductions over all body caps
+
+**Proof.** For fixed profile, policy and Brotli standard, the executable solution is equivalent to the independently defined componentwise greatest attainable gain. An infeasible cap corresponds exactly to an empty feasible set.
+
+**Evidence.** 340 built witnesses cover both conventions and trailing policies through cap 1,024. Seven larger scalar cases check saturation, including caps larger than the wire limit.
+[Derivation and limits](ContainerSavingsEnvelope.md).
+
+**Next.** Turn from worst-case gaps to planning the actual peak at every legal directory position.

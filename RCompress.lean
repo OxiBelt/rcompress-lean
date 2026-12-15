@@ -821,3 +821,6 @@ import RCompress.Formats.Container.DirectoryFill
 import RCompress.Formats.Container.DirectoryWitness
 import RCompress.Formats.Container.WitnessArchive
 import RCompress.Formats.Container.MaximumSavings
+import RCompress.Formats.Container.SparseDirectory
+import RCompress.Formats.Container.SparsePeak
+import RCompress.Formats.Container.SavingsEnvelope
