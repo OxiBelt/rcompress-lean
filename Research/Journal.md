@@ -3819,3 +3819,17 @@ the earlier oracle but no more calls were avoided there.
 
 **Next.** Include run starts at zero without requiring
 any particular zero command to be present.
+
+## 206l.3 · Include zero runs in the code-length estimate
+
+**Proof.** The cheapest active representative of the three
+possible zero starts preserves Kraft feasibility. This
+strengthens the mandatory-event bound without guessing
+the actual zero commands.
+
+**Evidence.** On the 60 pairs, 73 calls remained with the
+identical-input shortcut. On eleven corpus pairs all but
+one needed just one call. [Comparison](DeflateRunFloor.md).
+
+**Next.** Charge all mandatory direct occurrences within
+short runs and revisit the remaining corpus pair.

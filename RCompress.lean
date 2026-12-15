@@ -469,3 +469,8 @@ import RCompress.Spec.ForcedStarts
 import RCompress.Cost.StartLedger
 import RCompress.Cost.StartAlphabet
 import RCompress.Formats.Deflate.IntrinsicFloor
+import RCompress.Spec.StartRepresentative
+import RCompress.Cost.ZeroStartWidth
+import RCompress.Cost.BoundaryLedger
+import RCompress.Formats.Deflate.BoundaryFloor
+import RCompress.Formats.Deflate.QuietGate

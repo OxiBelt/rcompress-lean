@@ -945,3 +945,7 @@ jobs:
         run: |
           awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DHFloor.csv > .lake/DHFloorQuick.csv
           .lake/build/bin/DHFloorStudy --quick | cmp - .lake/DHFloorQuick.csv
+      - name: Check boundary-aware header floors and cross-alphabet run prices
+        run: |
+          awk -F, 'NR==1 || $1~/^(none-0|none-1|tail-1|tail-64|flat-80)$/' Research/Data/DHPair.csv > .lake/DHPairQuick.csv
+          .lake/build/bin/DHPairStudy --quick | cmp - .lake/DHPairQuick.csv

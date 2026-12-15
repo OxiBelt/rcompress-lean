@@ -315,3 +315,4 @@ Each study gives its own model, scope and reproducible checks.
 - [DEFLATE two-book comparison](DeflateTwoBooks.md) proves exact conditional wire costs, strict byte ties and an additive 157-byte guarantee.
 - [DEFLATE header query order](DeflateHeaderGate.md) proves an exact one-call test and pointwise optimal ordering for the two-book writer.
 - [Mandatory run starts](DeflateWidthLower.md) derive a per-book header floor with fewer exact searches on the synthetic grid.
+- [Zero-run representation](DeflateRunFloor.md) strengthens the header floor and proves a one-training shortcut for identical inputs.
