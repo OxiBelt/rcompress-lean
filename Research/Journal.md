@@ -7927,3 +7927,39 @@ the same workload and each directory placement.
 [Derivation and limits](DirectHistoryGraph.md).
 
 **Next.** Expose the workload-specific search entry point, distinguishing exact depth from an intentionally restricted graph.
+
+## 248.40 · One workload from source to Pareto witnesses
+
+**Proof.** The default and measured-horizon implementations return identical witnesses. Every solution replays the source. With minimum match length at least three and depth covering the effective window, the entire price set equals the unrestricted oracle.
+
+**Evidence.** 224 workload settings produced 257 global prices. The depth-one baseline misses five of them in three cases despite returning 261 points overall.
+[Derivation and limits](DirectPackedSearch.md).
+
+**Next.** Quantify state, candidate work and path payload, then specialize the coding relation to wire prices.
+
+## 248.41 · Bounds on joint parser rows and witnesses
+
+**Proof.** With S possible coding states, remaining length n and code charge at most B, at most S min(B+1,(n+1)w) labels survive per position. Each retained token and tag path has length at most n.
+
+**Evidence.** 48 workloads generated 1,317,271 proposals, retaining 6,398 labels and 49,824 logical path token occurrences across the full tables. Peak width was 22.
+[Derivation and limits](DirectSearchSpace.md).
+
+**Next.** Investigate whether to remove equivalent distance proposals before consulting successor rows.
+
+## 248.42 · Joint parser output through a bounded sink
+
+**Proof.** Parser replay into an arbitrary byte consumer equals folding the source. The delivered charge, task and tag counts, lag, Adler-32, CRC-32 and modulo length obey their independent specifications.
+
+**Evidence.** 62 solutions across 42 workloads used 1,414 tokens and 666 tasks. All byte and checksum checks matched, including the standard nine-digit control.
+[Derivation and limits](DirectParserReplay.md).
+
+**Next.** Specialize to additive bit prices and show how early distance pruning follows from the copy transfer.
+
+## 248.43 · Additive coding costs in the joint search
+
+**Proof.** A stateless tariff yields exactly one code witness per parse. Every returned pair equals the token sum plus a constant and the optimal direct issue count. Full search is nonempty and covers every admissible parse.
+
+**Evidence.** 294 workload frontiers matched projections of 13,044 allowed parses. There are 428 efficient prices and 65 multipoint workloads.
+[Derivation and limits](DirectFixedTariff.md).
+
+**Next.** Prune distance alternatives using both the initial and steady issue capacities before expanding successors.

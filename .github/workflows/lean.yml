@@ -1985,3 +1985,15 @@ jobs:
       - name: Compare original and history-limited visits, horizons, routes and prices
         run: |
           .lake/build/bin/PHistoryStudy | cmp - Research/Data/PHistory.csv
+      - name: Check workload budgets, oracle membership and lost shallow-search options
+        run: |
+          .lake/build/bin/PAPIStudy | cmp - Research/Data/PAPI.csv
+      - name: Check both antichain projections and separate live label and path charges
+        run: |
+          .lake/build/bin/PSpaceStudy | cmp - Research/Data/PSpace.csv
+      - name: Compare exact output, Adler, CRC and length from every parser witness
+        run: |
+          .lake/build/bin/PDeliveryStudy | cmp - Research/Data/PDelivery.csv
+      - name: Check additive pair membership and realized token prices on unrestricted graphs
+        run: |
+          .lake/build/bin/PFlatStudy | cmp - Research/Data/PFlat.csv

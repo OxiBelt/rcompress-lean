@@ -727,3 +727,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Rolling suffix storage for the joint parser](DirectRing.md) refines the backward dynamic program to circular storage with certified slot reuse.
 - [The exact row horizon of a candidate graph](DirectGraphHorizon.md) finds the minimum complete age range by inspecting interval endpoints.
 - [Restricting the source graph before match search](DirectHistoryGraph.md) pushes the history cap into the match window and the maximum number of candidate visits.
+- [One workload from source to Pareto witnesses](DirectPackedSearch.md) packages exact bit and issue search with preset history, window clipping, indexed depth and bounded row storage.
+- [Bounds on joint parser rows and witnesses](DirectSearchSpace.md) bounds retained label counts by two independent injective projections.
+- [Joint parser output through a bounded sink](DirectParserReplay.md) regenerates direct tasks and checks exact checksum folding from every selected label.
+- [Additive coding costs in the joint search](DirectFixedTariff.md) specializes the right-to-left coding contract to any additive nonnegative token charge.

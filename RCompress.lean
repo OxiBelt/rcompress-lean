@@ -956,3 +956,7 @@ import RCompress.Algorithms.Waves.DirectTable
 import RCompress.Algorithms.Waves.SuffixRing
 import RCompress.Algorithms.Waves.GraphHorizon
 import RCompress.Algorithms.Waves.HistoryGraph
+import RCompress.Algorithms.Waves.DirectSearch
+import RCompress.Algorithms.Waves.SearchSpace
+import RCompress.Algorithms.Waves.ParserReplay
+import RCompress.Algorithms.Waves.FixedTariff
