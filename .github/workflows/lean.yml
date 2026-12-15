@@ -1880,3 +1880,18 @@ jobs:
       - name: Check the hybrid regret guarantee on every short weight vector
         run: |
           .lake/build/bin/WLightStudy | cmp - Research/Data/WLight.csv
+      - name: Compare all selected labels and task order without expanded input lists
+        run: |
+          .lake/build/bin/WPickPathStudy | cmp - Research/Data/WPickPath.csv
+      - name: Check every replay prefix, buffered counts and malformed task admission
+        run: |
+          .lake/build/bin/WBufferStudy | cmp - Research/Data/WBuffer.csv
+      - name: Check sink state and bounded-history completion over every short legal partition
+        run: |
+          .lake/build/bin/WFinishIssueStudy | cmp - Research/Data/WFinishIssue.csv
+      - name: Test exact consumer and retained history after each received operand
+        run: |
+          .lake/build/bin/WPartialStudy | cmp - Research/Data/WPartial.csv
+      - name: Compare actual sink delays with the exact task-length criterion
+        run: |
+          .lake/build/bin/WDelayStudy | cmp - Research/Data/WDelay.csv

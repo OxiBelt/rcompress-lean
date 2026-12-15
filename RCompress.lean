@@ -921,3 +921,8 @@ import RCompress.Algorithms.Waves.SetupExplosion
 import RCompress.Algorithms.Waves.SetupBalance
 import RCompress.Algorithms.Waves.SetupApproximation
 import RCompress.Algorithms.Waves.SetupListSchedule
+import RCompress.Algorithms.Waves.BandWitness
+import RCompress.Algorithms.Waves.BoundedIssue
+import RCompress.Algorithms.Waves.IssueFold
+import RCompress.Algorithms.Waves.IssuePrefix
+import RCompress.Algorithms.Waves.IssueLatency

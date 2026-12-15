@@ -686,3 +686,8 @@ Each study gives its own model, scope and reproducible checks.
 - [An implicit frontier for complete symmetric weights](WaveSetupBalance.md) represents a potentially exponential frontier by one sum and reconstructs any desired point.
 - [Sharp greedy error on incomplete weights](WaveSetupApproximation.md) quantifies incomplete coverage and a family approaching twice optimal regret.
 - [Balancing symmetric setup regret](WaveSetupListSchedule.md) combines the compact selector with a tight list-scheduling bound on arbitrary symmetric costs.
+- [Task reconstruction directly from tokens](WaveBandWitness.md) feeds the rolling weighted and Pareto solvers directly from generated operands.
+- [Bounded issue assembly and retained history](WaveBoundedIssue.md) limits pending operands and retained bytes at every successful prefix.
+- [All certified schedules complete the output fold](WaveIssueFold.md) proves exact sink output and retained suffix across arbitrary issue and match boundaries.
+- [Exact visible output after every operand](WaveIssuePrefix.md) characterizes both the consumer value and the history at every intermediate point.
+- [The exact pending-byte latency bound](WaveIssueLatency.md) characterizes the maximum lag by the longest scheduled issue and proves sharpness.

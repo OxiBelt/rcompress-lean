@@ -7612,3 +7612,48 @@ the same workload and each directory placement.
 [Derivation and limits](WaveSetupListSchedule.md).
 
 **Next.** Return to execution and fuse witness generation and bounded replay with operand runs.
+
+## 247.7.6.5 · Task reconstruction directly from tokens
+
+**Proof.** Reconstruction gives the same weighted decision, Pareto classes, labels and tasks in their original order. This is stronger than equality of minimum fees.
+
+**Evidence.** 360 policy calls yielded 186 selected plans with 959 tasks. The ordered Pareto check covered 419 witnesses across two metrics.
+[Derivation and limits](WaveBandWitness.md).
+
+**Next.** Bound the operands and history retained between independent issues during replay.
+
+## 247.7.6.6 · Bounded issue assembly and retained history
+
+**Proof.** Trimming history preserves execution under an operand demand certificate. Each successful push preserves buffer length, history capacity and active mode membership. A successful prefix retains at most w−1 pending operands for positive width w.
+
+**Evidence.** 11,904 intermediate states covered 3,938 issues and up to 31 pending operands at width 32. Invalid task headers were rejected.
+[Derivation and limits](WaveBoundedIssue.md).
+
+**Next.** Prove completion on every certified schedule for an arbitrary output fold.
+
+## 247.7.6.6.1 · All certified schedules complete the output fold
+
+**Proof.** When demand fits, legal schedules replay a validated stream to any byte fold, leaving no pending task or operand. This includes all prefix-dependent consumer states.
+
+**Evidence.** 17,771 schedules with 73,493 issues were checked at two initial sink states, yielding 35,542 matching final states.
+[Derivation and limits](WaveIssueFold.md).
+
+**Next.** Relate every intermediate emission to its scalar output prefix and characterize the sharp unresolved-byte lag.
+
+## 247.7.6.6.2 · Exact visible output after every operand
+
+**Proof.** If i operands have arrived, the sink and suffix are exactly those for the first i−waiting(tasks,i) scalar bytes. The pending count is the index within the incomplete task.
+
+**Evidence.** 398 frontier plans yielded 21,538 nonempty prefixes. 17,036 ended partway through an issue and 4,502 on commits.
+[Derivation and limits](WaveIssuePrefix.md).
+
+**Next.** Eliminate the prefix quantifier by finding the exact maximum waiting count.
+
+## 247.7.6.6.3 · The exact pending-byte latency bound
+
+**Proof.** The count consumer meets a lag budget at every prefix exactly when every task uses at most budget plus one lanes. For each positive width there is an executable issue attaining width minus one.
+
+**Evidence.** 4,265 schedules and 23,424 pushes matched the peak formula. 874 plans attained the width limit.
+[Derivation and limits](WaveIssueLatency.md).
+
+**Next.** Transform issue modes to enforce lag without losing the original fees when two transformed modes coincide.
