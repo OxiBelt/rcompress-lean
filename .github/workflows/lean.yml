@@ -1427,3 +1427,9 @@ jobs:
       - name: Check shared-boundary inverse ranking and record window reconstruction work
         run: |
           .lake/build/bin/TLookupStudy | cmp - Research/Data/TLookup.csv
+      - name: Compare placement certificates with an independent interval covering DP
+        run: |
+          .lake/build/bin/TAnchorStudy | cmp - Research/Data/TAnchor.csv
+      - name: Check all cached providers and measure directional step counts
+        run: |
+          .lake/build/bin/TAnchoredStudy | cmp - Research/Data/TAnchored.csv

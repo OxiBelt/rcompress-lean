@@ -6029,3 +6029,34 @@ the first window still required 90,071 steps.
 
 **Next.** Find the memory and reconstruction frontier
 for small caches of bidirectional seeds.
+
+## 242.726 · The exact count-window cache frontier
+
+**Proof.** Every predicted extent from four to 103 is
+reachable. Covering these 100 targets with directional
+step limits has a sharp lower bound attained by an
+explicit set of anchor addresses.
+
+**Evidence.** An independent dynamic program agrees for
+447 budget and tariff pairs. Four tariffs give 64
+nondominated configurations in total.
+[Derivation and limits](ContainerTileAnchors.md).
+
+**Next.** Replace window reinitialization by an indexed
+array and verified forward or inverse shifts.
+
+## 242.727 · An indexed inverse with reusable count windows
+
+**Proof.** A valid predicted extent indexes an existing
+seed. Moving in either direction recovers the target
+window. The provider refines mixed unranking under
+all directional limits.
+
+**Evidence.** All 64 frontier configurations agree on
+1,661 probes each. Four unit-cost windows reduce
+the modeled reconstruction steps from 90,071 to
+10,082 before setup.
+[Derivation and limits](ContainerTileAnchored.md).
+
+**Next.** Carry a partial tile and a live register
+across byte packet boundaries.
