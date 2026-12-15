@@ -1171,3 +1171,7 @@ jobs:
         run: |
           .lake/build/bin/CBankStudy | cmp - Research/Data/CBank.csv
           .lake/build/bin/CKindStudy | cmp - Research/Data/CKind.csv
+      - name: Reconstruct live witnesses and replay minimized header states
+        run: |
+          .lake/build/bin/CReachStudy | cmp - Research/Data/CReach.csv
+          .lake/build/bin/CMinStudy | cmp - Research/Data/CMin.csv

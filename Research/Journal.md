@@ -4823,3 +4823,18 @@ The population still requires 50 bits.
 
 **Next.** Construct a live input prefix for every
 index and prove minimality among arbitrary readers.
+
+## 221.1 · The exact live gzip header population
+
+**Proof.** Every numbered representative can be
+realized by a live header prefix. The separating
+languages yield a matching lower bound for any
+exact continuation code.
+
+**Evidence.** 1,823 prefix probes and 92 completions
+check the construction. The saved reader agrees
+on all 140,152 packet partitions.
+[Derivation and limits](GzipHeaderMinimum.md).
+
+**Next.** Pack several independent header states
+jointly and identify the exact bit thresholds.

@@ -684,3 +684,5 @@ import RCompress.Formats.Gzip.CClueModel
 import RCompress.Formats.Gzip.HeaderQuotient
 import RCompress.Formats.Gzip.CBankModel
 import RCompress.Formats.Gzip.HeaderNumbering
+import RCompress.Formats.Gzip.CReachModel
+import RCompress.Formats.Gzip.HeaderMinimum
