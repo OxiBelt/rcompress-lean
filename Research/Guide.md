@@ -362,3 +362,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Donor equivalence classes](DeflateDonorGrouping.md) price one leader per run multiset and preserve the exact optimum in the edit family.
 - [Positive-width price functions](DeflateSevenProbes.md) reduce arbitrarily many runs of one width to seven additive counters.
 - [Six measurements for real headers](DeflateSixQueries.md) distinguish bounded width classes despite a seven-query lower bound without a size limit.
+- [An adaptive six-query minimum](DeflateTariffMinimum.md) uses 22 real codebooks to rule out all five-query policies.

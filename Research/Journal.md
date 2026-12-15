@@ -4280,3 +4280,17 @@ same partition under the six, the seven and the original counters.
 
 **Next.** Require realizable input books and obtain an adaptive lower
 bound for resolving a positive-width price function.
+
+## 206u · Force a sixth numerical price observation
+
+**Proof.** The center and twenty-one alternative price functions
+all have complete literal alphabets and realizable headers.
+Every adaptive policy with at most five probes leaves an
+alternative indistinguishable from the center.
+
+**Evidence.** The 64 price pairs induce thirteen different
+agreement masks. Every five-mask intersection is nonempty.
+[Wire examples and lower-bound proof](DeflateTariffMinimum.md).
+
+**Next.** Rank the bounded family to reduce the space used by
+six numerical answers.

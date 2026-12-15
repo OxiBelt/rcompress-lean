@@ -1028,3 +1028,7 @@ jobs:
         run: |
           .lake/build/bin/DInfoStudy | cmp - Research/Data/DInfo.csv
           .lake/build/bin/DSixStudy | cmp - Research/Data/DSix.csv
+      - name: Certify the adaptive lower bound on complete DEFLATE witness books
+        run: |
+          .lake/build/bin/DSharpStudy .lake/dsharp | cmp - Research/Data/DSharp.csv
+          .lake/build/bin/DMinStudy | cmp - Research/Data/DMin.csv
