@@ -356,3 +356,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Reverse one-leaf search](PrefixReverse.md) gives the minimum edit charge by one test per leaf of an overfull reference.
 - [Two-sided prefix construction](PrefixTwoSides.md) closes the entire adverse family and retains a distinct five-bit counterexample.
 - [Dyadic tie selection](PrefixPriceProjection.md) proves optimal residual capacity by descending stakes and by a bounded histogram.
+
+## Sharing exact DEFLATE metadata searches
+
+- [Donor equivalence classes](DeflateDonorGrouping.md) price one leader per run multiset and preserve the exact optimum in the edit family.

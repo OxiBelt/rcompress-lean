@@ -1016,3 +1016,7 @@ jobs:
         run: |
           .lake/build/bin/POrderStudy | cmp - Research/Data/POrder.csv
           .lake/build/bin/PBudgetStudy | cmp - Research/Data/PBudget.csv
+      - name: Compare run permutations and donor group minima with the complete search
+        run: |
+          .lake/build/bin/DPartsStudy --quick | cmp - Research/Data/DPartsQuick.csv
+          .lake/build/bin/DGroupStudy --quick | cmp - <(head -8 Research/Data/DGroups.csv)

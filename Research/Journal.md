@@ -4239,3 +4239,17 @@ and 8,957,949 subsets respectively.
 
 **Next.** Reuse price calculations across potential donors when
 searching legal DEFLATE metadata alphabets.
+
+## 206r · Factor donor search by the header's run multiset
+
+**Proof.** Equal run multisets give equal prices and feasibility
+at every metadata assignment. Selecting a minimum-body leader per
+class preserves the minimum block cost. Reusing the emitted header
+itself would generally be wrong.
+
+**Evidence.** The 254 two-gap layouts occupy 128 classes. A dense
+donor workload had 569 admissible edits and 288 classes.
+[Specification and handoff](DeflateDonorGrouping.md).
+
+**Next.** Determine how many price observations actually have to
+be retained for each nonzero width.
