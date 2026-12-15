@@ -7486,3 +7486,39 @@ the same workload and each directory placement.
 [Derivation and limits](WaveCheckedChoice.md).
 
 **Next.** Lower period generation to constant-distance runs before the scheduling fold.
+
+## 247.7.6 · Minimal constant-distance operand runs
+
+**Proof.** The expansion is exact for every positive distance and every length. Each run is nonempty, each distance is distinct and no equivalent constant-distance representation can use fewer runs.
+
+**Evidence.** 11,664 controls converted 517,320 operands to 34,246 runs. In 337 nonempty cases the number of runs still equalled the byte count.
+[Derivation and limits](WaveShortcutBands.md).
+
+**Next.** Generate and consume the runs by additions, comparisons and decreases of remaining credit.
+
+## 247.7.6.1 · Division-free generation of operand runs
+
+**Proof.** The decreasing loop gives the same result as a left fold over the minimal runs. The exact number of callbacks is min(⌊c/d⌋,⌈n/d⌉) at positive d and c ≥ d.
+
+**Evidence.** 4,004 controls used 75,578 run callbacks. 3,549 cases compared the complete generated operands. Larger lengths through 2¹²⁸+1 use a counting consumer.
+[Derivation and limits](WaveRunGeneration.md).
+
+**Next.** Apply each constant distance to the rolling scheduler without materializing the intermediate list.
+
+## 247.7.6.2 · Run generation fused with the price scan
+
+**Proof.** Folding generated runs through a byte consumer is extensionally equal to the original flat program fold. The rolling estimate agrees with the optimal partition oracle on valid inputs.
+
+**Evidence.** 253 packet folds, 440 price comparisons and 220 short all-partition checks agreed.
+[Derivation and limits](WaveBandFolding.md).
+
+**Next.** Use the token fold on all price probes of the checked reader, and bound how often operands must be regenerated.
+
+## 247.7.6.3 · Checked replay with token-only price probes
+
+**Proof.** The folded query, choice, admission and byte output equal their expanded counterparts. At most credit × (1+⌊log₂ max(1,w)⌋) byte positions are requested by the probes.
+
+**Evidence.** 4,480 cases included 2,400 refusals and 1,580 replayed successes. The 2,726 actual probes requested 85,802 byte positions.
+[Derivation and limits](WaveBandProbes.md).
+
+**Next.** Count run callbacks across the exact probe trace and fuse the selected scheduling pass.

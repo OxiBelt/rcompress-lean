@@ -907,3 +907,7 @@ import RCompress.Algorithms.Waves.HistorySpace
 import RCompress.Algorithms.Waves.ShortcutPlan
 import RCompress.Algorithms.Waves.VerifiedChoice
 import RCompress.Algorithms.Waves.CheckedChoice
+import RCompress.Algorithms.Waves.ShortcutBands
+import RCompress.Algorithms.Waves.RunGeneration
+import RCompress.Algorithms.Waves.BandFolding
+import RCompress.Algorithms.Waves.BandProbes

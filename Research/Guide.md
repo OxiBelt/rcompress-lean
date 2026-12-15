@@ -672,3 +672,7 @@ Each study gives its own model, scope and reproducible checks.
 - [A weighted query with a width-only probe bound](WaveShortcutPlan.md) combines mandatory distances, useful limits and class skipping under an external history ceiling.
 - [An executable minimum-history witness](WaveVerifiedChoice.md) recovers and certifies a least-demand plan with a minimum fee at that demand.
 - [Checked history-aware replay](WaveCheckedChoice.md) distinguishes preflight refusal and policy failure and supplies a universal fallback budget.
+- [Minimal constant-distance operand runs](WaveShortcutBands.md) compresses a maximal operand stream into an increasing ramp and constant tail.
+- [Division-free generation of operand runs](WaveRunGeneration.md) feeds constant-distance runs directly to an arbitrary fold.
+- [Run generation fused with the price scan](WaveBandFolding.md) turns full-stream pricing into an exact token fold across packet boundaries.
+- [Checked replay with token-only price probes](WaveBandProbes.md) removes expanded operand lists from the search path while preserving the chosen tasks.

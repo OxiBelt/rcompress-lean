@@ -1838,3 +1838,15 @@ jobs:
       - name: Separate source refusal, policy infeasibility and exact execution under credit
         run: |
           .lake/build/bin/WReadStudy | cmp - Research/Data/WRead.csv
+      - name: Check minimal run counts against all adjacent changes and replay operands
+        run: |
+          .lake/build/bin/WBandStudy | cmp - Research/Data/WBand.csv
+      - name: Verify streamed run counts, exact small expansions and long saturated tails
+        run: |
+          .lake/build/bin/WRunGenStudy | cmp - Research/Data/WRunGen.csv
+      - name: Compare token-only probes with byte folds, packet splits and all short partitions
+        run: |
+          .lake/build/bin/WFoldRunStudy | cmp - Research/Data/WFoldRun.csv
+      - name: Compare checked probe decisions, cost, task and output preservation
+        run: |
+          .lake/build/bin/WProbeStudy | cmp - Research/Data/WProbe.csv
