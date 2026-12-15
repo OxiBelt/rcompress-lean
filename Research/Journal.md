@@ -6991,3 +6991,21 @@ the same workload and each directory placement.
 [Derivation and limits](WavePrefix.md).
 
 **Next.** Use the replacement lemma as the completeness direction of an executable dynamic program.
+
+## 247.2 · Exact weighted scheduling with one start per mode
+
+**Proof.** Every table entry certifies feasibility and a lower bound against all legal plans. The result agrees with exhaustive search including failure. With any positive-width mode the optimized decoder agrees with the bounded scalar reader.
+
+**Evidence.** There are 485 strict gains over the best single mode in 2,780 weighted problems. A constant issue fee yields none. On 65-byte patterns with fee three plus twice depth, 63 of 64 benefit.
+[Derivation and limits](WaveRecurrence.md).
+
+**Next.** Extend the reduction to whole frontiers and separate the boundary-computation cost from the recurrence.
+
+## 247.2.1 · What a schedule cost must preserve
+
+**Proof.** An inflationary monotone mode extension preserves the replacement argument. The generic filter keeps a pairwise incomparable subset covering every price. Quadratic live-lane fees can break the recurrence.
+
+**Evidence.** Thirty-two antichain inputs check against the all-pairs filter. A 256-way tie produces one price while a 256-point antichain must retain every label.
+[Derivation and limits](WaveOrder.md).
+
+**Next.** Use the generic reduction and filter in a certified multiobjective recurrence.

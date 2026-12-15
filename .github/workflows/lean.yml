@@ -1673,3 +1673,9 @@ jobs:
       - name: Test prefix contraction and start relocation against all small schedules
         run: |
           .lake/build/bin/WPrefixStudy | cmp - Research/Data/WPrefix.csv
+      - name: Compare adaptive scheduling to the best single mode and exhaustive minima
+        run: |
+          .lake/build/bin/WDPStudy | cmp - Research/Data/WDP.csv
+      - name: Check full antichains, dominated rows and ties under a partial order
+        run: |
+          .lake/build/bin/WOrderStudy | cmp - Research/Data/WOrder.csv

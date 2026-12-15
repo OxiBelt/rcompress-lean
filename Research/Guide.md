@@ -617,3 +617,5 @@ Each study gives its own model, scope and reproducible checks.
 - [A monotone lower endpoint for every legal start](WaveLimits.md) reduces the set of legal cuts to one prefix maximum per mode.
 - [An exhaustive oracle for weighted issues](WaveOracle.md) enumerates all allowed ordered partitions and checks each piece by descriptor substitution.
 - [Moving the last issue to its earliest legal start](WavePrefix.md) eliminates all other final cut positions for nonnegative per-mode prices.
+- [Exact weighted scheduling with one start per mode](WaveRecurrence.md) builds minimum-fee schedules with a stored price and a shared traceback per prefix.
+- [What a schedule cost must preserve](WaveOrder.md) lifts last-issue pruning to ordered updates and gives a width-dependent counterexample.

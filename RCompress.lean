@@ -852,3 +852,5 @@ import RCompress.Algorithms.Waves.DoublingWork
 import RCompress.Algorithms.Waves.WaveLimits
 import RCompress.Algorithms.Waves.WaveOracle
 import RCompress.Algorithms.Waves.WavePrefix
+import RCompress.Algorithms.Waves.WaveRecurrence
+import RCompress.Algorithms.Waves.WaveOrder
