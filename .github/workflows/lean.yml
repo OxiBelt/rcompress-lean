@@ -971,3 +971,8 @@ jobs:
           .lake/build/bin/DZThinStudy | cmp - Research/Data/DZThin.csv
           .lake/build/bin/DZProfileStudy .lake/dzprofile | cmp - Research/Data/DZProfile.csv
           .lake/build/bin/DZCacheStudy --quick | cmp - Research/Data/DZCacheQuick.csv
+      - name: Verify exact price slopes and endpoint reuse in the complete dynamic header
+        run: |
+          .lake/build/bin/DZCurveStudy --quick | cmp - Research/Data/DZCurveQuick.csv
+          .lake/build/bin/DZPairStudy .lake/dzpair | cmp - Research/Data/DZPair.csv
+          .lake/build/bin/DZLocalStudy | cmp - Research/Data/DZLocal.csv

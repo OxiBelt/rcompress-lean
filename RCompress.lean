@@ -530,3 +530,15 @@ import RCompress.Spec.LongPrices
 import RCompress.Cost.CurveBounds
 import RCompress.Algorithms.PriceEndpoints
 import RCompress.Cost.EndpointRuns
+import RCompress.Cost.ColdLimit
+import RCompress.Algorithms.SparseEndpoints
+import RCompress.Cost.LongMultiplicity
+import RCompress.Experiments.LongPair
+import RCompress.Algorithms.ResponseTable
+import RCompress.Algorithms.EndpointSearch
+import RCompress.Formats.Deflate.PairedHeader
+import RCompress.Cost.PairSchedule
+import RCompress.Spec.PriceCurves
+import RCompress.Cost.LongGradient
+import RCompress.Cost.LongConcavity
+import RCompress.Algorithms.ResponseSum

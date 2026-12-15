@@ -1,0 +1,12 @@
+case,widths,runs,curves,slopes,infeasible,needs18,peak
+alice29.txt.bin,186,15,252,7,64,0,2
+asyoulik.txt.bin,192,15,215,15,64,0,3
+cp.html.bin,171,10,267,6,64,0,2
+fields.c.bin,171,11,215,6,64,0,2
+grammar.lsp.bin,183,14,223,6,64,0,2
+kennedy.xls.bin,1,1,8,1,64,0,0
+lcet10.txt.bin,172,9,257,6,64,0,2
+plrabn12.txt.bin,178,16,257,7,64,0,2
+ptt5.bin,97,38,258,7,64,0,1
+sum.bin,2,2,8,1,64,0,0
+xargs.1.bin,186,19,216,6,64,0,2

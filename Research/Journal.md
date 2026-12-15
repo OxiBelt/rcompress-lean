@@ -3979,3 +3979,43 @@ observation lost information. [Formula and checks](DeflateHeaderEndpoints.md).
 
 **Next.** Determine when the second solve can be omitted
 and bound the exceptions in a whole header.
+
+## 206l.15 · Derive the long-price column from one or two calls
+
+**Proof.** The second evaluation is confined to a short
+residue range. The mandatory end code lets at most one
+run per valid header enter it.
+
+**Evidence.** The two implementations agreed on 163,328
+entries. Dropping the marker condition permits two
+exceptions. [Counts and counterexample](DeflateOneException.md).
+
+**Next.** Reuse these prices in the full header search
+and prove the resulting bytes unchanged.
+
+## 206l.16 · Replace repeated solves with table queries
+
+**Proof.** Reusing the endpoint table leaves every emitted
+bit unchanged. The full header search needs at most
+81,408 zero-run requests across the short-price triples.
+
+**Evidence.** The corpus cost model counted 218,432
+arithmetic attempts and 547,536 constituent reads.
+No second requests were needed there.
+[Table and corpus](DeflateEndpointTable.md).
+
+**Next.** Compress the aggregate response for each price
+triple using its finite differences.
+
+## 206l.17 · Characterize the aggregate price function
+
+**Proof.** Enabled prices have common availability.
+Their six differences decrease weakly. The first
+increment constrains both space and the initial price.
+
+**Evidence.** The largest first increment across the
+two sample groups was three. This leaves the true cap
+open. [Equations and cases](DeflatePriceSlopes.md).
+
+**Next.** Use spacing between runs and construct a
+legal alphabet pair at the sharp limit.

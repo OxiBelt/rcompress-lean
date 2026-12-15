@@ -330,3 +330,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Early width feasibility](DeflateEarlyWidth.md) cuts the sharp arithmetic pass limit from 1,113 to 318 with the same ordered candidates.
 - [All-alphabet arithmetic pricing](DeflatePriceProfile.md) preserves exact metadata selection and the minimum complete header cost.
 - [Two endpoint observations](DeflateHeaderEndpoints.md) recover every price for code 18 with a proof for all zero-run lengths.
+- [One exceptional run](DeflateOneException.md) uses the mandatory end marker to limit second endpoint calculations.
+- [Endpoint table integration](DeflateEndpointTable.md) preserves the exact arithmetic writer bytes and bounds zero-run solver requests.
+- [Zero-run price differences](DeflatePriceSlopes.md) prove concavity and three simultaneous bounds on the first increment.
