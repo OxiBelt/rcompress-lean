@@ -676,3 +676,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Division-free generation of operand runs](WaveRunGeneration.md) feeds constant-distance runs directly to an arbitrary fold.
 - [Run generation fused with the price scan](WaveBandFolding.md) turns full-stream pricing into an exact token fold across packet boundaries.
 - [Checked replay with token-only price probes](WaveBandProbes.md) removes expanded operand lists from the search path while preserving the chosen tasks.
+- [Counting command work across changing ceilings](WaveProbeTrace.md) derives the exact sequence of price probes and the number of generated runs.
+- [One cached dispatch threshold per match](WaveSetupChoice.md) minimizes additive setup cost and preserves arbitrary byte consumers.
+- [One uncertain run price for an entire workload](WaveSetupEnvelope.md) reduces the worst regret of an assignment to two endpoint evaluations.
+- [Single-traversal pruning with interchangeable witnesses](WavePreorderPruning.md) keeps one witness per efficient equivalence class with a sharp comparison bound.
+- [Pareto mixtures of address generators](WaveSetupPareto.md) keeps all efficient endpoint regrets and a concrete per-copy decision for each.
+- [Certified minimax setup assignment](WaveSetupRobust.md) selects a least-worst-regret policy and proves pointwise coverage throughout the fee interval.

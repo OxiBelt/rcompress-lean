@@ -7522,3 +7522,57 @@ the same workload and each directory placement.
 [Derivation and limits](WaveBandProbes.md).
 
 **Next.** Count run callbacks across the exact probe trace and fuse the selected scheduling pass.
+
+## 247.7.6.4 · Counting command work across changing ceilings
+
+**Proof.** The probe log contains no repeated position and has exactly the recorded decision count. On valid input, command visits per probe lie between the token count and the byte count.
+
+**Evidence.** 2,005 decision probes covered 131,058 operand positions in 27,115 commands including 7,302 identical literal visits. Pricing run setup at three address units gives 419 wins, 229 losses and 216 ties.
+[Derivation and limits](WaveProbeTrace.md).
+
+**Next.** Study adaptive setup selection per copy and remove byte-list construction from witness generation.
+
+## 247.7.6.4.1 · One cached dispatch threshold per match
+
+**Proof.** A precomputed threshold decides exactly when run generation weakly beats per-byte addressing. Independent choices minimize total setup among all assignments, with ties going to runs.
+
+**Evidence.** 3,249 decisions matched 58,194 assignment costs. In 784 cases a mixed assignment strictly beat both uniform strategies.
+[Derivation and limits](WaveSetupChoice.md).
+
+**Next.** Model an uncertain common setup fee, where independent minimization can miss an advantageous mixture.
+
+## 247.7.6.4.2 · One uncertain run price for an entire workload
+
+**Proof.** For a fixed assignment, excess setup cost over the price-aware optimum is bounded by the greater endpoint loss. Every mask can be bound to an operand-preserving consumer and its charge is exact.
+
+**Evidence.** 7,308 assignment and interval pairs matched 48,720 rate checks. The midpoint rule lost to the minimax assignment on 40 of 252 workloads.
+[Derivation and limits](WaveSetupEnvelope.md).
+
+**Next.** Construct an efficient set of endpoint losses rather than testing every bit mask.
+
+## 247.7.6.4.2.5 · Single-traversal pruning with interchangeable witnesses
+
+**Proof.** Each surviving element is an original candidate, every original is covered and no two survivors are comparable. A fully incomparable pool incurs exactly n(n−1) directed tests.
+
+**Evidence.** 114 comparisons to exhaustive all-pairs filtering examined 2,148 candidates and retained 564 representatives.
+[Derivation and limits](WavePreorderPruning.md).
+
+**Next.** Prune partial assignments on their two endpoint regrets, preserving reconstruction even for interchangeable decisions.
+
+## 247.7.6.4.3 · Pareto mixtures of address generators
+
+**Proof.** The dynamic program computes exactly the two-coordinate antichain. Its size is at most one plus the smaller cross-endpoint regret of the respective price-aware assignments.
+
+**Evidence.** 36 pools with 2,044 possible masks produced 640 labels. In the eight-job binary family all 256 masks survived.
+[Derivation and limits](WaveSetupPareto.md).
+
+**Next.** Select robust assignments and prove whether an exponential antichain can occur on legal token streams.
+
+## 247.7.6.4.4 · Certified minimax setup assignment
+
+**Proof.** A uniform regret target over an ordered integer interval is achievable precisely when it covers the selected peak. A fixed mask dominates a rival on all rates exactly when it dominates on the endpoints.
+
+**Evidence.** 1,125 workload intervals and 24,525 mask checks matched the full-rate oracle. Minimax strictly improved on midpoint calibration in 207 cases.
+[Derivation and limits](WaveSetupRobust.md).
+
+**Next.** Identify inputs on which exact endpoint fronts grow exponentially and exploit the structure of their rates.

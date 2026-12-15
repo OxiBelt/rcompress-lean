@@ -1850,3 +1850,21 @@ jobs:
       - name: Compare checked probe decisions, cost, task and output preservation
         run: |
           .lake/build/bin/WProbeStudy | cmp - Research/Data/WProbe.csv
+      - name: Count distinct cap probes, actual run work and setup tradeoffs
+        run: |
+          .lake/build/bin/WTraceStudy | cmp - Research/Data/WTrace.csv
+      - name: Compare cached mixed schedules with all address-generation choices
+        run: |
+          .lake/build/bin/WSwitchStudy | cmp - Research/Data/WSwitch.csv
+      - name: Compare endpoint regret with every rate and assignment on short workloads
+        run: |
+          .lake/build/bin/WRobStudy | cmp - Research/Data/WRob.csv
+      - name: Verify preorder coverage and tight comparison counts on tied and incomparable pools
+        run: |
+          .lake/build/bin/WKeepStudy | cmp - Research/Data/WKeep.csv
+      - name: Compare pruned endpoint mixtures to exhaustive assignment prices
+        run: |
+          .lake/build/bin/WPairStudy | cmp - Research/Data/WPair.csv
+      - name: Check robust cost and all-rate dominance for every assignment
+        run: |
+          .lake/build/bin/WGuardStudy | cmp - Research/Data/WGuard.csv

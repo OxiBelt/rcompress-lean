@@ -911,3 +911,9 @@ import RCompress.Algorithms.Waves.ShortcutBands
 import RCompress.Algorithms.Waves.RunGeneration
 import RCompress.Algorithms.Waves.BandFolding
 import RCompress.Algorithms.Waves.BandProbes
+import RCompress.Algorithms.Waves.ProbeTrace
+import RCompress.Algorithms.Waves.SetupChoice
+import RCompress.Algorithms.Waves.SetupEnvelope
+import RCompress.Algorithms.Waves.PreorderPruning
+import RCompress.Algorithms.Waves.SetupPareto
+import RCompress.Algorithms.Waves.SetupRobust
