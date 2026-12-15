@@ -4883,3 +4883,17 @@ partitions agree, including 128 overflow cases.
 
 **Next.** Count the live states when only the
 decoded integer is observable.
+
+## 226 · Exactly 57 bits for a pending varint
+
+**Proof.** Pending prefixes of length k give 128^k
+states. Appending digit one distinguishes all
+lengths and all previous digits, even when only
+the numeric value is returned.
+
+**Evidence.** 41,137 dense indices round-trip. Removing
+the highest bit produces a collision.
+[Derivation and limits](ContainerVarintMinimum.md).
+
+**Next.** Turn the distinguishing observation into
+a fixed-width executable register.

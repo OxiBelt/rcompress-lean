@@ -1184,3 +1184,6 @@ jobs:
       - name: Cross-check packet partitions and nonminimal Shared Brotli lengths
         run: |
           .lake/build/bin/VLexStudy | cmp - Research/Data/VLex.csv
+      - name: Test distinguishing tails and the 57-bit state boundary
+        run: |
+          .lake/build/bin/VWidthStudy | cmp - Research/Data/VWidth.csv
