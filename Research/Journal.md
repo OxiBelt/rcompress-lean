@@ -5386,3 +5386,43 @@ lists with and without external competitors.
 
 **Next.** Derive the two required orderings from actual file
 positions and combine the scans.
+
+## 233.8.8j · Include every competitor on both sides
+
+**Proof.** Each side uses the opposite list as an external
+input after orienting its comparisons. The combined output is
+the original all-pairs frontier in query order.
+
+**Evidence.** Ignoring the opposite side retained 373
+dominated rows. [Model and global oracle](ContainerTradeDuality.md).
+
+**Next.** Count the work of both scans, including stopped
+probes and comparisons against equal-cost positions.
+
+## 233.8.8k · Audit work on both halves of a Pareto selection
+
+**Proof.** With K total candidates, at most 2(K−1) head tests
+and 5K score slots suffice. All positive side lengths admit
+a matching abstract input.
+
+**Evidence.** 1,600 additional ordered list pairs passed
+both the exhaustive output and charge checks.
+[Counting rule and caveats](ContainerTradeWork.md).
+
+**Next.** Obtain the two ordered lists from the file's own
+header byte counts and prove the global result.
+
+## 233.8.8l · Derive both scans from physical position
+
+**Proof.** The queue is the maximum of opposite monotone
+weights. Their crossing determines two ordered segments.
+Reversing one and exchanging the cost axes of the other
+discharges the global comparison hypotheses.
+
+**Evidence.** All 6,240 candidates matched the quadratic
+filter. The 1,025-cut test with every chunk listed reached
+the 2,048 head-test limit.
+[Oriented list construction](ContainerPlacementWings.md).
+
+**Next.** State the final optimum directly over the
+independently materialized wire examples.

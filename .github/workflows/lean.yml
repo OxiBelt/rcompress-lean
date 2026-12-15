@@ -1289,3 +1289,12 @@ jobs:
       - name: Compare the bidirectional eligibility scan with an all-pairs filter
         run: |
           .lake/build/bin/TScanStudy | cmp - Research/Data/TScan.csv
+      - name: Compare dual scans with a global Pareto filter and retain duplicate scores
+        run: |
+          .lake/build/bin/TDualStudy | cmp - Research/Data/TDual.csv
+      - name: Check exact head traffic and score slots on ties and unequal sides
+        run: |
+          .lake/build/bin/TWorkStudy | cmp - Research/Data/TWork.csv
+      - name: Verify global frontier order and traffic on real placement scores
+        run: |
+          .lake/build/bin/TWingStudy | cmp - Research/Data/TWing.csv

@@ -459,3 +459,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Directional comparisons](ContainerTradeOrder.md) reduce strict dominance to oriented lexicographic tests and preserve tied placements.
 - [Streaming dominance queries](ContainerTradeStream.md) share one eligible minimum across increasing queue limits.
 - [Ordered Pareto scan](ContainerTradeScan.md) returns exactly the nondominated target rows in input order, even with external competitors.
+- [Joint Pareto selection](ContainerTradeDuality.md) unites both sides of a queue minimum and preserves the exact list, with ties.
+- [Tight linear comparison charges](ContainerTradeWork.md) prove the two-list upper bounds and matching families for all positive side lengths.
+- [Linear Pareto filtering](ContainerPlacementWings.md) obtains the two ordered lists directly from header weights and proves global equality.
