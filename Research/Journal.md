@@ -8107,3 +8107,39 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateJointBudget.md).
 
 **Next.** Supply independently checked wire vectors and keep separate price fronts across workloads.
+
+## 249.5 · Gzip and zlib vectors from joint fixed parsing
+
+**Proof.** Every selected raw block with empty preset gives a valid gzip member for a valid header. The zlib writer admits the supplied matching preset. Both stored lengths follow from the fixed-block size plus the relevant wrapper overhead.
+
+**Evidence.** 26 raw blocks and 26 zlib files include four presets. GNU gzip checked 22 gzip members and pigz checked the 22 zlib files without presets. Lean packet readers checked all zlib files and the 22 bare raw streams.
+[Derivation and limits](DeflateJointVectors.md).
+
+**Next.** Measure separate workload reductions and retain a reproducible frontier for the fixed selector.
+
+## 249.6 · Bounds on retained fixed-price distances
+
+**Proof.** At most min(width,cap) distance alternatives survive at a given length. When cap ≥ 2w−2 there are at most fourteen, one per distinct number of extra distance bits.
+
+**Evidence.** On 252 repeated-prefix controls, 546 of 6,166 eligible length-three matches survived. The maximum was six on the tested distance range.
+[Derivation and limits](DeflateJointPruning.md).
+
+**Next.** Separate comparison groups by length, then characterize exact substitution at large history limits.
+
+## 249.6.1 · Disjoint comparison groups by match length
+
+**Proof.** A filter constant on comparable records commutes with insertion pruning. Applied to fixed-code matches this gives list equality, including ties, for the distance group of each specified length.
+
+**Evidence.** 2,904 length groups returned identical lists. In 206 unsaturated groups multiple surviving distances had the same price.
+[Derivation and limits](DeflateJointLengths.md).
+
+**Next.** Find a complete-order rule for saturated histories and test it on actual fixed distance alphabets.
+
+## 249.6.2 · Exact dominance above a sharp saturation threshold
+
+**Proof.** If cap ≥ 2w−2, one copy universally dominates another exactly when its clipped distance is at least as large. Among caps covering w the threshold is necessary for the general scheduling rule.
+
+**Evidence.** All 152,952 saturated controls agreed. Below the threshold the simplified fixed comparison made 370 invalid approvals and missed 841 valid ones.
+[Derivation and limits](DeflateJointSaturation.md).
+
+**Next.** Bound the remaining price classes by a logarithmic function of issue width and reduce them without all-pairs comparison.

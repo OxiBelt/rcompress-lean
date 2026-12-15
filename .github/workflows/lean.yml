@@ -2045,3 +2045,27 @@ jobs:
       - name: Check budget thresholds, early rejection and exact stored sizes on every admissible parse
         run: |
           .lake/build/bin/FBudgetStudy | cmp - Research/Data/FBudget.csv
+      - name: Check cross-token DEFLATE, gzip and preset zlib plans against packet readers
+        run: |
+          .lake/build/bin/FVectorsStudy .lake/joint-fixed-vectors | cmp - Research/Data/FVectors.csv
+          for f in .lake/joint-fixed-vectors/*.zz
+          do
+            base=${f%.zz}
+            if test -f "$base.dict"
+            then
+              .lake/build/bin/Pipe zlib 2 4096 "$base.dict" < "$f" | cmp - "$base.bin"
+            else
+              gzip -dc < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe zlib 2 4096 < "$f" | cmp - "$base.bin"
+              .lake/build/bin/Pipe deflate 1 2 4096 < "$base.raw" | cmp - "$base.bin"
+            fi
+          done
+      - name: Check exact match retention limits on repeated-prefix workloads
+        run: |
+          .lake/build/bin/FPruneStudy | cmp - Research/Data/FPrune.csv
+      - name: Compare per-length selection with global pruning and find unsaturated price ties
+        run: |
+          .lake/build/bin/FLengthStudy | cmp - Research/Data/FLength.csv
+      - name: Check exact saturated price classes and failures below the threshold
+        run: |
+          .lake/build/bin/FSatStudy | cmp - Research/Data/FSat.csv

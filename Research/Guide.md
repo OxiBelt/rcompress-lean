@@ -750,3 +750,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Optimal bit prices across all fixed-block spellings](DeflateJointBits.md) establishes joint efficiency against independent physical block and scheduling witnesses.
 - [Optimal stored-byte and issue frontiers](DeflateJointBytes.md) prunes once more after byte rounding and certifies the minimum across every fixed-stream spelling.
 - [The least fixed block under a replay ceiling](DeflateJointBudget.md) returns a minimum-byte fixed block from a supplied issue budget and proves early infeasibility.
+- [Gzip and zlib vectors from joint fixed parsing](DeflateJointVectors.md) wraps selected blocks with optional gzip fields or zlib presets and preserves round trips.
+- [Bounds on retained fixed-price distances](DeflateJointPruning.md) limits the number of surviving alternatives at one length before consulting suffix rows.
+- [Disjoint comparison groups by match length](DeflateJointLengths.md) preserves exact witness order when pruning each length group independently.
+- [Exact dominance above a sharp saturation threshold](DeflateJointSaturation.md) reduces direct substitution to clipped distance order and fixed bit charge at sufficient history.

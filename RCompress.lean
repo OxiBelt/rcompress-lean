@@ -977,3 +977,7 @@ import RCompress.Formats.Deflate.JointBits
 import RCompress.Algorithms.Waves.PriceProjection
 import RCompress.Formats.Deflate.JointBytes
 import RCompress.Formats.Deflate.JointBudget
+import RCompress.Formats.Deflate.JointVectors
+import RCompress.Formats.Deflate.JointPruning
+import RCompress.Formats.Deflate.JointLengths
+import RCompress.Formats.Deflate.JointSaturation
