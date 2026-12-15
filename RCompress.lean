@@ -614,3 +614,5 @@ import RCompress.Algorithms.BidAlternative
 import RCompress.Cost.TwoSidedBid
 import RCompress.Cost.CombRepair
 import RCompress.Experiments.PriceCorrection
+import RCompress.Prefix.DyadicOrder
+import RCompress.Prefix.DyadicBudget

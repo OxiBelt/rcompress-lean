@@ -4225,3 +4225,17 @@ the optimum. Presorting reduced misses to 9,032.
 
 **Next.** Isolate what sorting can guarantee in the tie
 pass, before any residual filling.
+
+## 206q.9 · Resolve all crossing ties as a dyadic subset problem
+
+**Proof.** For ordered positive frequencies, every nonzero later
+stake divides earlier stakes. Greedy selection minimizes the unused
+room across all subsets. The same residual is computable with a
+depth-sized histogram on unsorted input.
+
+**Evidence.** The order and bucket oracles enumerated 7,194,944
+and 8,957,949 subsets respectively.
+[Counterexample, limits and handoff](PrefixPriceProjection.md).
+
+**Next.** Reuse price calculations across potential donors when
+searching legal DEFLATE metadata alphabets.

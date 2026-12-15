@@ -355,3 +355,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Sharp additive loss](PrefixBidSharp.md) constructs a family with exact gap equal to maximum frequency minus depth.
 - [Reverse one-leaf search](PrefixReverse.md) gives the minimum edit charge by one test per leaf of an overfull reference.
 - [Two-sided prefix construction](PrefixTwoSides.md) closes the entire adverse family and retains a distinct five-bit counterexample.
+- [Dyadic tie selection](PrefixPriceProjection.md) proves optimal residual capacity by descending stakes and by a bounded histogram.

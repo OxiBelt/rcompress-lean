@@ -1012,3 +1012,7 @@ jobs:
         run: |
           .lake/build/bin/PReverseStudy | cmp - Research/Data/PReverse.csv
           .lake/build/bin/PFixStudy --quick | cmp - Research/Data/PFixQuick.csv
+      - name: Prove exact dyadic tie selection and compare gap budgets with exhaustive subsets
+        run: |
+          .lake/build/bin/POrderStudy | cmp - Research/Data/POrder.csv
+          .lake/build/bin/PBudgetStudy | cmp - Research/Data/PBudget.csv
