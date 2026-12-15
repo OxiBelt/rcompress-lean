@@ -500,3 +500,5 @@ Each study gives its own model, scope and reproducible checks.
 - [Certifying the block correction at large exponents](ContainerTilePowers.md) computes the intercept in a log-width bound while keeping the huge powers symbolic.
 - [Two affine constraints on the exact rank width](ContainerTilePlane.md) combines a long recurrence jump with the correction for boundary crossings.
 - [An exact rank width in one integer quotient](ContainerTileExact.md) computes the family minimum for all 63-bit extents using three 64-bit constants.
+- [An exact division-free capacity query](ContainerTileShift.md) replaces the quotient with two independent wide products and two upper-half extractions.
+- [Inverting checkpoint budgets](ContainerTileBudget.md) proves an exact extent cutoff and the Pareto choices for repeated decisions.

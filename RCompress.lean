@@ -759,3 +759,5 @@ import RCompress.Formats.Container.TileProducts
 import RCompress.Formats.Container.TilePowers
 import RCompress.Formats.Container.TilePlane
 import RCompress.Formats.Container.TileExact
+import RCompress.Formats.Container.TileShift
+import RCompress.Formats.Container.TileBudget

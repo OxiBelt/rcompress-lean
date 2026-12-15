@@ -1394,3 +1394,9 @@ jobs:
       - name: Verify compact rational recovery, 128-bit safety and full-domain width boundaries
         run: |
           .lake/build/bin/TExactStudy | cmp - Research/Data/TExact.csv
+      - name: Compare scaled high halves to exact division including refusal and carry cases
+        run: |
+          .lake/build/bin/TShiftStudy | cmp - Research/Data/TShift.csv
+      - name: Compare direct products, cached prices and reusable admission cutoffs
+        run: |
+          .lake/build/bin/TBudgetStudy | cmp - Research/Data/TBudget.csv

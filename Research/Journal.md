@@ -5864,3 +5864,34 @@ correction to the natural quotient.
 
 **Next.** Investigate replacing the constant division
 with a short multiply and shift sequence.
+
+## 242.68 · An exact division-free capacity query
+
+**Proof.** The nested shifts equal the rational quotient
+throughout the full extent domain. The fixed-width
+product paths have independent no-borrow and no-wrap
+proofs.
+
+**Evidence.** 139,697 comparisons include all small values
+through 65,535, high-bit refusals, an arithmetic grid
+and values near powers of two.
+[Derivation and limits](ContainerTileShift.md).
+
+**Next.** Invert the storage requirement and compare
+admission paths under separate workload assumptions.
+
+## 242.69 · Inverting checkpoint budgets
+
+**Proof.** The largest extent fitting w bits follows
+from a single clipped quotient. Two products suffice
+to decide a single pair without division. Three reuse
+plans have an exact work and storage frontier.
+
+**Evidence.** Sixteen budgets and four batch sizes
+per budget agree on every decision. With 64 bits
+the boundary is 103 and with 128 bits it is 206.
+[Derivation and limits](ContainerTileBudget.md).
+
+**Next.** Connect word histories to canonical bytes
+and test that restoring a rank preserves every future
+acceptance decision.
