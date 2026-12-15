@@ -1310,3 +1310,6 @@ jobs:
       - name: Verify consumer admission and all complete-frame results with packet caps
         run: |
           .lake/build/bin/LPairStudy | cmp - Research/Data/LPair.csv
+      - name: Compare packet archives and chunk caps across codec and continuation fixtures
+        run: |
+          .lake/build/bin/LExecStudy | cmp - Research/Data/LExec.csv

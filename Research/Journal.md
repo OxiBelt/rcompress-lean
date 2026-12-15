@@ -5481,3 +5481,17 @@ combinations. [Fusion law and transaction boundary](ContainerValidatedSink.md).
 
 **Next.** Use the resource machine as the consumer and retain
 the exact unused output allowance.
+
+## 235 · Execute the resource machine during packet receipt
+
+**Proof.** The validated sink result is exactly an independent
+structural witness, successful execution with the reported
+remaining credit, and a final machine. The archive projection
+agrees with the original extractor on concatenated packets.
+
+**Evidence.** 6,984 splits passed across both footer conventions,
+both padding profiles and both checksum-key settings.
+[Interface and limits](ContainerPacketExecution.md).
+
+**Next.** Derive the exact allowance, including the price of
+hidden, compressed and repeated metadata resources.

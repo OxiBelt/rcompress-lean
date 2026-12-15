@@ -469,3 +469,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Packet layout validation](PacketLayout.md) combines compact or extended order checking, the directory queue, the first repeat and the final footer.
 - [Permanent layout failure](ContainerEarlyLayout.md) stops irreparable inputs before all chunk callbacks while preserving inspection.
 - [Validated consumer fusion](ContainerValidatedSink.md) interleaves structure and arbitrary resource operations with exact success and failure semantics.
+- [Packet extraction](ContainerPacketExecution.md) proves archive, remaining credit and body-cap semantics without a required frame list.
