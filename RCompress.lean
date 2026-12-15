@@ -830,3 +830,6 @@ import RCompress.Formats.Container.PeakPlacement
 import RCompress.Formats.Container.PeakCounterexample
 import RCompress.Formats.Container.PeakColumns
 import RCompress.Formats.Container.PeakPlanner
+import RCompress.Formats.Container.PlacedSpelling
+import RCompress.Formats.Container.SpellingDominance
+import RCompress.Formats.Container.SpellingFrontier

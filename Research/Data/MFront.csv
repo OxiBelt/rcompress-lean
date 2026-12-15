@@ -1,0 +1,6 @@
+source,gaps,attempts,admitted,efficient_attempts,plan_rows,distinct_costs
+empty,1,487,0,0,0,0
+three,4,1948,1948,9,3,3
+width,4,1948,922,2,2,2
+echo,4,1948,1461,6,2,2
+padding,5,2435,1139,3,2,2

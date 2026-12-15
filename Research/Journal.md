@@ -6793,3 +6793,30 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerPeakPlanner.md).
 
 **Next.** Consider the full spelling alternatives at each gap, including intentionally widened lengths and footer fields.
+
+## 245.2.1 · A larger search domain for inserted metadata
+
+**Proof.** Wire validity, admissibility, a displacement equation and a footer equation exactly characterize the legal spelling family. The original writer is a member whenever placement succeeds.
+
+**Evidence.** 2,592 variable-width attempts produce 2,576 accepted frames. Sixteen report a size that cannot fit the chosen one-byte footer field.
+[Derivation and limits](ContainerPlacedSpelling.md).
+
+**Next.** Show the shortest solution covers other spellings on every measured cost coordinate.
+
+## 245.2.2 · One spelling covers all rivals at a fixed gap
+
+**Proof.** A shorter self-consistent directory cannot increase shifted address prices. The chosen footer minimizes both payload and field length. The canonical placement therefore covers any other legal spelling and equal length forces equal cost vectors.
+
+**Evidence.** All 2,223 admitted variants across four source families extract. Fifteen tie in length and all costs. The packed pressure decreases strictly on 756 variants under normalization.
+[Derivation and limits](ContainerSpellingDominance.md).
+
+**Next.** Lift gap-wise dominance to a certificate of global Pareto optimality over the expanded spelling family.
+
+## 245.2.3 · The exact placement frontier across metadata spellings
+
+**Proof.** The cost projection of the joint plan is exactly the nondominated subset of the expanded spelling relation. Every legal rival is weakly covered by a returned plan, even when several spellings tie.
+
+**Evidence.** The expanded oracle tries 8,766 combinations of gap, internal widths, framing widths and footer mode. The projected minima agree with the all-pairs filter on all five sources.
+[Derivation and limits](ContainerSpellingFrontier.md).
+
+**Next.** Identify the execution hypotheses under which relocating chunks preserves the observed application result.

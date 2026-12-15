@@ -586,3 +586,6 @@ Each study gives its own model, scope and reproducible checks.
 - [A 42-byte certificate against queue-first pruning](ContainerPeakCounterexample.md) proves the counterexample with three empty resources and no changed content.
 - [Fusing pressure into the placement cursors](ContainerPeakColumns.md) adds one scalar per direction and proves exact agreement with independent repricing.
 - [Direct emission from the packed peak frontier](ContainerPeakPlanner.md) proves the optimal set against single-placement observations and exact live packet budgets.
+- [A larger search domain for inserted metadata](ContainerPlacedSpelling.md) defines arbitrary encoded directory and footer choices without changing source chunks.
+- [One spelling covers all rivals at a fixed gap](ContainerSpellingDominance.md) proves size, arrival and pressure dominance under every ledger, with exact tie behavior.
+- [The exact placement frontier across metadata spellings](ContainerSpellingFrontier.md) compares the optimized plan with every legal directory and final footer encoding.

@@ -1607,3 +1607,12 @@ jobs:
       - name: Emit every jointly selected archive and compare charges with direct reads
         run: |
           .lake/build/bin/MPlanStudy | cmp - Research/Data/MPlan.csv
+      - name: Vary directory and footer widths and check stale displacements
+        run: |
+          .lake/build/bin/MFormStudy | cmp - Research/Data/MForm.csv
+      - name: Test nonminimal spellings with relocated rows and metadata echoes
+        run: |
+          .lake/build/bin/MMinStudy | cmp - Research/Data/MMin.csv
+      - name: Compare expanded all-pairs spelling oracles with planned cost triples
+        run: |
+          .lake/build/bin/MFrontStudy | cmp - Research/Data/MFront.csv
