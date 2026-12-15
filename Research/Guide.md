@@ -434,3 +434,5 @@ Each study gives its own model, scope and reproducible checks.
 - [The least self-consistent size from threshold events](ContainerSizeSweep.md) solves a monotone size equation exactly, even when several roots exist.
 - [Directory spans as moving address events](ContainerDirectoryPrice.md) accounts for later entries, repeated metadata and the outer length varint.
 - [A minimum directory among all legal spellings](ContainerDirectoryMinimum.md) checks the least price for writability and proves that failure rules out every valid candidate.
+- [Merge eight ordered threshold columns](ContainerThresholdMerge.md) uses physical pointer order for a linear comparison bound at a fixed insertion gap.
+- [Writing a directory at a selected physical gap](ContainerDirectoryWriter.md) checks the emitted frame, directory copies and pointer under explicit order and writability assumptions.

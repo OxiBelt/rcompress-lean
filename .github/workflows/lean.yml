@@ -1232,3 +1232,9 @@ jobs:
       - name: Check bounded placement selection against exhaustive candidates
         run: |
           .lake/build/bin/DPlaceStudy | cmp - Research/Data/DPlace.csv
+      - name: Verify threshold updates against direct address evaluation
+        run: |
+          .lake/build/bin/TMergeStudy | cmp - Research/Data/TMerge.csv
+      - name: Exercise placed writers and complete layout checks
+        run: |
+          .lake/build/bin/DFrontStudy | cmp - Research/Data/DFront.csv

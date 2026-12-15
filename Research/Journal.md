@@ -5118,3 +5118,34 @@ invalid templates have no solution.
 
 **Next.** Avoid sorting all address thresholds from
 scratch when the physical rows are ordered.
+
+## 233.6 · Merge eight ordered threshold columns
+
+**Proof.** Reversing the ordered later addresses
+and merging a possible repeat pointer yields
+sorted event columns. Their merge preserves the
+least directory and costs at most 33m comparisons
+including the sweep.
+
+**Evidence.** 144 configurations give 352,626 merge
+tests against 1,988,154 general sort tests. Both
+provide the same candidate and output.
+[Derivation and limits](ContainerThresholdMerge.md).
+
+**Next.** Emit the full placed frame and prove
+that its physical directory matches the chunks.
+
+## 233.7 · Writing a directory at a selected physical gap
+
+**Proof.** For plain sources and an admitted placement
+the whole frame passes inspection. The directory
+at that gap is no longer than any self-consistent
+candidate.
+
+**Evidence.** 636 placements test both bit conventions
+and terminal padding policies. Two valid frames
+for the same gap differ by one byte.
+[Derivation and limits](ContainerDirectoryWriter.md).
+
+**Next.** Share threshold work across a sequence
+of candidate insertion positions.
