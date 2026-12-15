@@ -411,3 +411,7 @@ Each study gives its own model, scope and reproducible checks.
 - [The exact live gzip header population](GzipHeaderMinimum.md) gives a prefix of at most 13 bytes for each of the 566,291,572,919,328 required states.
 - [Jointly optimal header checkpoints](GzipHeaderPacking.md) packs ordered lanes at their counting bound and proves the 117-lane transition.
 - [Requesting the longest safe header fragment](GzipHeaderPolling.md) minimizes requests under a packet cap and a uniform allowance for read-ahead.
+
+## Shared Brotli packet lengths and framing
+
+- [A packet reader for Shared Brotli lengths](ContainerVarintReader.md) recognizes bounded base-128 fields and returns the original bytes, including redundant groups.

@@ -4869,3 +4869,17 @@ The driver preserves the supplied suffix.
 
 **Next.** Apply the interruption analysis to variable
 integers in Shared Brotli containers.
+
+## 225 · A packet reader for Shared Brotli lengths
+
+**Proof.** The waiting state equals the complete
+continuation-byte prefix. Acceptance recovers the
+value, spelling and unused tail. An attempted
+ninth continuation fails immediately.
+
+**Evidence.** 1,316 inputs and 66,630 three-packet
+partitions agree, including 128 overflow cases.
+[Derivation and limits](ContainerVarintReader.md).
+
+**Next.** Count the live states when only the
+decoded integer is observable.

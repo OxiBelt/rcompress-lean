@@ -1181,3 +1181,6 @@ jobs:
       - name: Compare adaptive polling with legal request schedules on each workload
         run: |
           .lake/build/bin/CWhenStudy | cmp - Research/Data/CWhen.csv
+      - name: Cross-check packet partitions and nonminimal Shared Brotli lengths
+        run: |
+          .lake/build/bin/VLexStudy | cmp - Research/Data/VLex.csv
