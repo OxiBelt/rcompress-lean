@@ -367,3 +367,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Separator-aware run numbering](DeflateStatisticPacking.md) removes unattainable coordinates and recovers every positive-width price in thirty bits.
 - [Thirty bits are necessary](DeflateStatisticMinimum.md) realizes at least 541,789,769 distinct width-nine responses inside legal headers.
 - [A 181-bit joint key](DeflatePackedJointPrices.md) shares one budget across fifteen positive response vectors and all zero-run lengths.
+- [Sparse pricing](DeflateSparsePrices.md) proves the same 181-bit key with at most 150 table reads, and an exact modeled break-even condition.

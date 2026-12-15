@@ -1049,3 +1049,6 @@ jobs:
           .lake/build/bin/DBatchStudy | cmp - Research/Data/DBatch.csv
           .lake/build/bin/DGapsStudy | cmp - Research/Data/DGaps.csv
           .lake/build/bin/DZipStudy | cmp - Research/Data/DZip.csv
+      - name: Prove sparse rank equality and test the exact threshold for saving modeled work
+        run: |
+          .lake/build/bin/DSparseStudy | cmp - Research/Data/DSparse.csv

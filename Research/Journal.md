@@ -4349,3 +4349,16 @@ a maximum observed code width of 181.
 
 **Next.** Eliminate table reads for zero coordinates and
 derive an exact upper bound on the remaining calls.
+
+## 206z · Skip table reads with a zero skip distance
+
+**Proof.** The sparse rank is the same as the dense rank.
+A potential bounds support by 75 and gives an attainable
+150-read limit for width words of length at most 318.
+
+**Evidence.** With a test price of three and read price of
+two, the sparse path won 643 and lost 369 of the full-size
+grid cases. [Threshold model](DeflateSparsePrices.md).
+
+**Next.** Use full alphabet feasibility to tighten the bound
+for encodable books.
