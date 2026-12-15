@@ -485,3 +485,5 @@ Each study gives its own model, scope and reproducible checks.
 - [An exact checkpoint minimum](ContainerPrefixMinimum.md) counts the saved states required to decide arbitrary suffixes on equal-length prefixes.
 - [Byte-exact gap checkpoints](ContainerGapPacking.md) recover indices from received words and distinguish noncanonical padding with identical rows.
 - [Batched checkpoint digits](ContainerOffsetBatch.md) combine exact prefix records by rank arithmetic and certify fixed-width shifts.
+- [Variable-length resource histories](ContainerTileFamily.md) allow arbitrary padding and two visibility flags at a common encoded extent.
+- [Dense mixed-length ranks](ContainerTileCounting.md) count all padding and visibility choices using a four-number recurrence.

@@ -5649,3 +5649,28 @@ the exact number under the stated size condition.
 
 **Next.** Remove the fixed regional structure from the
 distinguishing family by admitting arbitrary runs of padding.
+
+## 242.1 · Let resources share a variable padding budget
+
+**Proof.** The total length and ordered copied rows recover
+every one-byte pad and four-byte resource, including the
+visibility bit. The generator covers the exact length class.
+
+**Evidence.** 8,155 words through 20 tile bytes had distinct
+encodings and directory lists within each length class.
+[Language and tests](ContainerTileFamily.md).
+
+**Next.** Count these histories without generating them all.
+
+## 242.2 · Rank tilings by byte length
+
+**Proof.** The count at n+4 is the count at n+3 plus
+twice the count at n. The rank partitions the interval by
+the leading tile and both inverse laws hold.
+
+**Evidence.** Exhaustive vectors through 20 and selected
+indices through 256 matched.
+[Recurrence and inverses](ContainerTileCounting.md).
+
+**Next.** Establish syntax and acceptance of the complete
+tiling family with a trailing directory.

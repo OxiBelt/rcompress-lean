@@ -1349,3 +1349,9 @@ jobs:
       - name: Verify order-preserving checkpoint concatenation and shift boundaries
         run: |
           .lake/build/bin/LBatchStudy | cmp - Research/Data/LBatch.csv
+      - name: Enumerate tile words with arbitrary padding and hidden flags
+        run: |
+          .lake/build/bin/TWordStudy | cmp - Research/Data/TWord.csv
+      - name: Check dense tile ranks and inverses against exhaustive word enumeration
+        run: |
+          .lake/build/bin/TCountStudy | cmp - Research/Data/TCount.csv

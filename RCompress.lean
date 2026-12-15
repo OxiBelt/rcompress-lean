@@ -744,3 +744,5 @@ import RCompress.Formats.Container.EmptySeparation
 import RCompress.Formats.Container.DirectoryMinimum
 import RCompress.Formats.Container.PackedGaps
 import RCompress.Formats.Container.OffsetBatch
+import RCompress.Formats.Container.TileWords
+import RCompress.Formats.Container.TileCounting
