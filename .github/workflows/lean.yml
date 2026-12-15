@@ -1044,3 +1044,8 @@ jobs:
           .lake/build/bin/DTilesStudy | cmp - Research/Data/DTiles.csv
           .lake/build/bin/DFillStudy .lake/dfill | cmp - Research/Data/DFill.csv
           .lake/build/bin/DCountStudy | cmp - Research/Data/DCount.csv
+      - name: Check the joint key law, shared cache offsets and weighted inverse
+        run: |
+          .lake/build/bin/DBatchStudy | cmp - Research/Data/DBatch.csv
+          .lake/build/bin/DGapsStudy | cmp - Research/Data/DGaps.csv
+          .lake/build/bin/DZipStudy | cmp - Research/Data/DZip.csv

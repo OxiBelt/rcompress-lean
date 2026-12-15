@@ -630,3 +630,6 @@ import RCompress.Formats.Deflate.PriceStatistics
 import RCompress.Formats.Deflate.DTilesModel
 import RCompress.Formats.Deflate.DFillModel
 import RCompress.Formats.Deflate.PricePopulation
+import RCompress.Formats.Deflate.DBatchModel
+import RCompress.Formats.Deflate.DGapsModel
+import RCompress.Formats.Deflate.PackedPrices

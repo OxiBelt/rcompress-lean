@@ -1,0 +1,6 @@
+family,inputs,distinct,max_bits_at_least_one,max_columns
+grid-4,256,44,177,122
+grid-5,1024,93,178,122
+grid-6,4096,182,179,122
+grid-318,1024,315,181,126
+stripes,720,649,181,138

@@ -4336,3 +4336,16 @@ A smaller fixture suite exercised 2,763 explicit layouts.
 
 **Next.** Price several widths together and exploit their
 shared total budget.
+
+## 206y · Pack the full price equivalence using one shared length budget
+
+**Proof.** Fifteen positive-width summaries fit 172 bits jointly.
+Adding the zero-run multiset needs 181 bits in total. All
+partitions share one 44,660-count lookup grid.
+
+**Evidence.** The joint sweep included 7,120 width lists and
+a maximum observed code width of 181.
+[Rank, pooling and inverse](DeflatePackedJointPrices.md).
+
+**Next.** Eliminate table reads for zero coordinates and
+derive an exact upper bound on the remaining calls.
