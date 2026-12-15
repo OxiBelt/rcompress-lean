@@ -1084,3 +1084,7 @@ jobs:
       - name: Check exchange stopping, wire savings and two wrapper round trips
         run: |
           .lake/build/bin/XChooseStudy .lake/xchoose | cmp - Research/Data/XChoose.csv
+      - name: Recover gzip header states and expose one-byte observation collisions
+        run: |
+          .lake/build/bin/GCrcStudy | cmp - Research/Data/GCrc.csv
+          .lake/build/bin/GCrcStudy .lake/gcrc | cmp - Research/Data/GCrcVectors.csv

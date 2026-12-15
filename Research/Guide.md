@@ -379,3 +379,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Strict tree transpositions](DeflateExchangePrice.md) price both payload and header and certify the best single exchange under frozen metadata prices.
 - [Monotone exchange scan](DeflateExchangeWindow.md) preserves the best single swap score with at most 17 candidates per width on average.
 - [Bounded exchange training](DeflateExchangeTraining.md) certifies a non-growing raw stream and compares per-input cost frontiers for four search budgets.
+
+## Gzip header resumption and extra fields
+
+- [How much state survives two header checks?](GzipHeaderCRCState.md) proves the exact 16, 24 and 32-bit observation widths and constructs reachable gzip prefixes.

@@ -4475,3 +4475,18 @@ over eleven corpus files. Six files saved no bytes.
 
 **Next.** Study the information a gzip header reader
 must preserve across a stream interruption.
+
+## 207 · How much state survives two header checks?
+
+**Proof.** Two continuations whose lengths differ by
+k bytes for k from zero through two expose exactly
+16+8k independent state bits. Four timestamp bytes
+suffice to reach any target state.
+
+**Evidence.** Three projections of 65,536 selected states
+and 144 complete gzip members match. A one-byte
+gap misses a real distinction.
+[Derivation and limits](GzipHeaderCRCState.md).
+
+**Next.** Combine the checksum distinction with the
+length and flag obligations of a resumable reader.
