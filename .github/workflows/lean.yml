@@ -1796,3 +1796,15 @@ jobs:
       - name: Compare regular and class-skipping decision costs with every price threshold
         run: |
           .lake/build/bin/WSkipStudy | cmp - Research/Data/WSkip.csv
+      - name: Cross-check history transitions under a 32-bit numeric ceiling
+        run: |
+          .lake/build/bin/WKeysStudy | cmp - Research/Data/WKeys.csv
+      - name: Check the width-only ceiling and a family attaining every width
+        run: |
+          .lake/build/bin/WBreakStudy | cmp - Research/Data/WBreak.csv
+      - name: Test all isolated-copy partitions, permutations and invalid byte substitutions
+        run: |
+          .lake/build/bin/WUniformStudy | cmp - Research/Data/WUniform.csv
+      - name: Check exact capacities, plan replay and distinct optimal history prices
+        run: |
+          .lake/build/bin/WCurveStudy | cmp - Research/Data/WCurve.csv

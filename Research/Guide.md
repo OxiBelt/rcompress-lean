@@ -658,3 +658,7 @@ Each study gives its own model, scope and reproducible checks.
 - [History classes of one match](WaveCeilingClasses.md) identifies every distinct clipped view and each exact interval of equivalent history limits.
 - [Minimum history for a whole scheduler view](WaveCeilingIntervals.md) intersects exact token classes and proves a tight logical history bound.
 - [Bisection with equal-view intervals](WaveCeilingSearch.md) skips provably equivalent caps and records a counterexample to pointwise probe savings.
+- [Walking every distinct history class](WaveHistoryEvents.md) enumerates disjoint classes in order without a table of all candidate caps.
+- [A sharp width-only class bound](WaveHistoryBreakpoints.md) shrinks search to at most one useful history position per lane.
+- [An isolated match has uniform scheduling capacity](WaveUniformCeiling.md) reduces every legal isolated partition to mode capacities and exhibits a crossing failure.
+- [All width classes can change an optimal fee](WaveHistorySpectrum.md) constructs an exact one-mode solution and a strict price family.

@@ -893,3 +893,7 @@ import RCompress.Algorithms.Waves.BudgetSearch
 import RCompress.Algorithms.Waves.CeilingClasses
 import RCompress.Algorithms.Waves.CeilingIntervals
 import RCompress.Algorithms.Waves.CeilingSearch
+import RCompress.Algorithms.Waves.HistoryEvents
+import RCompress.Algorithms.Waves.HistoryBreakpoints
+import RCompress.Algorithms.Waves.UniformCeiling
+import RCompress.Algorithms.Waves.HistorySpectrum

@@ -7360,3 +7360,39 @@ the same workload and each directory placement.
 [Derivation and limits](WaveCeilingSearch.md).
 
 **Next.** Enumerate the interval endpoints when all nondominated history and schedule choices are needed.
+
+## 247.7.4.9.1 · Walking every distinct history class
+
+**Proof.** The strictly increasing walk visits each distinct view once and returns the actual required history of its representative.
+
+**Evidence.** 90 short and long controls yielded 768 keys under a 32-bit upper ceiling. Scanning to the earlier saturation limit took 3,578 positions.
+[Derivation and limits](WaveHistoryEvents.md).
+
+**Next.** Bound the number of representatives as a function of the width alone.
+
+## 247.7.4.9.2 · A sharp width-only class bound
+
+**Proof.** All representative caps lie in [R,R+(w−1)₊], where R is the mandatory distance. At most max(1,w) views survive. One valid unit-distance run attains the bound at every width.
+
+**Evidence.** 1,479 mixed controls checked the ceiling and 240 additional truncated or full ranges exercised the sharp family.
+[Derivation and limits](WaveHistoryBreakpoints.md).
+
+**Next.** Determine whether changes of view can force equally many changes of an actual optimal schedule price.
+
+## 247.7.4.9.3 · An isolated match has uniform scheduling capacity
+
+**Proof.** Each parent inside a single maximal copy behaves like subtraction of one constant. All legal tasks can be permuted, and their lane bounds are exact. Neither byte substitution nor concatenation is justified.
+
+**Evidence.** The short oracle checked 54,405 reversed schedules. The uniform planning stream would have given incorrect byte replay in 165 cases.
+[Derivation and limits](WaveUniformCeiling.md).
+
+**Next.** Derive sharp scalar price and history spectra for one-mode scheduling.
+
+## 247.7.4.9.4 · All width classes can change an optimal fee
+
+**Proof.** For a valid isolated copy and one positive-width mode, the optimal unit fee is the ceiling of length divided by reach. One distance-one copy of length at least w(w−1) distinguishes every cap 1 through w.
+
+**Evidence.** 4,320 independent scan comparisons replayed 20,319 issues. The sharp family exhibited a different price at every cap through each tested width.
+[Derivation and limits](WaveHistorySpectrum.md).
+
+**Next.** Count the ties on shorter copies and avoid evaluating every cap even within the useful window.
