@@ -5674,3 +5674,31 @@ indices through 256 matched.
 
 **Next.** Establish syntax and acceptance of the complete
 tiling family with a trailing directory.
+
+## 242.3 · Distinguishing histories by trailing directories
+
+**Proof.** At equal footer offsets the trailing-directory
+test reduces to equality of copied directories. The tile
+representation then forces equality of whole histories.
+
+**Evidence.** All 26,714 crossed frames parsed. Only 502
+passed inspection. Of the rejected pairs, 1,132 shared
+all addresses.
+[Derivation and limits](ContainerTileSeparation.md).
+
+**Next.** Carry the separating continuation through
+execution with zero decoded-byte credit.
+
+## 242.4 · Exact checkpoint capacity at zero output
+
+**Proof.** An idle machine executes each well-formed
+tiling at zero credit. A later directory distinguishes
+every unequal pair. The exact family state count at a
+known extent n is A(n).
+
+**Evidence.** 14,797 executable decisions agree with the
+independent acceptance test, including 736 successes.
+[Derivation and limits](ContainerTileMinimum.md).
+
+**Next.** Construct incremental ranking and resumption
+without a table of all histories.

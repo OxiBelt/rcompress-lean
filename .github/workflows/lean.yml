@@ -1355,3 +1355,9 @@ jobs:
       - name: Check dense tile ranks and inverses against exhaustive word enumeration
         run: |
           .lake/build/bin/TCountStudy | cmp - Research/Data/TCount.csv
+      - name: Compare full and packet syntax on crossed tilings and repeated offsets
+        run: |
+          .lake/build/bin/TTrailStudy | cmp - Research/Data/TTrail.csv
+      - name: Use directory continuations to distinguish visibility and padding histories
+        run: |
+          .lake/build/bin/TZeroStudy | cmp - Research/Data/TZero.csv

@@ -487,3 +487,5 @@ Each study gives its own model, scope and reproducible checks.
 - [Batched checkpoint digits](ContainerOffsetBatch.md) combine exact prefix records by rank arithmetic and certify fixed-width shifts.
 - [Variable-length resource histories](ContainerTileFamily.md) allow arbitrary padding and two visibility flags at a common encoded extent.
 - [Dense mixed-length ranks](ContainerTileCounting.md) count all padding and visibility choices using a four-number recurrence.
+- [Distinguishing histories by trailing directories](ContainerTileSeparation.md) shows why a list of resource addresses alone cannot decide a later directory.
+- [Exact checkpoint capacity at zero output](ContainerTileMinimum.md) separates even histories that cost nothing in decoded payload bytes.
