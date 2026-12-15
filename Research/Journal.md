@@ -7135,3 +7135,48 @@ the same workload and each directory placement.
 [Derivation and limits](WaveDyadicStorage.md).
 
 **Next.** Implement an actual multi-level store with one ring per retained depth and check every jump and overwrite.
+
+## 247.4.2 · A verified bank of circular jump columns
+
+**Proof.** The one-byte step returns every required predecessor distance and advances all level invariants. The total number of live cells and their bit-vector payload stay fixed, including after wrap.
+
+**Evidence.** 280 examples check 390,544 level results across 88,760 input positions against absolute descriptor tables. The tests include widths zero and one and inactive upper levels.
+[Derivation and limits](WaveCompactRings.md).
+
+**Next.** Use this bank to update all mode boundaries without absolute output indices.
+
+## 247.4.3 · Updating wave lengths without absolute counters
+
+**Proof.** The maximum legal suffix width updates by two minima and one increment using the new relative jump. Column fallback is exact for sufficiently deep modes. A closed formula gives the smallest universal computed depth under this coverage contract.
+
+**Evidence.** 17,080 updates over 48 inputs include 8,784 uses of width-only resolution and agree with global predecessor calculations.
+[Derivation and limits](WaveBoundaryScan.md).
+
+**Next.** Connect the ring and reach updates to a single packet state with no full input trace.
+
+## 247.4.4 · A resumable boundary engine with bounded state
+
+**Proof.** A valid operation stream and a covered mode menu produce the exact global boundaries at every prefix. Arbitrary packets regroup identically. Slot counts and reach limits hold even when the input is invalid.
+
+**Evidence.** 28 runs include 6,132 endpoint comparisons and 2,072 split checks. Invalid cases include distance zero and excessive backward addresses.
+[Derivation and limits](WaveBoundaryEngine.md).
+
+**Next.** Use the recovered widths directly as relative indices into the weighted and Pareto recurrences.
+
+## 247.4.5 · Fusing the relative sweep with schedule reconstruction
+
+**Proof.** The fused array equals the full dynamic table, including all unreachable cells, cost ties and stored witnesses. Weighted execution with a positive-width mode agrees with the bounded scalar reference.
+
+**Evidence.** 57,240 prefix rows include 42,951 Pareto labels. All stored prices and reverse witnesses agree on six menu types, three weighted prices and two frontier metrics.
+[Derivation and limits](WaveScheduleTable.md).
+
+**Next.** Bound the operation counts and separate bounded price estimation from the full traceback table.
+
+## 247.4.6 · Exact historical request and weighted extension budgets
+
+**Proof.** Level j requires at most n−2^j lookups when 2^(j+1) < W, with truncation at zero. Unit distance attains this simultaneously. The unpruned price recurrence makes one extension for every positive width at every nonempty endpoint.
+
+**Evidence.** 416 trials include 4,096-byte streams. At width 128 the worst bound is 24,513 historical queries, compared with 15,735 on the mixed case and zero on literals.
+[Derivation and limits](WaveModeTraffic.md).
+
+**Next.** Retain a window of weighted answers and derive smaller exact mode sets when reaches coincide.

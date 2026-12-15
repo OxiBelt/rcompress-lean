@@ -633,3 +633,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Physical slots for relative lookups](WaveRelativeIndex.md) refines recent-position histories to a bounded circular array whose next write has a precise age.
 - [The exact observable alphabet of a cached jump](WaveLagAlphabet.md) proves a minimal independent fixed-width representation for future second-hop queries.
 - [Why a smaller alphabet may save no cell bits](WaveDyadicStorage.md) derives an exact closed form for all dyadic-width history payloads.
+- [A verified bank of circular jump columns](WaveCompactRings.md) combines different history horizons and fixed-width element types in one update.
+- [Updating wave lengths without absolute counters](WaveBoundaryScan.md) expresses every legal start as a bounded relative reach.
+- [A resumable boundary engine with bounded state](WaveBoundaryEngine.md) exposes a packet state for all modes and distinguishes memory invariants from valid-input equations.
+- [Fusing the relative sweep with schedule reconstruction](WaveScheduleTable.md) reproduces every weighted and Pareto traceback from one pass over the operations.
+- [Exact historical request and weighted extension budgets](WaveModeTraffic.md) measures dependency lookup work separately from trying each mode.

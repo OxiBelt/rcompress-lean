@@ -1721,3 +1721,18 @@ jobs:
       - name: Verify slot savings separately from per-cell alphabet reductions
         run: |
           .lake/build/bin/WDyadStudy | cmp - Research/Data/WDyad.csv
+      - name: Check multi-level bank histories against synchronous absolute lane tables
+        run: |
+          .lake/build/bin/WBankStudy | cmp - Research/Data/WBank.csv
+      - name: Compare capped suffix lengths to the global prefix equations
+        run: |
+          .lake/build/bin/WReachStudy | cmp - Research/Data/WReach.csv
+      - name: Check all stream prefixes and packet cuts including invalid operation lists
+        run: |
+          .lake/build/bin/WStateStudy | cmp - Research/Data/WState.csv
+      - name: Compare each weighted and Pareto table row including reconstruction traces
+        run: |
+          .lake/build/bin/WTableStudy | cmp - Research/Data/WTable.csv
+      - name: Check warm-up costs and tight relative table traffic on long traces
+        run: |
+          .lake/build/bin/WTrafficStudy | cmp - Research/Data/WTraffic.csv

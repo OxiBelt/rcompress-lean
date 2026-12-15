@@ -868,3 +868,8 @@ import RCompress.Algorithms.Waves.RelativeWitness
 import RCompress.Algorithms.Waves.RelativeIndex
 import RCompress.Algorithms.Waves.LagAlphabet
 import RCompress.Algorithms.Waves.DyadicStorage
+import RCompress.Algorithms.Waves.CompactRings
+import RCompress.Algorithms.Waves.BoundaryScan
+import RCompress.Algorithms.Waves.BoundaryEngine
+import RCompress.Algorithms.Waves.ScheduleTable
+import RCompress.Algorithms.Waves.ModeTraffic
