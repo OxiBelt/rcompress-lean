@@ -531,3 +531,5 @@ Each study gives its own model, scope and reproducible checks.
 - [Minimum-count cuts for long rank histories](ContainerTileSchedule.md) splits in order at whole tiles and proves a count bound from the maximum unused extent.
 - [A bit codec for bounded rank intervals](ContainerTileBlockCodec.md) encodes a series of bounded groups and leaves trailing bits available to the caller.
 - [Use the next tile to shorten the preceding rank](ContainerTileBlockTrade.md) narrows each block alphabet without a new marker and proves canonical decoding.
+- [Exact bit lengths for independent restart runs](ContainerRestartLengths.md) counts the possible bit lengths of a chain of rank blocks and proves a tight field-size bound.
+- [Joint count and span tags](ContainerRestartTags.md) numbers the restart directory at minimum cardinality when both block count and run length are requested.

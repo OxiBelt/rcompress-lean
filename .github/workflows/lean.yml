@@ -1469,3 +1469,9 @@ jobs:
       - name: Compare dependency depth, peak extent and bit counts per workload
         run: |
           .lake/build/bin/TTradeStudy | cmp - Research/Data/TTrade.csv
+      - name: Enumerate attainable prices and test the rank width envelope
+        run: |
+          .lake/build/bin/TPriceStudy | cmp - Research/Data/TPrice.csv
+      - name: Check triangular rank codes, reserved fields and partial tags
+        run: |
+          .lake/build/bin/TTagStudy | cmp - Research/Data/TTag.csv

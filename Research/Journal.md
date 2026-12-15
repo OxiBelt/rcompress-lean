@@ -6242,3 +6242,33 @@ when rank dependency depth is included.
 
 **Next.** Determine exactly how much information
 is needed to locate independently decodable runs.
+
+## 242.83 · Exact bit lengths for independent restart runs
+
+**Proof.** A nonempty chain of m blocks admits exactly
+m possible rank lengths. They depend only on the
+number of later blocks starting with a resource,
+which is sufficient and necessary to locate the end.
+
+**Evidence.** At 100 caps all 1,500 predicted witness
+lengths are realized. A further 6,400 shape
+patterns match the formula.
+[Derivation and limits](ContainerRestartLengths.md).
+
+**Next.** Number the block count and length jointly
+when a chain can contain between one and D blocks.
+
+## 242.84 · Joint count and span tags
+
+**Proof.** A run of between one and D blocks needs
+exactly D(D+1)/2 possible descriptors. Consecutive
+triangular intervals cover the code space with
+both inverse laws.
+
+**Evidence.** The register study accepts 32,364 fields,
+rejects 16,002 unused patterns and refuses all
+32,363 nonempty one-bit truncations.
+[Derivation and limits](ContainerRestartTags.md).
+
+**Next.** Connect the tags to independently addressed
+rank payloads and require their claims to match.
