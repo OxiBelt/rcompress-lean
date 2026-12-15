@@ -1,0 +1,5 @@
+third_threshold,early,position,span,payload,available,file,queue,resources,notes
+false,true,60,132,130,192,16395,55,18,2
+false,false,64,128,127,192,16391,59,18,2
+true,true,64,133,131,197,2097163,59,18,2
+true,false,68,128,127,196,2097158,63,18,2

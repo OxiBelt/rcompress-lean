@@ -714,3 +714,5 @@ import RCompress.Formats.Container.PositiveThreshold
 import RCompress.Formats.Container.PointerRelease
 import RCompress.Formats.Container.PriceColumns
 import RCompress.Formats.Container.AllSizes
+import RCompress.Formats.Container.PlacementTrade
+import RCompress.Formats.Container.PlacementCascade

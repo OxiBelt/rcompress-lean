@@ -5255,3 +5255,30 @@ ranges from 436 to 452 directory bytes.
 
 **Next.** Include queue pressure and file cost
 in a separate Pareto frontier for each source.
+
+## 233.8.8 · Recover file, queue and availability costs without re-encoding
+
+**Proof.** The span, absolute split and the original copied-header
+weights determine all three observations. Earlier positions with
+no greater file size also have no later directory completion.
+
+**Evidence.** 273 complete files and 5,597 pairs agreed, including
+two distinct footer pointer widths.
+[Measurements and proof](ContainerPlacementCosts.md).
+
+**Next.** Challenge the tempting stronger claim that moving a
+directory later always delays its availability.
+
+## 233.8.8a · Refute monotone availability
+
+**Proof.** A normalized baseline of 127 admits a tie and a strict
+reversal, using two coincident thresholds and one more crossing.
+The [complete-file vectors](ContainerPlacementCascade.md) retain
+the same decoded content in both cases.
+
+**Evidence.** In the longer pair the directory moves from offset
+64 to 68, yet its end moves from 197 to 196. Peak copied bytes
+rise from 59 to 63.
+
+**Next.** Recognize legal gaps by their immediate nonpadding
+neighbors so the search can retain these competing choices.
