@@ -1178,3 +1178,6 @@ jobs:
       - name: Check independent lane restoration and exact checkpoint width thresholds
         run: |
           .lake/build/bin/CPackStudy | cmp - Research/Data/CPack.csv
+      - name: Compare adaptive polling with legal request schedules on each workload
+        run: |
+          .lake/build/bin/CWhenStudy | cmp - Research/Data/CWhen.csv

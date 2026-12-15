@@ -687,3 +687,4 @@ import RCompress.Formats.Gzip.HeaderNumbering
 import RCompress.Formats.Gzip.CReachModel
 import RCompress.Formats.Gzip.HeaderMinimum
 import RCompress.Formats.Gzip.HeaderPacking
+import RCompress.Formats.Gzip.HeaderPolling

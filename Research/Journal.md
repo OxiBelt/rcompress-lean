@@ -4854,3 +4854,18 @@ word. Packing 64 saves bits but no words.
 
 **Next.** Exploit minimum continuation lengths to
 minimize polling subject to bounded overread.
+
+## 224 · Requesting the longest safe header fragment
+
+**Proof.** An incomplete header can request exactly
+up to its shortest completion distance plus the
+allowance, subject to the cap. Repeated maximal
+requests minimize their count on every whole header.
+
+**Evidence.** Eight workloads produce 148 configurations.
+Small cases compare with 36,880 enumerated schedules.
+The driver preserves the supplied suffix.
+[Derivation and limits](GzipHeaderPolling.md).
+
+**Next.** Apply the interruption analysis to variable
+integers in Shared Brotli containers.
