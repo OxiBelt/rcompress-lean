@@ -991,3 +991,8 @@ jobs:
         run: |
           .lake/build/bin/DDualStudy | cmp - Research/Data/DDual.csv
           .lake/build/bin/DScaleStudy | cmp - Research/Data/DScale.csv
+      - name: Compare unbounded fixed-token support savings with a proven bounded literal repair
+        run: |
+          awk -F, 'NR==1 || $1==1 || $1==8' Research/Data/DGap.csv > .lake/DGapQuick.csv
+          .lake/build/bin/DGapStudy .lake/dgap-fast --quick | cmp - .lake/DGapQuick.csv
+          .lake/build/bin/DSmallStudy .lake/dsmall | cmp - Research/Data/DSmall.csv

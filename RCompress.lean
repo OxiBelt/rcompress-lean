@@ -567,3 +567,13 @@ import RCompress.Spec.SurplusHistogram
 import RCompress.Cost.OneSlotGap
 import RCompress.Experiments.ScaledBooks
 import RCompress.Cost.SupportSeparation
+import RCompress.Experiments.SurplusTokens
+import RCompress.Cost.SurplusEvents
+import RCompress.Cost.SurplusTotal
+import RCompress.Formats.Deflate.SurplusReplay
+import RCompress.Cost.GapWire
+import RCompress.Algorithms.LastLiteral
+import RCompress.Formats.Deflate.LastAvailable
+import RCompress.Cost.EndpointCharge
+import RCompress.Experiments.ReparseScript
+import RCompress.Cost.RepairLimit

@@ -342,3 +342,5 @@ Each study gives its own model, scope and reproducible checks.
 
 - [Independent slot-price certificates](PrefixSlotPrice.md) derive lower bounds even from overfull reference books.
 - [Depth-15 support penalty](DeflateSlotPenalty.md) exhibits an exact 2k-bit price difference from one extra symbol.
+- [Unbounded fixed-token saving](DeflateUnbounded.md) proves that one alternate match changes both optimal payload and complete-block costs without a constant bound.
+- [Literal-end repair](DeflateLiteralRepair.md) proves a single-token change limits the previous growth to two bytes for the constructed family.

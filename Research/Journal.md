@@ -4098,3 +4098,30 @@ histograms. [Proof and interpretation](DeflateSlotPenalty.md).
 
 **Next.** Realize the histograms with lossless matches
 and lift the penalty through header and byte costs.
+
+## 206p · Turn the support penalty into a file family
+
+**Proof.** The two trained bodies differ by 2k−5 bits.
+Any requested byte gap against every strict dynamic
+block with those tokens is attainable.
+
+**Evidence.** Both external readers recovered all twenty
+files at the ten materialized scales.
+[Theorem and physical tests](DeflateUnbounded.md).
+
+**Next.** Relax the fixed-token restriction and determine
+how expensive a one-literal repair can be.
+
+## 206q · Challenge the fixed-token assumption
+
+**Proof.** Shortening a 258 and emitting the exposed
+literal works precisely when its code exists in the
+target book. On the previous family a 14-bit bound
+suffices, independent of scale.
+
+**Evidence.** Of 256 seed values, 242 were unavailable.
+Seven complete strict streams passed the two reference
+readers. [Boundary and rejected cases](DeflateLiteralRepair.md).
+
+**Next.** Explore bounded alternatives to full codebook
+training and repeated header optimization.
