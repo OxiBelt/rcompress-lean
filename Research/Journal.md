@@ -8251,3 +8251,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdJointTariff.md).
 
 **Next.** Prove full and bounded graph price coverage and compare the minimum with the earlier exact bit solver.
+
+## 250.3 · Joint predefined-FSE and issue search
+
+**Proof.** On full graphs the minimum agrees with the previous exact bit-only solver. Every selected parse gives actual sequence execution for bounded blocks and direct task replay. The full objective equals the independent product oracle.
+
+**Evidence.** 56 workloads and 13,419 enumerated parses produced 81 efficient pairs. 23 workloads had multiple prices. Small controls compare 9,789 full product outcomes.
+[Derivation and limits](ZstdJointBitSearch.md).
+
+**Next.** Quantify the coding state retained per literal count and prune offsets before they join the graph.
+
+## 250.4 · Packing the pending predefined coding key
+
+**Proof.** The literal class is below four and match class below three, with zero successor literal class on a final match. A radix-fifteen key is invertible and fits 21 bits through 131,072 tokens. Each row has a corresponding finite bound.
+
+**Evidence.** All 1,966,096 syntactic key values at the largest limit were covered by the arithmetic grid. On the short generated cases 13,898 labels were checked separately.
+[Derivation and limits](ZstdJointClasses.md).
+
+**Next.** Test stronger coding dominance between unequal keys and prune repeated offset alternatives.
+
+## 250.5 · Pruning explicit offsets in the predefined profile
+
+**Proof.** Coding simulation at equal match length holds exactly when the proposed offset value needs no more extra bits. The same comparison handles nonfinal update charges, preserving the complete joint frontier.
+
+**Evidence.** 45 workloads reduced 3,453 original edges to 2,411 while preserving all 72 observed efficient prices and their witness replays.
+[Derivation and limits](ZstdJointOffsets.md).
+
+**Next.** Compare pending states over possible earlier literals so more continuations can be pruned safely.

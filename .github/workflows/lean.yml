@@ -2105,3 +2105,12 @@ jobs:
       - name: Compare every small-path transducer charge with the grouped block score
         run: |
           .lake/build/bin/ZBitStudy | cmp - Research/Data/ZBit.csv
+      - name: Compare complete bit search, legal group execution and exhaustive issue choices
+        run: |
+          .lake/build/bin/ZSearchStudy | cmp - Research/Data/ZSearch.csv
+      - name: Verify deferred state packing across every field value and actual suffix rows
+        run: |
+          .lake/build/bin/ZClassStudy | cmp - Research/Data/ZClass.csv
+      - name: Check equal joint prices and reduced edge sets under explicit offsets
+        run: |
+          .lake/build/bin/ZOfferStudy | cmp - Research/Data/ZOffer.csv

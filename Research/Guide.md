@@ -769,3 +769,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Deferred literal pricing for Zstandard](ZstdJointSplit.md) charges offsets and match lengths immediately while retaining the open literal count.
 - [Closing deferred literal counts on whole paths](ZstdJointLiterals.md) reproduces the original FSE quotient tally with a token-native right fold.
 - [A token-native exact bit tariff](ZstdJointTariff.md) turns the split sequence state into a deterministic encoder contract for the joint graph.
+- [Joint predefined-FSE and issue search](ZstdJointBitSearch.md) combines exact explicit sequence pricing with the shared direct continuation parser.
+- [Packing the pending predefined coding key](ZstdJointClasses.md) bounds and packs the unfinished literal context in 21 bits for a single block.
+- [Pruning explicit offsets in the predefined profile](ZstdJointOffsets.md) reduces the universal coding test to one scalar offset comparison on equal lengths.

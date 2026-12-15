@@ -993,3 +993,6 @@ import RCompress.Formats.Deflate.JointBandSearch
 import RCompress.Formats.Zstd.Joint.FusedParseZstd
 import RCompress.Formats.Zstd.Joint.DeferredLiterals
 import RCompress.Formats.Zstd.Joint.BitTariff
+import RCompress.Formats.Zstd.Joint.BitSearch
+import RCompress.Formats.Zstd.Joint.BitClasses
+import RCompress.Formats.Zstd.Joint.ExplicitOffers
