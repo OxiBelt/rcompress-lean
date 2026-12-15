@@ -1122,3 +1122,6 @@ jobs:
         run: |
           .lake/build/bin/GFlagStudy | cmp - Research/Data/GFlag.csv
           .lake/build/bin/GHighStudy | cmp - Research/Data/GHigh.csv
+      - name: Check the tight dense certificate and maximal extra payload witnesses
+        run: |
+          .lake/build/bin/GBoundsStudy | cmp - Research/Data/GBounds.csv

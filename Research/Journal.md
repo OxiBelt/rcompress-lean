@@ -4596,3 +4596,19 @@ position masks on small layouts.
 
 **Next.** Look for a legal region attaining the full
 63-read saving.
+
+## 217 · Attaining the 63-read validation gap
+
+**Proof.** At most 63 early high length bytes may
+be omitted in the dense example. The remaining tests
+force acceptance, and no smaller certificate exists
+on that example.
+
+**Evidence.** At 16,383 records the minimum is 49,086
+positions versus 49,149 ordinary probes. The first
+saving appears at 16,321 records.
+[Derivation and limits](GzipValidationBounds.md).
+
+**Next.** Determine whether an adaptive reader can
+take those savings without paying extra on another
+valid input.

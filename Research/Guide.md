@@ -390,3 +390,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Optimal descriptor reads at fixed transfer width](GzipSubfieldIntervals.md) separates freely positioned intervals from reads constrained to aligned blocks.
 - [All alignment prices in one descriptor pass](GzipAlignedSubfields.md) replaces repeated scans with a gap sum or a short difference array, with sharp phase bounds.
 - [Three probes for validation and a sharp size threshold](GzipSubfieldValidation.md) separates syntactic acceptance from full descriptor recovery and bounds the savings of competing certificates.
+- [Attaining the 63-read validation gap](GzipValidationBounds.md) constructs maximum-density regions admitting smaller validation certificates.
