@@ -772,3 +772,5 @@ import RCompress.Formats.Container.TilePredict
 import RCompress.Formats.Container.TileLookup
 import RCompress.Formats.Container.TileAnchors
 import RCompress.Formats.Container.TileAnchored
+import RCompress.Formats.Container.TilePackets
+import RCompress.Formats.Container.TileCutCount

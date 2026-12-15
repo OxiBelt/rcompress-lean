@@ -6060,3 +6060,33 @@ the modeled reconstruction steps from 90,071 to
 
 **Next.** Carry a partial tile and a live register
 across byte packet boundaries.
+
+## 242.73 · Ranking histories across partial byte packets
+
+**Proof.** The byte fold preserves a prefix invariant.
+Finalization equals whole mixed-rank encoding on all
+inputs. Splitting into arbitrary packets preserves
+that result and every successful code restores the bytes.
+
+**Evidence.** 61,614 cuts agree with 26,424 inside
+partially received tiles. All 588 impossible resource
+starts were refused immediately.
+[Derivation and limits](ContainerTilePackets.md).
+
+**Next.** Count exactly the states needed to pause
+at any byte, including an incomplete introduction.
+
+## 242.731 · A complete numbering of live packet cuts
+
+**Proof.** Each abstract point realizes its stated
+machine state. Every successful prefix belongs to
+the catalogue. Serializing the live register and
+phase gives the exact rank of that point.
+
+**Evidence.** 2,074 probes across the five disjoint
+ranges matched parser states and reconstructed
+indices under the two conventions.
+[Derivation and limits](ContainerTileCutCount.md).
+
+**Next.** Show that any two of the reachable prefixes
+have distinguishable mixed-rank continuations.

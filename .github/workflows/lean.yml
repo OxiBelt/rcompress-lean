@@ -1433,3 +1433,9 @@ jobs:
       - name: Check all cached providers and measure directional step counts
         run: |
           .lake/build/bin/TAnchoredStudy | cmp - Research/Data/TAnchored.csv
+      - name: Compare packet cuts, partial tiles and early length refusals with whole encoding
+        run: |
+          .lake/build/bin/TPacketStudy | cmp - Research/Data/TPacket.csv
+      - name: Recover all five checkpoint ranges and their live machine states
+        run: |
+          .lake/build/bin/TCutStudy | cmp - Research/Data/TCut.csv

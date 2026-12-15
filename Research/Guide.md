@@ -513,3 +513,5 @@ Each study gives its own model, scope and reproducible checks.
 - [Restoring a mixed index from one window](ContainerTileLookup.md) uses the same count state for the last extent decision and the first inverse step.
 - [The exact count-window cache frontier](ContainerTileAnchors.md) optimizes worst-case initialization work under asymmetric forward and backward charges.
 - [An indexed inverse with reusable count windows](ContainerTileAnchored.md) instantiates the cache frontier with a verified array and two directional recurrence loops.
+- [Ranking histories across partial byte packets](ContainerTilePackets.md) consumes canonical prefixes at arbitrary byte boundaries with early overflow refusal.
+- [A complete numbering of live packet cuts](ContainerTileCutCount.md) combines incomplete introductions, tile boundaries and three partial resource phases.
