@@ -1568,3 +1568,15 @@ jobs:
       - name: Test the peak savings criterion on early and late directory pairs
         run: |
           .lake/build/bin/KOrderStudy | cmp - Research/Data/KOrder.csv
+      - name: Check variable width directories and arithmetic near the largest fields
+        run: |
+          .lake/build/bin/KFillStudy | cmp - Research/Data/KFill.csv
+      - name: Read back size, row and footer positions across both conventions
+        run: |
+          .lake/build/bin/KWireStudy | cmp - Research/Data/KWire.csv
+      - name: Check witness extraction with zero decoded credit and byte edits
+        run: |
+          .lake/build/bin/KValidStudy | cmp - Research/Data/KValid.csv
+      - name: Verify sharp maxima and their critical packet cuts
+        run: |
+          .lake/build/bin/KSharpStudy | cmp - Research/Data/KSharp.csv

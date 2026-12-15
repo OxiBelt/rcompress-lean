@@ -6676,3 +6676,39 @@ the same workload and each directory placement.
 [Derivation and limits](ContainerPeakOrder.md).
 
 **Next.** Make every directory body size of at least eight bytes realizable and prove the cap bound is sharp on the full range.
+
+## 244.6.1 · Filling every legal directory size with four-byte headers
+
+**Proof.** For every n from eight through the 63-bit limit the emitted directory body has length n. Its row count is minimal among nonempty directories with four-byte copies.
+
+**Evidence.** 511 emitted directories are checked by the independent parser. Twenty large boundary cases exercise arithmetic without allocating the wire.
+[Derivation and limits](ContainerDirectoryFill.md).
+
+**Next.** Put the witness after the corresponding empty resources and attach a backwards-readable footer.
+
+## 244.6.2 · A framed directory witness at every large cap
+
+**Proof.** For every cap from eight through 2^63−1, the constructed frame satisfies the byte relation. All bodies fit the cap. The pointer and footer field fit even when the whole mathematical file exceeds the largest single varint.
+
+**Evidence.** 268 frame parses recover the planned rows and endpoints. At body sizes 670 and 671 the directory pointer moves from 125 to 129 and the footer grows by one.
+[Derivation and limits](ContainerDirectoryWitness.md).
+
+**Next.** Prove closure, ordering, extraction with zero output credit and equality to the predicted peaks.
+
+## 244.6.3 · Zero-credit witnesses with exact admission thresholds
+
+**Proof.** The actual directory copies and offsets agree. Both profiles and packet decoders return one empty result per row at zero decoded credit. The requested extent is the exact smallest permitted body cap.
+
+**Evidence.** 84 profile and size combinations produce 504 cap and policy checks. All 336 targeted one-bit edits were refused.
+[Derivation and limits](ContainerWitnessArchive.md).
+
+**Next.** Evaluate both peaks symbolically and prove the sharp simultaneous gain.
+
+## 244.6.4 · Tight archive savings at every body cap from eight
+
+**Proof.** For each body cap between eight and 2^63−1, the difference between buffered and packed peaks reaches cap plus eight. Both component bounds are equalities and both maxima occur on a zero-output-credit frame.
+
+**Evidence.** 258 materialized archives include every cap 8 to 256. At cap 4,096, the variable-byte peaks are 4,848, 4,839 and 744.
+[Derivation and limits](ContainerMaximumSavings.md).
+
+**Next.** Determine what changes below eight, where a directory cannot describe even one ordinary empty raw resource.

@@ -573,3 +573,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Isolating byte savings from fixed register costs](ContainerRawPeak.md) gives the buffered reader its own exact peak and separates two sources of savings.
 - [Peak budgets without byte replay](ContainerPeakReplay.md) prices an entire parsed frame for the two decoders and a fixed-field control.
 - [When both peak reductions are simultaneously tight](ContainerPeakOrder.md) characterizes exact equality by one critical visit in the layout walk.
+- [Filling every legal directory size with four-byte headers](ContainerDirectoryFill.md) synthesizes exact-length directories with the fewest rows in the specified family.
+- [A framed directory witness at every large cap](ContainerDirectoryWitness.md) adds empty raw resources, a fully extended field and a short footer.
+- [Zero-credit witnesses with exact admission thresholds](ContainerWitnessArchive.md) establishes successful extraction for the exact-size wire family.
+- [Tight archive savings at every body cap from eight](ContainerMaximumSavings.md) attains both storage bounds with the same admitted archive.

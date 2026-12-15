@@ -817,3 +817,7 @@ import RCompress.Formats.Container.PackedPeak
 import RCompress.Formats.Container.RawPeak
 import RCompress.Formats.Container.PeakReplay
 import RCompress.Formats.Container.PeakOrder
+import RCompress.Formats.Container.DirectoryFill
+import RCompress.Formats.Container.DirectoryWitness
+import RCompress.Formats.Container.WitnessArchive
+import RCompress.Formats.Container.MaximumSavings
