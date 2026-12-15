@@ -420,3 +420,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Associative reduction of varint lanes](ContainerVarintLanes.md) combines speculative input bytes without consuming data beyond the terminating field.
 - [Minimum binary depth for termination detection](ContainerVarintDepth.md) matches all three structural lower bounds for a nine-lane recognition tree.
 - [Pareto schedules for speculative length reads](ContainerVarintPareto.md) optimizes staged grouping for each histogram and allowed overread separately.
+- [Bounded chunk delivery at any packet cut](ContainerChunkFeed.md) enforces a payload cap after the length and keeps the original header bytes.
+- [Delivering chunk series without an intermediate list](ContainerChunkFold.md) fuses repeated scanning with an ordered state update and exact absolute offsets.
+- [Packetized frame syntax with a reusable sink](ContainerFrameFeed.md) combines incremental signature and flag checks with ordered chunk delivery and a final callback.

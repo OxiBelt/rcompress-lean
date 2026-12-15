@@ -1199,3 +1199,12 @@ jobs:
       - name: Check nondominated probe schedules under separate workloads
         run: |
           .lake/build/bin/VCutStudy | cmp - Research/Data/VCut.csv
+      - name: Check partial payload progress and exact unread tails
+        run: |
+          .lake/build/bin/OBodyStudy | cmp - Research/Data/OBody.csv
+      - name: Verify repeated chunk delivery and fold composition
+        run: |
+          .lake/build/bin/ORepeatStudy | cmp - Research/Data/ORepeat.csv
+      - name: Compare framing under every selected segmentation
+        run: |
+          .lake/build/bin/OFrameStudy | cmp - Research/Data/OFrame.csv

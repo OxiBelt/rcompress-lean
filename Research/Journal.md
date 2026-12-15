@@ -4957,3 +4957,48 @@ retain 1,580 rows, including equal-cost ties.
 
 **Next.** Use the field scanner to deliver a bounded
 chunk while retaining the exact length spelling.
+
+## 229 · Bounded chunk delivery at any packet cut
+
+**Proof.** A consumed chunk agrees with its wire
+grammar and leaves the rest of the packet intact.
+A waiting prefix is shorter than nine plus the
+smaller of the payload cap and format maximum.
+
+**Evidence.** 2,610 partitions check 126 case and cap
+combinations. Oversized declarations leave all
+supplied body bytes unread.
+[Derivation and limits](ContainerChunkFeed.md).
+
+**Next.** Deliver a series of chunks directly to
+a stateful fold.
+
+## 230 · Delivering chunk series without an intermediate list
+
+**Proof.** Every successful delivery corresponds to a
+sequence of admitted chunk words followed by the
+same located fold. Each dispatch happens exactly
+once and preserves the following bytes.
+
+**Evidence.** 4,640 packet arrangements exercise
+nonzero bases, payload limits and failing handlers.
+Fourteen of 40 combinations succeed.
+[Derivation and limits](ContainerChunkFold.md).
+
+**Next.** Connect the delivery fold to the file
+signature, flags and finalization.
+
+## 231 · Packetized frame syntax with a reusable sink
+
+**Proof.** For every packetization the frame driver
+equals the ordinary frame parser followed by
+cap admission and sink processing. The collecting
+sink inverts the frame writer.
+
+**Evidence.** The study checks 467 strings and 23,390
+packet lists. Twelve truncated prefixes are
+themselves syntactically complete frames.
+[Derivation and limits](ContainerFrameFeed.md).
+
+**Next.** Recognize resource ordering without
+materializing the event list.

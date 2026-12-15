@@ -694,3 +694,6 @@ import RCompress.Formats.Container.VarintRegister
 import RCompress.Formats.Container.VarintTree
 import RCompress.Formats.Container.VarintCircuit
 import RCompress.Formats.Container.VarintSchedule
+import RCompress.Formats.Container.ChunkFeed
+import RCompress.Formats.Container.ChunkFold
+import RCompress.Formats.Container.FrameFeed

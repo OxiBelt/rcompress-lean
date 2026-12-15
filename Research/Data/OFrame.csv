@@ -1,0 +1,5 @@
+family,strings,parsed,blocked,packet_lists
+versions,256,64,192,2048
+signature,4,0,4,792
+truncated,197,12,185,19700
+multi,10,6,4,850
