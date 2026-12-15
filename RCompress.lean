@@ -897,3 +897,10 @@ import RCompress.Algorithms.Waves.HistoryEvents
 import RCompress.Algorithms.Waves.HistoryBreakpoints
 import RCompress.Algorithms.Waves.UniformCeiling
 import RCompress.Algorithms.Waves.HistorySpectrum
+import RCompress.Algorithms.Waves.QuotientPrices
+import RCompress.Algorithms.Waves.QuotientRanks
+import RCompress.Algorithms.Waves.QuotientIndex
+import RCompress.Algorithms.Waves.QuotientFrontier
+import RCompress.Algorithms.Waves.HistoryFrontier
+import RCompress.Algorithms.Waves.HistorySweep
+import RCompress.Algorithms.Waves.HistorySpace

@@ -1808,3 +1808,24 @@ jobs:
       - name: Check exact capacities, plan replay and distinct optimal history prices
         run: |
           .lake/build/bin/WCurveStudy | cmp - Research/Data/WCurve.csv
+      - name: Cross-check closed-form minimum history against schedule searches and adjacent caps
+        run: |
+          .lake/build/bin/WQuotStudy | cmp - Research/Data/WQuot.csv
+      - name: Compare every price rank to a dense scan through consecutive square ranges
+        run: |
+          .lake/build/bin/WRankStudy | cmp - Research/Data/WRank.csv
+      - name: Compare direct rank access with every dense record and check large sparse requests
+        run: |
+          .lake/build/bin/WPickStudy | cmp - Research/Data/WPick.csv
+      - name: Compare the arithmetic frontier to actual history demand and every legal plan
+        run: |
+          .lake/build/bin/WActualStudy | cmp - Research/Data/WActual.csv
+      - name: Compare adjacent Pareto differences to complete history archives
+        run: |
+          .lake/build/bin/WNewStudy | cmp - Research/Data/WNew.csv
+      - name: Compare whole mixed-token frontiers with all partitions including a pipeline metric
+        run: |
+          .lake/build/bin/WSweepStudy | cmp - Research/Data/WSweep.csv
+      - name: Check streaming collection, comparison budgets and ordered replay
+        run: |
+          .lake/build/bin/WBatchStudy | cmp - Research/Data/WBatch.csv

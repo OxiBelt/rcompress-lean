@@ -7396,3 +7396,66 @@ the same workload and each directory placement.
 [Derivation and limits](WaveHistorySpectrum.md).
 
 **Next.** Count the ties on shorter copies and avoid evaluating every cap even within the useful window.
+
+## 247.7.4.9.5 · A probe-free inverse for isolated copies
+
+**Proof.** The exact issue count is max(M,⌈N/k⌉), where M is the width floor, N the count before period jumping and k the affordable number of periods. A feasible budget b first succeeds at distance d⌈N/b⌉.
+
+**Evidence.** 34,020 arithmetic cases include 9,720 comparisons to full interval search. Those searches required 18,447 schedule probes.
+[Derivation and limits](WaveQuotientPrices.md).
+
+**Next.** Build a direct index and exact count for the nondominated price changes.
+
+## 247.7.4.9.6 · Exact ranks and a sharp square-root bound
+
+**Proof.** The clamped ceiling quotient has an initial strictly descending segment and a suffix whose drops are at most one. The rank formula counts exactly the strict records. At most 2⌊√N⌋+1 records can occur, and the bound is sharp.
+
+**Evidence.** 1,766,232 rank queries matched the running count, with simultaneous tight witnesses in all 24 consecutive square ranges.
+[Derivation and limits](WaveQuotientRanks.md).
+
+**Next.** Invert rank directly to generate just the efficient pairs, with witnesses in the original family.
+
+## 247.7.4.9.6.5 · Direct access to a price record
+
+**Proof.** Selecting the price at an admissible rank and then inverting its budget recovers exactly the first position attaining it. Direct enumeration and the dense record filter give equal lists.
+
+**Evidence.** The small and medium grids matched 40,748 output pairs to 3,610,516 dense positions. Another 45 indices were tested without materializing their full lists.
+[Derivation and limits](WaveQuotientIndex.md).
+
+**Next.** Track true distance demand and prove that these records are the entire history versus issue frontier.
+
+## 247.7.4.9.7 · The exact isolated history and issue frontier
+
+**Proof.** Membership in the arithmetic frontier is equivalent to undominated attainment by an independent program and a legal schedule below the permitted ceiling.
+
+**Evidence.** All 1,620 short frontiers matched 418,040 program and partition pairs. 1,284 efficient cases replayed with the exact charged maximum distance.
+[Derivation and limits](WaveQuotientFrontier.md).
+
+**Next.** Lift the history coordinate to arbitrary mode menus and order-sensitive metrics across tokens.
+
+## 247.7.4.9.8 · Only adjacent frontier equality matters
+
+**Proof.** At each history class, the newly efficient pairs are exactly the efficient prices absent from the previous class frontier. No interior cap adds an efficient pair.
+
+**Evidence.** 60 comparisons with a complete price archive yielded 893 new prices, 467 repeats and 818 dropped labels. The adjacent Cartesian products contain 6,267 pairs against 29,747 with all earlier prices.
+[Derivation and limits](WaveHistoryFrontier.md).
+
+**Next.** Fuse the equality test into the class traversal and prove executable witness recovery.
+
+## 247.7.4.9.9 · A complete mixed-token history sweep
+
+**Proof.** The sweep emits precisely the efficient combinations of actual distance demand and schedule price. Every associated task sequence replays the source at that demand.
+
+**Evidence.** Three metrics across 56 parse and cap combinations produced 268 efficient labels from 328,143 scored plans. The comparison includes an order-sensitive two-resource model.
+[Derivation and limits](WaveHistorySweep.md).
+
+**Next.** Bound the number of emitted plans and reduce unnecessary row retention across iterations.
+
+## 247.7.4.9.10 · Bounded adjacent price storage
+
+**Proof.** The forward collector recovers the reference output list in order. With K rows of size at most B, the adjacent pair count is at most (K−1)₊B², adjacent prices at most 2B, and plan labels at most KB.
+
+**Evidence.** 48 workloads checked 249 rows, 1,436 adjacent price pairs, 337 plans and 6,604 tasks.
+[Derivation and limits](WaveHistorySpace.md).
+
+**Next.** Wrap history selection and replay in a checked weighted policy and optimize generation of the operands.

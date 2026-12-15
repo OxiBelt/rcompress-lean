@@ -662,3 +662,10 @@ Each study gives its own model, scope and reproducible checks.
 - [A sharp width-only class bound](WaveHistoryBreakpoints.md) shrinks search to at most one useful history position per lane.
 - [An isolated match has uniform scheduling capacity](WaveUniformCeiling.md) reduces every legal isolated partition to mode capacities and exhibits a crossing failure.
 - [All width classes can change an optimal fee](WaveHistorySpectrum.md) constructs an exact one-mode solution and a strict price family.
+- [A probe-free inverse for isolated copies](WaveQuotientPrices.md) uses two integer ceilings to solve the minimum history query directly.
+- [Exact ranks and a sharp square-root bound](WaveQuotientRanks.md) counts all distinct fees below a history limit with no scan of the intervening caps.
+- [Direct access to a price record](WaveQuotientIndex.md) inverts the rank formula and generates only the surviving pairs in order.
+- [The exact isolated history and issue frontier](WaveQuotientFrontier.md) proves the indexed list correct for actual address demand and issue count.
+- [Only adjacent frontier equality matters](WaveHistoryFrontier.md) characterizes efficient history and schedule prices by testing membership in the previous antichain.
+- [A complete mixed-token history sweep](WaveHistorySweep.md) emits exact Pareto labels for any admissible scheduler metric with decidable price equality.
+- [Bounded adjacent price storage](WaveHistorySpace.md) refines the history sweep into a fold retaining only prior prices for comparisons.
