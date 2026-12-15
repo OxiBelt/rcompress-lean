@@ -1997,3 +1997,18 @@ jobs:
       - name: Check additive pair membership and realized token prices on unrestricted graphs
         run: |
           .lake/build/bin/PFlatStudy | cmp - Research/Data/PFlat.csv
+      - name: Probe safe replacements and both failure directions of distance-only pruning
+        run: |
+          .lake/build/bin/PEnvelopeStudy | cmp - Research/Data/PEnvelope.csv
+      - name: Check both charge levels and ending occupancy at every paired input occupancy
+        run: |
+          .lake/build/bin/PShapeStudy | cmp - Research/Data/PShape.csv
+      - name: Compare two samples with every carry and measure failures of single-probe rules
+        run: |
+          .lake/build/bin/PTwoStudy | cmp - Research/Data/PTwo.csv
+      - name: Compare all suffix thresholds and construct counterexamples for every rejected direction
+        run: |
+          .lake/build/bin/PEquivStudy | cmp - Research/Data/PEquiv.csv
+      - name: Realize rejected directions as legal token streams with different issue minima
+        run: |
+          .lake/build/bin/PBadStudy | cmp - Research/Data/PBad.csv

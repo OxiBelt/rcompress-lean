@@ -7963,3 +7963,48 @@ the same workload and each directory placement.
 [Derivation and limits](DirectFixedTariff.md).
 
 **Next.** Prune distance alternatives using both the initial and steady issue capacities before expanding successors.
+
+## 248.44 · Two capacity tests for match substitution
+
+**Proof.** Greater first-period capacity and weakly greater length-clipped steady capacity suffice for universal direct-profile dominance. At saturation a farther match meets these tests. Short ceilings admit reversals.
+
+**Evidence.** 185,220 directed comparisons certified 126,521 substitutions, with 421 additional valid comparisons missed by the sufficient test. Both raw distance rules have counterexamples.
+[Derivation and limits](DirectGraphEnvelope.md).
+
+**Next.** Derive an exact test at a constant number of occupancies to recover the missed comparisons.
+
+## 248.44.1 · Two charge levels and clipped occupancy slopes
+
+**Proof.** The transfer charge changes at most once. On each plateau, terminal occupancy minus clipped incoming occupancy is constant. Two comparison lemmas reduce checking a plateau to its appropriate endpoint.
+
+**Evidence.** 4,574,262 paired occupancies include 3,609,946 same-level comparisons. All satisfy the predicted equation.
+[Derivation and limits](DirectTransferShape.md).
+
+**Next.** Use one or two endpoint tests to decide universal dominance, including both directions of distance substitution.
+
+## 248.44.2 · Two samples decide universal transfer dominance
+
+**Proof.** For positive width, match length and distances, the two-sample test is equivalent to lexicographic carry dominance at every occupancy. Both original fee coordinates and coding state still need separate checks.
+
+**Evidence.** The two samples recover all 421 missed comparisons on 185,220 cases. The first or second alone would incorrectly approve 23,618 or 117 cases respectively.
+[Derivation and limits](DirectTwoSamples.md).
+
+**Next.** Prove necessity and sufficiency against all possible continuation summaries, with explicit literal counterexamples.
+
+## 248.44.3 · Universal dominance and literal obstructions
+
+**Proof.** Pointwise forward carry dominance is equivalent to backwards profile dominance against every good suffix and to no count loss against all literal continuations through the issue width.
+
+**Evidence.** 45,535 directed cases included 17,718 failures. In 8,763 of the constructed examples a nonempty suffix was needed to expose the loss at the chosen occupancy.
+[Derivation and limits](DirectTransferEquivalence.md).
+
+**Next.** Realize the occupancy and the continuation on source-equivalent legal token streams.
+
+## 248.44.4 · Every rejection has a legal same-source witness
+
+**Proof.** For any two admitted positive distances at a legal common length, failure implies a pair of valid expansions with identical decoded bytes and a strict issue penalty. Each context uses at most w literals on either side.
+
+**Evidence.** 8,915 rejected directions on the DEFLATE token grid were realized and decoded explicitly. The longest two-sided context had 31 bytes.
+[Derivation and limits](DirectTransferWitness.md).
+
+**Next.** Use the exact test to prune match edges with compatible coding transitions before forming predecessor labels.

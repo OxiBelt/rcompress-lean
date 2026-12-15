@@ -731,3 +731,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Bounds on joint parser rows and witnesses](DirectSearchSpace.md) bounds retained label counts by two independent injective projections.
 - [Joint parser output through a bounded sink](DirectParserReplay.md) regenerates direct tasks and checks exact checksum folding from every selected label.
 - [Additive coding costs in the joint search](DirectFixedTariff.md) specializes the right-to-left coding contract to any additive nonnegative token charge.
+- [Two capacity tests for match substitution](DirectGraphEnvelope.md) compares equal-length distances before combining them with any coding continuations.
+- [Two charge levels and clipped occupancy slopes](DirectTransferShape.md) derives the exact shape of a whole-match transfer over incoming occupancies.
+- [Two samples decide universal transfer dominance](DirectTwoSamples.md) replaces a sweep over all incoming occupancies by two endpoint queries.
+- [Universal dominance and literal obstructions](DirectTransferEquivalence.md) identifies successful matches by suffix profiles and failed substitutions by literal continuations.
+- [Every rejection has a legal same-source witness](DirectTransferWitness.md) turns the failure of carry dominance into legal parses with different minimum issue counts.

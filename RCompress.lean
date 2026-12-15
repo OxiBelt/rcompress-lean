@@ -960,3 +960,8 @@ import RCompress.Algorithms.Waves.DirectSearch
 import RCompress.Algorithms.Waves.SearchSpace
 import RCompress.Algorithms.Waves.ParserReplay
 import RCompress.Algorithms.Waves.FixedTariff
+import RCompress.Algorithms.Waves.GraphEnvelope
+import RCompress.Algorithms.Waves.TransferShape
+import RCompress.Algorithms.Waves.TwoSamples
+import RCompress.Algorithms.Waves.TransferEquivalence
+import RCompress.Algorithms.Waves.TransferWitness
