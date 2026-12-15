@@ -337,3 +337,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Forty-bit header cost records](DeflatePricePacking.md) rank an explicit envelope, prove both inverses and recover all query answers.
 - [Packed all-alphabet optimizer](DeflatePackedBank.md) proves byte identity with a 320-byte price bank and at most 25 tail probes.
 - [Trained gzip and zlib choices](DeflateTrainedFrames.md) preserve wrapper semantics, test preset dependencies and prove exact strict rejection on savings.
+
+## Prefix-code bounds, support changes and parse sensitivity
+
+- [Independent slot-price certificates](PrefixSlotPrice.md) derive lower bounds even from overfull reference books.
+- [Depth-15 support penalty](DeflateSlotPenalty.md) exhibits an exact 2k-bit price difference from one extra symbol.

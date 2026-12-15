@@ -558,3 +558,12 @@ import RCompress.Formats.Deflate.DualGzip
 import RCompress.Formats.Deflate.DualZlib
 import RCompress.Formats.Deflate.DualWrappers
 import RCompress.Cost.DualChange
+import RCompress.Prefix.SlotSlope
+import RCompress.Prefix.SlotMinimum
+import RCompress.Prefix.DualAlphabet
+import RCompress.Cost.ForcedSlots
+import RCompress.Experiments.SlotExamples
+import RCompress.Spec.SurplusHistogram
+import RCompress.Cost.OneSlotGap
+import RCompress.Experiments.ScaledBooks
+import RCompress.Cost.SupportSeparation

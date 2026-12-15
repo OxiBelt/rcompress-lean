@@ -4071,3 +4071,30 @@ preset cases saved bytes. [Evidence](DeflateTrainedFrames.md).
 
 **Next.** Bound how much one extra spelling can matter
 when data codebooks can change.
+
+## 206n · Certify prefix costs without constructing a tree
+
+**Proof.** Two local comparisons at a common slot price
+bound every competing prefix assignment. A one-slot
+excess produces a sharp 2m-bit penalty on four symbols.
+
+**Evidence.** Exhaustive small codes agreed with every
+bound. The strongest sampled certificate attained
+2,069 of 2,304 prices exactly.
+[Multiplier choice and limits](PrefixSlotPrice.md).
+
+**Next.** Apply the inequality to a DEFLATE family
+where 285 acquires the last missing slot.
+
+## 206o · Force an extra slot in a DEFLATE tree
+
+**Proof.** The extra event costs the same under two
+reference assignments. Only the ordinary support
+exceeds capacity, raising its optimum by exactly 2k.
+
+**Evidence.** Two complete books attain both lower
+bounds. Package-merge matched them on fifteen scaled
+histograms. [Proof and interpretation](DeflateSlotPenalty.md).
+
+**Next.** Realize the histograms with lossless matches
+and lift the penalty through header and byte costs.

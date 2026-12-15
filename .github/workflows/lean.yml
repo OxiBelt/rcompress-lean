@@ -987,3 +987,7 @@ jobs:
         run: |
           awk -F, 'NR==1 || $2~/^(none-1|tail-1|flat-80)$/' Research/Data/DFrame.csv > .lake/DFrameQuick.csv
           .lake/build/bin/DFrameStudy .lake/dframe-fast --quick | cmp - .lake/DFrameQuick.csv
+      - name: Prove slot-price lower bounds and an exact depth-15 penalty for an extra symbol
+        run: |
+          .lake/build/bin/DDualStudy | cmp - Research/Data/DDual.csv
+          .lake/build/bin/DScaleStudy | cmp - Research/Data/DScale.csv
