@@ -1,0 +1,15 @@
+moving,repeat,cases,accepted,base_refusals,new_refusals
+1,false,200,176,1,23
+1,true,200,168,1,31
+2,false,200,158,5,37
+2,true,200,150,5,45
+3,false,200,140,9,51
+3,true,200,132,9,59
+4,false,200,122,13,65
+4,true,200,114,13,73
+8,false,200,50,29,121
+8,true,200,41,29,130
+12,false,200,0,45,155
+12,true,200,0,45,155
+16,false,200,0,61,139
+16,true,200,0,61,139

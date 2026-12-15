@@ -716,3 +716,5 @@ import RCompress.Formats.Container.PriceColumns
 import RCompress.Formats.Container.AllSizes
 import RCompress.Formats.Container.PlacementTrade
 import RCompress.Formats.Container.PlacementCascade
+import RCompress.Formats.Container.OrderGaps
+import RCompress.Formats.Container.PlacementLimits

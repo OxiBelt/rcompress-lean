@@ -1,0 +1,8 @@
+events,positions,accepted,adjacency_refusals,physical_neighbor_errors
+0,1,0,0,0
+1,16,2,0,0
+2,192,22,2,0
+3,2048,160,20,2
+4,20480,987,138,20
+5,196608,5618,832,138
+6,1835008,30588,4706,832

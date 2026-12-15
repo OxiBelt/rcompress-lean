@@ -5282,3 +5282,29 @@ rise from 59 to 63.
 
 **Next.** Recognize legal gaps by their immediate nonpadding
 neighbors so the search can retain these competing choices.
+
+## 233.8.8b · Identify the admissible gaps without replaying the file
+
+**Proof.** A directory and final footer preserve part balance
+and the number of starts. After validating the unmodified
+sequence once, two adjacent nonpadding event tests suffice.
+
+**Evidence.** 2,054,353 cuts agreed with a separate scan. The
+same rule on physically adjacent chunks was wrong 992 times.
+[Counterexamples and transfer](ContainerOrderGaps.md).
+
+**Next.** Reduce numerical feasibility of all shifted addresses
+and lengths to checks on the shared sizes and suffix extrema.
+
+## 233.8.8c · Reduce the numerical checks at each position
+
+**Proof.** A legal original directory needs only the maximum
+of the moved addresses and the candidate span to check the
+new ranges. Each moving repeat pointer already occurs in a row.
+
+**Evidence.** A 2,800-case boundary sweep produced 326 original
+failures and 1,223 additional shift failures.
+[Handoff and complete position checks](ContainerPlacementLimits.md).
+
+**Next.** Share the metadata required for all admissibility
+and score computations across positions.

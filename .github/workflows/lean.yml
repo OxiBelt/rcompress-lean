@@ -1265,3 +1265,9 @@ jobs:
       - name: Validate a width cascade on the complete resource and metadata streams
         run: |
           .lake/build/bin/OEdgeStudy | cmp - Research/Data/OEdge.csv
+      - name: Check insertion legality and retain failures of physical adjacency
+        run: |
+          .lake/build/bin/OGapStudy | cmp - Research/Data/OGap.csv
+      - name: Compare suffix address and length guards at the nine-group limit
+        run: |
+          .lake/build/bin/OLimitStudy | cmp - Research/Data/OLimit.csv

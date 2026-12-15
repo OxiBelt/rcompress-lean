@@ -451,3 +451,5 @@ Each study gives its own model, scope and reproducible checks.
 
 - [Position geometry](ContainerPlacementCosts.md) recovers three observable costs from sizes and cumulative header weights.
 - [A four-byte shift with a five-byte saving](ContainerPlacementCascade.md) exhibits a directory that finishes sooner when moved later.
+- [Legal insertion positions](ContainerOrderGaps.md) reduce repeated ordering checks to a shared scan and two neighboring events.
+- [Suffix extrema](ContainerPlacementLimits.md) test displacement and payload feasibility without rechecking every address at every cut.
