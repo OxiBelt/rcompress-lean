@@ -738,3 +738,6 @@ import RCompress.Formats.Container.ActiveChunk
 import RCompress.Formats.Container.BacklogCredit
 import RCompress.Formats.Container.DirectoryBuffers
 import RCompress.Formats.Container.PacketRetention
+import RCompress.Formats.Container.DirectoryGaps
+import RCompress.Formats.Container.DirectorySeparation
+import RCompress.Formats.Container.EmptySeparation

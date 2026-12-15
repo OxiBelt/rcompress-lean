@@ -476,3 +476,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Pre-close credit conservation](ContainerBacklogCredit.md) identifies the resource and layout states of the delivered prefix.
 - [Directory buffers at a pause](ContainerDirectoryBuffers.md) bound both row count and copied byte mass, with a sharp incomplete-file example.
 - [Simultaneous retention bounds](ContainerPacketRetention.md) charge current word, directory rows and decoded bank at the same pause.
+
+## Information required for delayed directories
+
+- [Equal-length address families](ContainerAddressFamily.md) encode independent gaps without introducing decoded payload.
+- [Directory suffix separation](ContainerDirectorySeparation.md) distinguishes all equal-length histories while preserving frame syntax for every crossing.
+- [Separation at zero credit](ContainerZeroCreditSeparation.md) transfers the directory argument through the complete extraction semantics.

@@ -1331,3 +1331,12 @@ jobs:
       - name: Audit logical live storage against the delivered and received byte counts
         run: |
           .lake/build/bin/LResidentStudy | cmp - Research/Data/LResident.csv
+      - name: Check distinct header offsets and equal-length resource prefixes
+        run: |
+          .lake/build/bin/LGapStudy | cmp - Research/Data/LGap.csv
+      - name: Test crossed auxiliary directories with uniform prefix length and both flag profiles
+        run: |
+          .lake/build/bin/LSepStudy | cmp - Research/Data/LSep.csv
+      - name: Check all crossed zero-byte extractions in both whole and packetized modes
+        run: |
+          .lake/build/bin/LEmptyStudy | cmp - Research/Data/LEmpty.csv

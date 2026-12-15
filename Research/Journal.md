@@ -5573,3 +5573,41 @@ header and encoded bytes was tight 1,187 times.
 
 **Next.** Decide what information a directory validator
 fundamentally needs before the directory is seen.
+
+## 238 · Vary offsets at constant prefix length
+
+**Proof.** Each region has one empty resource and a fixed
+padding count. The order of padding and resource changes the
+listed pointer, without changing the region size. The pointer
+list determines the complete vector of gaps.
+
+**Evidence.** The parser agreed on 9,489 constructed prefixes.
+[Layout and arithmetic](ContainerAddressFamily.md).
+
+**Next.** Append a directory and footer that distinguish each
+prefix from every other member of its equal-length family.
+
+## 239 · Give each address history its own distinguishing continuation
+
+**Proof.** Common size and representability premises suffice
+for every crossed frame to parse. Structural inspection accepts
+the appended suffix exactly for its original prefix.
+
+**Evidence.** 31,368 crossed files all parsed and 512 matched.
+[Ranges and rejection proof](ContainerDirectorySeparation.md).
+
+**Next.** Show that successful cases also execute and yield the
+same list of empty resources under zero output credit.
+
+## 239.1 · Distinguish histories by one Boolean result under zero credit
+
+**Proof.** The raw empty resources require no decoded allowance.
+All matching directories yield the same visible list. Every
+different directory is rejected before a successful export.
+
+**Evidence.** The full and packetized readers agreed on 23,852
+pairs under four profiles.
+[Exact decision and output](ContainerZeroCreditSeparation.md).
+
+**Next.** Count the minimum capacity for an exact resumer
+that must decide all suffixes without access to the prefix.
