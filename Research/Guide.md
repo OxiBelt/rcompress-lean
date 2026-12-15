@@ -369,3 +369,4 @@ Each study gives its own model, scope and reproducible checks.
 - [A 181-bit joint key](DeflatePackedJointPrices.md) shares one budget across fifteen positive response vectors and all zero-run lengths.
 - [Sparse pricing](DeflateSparsePrices.md) proves the same 181-bit key with at most 150 table reads, and an exact modeled break-even condition.
 - [Kraft-aware sparse rank limits](DeflatePhysicalReads.md) sharpen the bound to 140 reads with an explicit complete header attaining it.
+- [Joint donor classes](DeflateDonorClasses.md) preserve the exact edit-family minimum and combine the repair with strict gzip and zlib output.

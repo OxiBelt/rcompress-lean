@@ -636,3 +636,5 @@ import RCompress.Formats.Deflate.PackedPrices
 import RCompress.Formats.Deflate.SparsePrices
 import RCompress.Formats.Deflate.DPenaltyModel
 import RCompress.Formats.Deflate.SparseDepth
+import RCompress.Formats.Deflate.DCompactModel
+import RCompress.Formats.Deflate.DonorClasses

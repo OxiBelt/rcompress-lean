@@ -4375,3 +4375,17 @@ maximum in a 108-byte gzip member.
 
 **Next.** Use the encoded equivalence in the complete donor
 search and compare its survivors with the previous partition.
+
+## 206zb · Use the packed signature to share metadata pricing
+
+**Proof.** The new partition has at most as many leaders as
+the run multiset. The selected donor minimizes cost in its
+family and the wrapper chooses the smaller byte encoding.
+
+**Evidence.** 1,134 edits reduced to 589 multiset leaders and
+80 joint leaders in the nine-book suite. The complete repair
+did not improve any of the 21 writer cases.
+[Search costs and negative results](DeflateDonorClasses.md).
+
+**Next.** Determine which donors can share work before
+materializing a complete key or revised book.

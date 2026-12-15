@@ -1056,3 +1056,7 @@ jobs:
         run: |
           .lake/build/bin/DPenaltyStudy | cmp - Research/Data/DPenalty.csv
           .lake/build/bin/DTightStudy .lake/dtight | cmp - Research/Data/DTight.csv
+      - name: Check compressed donor classes and the strict gzip and zlib writer
+        run: |
+          .lake/build/bin/DCompactStudy --quick | cmp - <(head -8 Research/Data/DCompact.csv)
+          .lake/build/bin/DRepairStudy .lake/drepair | cmp - Research/Data/DRepair.csv
