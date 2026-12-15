@@ -4253,3 +4253,16 @@ donor workload had 569 admissible edits and 288 classes.
 
 **Next.** Determine how many price observations actually have to
 be retained for each nonzero width.
+
+## 206s · Summarize positive runs without storing the run multiset
+
+**Proof.** The one-step crossing formula for each positive run
+adds into seven counters. Equality of the counters is equivalent
+to equality at every numerical command price, including failure.
+
+**Evidence.** 20,352 individual run prices matched the separate
+table. Under a combined cap of 318, 25,281 run pairs reduced to
+1,716 different signatures. [Formula and caveats](DeflateSevenProbes.md).
+
+**Next.** Distinguish numerical queries from prices attainable in a
+single complete metadata tree.

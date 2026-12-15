@@ -1020,3 +1020,7 @@ jobs:
         run: |
           .lake/build/bin/DPartsStudy --quick | cmp - Research/Data/DPartsQuick.csv
           .lake/build/bin/DGroupStudy --quick | cmp - <(head -8 Research/Data/DGroups.csv)
+      - name: Prove the positive run charge and cross-check its seven-coordinate representation
+        run: |
+          .lake/build/bin/DPerStudy | cmp - Research/Data/DPer.csv
+          .lake/build/bin/DStatStudy | cmp - Research/Data/DStat.csv

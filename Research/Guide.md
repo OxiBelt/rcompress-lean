@@ -360,3 +360,4 @@ Each study gives its own model, scope and reproducible checks.
 ## Sharing exact DEFLATE metadata searches
 
 - [Donor equivalence classes](DeflateDonorGrouping.md) price one leader per run multiset and preserve the exact optimum in the edit family.
+- [Positive-width price functions](DeflateSevenProbes.md) reduce arbitrarily many runs of one width to seven additive counters.

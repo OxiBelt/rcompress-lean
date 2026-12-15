@@ -618,3 +618,5 @@ import RCompress.Prefix.DyadicOrder
 import RCompress.Prefix.DyadicBudget
 import RCompress.Formats.Deflate.DPartsModel
 import RCompress.Formats.Deflate.DonorGrouping
+import RCompress.Formats.Deflate.DPerModel
+import RCompress.Formats.Deflate.PriceQueries
