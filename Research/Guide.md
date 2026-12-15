@@ -407,3 +407,4 @@ Each study gives its own model, scope and reproducible checks.
 - [Recovering the pending-length checksum state](GzipHeaderPending.md) proves full CRC observability across a 256-byte gap and exhibits a collision at 768 bytes.
 - [Deriving a scanner from legal header suffixes](GzipHeaderStates.md) connects a phase-specific continuation language to wire parsing and packet resumption.
 - [Exactly when a running CRC can shrink](GzipHeaderQuotient.md) distinguishes full-state phases from a final fixed countdown that needs only a projected half.
+- [Dense numbering of distinguished header states](GzipHeaderNumbering.md) uses disjoint phase ranges and a CRC projection to reduce the live codebook to 566,291,572,919,328 indices.

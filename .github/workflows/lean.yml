@@ -1167,3 +1167,7 @@ jobs:
         run: |
           .lake/build/bin/CClueStudy | cmp - Research/Data/CClue.csv
           .lake/build/bin/CObsStudy | cmp - Research/Data/CObs.csv
+      - name: Check dense state numbering and all boundary classes
+        run: |
+          .lake/build/bin/CBankStudy | cmp - Research/Data/CBank.csv
+          .lake/build/bin/CKindStudy | cmp - Research/Data/CKind.csv

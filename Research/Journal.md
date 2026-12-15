@@ -4809,3 +4809,17 @@ observation beyond the countdown exposes differences.
 
 **Next.** Number the reachable control and checksum
 combinations without allocating unreachable products.
+
+## 220.2 · Dense numbering of distinguished header states
+
+**Proof.** Different indices have distinguishable
+suffix languages. Valid waiting states resume
+equivalently after packing and unpacking.
+
+**Evidence.** Nine class intervals were checked, including
+the smallest and largest valid ranks of each.
+The population still requires 50 bits.
+[Derivation and limits](GzipHeaderNumbering.md).
+
+**Next.** Construct a live input prefix for every
+index and prove minimality among arbitrary readers.
