@@ -1068,3 +1068,8 @@ jobs:
       - name: Check retained donor leaders, lookup counts and original wire prices
         run: |
           .lake/build/bin/DPreStudy | cmp - Research/Data/DPre.csv
+      - name: Check overlapping edit effects against complete pricing and retain sign reversals
+        run: |
+          .lake/build/bin/XRunStudy | cmp - Research/Data/XRun.csv
+          .lake/build/bin/XLocalStudy | cmp - Research/Data/XLocal.csv
+          .lake/build/bin/XPairStudy | cmp - Research/Data/XPair.csv

@@ -4417,3 +4417,17 @@ left 101 of 1,134 edits and preserved all 80 final classes.
 
 **Next.** Explore strict tree transpositions that change two
 positions and account for overlaps between their effects.
+
+## 206ze · Account for interaction between positive-width moves
+
+**Proof.** A swap keeps positive support and all zero runs.
+The first change can alter the left context of the second.
+Correcting those lengths yields the exact signed change in
+fixed-tariff run cost.
+
+**Evidence.** Independent deltas were wrong 2,834 times in
+13,642 pair tests and reversed sign in 43.
+[Counterexample and repair](DeflatePairCorrection.md).
+
+**Next.** Connect the price change to a legal edit of the
+literal or distance tree and include the payload.

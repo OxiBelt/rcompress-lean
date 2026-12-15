@@ -372,3 +372,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Joint donor classes](DeflateDonorClasses.md) preserve the exact edit-family minimum and combine the repair with strict gzip and zlib output.
 - [Six interior classes](DeflateFlankClasses.md) group donor locations by the two run fragments and correct the last run for appended widths.
 - [Donor prepartitioning](DeflateDonorPartition.md) shrinks the candidate list before joint ranking while preserving minimum charges.
+
+## Optimizing strict DEFLATE trees by legal transpositions
+
+- [Overlapping run edits](DeflatePairCorrection.md) correct a swapped pair in constant local work under fixed metadata prices.

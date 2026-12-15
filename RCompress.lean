@@ -642,3 +642,6 @@ import RCompress.Formats.Deflate.DSideModel
 import RCompress.Formats.Deflate.DLocateModel
 import RCompress.Formats.Deflate.DonorFlanks
 import RCompress.Formats.Deflate.DonorPartition
+import RCompress.Formats.Deflate.XRunModel
+import RCompress.Formats.Deflate.XLocalModel
+import RCompress.Formats.Deflate.ExchangePairs
