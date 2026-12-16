@@ -1342,3 +1342,9 @@ import RCompress.Algorithms.Waves.ProbePopulations
 import RCompress.Algorithms.Waves.ProbeOperations
 import RCompress.Algorithms.Waves.ProbeExecution
 import RCompress.Algorithms.Waves.ProbeDispatch
+import RCompress.Formats.Deflate.Learned.LearnedCensus
+import RCompress.Algorithms.Waves.ProbeDepth
+import RCompress.Formats.Deflate.Learned.LearnedPolicy
+import RCompress.Formats.Deflate.Learned.LearnedRepeatFees
+import RCompress.Formats.Deflate.Learned.LearnedFeeIndex
+import RCompress.Formats.Deflate.Learned.LearnedBandPolicy

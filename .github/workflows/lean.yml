@@ -3207,3 +3207,21 @@ jobs:
       - name: Cross decision trees, fee order permutations and subset dispatch
         run: |
           .lake/build/bin/JDispatchStudy | cmp - Research/Data/JDispatch.csv
+      - name: Compare four decision strategies on groups of DEFLATE edges
+        run: |
+          .lake/build/bin/JCensusStudy | cmp - Research/Data/JCensus.csv
+      - name: Check bounded query traces outside the training workload
+        run: |
+          .lake/build/bin/JDepthStudy | cmp - Research/Data/JDepth.csv
+      - name: Validate learned policies on concrete six-edge DEFLATE groups
+        run: |
+          .lake/build/bin/JDeployStudy | cmp - Research/Data/JDeploy.csv
+      - name: Check fee variation across complete and repeated band samples
+        run: |
+          .lake/build/bin/JShareFeeStudy | cmp - Research/Data/JShareFee.csv
+      - name: Check all distinct distance proposals after fee caching
+        run: |
+          .lake/build/bin/JFeeIndexStudy | cmp - Research/Data/JFeeIndex.csv
+      - name: Verify grouped gating with stale and live suffix frontiers
+        run: |
+          .lake/build/bin/JBandPolicyStudy | cmp - Research/Data/JBandPolicy.csv

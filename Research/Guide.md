@@ -1148,3 +1148,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Bound the work of direct subset merging](LZProbeOperations.md) separates computed rows, candidate generation and stored answers.
 - [Convert rank frontiers back into exact policies](LZProbeExecution.md) lifts retained scan orders and includes the shared-first alternative.
 - [Recover every efficient query price by subset search](LZProbeDispatch.md) links the executable direct table to arbitrary deterministic trees.
+- [Interpret Boolean probe plans on real proposals](DeflateLearnedCensus.md) instantiates shared occupancy at a common physical length.
+- [Bound execution even on unseen query vectors](LZProbeDepth.md) proves no repetitions for the direct solver's witnesses.
+- [Deploy certified strategies on groups of six edges](DeflateLearnedPolicy.md) ties training objectives to real proposals while preserving every witnessed choice.
+- [Factor scheduling choices by shared coding fee](DeflateLearnedRepeatFees.md) preserves the physical distance while identifying shared price keys.
+- [Reuse one cached price for all copies in a band](DeflateLearnedFeeIndex.md) lifts a shared price table to the ordered candidate list.
+- [Fan out decisions from distinct fees to physical edges](DeflateLearnedBandPolicy.md) checks the shared suffix once at the price-key level.

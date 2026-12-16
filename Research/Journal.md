@@ -11392,3 +11392,57 @@ the same workload and each directory placement.
 [Derivation and limits](LZProbeDispatch.md).
 
 **Next.** Instantiate the shared predicate with a real suffix lookup and observe valid DEFLATE groups.
+
+## 254.119.7 · Interpret Boolean probe plans on real proposals
+
+**Proof.** A correct tree predicts exactly which edges generate a nonempty proposal list. Filtering by these predictions in the original order preserves the concatenated list.
+
+**Evidence.** Four strategies reproduce all 1,618 proposals from 4,975 edges in 1,095 equal-length groups. Of these groups 423 have both an empty suffix and universal rejection.
+[Derivation and limits](DeflateLearnedCensus.md).
+
+**Next.** Bound deployed probe depth and evaluate workload-trained choices.
+
+## 254.119.7.1 · Bound execution even on unseen query vectors
+
+**Proof.** Every selected tree is exact and queries at most n+1 distinct keys on arbitrary inputs, including those absent from its optimization workload.
+
+**Evidence.** The study checks all Boolean inputs on three training families through nine edges. Their retained strategies make 32,826 queries.
+[Derivation and limits](LZProbeDepth.md).
+
+**Next.** Combine the query depth and global correctness with the concrete codec group.
+
+## 254.119.7.2 · Deploy certified strategies on groups of six edges
+
+**Proof.** For any legal group of the right size, each selected policy preserves ordered guarded proposals. It is efficient on its own training workload and queries each key at most once.
+
+**Evidence.** On concrete six-edge groups the retained trees reproduce 2,777 ordered lists. One 105-group workload has total regret nine versus 678 and 54 for the two baselines.
+[Derivation and limits](DeflateLearnedPolicy.md).
+
+**Next.** Identify duplicated observations due to the DEFLATE distance bands.
+
+## 254.119.7.3 · Factor scheduling choices by shared coding fee
+
+**Proof.** Identical literal keys or identical length and distance-symbol pairs warrant one shared fee. At most thirty keys occur among legal copies of a single length.
+
+**Evidence.** A run of 256 distances inside one band uses one key, while the sixty band-endpoint probes use all thirty. The extreme model activates 27 of those for length 258.
+[Derivation and limits](DeflateLearnedRepeatFees.md).
+
+**Next.** Cache price values and show that the resulting distinct-distance proposals are unchanged.
+
+## 254.119.7.4 · Reuse one cached price for all copies in a band
+
+**Proof.** For any legal token list the mapped field index retrieves its exact fee and all fused proposals remain unchanged. Any explicit list covering all field keys has at least as many entries.
+
+**Evidence.** In a depth-96 dense experiment, 364 keys price 2,688 distinct edge occurrences. All 2,688 proposals remain present.
+[Derivation and limits](DeflateLearnedFeeIndex.md).
+
+**Next.** Run decision trees on the unique keys and expand flags back to the full token sequence.
+
+## 254.119.7.5 · Fan out decisions from distinct fees to physical edges
+
+**Proof.** An exact decision tree over the field keys preserves all ordered proposals of an equal-length group in the valid graph. A positive class decision still requires the individual history check.
+
+**Evidence.** With 2,688 dense edges at depth 96, live suffixes take 392 modeled probes and empty ones take 56. The corresponding proposal counts are 2,688 and zero.
+[Derivation and limits](DeflateLearnedBandPolicy.md).
+
+**Next.** Connect the selected witnesses to independent physical bit and byte objectives.
