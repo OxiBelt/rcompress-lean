@@ -1518,3 +1518,20 @@ Each study gives its own model, scope and reproducible checks.
 - [An attained minimax guarantee for physical block strings](ZstdPhysicalMinimax.md) exhibits a short real future defeating every smaller price promise.
 - [An independent quadratic oracle on prefix outcomes](ZstdPairwiseRegret.md) tests the fast policy without a reversed solve or a short-probe enumeration.
 - [A seven-byte bound when only one table can matter](ZstdSingleOriginRisk.md) halves the uniform loss bound for a cold batch with one active origin.
+- [Exact minimax selection with a hard immediate byte allowance](ZstdByteLimit.md) supports every nonnegative premium budget.
+- [The full deterministic price and risk frontier](ZstdTwoPoints.md) proves there are at most two distinct efficient pairs for any one batch.
+- [One ledger for any premium cap](ZstdCappedScan.md) selects either frontier point without recomputing prefix costs.
+- [A final batch has no future risk](ZstdFinalCommit.md) selects the regular exact path when no more blocks can arrive.
+- [Streaming a sequence of capped commitments](ZstdRiskPackets.md) preserves global block order and exit state through a local packet interface.
+- [An input-dependent guarantee across arbitrarily many cuts](ZstdRiskAccumulation.md) adds actual risk fields instead of always reserving fourteen bytes.
+
+## Sharp amortized bounds on expansion under minimax selection
+
+- [How far can the robust policy exceed plain storage](ZstdPlainExposure.md) identifies a repeated counterexample to a constant expansion allowance.
+- [A zero-saving common witness leaves the table alone](ZstdNoGainFallback.md) isolates a tie-breaking invariant needed for amortization.
+- [Only two kinds of commitments need a growth analysis](ZstdExitTransition.md) separates an ordinary minimum from a decision protecting a specific key.
+- [A costly change must buy a strictly more valuable table](ZstdCreditGrowth.md) relates actual storage overhead to the credit carried across a boundary.
+- [A two-phase allowance for early commitments](ZstdStoragePotential.md) amortizes the actual excess relative to plain blocks across changes of table.
+- [A sharp candidate envelope for plain-storage excess](ZstdAmortizedStorage.md) bounds stream expansion by six plus three per additional pair of cuts.
+- [How to spend six and then three every two cuts](ZstdStorageCycle.md) establishes concrete charges and exact decoder states for a repeating input.
+- [Actual chunks meet the amortized ceiling at every cut count](ZstdExactStorage.md) constructs a complete infinite family of upper-bound witnesses.

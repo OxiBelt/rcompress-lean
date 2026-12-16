@@ -2452,3 +2452,19 @@ jobs:
           .lake/build/bin/KRMatchStudy | cmp - Research/Data/KRMatch.csv
           .lake/build/bin/KROracleStudy | cmp - Research/Data/KROracle.csv
           .lake/build/bin/KRCasesStudy | cmp - Research/Data/KRCases.csv
+      - name: Compare CSV outputs from KRKeepStudy through KRAttainStudy
+        run: |
+          .lake/build/bin/KRKeepStudy | cmp - Research/Data/KRKeep.csv
+          .lake/build/bin/KRChooseStudy | cmp - Research/Data/KRChoose.csv
+          .lake/build/bin/KRFastStudy | cmp - Research/Data/KRFast.csv
+          .lake/build/bin/KRPacketStudy | cmp - Research/Data/KRPacket.csv
+          .lake/build/bin/KRMultiStudy | cmp - Research/Data/KRMulti.csv
+          .lake/build/bin/KRTotalStudy | cmp - Research/Data/KRTotal.csv
+          .lake/build/bin/KRFallbackStudy | cmp - Research/Data/KRFallback.csv
+          .lake/build/bin/KRNeutralStudy | cmp - Research/Data/KRNeutral.csv
+          .lake/build/bin/KRBranchesStudy | cmp - Research/Data/KRBranches.csv
+          .lake/build/bin/KRDriftStudy | cmp - Research/Data/KRDrift.csv
+          .lake/build/bin/KRBankStudy | cmp - Research/Data/KRBank.csv
+          .lake/build/bin/KRAmortizedStudy | cmp - Research/Data/KRAmortized.csv
+          .lake/build/bin/KRCycleStudy | cmp - Research/Data/KRCycle.csv
+          .lake/build/bin/KRAttainStudy | cmp - Research/Data/KRAttain.csv

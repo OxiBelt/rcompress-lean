@@ -14209,3 +14209,129 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdSingleOriginRisk.md).
 
 **Next.** Restrict immediate price increases without giving up the exact objective.
+
+## 260.2 · Exact minimax selection with a hard immediate byte allowance
+
+**Proof.** If the unconstrained premium fits, keep the minimax choice. If it does not, the reverse common path has the least possible risk among all paths that fit.
+
+**Evidence.** The 392 two-chunk trials checked eight budgets against the feasible subset of directly enumerated outcomes.
+[Derivation and limits](ZstdByteLimit.md).
+
+**Next.** Characterize all nondominated immediate-price and risk pairs, including ties.
+
+## 260.21 · The full deterministic price and risk frontier
+
+**Proof.** The frontier consists precisely of the zero-premium optimum and the cheapest minimax path. They can coincide. No intermediate commitment provides another nondominated price and guarantee.
+
+**Evidence.** Among 320 real one-chunk problems, 240 had one pair and eighty had two by direct enumeration.
+[Derivation and limits](ZstdTwoPoints.md).
+
+**Next.** Refine the cap test to a single executable ledger with the same witness.
+
+## 260.21.1 · One ledger for any premium cap
+
+**Proof.** The executable capped function refines the budget theorem. Its immediate size is at most V+min(b,6) and its certified worst excess is at most fourteen.
+
+**Evidence.** The 168 combinations varied incoming state, source and seven allowances. Every allowance at least six returned the same full report.
+[Derivation and limits](ZstdCappedScan.md).
+
+**Next.** Avoid charging an insurance premium after the final-batch indication.
+
+## 260.21.2 · A final batch has no future risk
+
+**Proof.** Every packet returns a valid path and an exact physical exit and charge. Final packets cost the ordinary minimum with zero remaining risk. Earlier packets meet the requested cap.
+
+**Evidence.** Seventy-two combinations checked the returned cost, origin and final flags. The 26-byte premium witness costs 29 on a final batch and 35 on a continuing batch at full cap.
+[Derivation and limits](ZstdFinalCommit.md).
+
+**Next.** Accumulate the packet reports across a complete series of commitments.
+
+## 260.22 · Streaming a sequence of capped commitments
+
+**Proof.** For any sequence of nonempty batches there is one full route whose body, price and exit are exactly the accumulated packet result. Body length equals the accumulated charge.
+
+**Evidence.** All fifty horizon and budget combinations gave identical outputs under incremental calls and the recursive driver.
+[Derivation and limits](ZstdRiskPackets.md).
+
+**Next.** Bound accumulated loss by the sum of the emitted risk fields.
+
+## 260.22.1 · An input-dependent guarantee across arbitrarily many cuts
+
+**Proof.** The full-information optimum is a lower bound. The realized body is at most that optimum plus the sum of the reported risks, in turn at most fourteen per internal boundary.
+
+**Evidence.** Of 189 configurations, 147 had a strictly smaller accumulated risk than the coarse bound. The observed gap equaled the accumulated bound in 135.
+[Derivation and limits](ZstdRiskAccumulation.md).
+
+**Next.** Bound expansion relative to plain storage when the user permits positive premiums.
+
+## 260.22.2 · How far can the robust policy exceed plain storage
+
+**Proof.** For c internal cuts, the body is at most the plain baseline plus c min(b,6). At zero cap the plain guarantee holds throughout.
+
+**Evidence.** At 69 cuts and full allowance an alternating workload needed 3,404 body bytes versus 3,296 plain. Its 108-byte excess lies well below the separate 414-byte cap.
+[Derivation and limits](ZstdPlainExposure.md).
+
+**Next.** Account for the direction and size of a table change.
+
+## 260.22.21 · A zero-saving common witness leaves the table alone
+
+**Proof.** If the common ticket saves zero then its mark list is empty. On a plain-price tie the reverse common witness therefore leaves the input state unchanged.
+
+**Evidence.** For each of 241 one-chunk ties the common path emitted no mark, while the zero-premium minimax policy chose a free installation.
+[Derivation and limits](ZstdNoGainFallback.md).
+
+**Next.** Classify all controller choices by whether they use the common path.
+
+## 260.22.22 · Only two kinds of commitments need a growth analysis
+
+**Proof.** The capped policy either replays the minimum common witness or ends at the leading table, paying its exact terminal price with strict improvement in the risk comparison.
+
+**Evidence.** The 6,025 transitions varied predecessor, allowance and all 241 target intervals. Each fell into the predicted case with the expected charge and exit.
+[Derivation and limits](ZstdExitTransition.md).
+
+**Next.** Translate the protected-choice inequality into a strict increase in stored credit whenever expansion occurs.
+
+## 260.22.23 · A costly change must buy a strictly more valuable table
+
+**Proof.** For a non-final batch either the charge is below plain, equality leaves credit unchanged, or twice the excess plus the old credit is strictly below the new credit.
+
+**Evidence.** The 39,765 one-chunk comparisons had no positive excess from any prior credit of eleven bytes or more.
+[Derivation and limits](ZstdCreditGrowth.md).
+
+**Next.** Find an aggregate upper bound that accounts for the eventual cost of returning to a smaller table.
+
+## 260.22.24 · A two-phase allowance for early commitments
+
+**Proof.** Starting with no installed table, each transition fits the increase in a parity-dependent potential. The same formula at cut zero with a warm initial state has a kernel-checked counterexample.
+
+**Evidence.** The forty index rows checked all modeled credit classes with varied charges. The intentionally excluded warm-start cases include 130 failures at the first index.
+[Derivation and limits](ZstdStoragePotential.md).
+
+**Next.** Telescope the inequality and preserve the tighter zero-cut case.
+
+## 260.22.25 · A sharp candidate envelope for plain-storage excess
+
+**Proof.** At c positive internal boundaries, the body from an absent initial state exceeds plain by at most 6+3 floor((c−1)/2). With no internal boundary it is no larger than plain.
+
+**Evidence.** The alternating workload attained the formula at every cut count from zero through 72. At 72 cuts the new bound is 111, down from 432 when charging six per cut.
+[Derivation and limits](ZstdAmortizedStorage.md).
+
+**Next.** Turn the measured pattern into a kernel-checked lower witness for every count.
+
+## 260.22.26 · How to spend six and then three every two cuts
+
+**Proof.** The first batch pays 35 versus 29 plain. A two-block reset costs 62 versus 63 and a renewal costs 37 versus 33. These two transitions return to the initial high-credit origin.
+
+**Evidence.** Thirty-two transition and budget cases checked decoded bytes, selected state and risk. All full-cap cycle steps have the proved prices.
+[Derivation and limits](ZstdStorageCycle.md).
+
+**Next.** Repeat the cycle and use a neutral padding block to handle parity.
+
+## 260.22.27 · Actual chunks meet the amortized ceiling at every cut count
+
+**Proof.** For each c, the generated sequence has c+1 nonempty batches, satisfies the block cap and attains the expansion formula at budget six.
+
+**Evidence.** Forty-one complete frame examples through forty cuts reproduced the bound exactly and returned the specified plaintext.
+[Derivation and limits](ZstdExactStorage.md).
+
+**Next.** Transfer both exact regret and this storage result through the complete frame API.

@@ -1655,3 +1655,17 @@ import RCompress.Formats.Zstd.Templates.Schedule.Robust.PhysicalRegret
 import RCompress.Formats.Zstd.Templates.Schedule.Robust.RealizedMaximum
 import RCompress.Formats.Zstd.Templates.Schedule.Robust.RiskOracle
 import RCompress.Formats.Zstd.Templates.Schedule.Robust.RegretCases
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.NoPenalty
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.ParetoPolicies
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.CappedLedger
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.LocalCommit
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.SequentialRisk
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.AccumulatedRisk
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.PlainCeiling
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.ZeroSaving
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.ExitPolicy
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.CreditGrowth
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.TwoStepPotential
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.AmortizedExpansion
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.AlternatingCharges
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.ExactExpansion
