@@ -3156,3 +3156,24 @@ jobs:
       - name: Differentially check every reduced two-objective result
         run: |
           .lake/build/bin/JReducedStudy | cmp - Research/Data/JReduced.csv
+      - name: Check every six-edge ordering and disabled suffix assignment
+        run: |
+          .lake/build/bin/JHitStudy | cmp - Research/Data/JHit.csv
+      - name: Check weighted charges for all three probe outcomes
+        run: |
+          .lake/build/bin/JHitCostStudy | cmp - Research/Data/JHitCost.csv
+      - name: Test the score decomposition on all inputs through nine edges
+        run: |
+          .lake/build/bin/JPenaltyStudy | cmp - Research/Data/JPenalty.csv
+      - name: Check workload score reconstruction across fee orders
+        run: |
+          .lake/build/bin/JWorkloadsStudy | cmp - Research/Data/JWorkloads.csv
+      - name: Compare one-step updates to sequenced scan traces
+        run: |
+          .lake/build/bin/JTransferStudy | cmp - Research/Data/JTransfer.csv
+      - name: Compare merged subproblem witnesses with permutation oracles
+        run: |
+          .lake/build/bin/JStepStudy | cmp - Research/Data/JStep.csv
+      - name: Check recursive Pareto pruning with a strict ranking trade-off
+        run: |
+          .lake/build/bin/JRecStudy | cmp - Research/Data/JRec.csv

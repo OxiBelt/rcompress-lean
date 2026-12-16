@@ -11239,3 +11239,66 @@ the same workload and each directory placement.
 [Derivation and limits](LZProbeReduced.md).
 
 **Next.** Extract the cost contribution of the first enabled key to avoid rescoring complete trees.
+
+## 254.119.6.7.6.1 · Recover the exact prefix through first success
+
+**Proof.** With a dead suffix and at least one true edge, the query list consists of the scan through the first true edge followed by one occupancy check. Its fee prefix is a sublist of the order.
+
+**Evidence.** At six edges the experiment checks all 720 orders on 64 fee assignments each. The initial all-zero assignment uses the full list without an extra check.
+[Derivation and limits](LZProbePrefix.md).
+
+**Next.** Convert prefix length to distinct-key cost.
+
+## 254.119.6.7.6.2 · Compute prices from the first successful position
+
+**Proof.** For a fee permutation the cost is nA if all fees fail, H+nA for a live suffix with a positive fee, and H + rA for a dead suffix with first hit at rank r.
+
+**Evidence.** The experiment checks the formula on all orders and inputs through five edges, including free header and free edge cases.
+[Derivation and limits](LZProbePrefixCost.md).
+
+**Next.** Subtract the certificate and separate the order-independent part.
+
+## 254.119.6.7.7 · Identify which inputs influence edge order
+
+**Proof.** Scan regret is independent of order except when the suffix is empty and some edge succeeds. In that case it is rA. The general upper bound is nA.
+
+**Evidence.** For nine edges 511 of 1,024 assignments depend on rank. With H = 32 and A = 1, the aggregate rank penalty is 1,013 units.
+[Derivation and limits](LZProbePenalty.md).
+
+**Next.** Lift the decomposition to the maximum and sum over an arbitrary workload.
+
+## 254.119.6.7.8 · Project a workload onto its order-sensitive samples
+
+**Proof.** The peak is the greater of residual peak and weighted rank peak. Total regret adds the residual sum to weighted rank sum. This transformation preserves componentwise order.
+
+**Evidence.** In a five-edge example, duplicating a single observation changes total rank from a constant 57 across orders to between 104 and 292.
+[Derivation and limits](LZProbeWorkloads.md).
+
+**Next.** Derive a rank recurrence whose subproblem can be shared by several prefixes.
+
+## 254.119.6.7.9.1 · Prepend a probe to a ranked suffix
+
+**Proof.** Each possible first key contributes one unit to every pending sample. The remaining rank profile is computed only on failures. The transfer is monotone.
+
+**Evidence.** Thirty-six workload and dimension pairs check all first keys, including empty workloads and all misses.
+[Derivation and limits](LZProbeTransfer.md).
+
+**Next.** Prove exact pruning after extending the efficient child schedules.
+
+## 254.119.6.7.9.2 · Merge efficient suffix orders exactly
+
+**Proof.** For every next key it suffices to lift its child's efficient entries and then prune the union. Validity includes both the actual order and its two rank coordinates.
+
+**Evidence.** For the six-edge examples the parent merge sees six candidates compared with 720 permutations. Independent full scoring confirms the result.
+[Derivation and limits](LZProbeRankStep.md).
+
+**Next.** Bound frontier size and retain cases with incomparable peak and total.
+
+## 254.119.6.7.9.3 · Bound the recursive rank frontier
+
+**Proof.** At most k+1 entries survive with k remaining keys. Their sums are bounded by sample count times k. The recursive solver covers every permutation.
+
+**Evidence.** The 22-sample counterexample has exactly two efficient profiles, (2,33) and (3,25), at every tested dimension from three through six.
+[Derivation and limits](LZProbeRankRecursion.md).
+
+**Next.** Share results among prefixes that leave the same untested keys.

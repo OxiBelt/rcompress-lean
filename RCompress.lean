@@ -1325,3 +1325,10 @@ import RCompress.Algorithms.Waves.ProbePermute
 import RCompress.Algorithms.Waves.ProbeFactorial
 import RCompress.Algorithms.Waves.ProbeMenu
 import RCompress.Algorithms.Waves.ProbeReduced
+import RCompress.Algorithms.Waves.ProbePrefix
+import RCompress.Algorithms.Waves.ProbePrefixCost
+import RCompress.Algorithms.Waves.ProbePenalty
+import RCompress.Algorithms.Waves.ProbeWorkloads
+import RCompress.Algorithms.Waves.ProbeTransfer
+import RCompress.Algorithms.Waves.ProbeRankStep
+import RCompress.Algorithms.Waves.ProbeRankRecursion

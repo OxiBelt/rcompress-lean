@@ -1131,3 +1131,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Count the factorial search without duplicates](LZProbeFactorial.md) quantifies the remaining obstacle after decision-tree elimination.
 - [Synthesize from one occupancy test and all scan orders](LZProbeMenu.md) turns the structural reduction into an executable exact optimization.
 - [Equate the reduced and full probe frontiers](LZProbeReduced.md) bounds preference comparisons independently of scoring.
+- [Recover the exact prefix through first success](LZProbePrefix.md) separates the position-dependent part of a fee scan.
+- [Compute prices from the first successful position](LZProbePrefixCost.md) proves the three exact costs of a permuted scan.
+- [Identify which inputs influence edge order](LZProbePenalty.md) isolates a fixed premium and a first-success penalty.
+- [Project a workload onto its order-sensitive samples](LZProbeWorkloads.md) preserves both cost dimensions under nonnegative prices.
+- [Prepend a probe to a ranked suffix](LZProbeTransfer.md) updates the peak and sum using only unresolved samples.
+- [Merge efficient suffix orders exactly](LZProbeRankStep.md) proves one Pareto step for the remaining-key recurrence.
+- [Bound the recursive rank frontier](LZProbeRankRecursion.md) keeps a witness for each efficient peak without a fixed winner.
