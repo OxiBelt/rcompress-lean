@@ -814,3 +814,6 @@ Each study gives its own model, scope and reproducible checks.
 - [A reversible rank in each coding region](ZstdGroupRank.md) assigns consecutive integers to every four-field rectangle, including its slack.
 - [Thirty-seven regions inside forty bits](ZstdGroupSpace.md) proves the total volume, arithmetic headroom and disjoint global address ranges.
 - [Which uniform partitions fit five bytes](ZstdLayoutCatalog.md) certifies the entire positive width range and a minimum of 36 groups.
+- [Recover the omitted coding fields](ZstdDenseEncoding.md) proves that comparing packed addresses suffices for state equality within a row.
+- [Read the region by binary lifting](ZstdDenseRead.md) uses a row-independent start table and exactly one predicate test per search bit.
+- [Mixed-radix parallel region probes](ZstdParallelAddress.md) proves equivalence with scalar binary lifting and records the exact lane count in each round.

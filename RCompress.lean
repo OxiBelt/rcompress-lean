@@ -1038,3 +1038,6 @@ import RCompress.Formats.Zstd.Joint.LayoutRegion
 import RCompress.Formats.Zstd.Joint.GroupRank
 import RCompress.Formats.Zstd.Joint.GroupSpace
 import RCompress.Formats.Zstd.Joint.LayoutCatalog
+import RCompress.Formats.Zstd.Joint.DenseCode
+import RCompress.Formats.Zstd.Joint.DenseRead
+import RCompress.Formats.Zstd.Joint.ParallelAddress

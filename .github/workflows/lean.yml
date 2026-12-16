@@ -2240,3 +2240,12 @@ jobs:
       - name: Compare total space and table size across uniform layouts
         run: |
           .lake/build/bin/ZCatalogStudy | cmp - Research/Data/ZCatalog.csv
+      - name: Recover all shape branches from region coordinates
+        run: |
+          .lake/build/bin/ZDenseStudy | cmp - Research/Data/ZDense.csv
+      - name: Check binary address lookup against sorted boundary scans
+        run: |
+          .lake/build/bin/ZUnrankStudy | cmp - Research/Data/ZUnrank.csv
+      - name: Exercise mixed lane counts and undersized address schedules
+        run: |
+          .lake/build/bin/ZLanesStudy | cmp - Research/Data/ZLanes.csv

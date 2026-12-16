@@ -8656,3 +8656,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdLayoutCatalog.md).
 
 **Next.** Recover omitted fields, then select the containing group using proved search bounds.
+
+## 250.9.5.9.1 · Recover the omitted coding fields
+
+**Proof.** The position determines a zero or final sequence index. The remaining sequence and literal indices follow from the horizon gap, group, and local coordinates. Rebuilding any eligible placement restores the input position.
+
+**Evidence.** 14,656 state controls at four widths check both recovery and the 40-bit limit.
+[Derivation and limits](ZstdDenseEncoding.md).
+
+**Next.** Recover the containing region from its address using a bounded scalar search.
+
+## 250.9.5.9.2 · Read the region by binary lifting
+
+**Proof.** A valid address makes the table predicate a threshold at its unique group. Binary lifting recovers that threshold. Every address inside the reserved volume has an inverse local rank.
+
+**Evidence.** At width 128, 185 boundary and interior addresses need 1,110 binary threshold comparisons and 3,695 by a scan from the beginning.
+[Derivation and limits](ZstdDenseRead.md).
+
+**Next.** Vary the fanout of each comparison round and prove exact equality with the scalar search.
+
+## 250.9.5.9.2.1 · Mixed-radix parallel region probes
+
+**Proof.** With lane counts w₁ through wᵣ, the search covers the product of wᵢ+1. Each parallel mask count recovers one mixed-radix digit. Every in-range lookup agrees with the scalar algorithm when the product covers the table.
+
+**Evidence.** 3,270 address trials include six deliberate misses from undersized configurations. The [5,5] schedule covers 36 regions but misses the last of 37.
+[Derivation and limits](ZstdParallelAddress.md).
+
+**Next.** Bound adaptive comparison trees and find exact low-work round schedules.
