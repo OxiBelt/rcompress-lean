@@ -558,44 +558,24 @@ jobs:
             gzip -dc < "$f" | cmp - "${f%-*}.bin"
             .lake/build/bin/Pipe zlib 4 4096 < "${f%.gz}.zz" | cmp - "${f%-*}.bin"
           done
-      - name: Verify exact Zstandard window and dictionary demand against byte replay
+      - name: Compare CSV outputs from ZNeedStudy through ZThresholdStudy
         run: |
           .lake/build/bin/ZNeedStudy | cmp - Research/Data/ZNeed.csv
-      - name: Check Zstandard window projection against full block replay and the missing book witness
-        run: |
           .lake/build/bin/ZProjectionStudy | cmp - Research/Data/ZProjection.csv
-      - name: Verify Zstandard inspection over checksum and credit boundaries
-        run: |
           .lake/build/bin/ZInspectStudy | cmp - Research/Data/ZInspect.csv
-      - name: Compare canonical threshold lanes against Zstandard Huffman parsing
-        run: |
           .lake/build/bin/ZThresholdStudy | cmp - Research/Data/ZThreshold.csv
       - name: Check exact width-only parsing for complete Zstandard streams
         run: |
           .lake/build/bin/ZWidthStudy | cmp - Research/Data/ZWidthChecks.txt
-      - name: Count all realizable Zstandard Huffman width signatures and test their ranks
+      - name: Compare CSV outputs from ZProfileStudy through ZActiveStudy
         run: |
           .lake/build/bin/ZProfileStudy | cmp - Research/Data/ZProfiles.csv
-      - name: Compare full-size Zstandard rank and select with checked completion counts
-        run: |
           .lake/build/bin/ZCacheStudy | cmp - Research/Data/ZCache.csv
-      - name: Verify exact completion intervals and arithmetic tails for Huffman profiles
-        run: |
           .lake/build/bin/ZSliceStudy | cmp - Research/Data/ZSlice.csv
-      - name: Build reachable count bands directly and check exact construction costs
-        run: |
           .lake/build/bin/ZGrowStudy | cmp - Research/Data/ZGrow.csv
-      - name: Check variable-width completion bands and six-byte extraction windows
-        run: |
           .lake/build/bin/ZNarrowStudy | cmp - Research/Data/ZNarrow.csv
-      - name: Reconstruct the width-only Zstandard engine from flat count directories
-        run: |
           .lake/build/bin/ZFlatStudy | cmp - Research/Data/ZFlat.csv
-      - name: Certify Zstandard table sizes and the sharp unaligned byte bound
-        run: |
           .lake/build/bin/ZPeakStudy | cmp - Research/Data/ZPeak.csv
-      - name: Check the active-leaf threshold for fixed four-byte Huffman validation keys
-        run: |
           .lake/build/bin/ZActiveStudy | cmp - Research/Data/ZActive.csv
       - name: Verify self-delimiting Zstandard validation keys and short-code capacity
         run: |
@@ -658,11 +638,9 @@ jobs:
           "$pipe" zstd-inclusive 11 8388611 raw "$base/dictionary.dict" < "$base/dictionary.zst" > /dev/null 2> "$base/dictionary.err" || status=$?
           test "$status" = 9
           grep -q 'ZSTD_DISTANCE' "$base/dictionary.err"
-      - name: Compare peak-window and total-byte schedules to exhaustive frontiers
+      - name: Compare CSV outputs from PeakStudy through ZSeriesStudy
         run: |
           .lake/build/bin/PeakStudy | cmp - Research/Data/PeakStudy.csv
-      - name: Verify Zstandard series planning against complete header menus
-        run: |
           .lake/build/bin/ZSeriesStudy | cmp - Research/Data/ZSeriesCases.csv
       - name: Validate Zstandard series collection with exact credit and skippable ranges
         run: |
@@ -719,14 +697,10 @@ jobs:
       - name: Check address-preserving Brotli windows against direct source selection
         run: |
           .lake/build/bin/AddressStudy | cmp - Research/Data/BAddress.txt
-      - name: Compare compact Brotli window answers with direct address tests
+      - name: Compare CSV outputs from BClassStudy through BPadStudy
         run: |
           .lake/build/bin/BClassStudy | cmp - Research/Data/BClasses.csv
-      - name: Compare Brotli command traces and dictionary transformations against direct replay
-        run: |
           .lake/build/bin/BAuditStudy | cmp - Research/Data/BAudit.csv
-      - name: Verify first-alignment repair against scalar bit repacking
-        run: |
           .lake/build/bin/BPadStudy | cmp - Research/Data/BPad.csv
       - name: Verify complete Brotli header substitutions with preserved addresses and one alignment repair
         run: |
@@ -787,14 +761,10 @@ jobs:
         run: |
           .lake/build/bin/BRankStudy | cmp - Research/Data/BRank.csv
           .lake/build/bin/BRankStudy .lake/brank | cmp - Research/Data/BRankWitness.csv
-      - name: Verify the two-point cross-mode Brotli window frontier
+      - name: Compare CSV outputs from BMenuStudy through BTradeStudy
         run: |
           .lake/build/bin/BMenuStudy | cmp - Research/Data/BMenu.csv
-      - name: Compare Shared Brotli suffix admission with exhaustive address tests
-        run: |
           .lake/build/bin/BSeedStudy | cmp - Research/Data/BSeed.csv
-      - name: Verify the exact Shared Brotli window and suffix frontier
-        run: |
           .lake/build/bin/BTradeStudy | cmp - Research/Data/BTrade.csv
       - name: Check suffix-preserving dictionary rewrites and copy replay
         run: |
@@ -806,47 +776,25 @@ jobs:
       - name: Check paired Shared Brotli suffix and window edits against reference outputs
         run: |
           .lake/build/bin/BChangeStudy .lake/change-cases | cmp - Research/Data/BChange.csv
-      - name: Check tight Shared Brotli window frontiers and paired witnesses
+      - name: Compare CSV outputs from BWideStudy through BGroupStudy
         run: |
           .lake/build/bin/BWideStudy | cmp - Research/Data/BWide.csv
-      - name: Verify inversion and exact intersection of Shared Brotli window gaps
-        run: |
           .lake/build/bin/BAnchorStudy | cmp - Research/Data/BAnchor.csv
-      - name: Check Shared Brotli positive-cut constraints at their last admissible value
-        run: |
           .lake/build/bin/BClientStudy | cmp - Research/Data/BClients.csv
-      - name: Check optimal common suffix queries against all client cuts
-        run: |
           .lake/build/bin/BCommonStudy | cmp - Research/Data/BCommon.csv
-      - name: Verify minimal storage for exact and mergeable group cut queries
-        run: |
           .lake/build/bin/BMinStudy | cmp - Research/Data/BMin.csv
-      - name: Compare concurrent and serial Shared Brotli group frontiers with enumeration
-        run: |
           .lake/build/bin/BGroupStudy | cmp - Research/Data/BGroup.csv
       - name: Test one dictionary assignment across complete Shared Brotli client files
         run: |
           .lake/build/bin/BFilesStudy .lake/bfiles-cases | cmp - Research/Data/BFiles.csv
-      - name: Verify conflicting common-cut and resource-frontier witnesses on complete files
+      - name: Compare CSV outputs from BGroupRealStudy through CListStudy
         run: |
           .lake/build/bin/BGroupRealStudy | cmp - Research/Data/BGroupReal.csv
-      - name: Check sharp group storage bounds using full Shared Brotli clients
-        run: |
           .lake/build/bin/BPhysicalStudy | cmp - Research/Data/BPhysical.csv
-      - name: Compare backward Shared Brotli length recovery with the forward grammar
-        run: |
           .lake/build/bin/CReverseStudy | cmp - Research/Data/CReverse.csv
-      - name: Verify final footer recovery and uniqueness from a bounded suffix
-        run: |
           .lake/build/bin/CFooterStudy | cmp - Research/Data/CFooter.csv
-      - name: Verify the 27 and 28 byte lower bounds on complete container footers
-        run: |
           .lake/build/bin/CPromiseStudy | cmp - Research/Data/CPromise.csv
-      - name: Check exact Shared Brotli directory jumps and suffix bounds
-        run: |
           .lake/build/bin/CDirectoryStudy | cmp - Research/Data/CDirectory.csv
-      - name: Verify indexed content ranges and declared output charges
-        run: |
           .lake/build/bin/CListStudy | cmp - Research/Data/CList.csv
       - name: Check one-sided directory rejection on altered layouts and budget boundaries
         run: |
@@ -866,14 +814,10 @@ jobs:
         run: |
           .lake/build/bin/CCutStudy --oracle | cmp - Research/Data/CCut.txt
           .lake/build/bin/CCutStudy | cmp - Research/Data/CCut.csv
-      - name: Check 38-byte charge readings against the full copied header grammar
+      - name: Compare CSV outputs from CQuoteStudy through CMinimumStudy
         run: |
           .lake/build/bin/CQuoteStudy | cmp - Research/Data/CQuote.csv
-      - name: Check the charge-only guard, including weaker rejection cases
-        run: |
           .lake/build/bin/CQuickStudy | cmp - Research/Data/CQuick.csv
-      - name: Check minimum charge and stride prefixes for general and raw entries
-        run: |
           .lake/build/bin/CMinimumStudy | cmp - Research/Data/CMinimum.csv
       - name: Verify surplus sample reuse across Shared Brotli directory entries
         run: |
@@ -892,45 +836,29 @@ jobs:
           printf 'abcabcabc' | "$v" zlib | "$p" zlib 2 9 | cmp - .lake/sample
           printf 'abcabcabc' | "$v" zstd-plain | "$p" zstd 2 9 | cmp - .lake/sample
           printf 'abcabcabc' | "$v" br-lz-auto | "$p" br 2 9 | cmp - .lake/sample
-      - name: Check strict and compatible DEFLATE lengths for every legal distance
+      - name: Compare CSV outputs from DAliasStudy through DStreamStudy
         run: |
           .lake/build/bin/DAliasStudy | cmp - Research/Data/DAlias.csv
-      - name: Check sharp prices for compatible and ordinary length encodings
-        run: |
           .lake/build/bin/DPriceStudy | cmp - Research/Data/DPrice.csv
-      - name: Check exact compatible body prices, suffix preservation and expansion limits
-        run: |
           .lake/build/bin/DBodyStudy | cmp - Research/Data/DBody.csv
-      - name: Check compatible mixed-block streams, exact suffixes and strict inclusion
-        run: |
           .lake/build/bin/DStreamStudy | cmp - Research/Data/DStream.csv
       - name: Check compatible gzip and zlib with presets, integrity and cumulative credit
         run: |
           .lake/build/bin/DPermitStudy .lake/dpermit | cmp - Research/Data/DPermit.csv
-      - name: Check whole-stream conversion to strict blocks with alignment and menu optima
+      - name: Compare CSV outputs from DBridgeStudy through DSwapStudy
         run: |
           .lake/build/bin/DBridgeStudy | cmp - Research/Data/DBridge.csv
-      - name: Verify strict tree repair and sharp bounds on replacement leaf widths
-        run: |
           .lake/build/bin/DTradeStudy | cmp - Research/Data/DTrade.csv
-      - name: Check donor availability, transfer prices and unbounded payload penalties
-        run: |
           .lake/build/bin/DSwapStudy | cmp - Research/Data/DSwap.csv
       - name: Check exact minimum donor charges against serialization oracles
         run: |
           head -17 Research/Data/DSelectWide.csv > .lake/DSelectExpected.csv
           .lake/build/bin/DSelectStudy | cmp - .lake/DSelectExpected.csv
-      - name: Verify the two-case payload trainer and shared frequency counts
+      - name: Compare CSV outputs from DTrainStudy through DOnlyStudy
         run: |
           .lake/build/bin/DTrainStudy | cmp - Research/Data/DTrain.csv
-      - name: Check compatible training against exhaustive assignments and complete codebooks
-        run: |
           .lake/build/bin/DOracleStudy | cmp - Research/Data/DOracle.csv
-      - name: Check unused-leaf penalties, sharpness and the singleton exception
-        run: |
           .lake/build/bin/DSlackStudy | cmp - Research/Data/DSlack.csv
-      - name: Check strict exclusion of mixed spelling minima and fixed-tree ties
-        run: |
           .lake/build/bin/DOnlyStudy | cmp - Research/Data/DOnly.csv
       - name: Compare optimized headers and final byte counts for strict and compatible training
         run: |
@@ -1129,35 +1057,17 @@ jobs:
         run: |
           .lake/build/bin/GJumpStudy | cmp - Research/Data/GJump.csv
           .lake/build/bin/GPriceStudy | cmp - Research/Data/GPrice.csv
-      - name: Check overlapping length obligations and interior probe witnesses
+      - name: Compare CSV outputs from GLandStudy through CWidthStudy
         run: |
           .lake/build/bin/GLandStudy | cmp - Research/Data/GLand.csv
-      - name: Test 252 lengths and all initial high-byte choices against the jump baseline
-        run: |
           .lake/build/bin/GFanStudy | cmp - Research/Data/GFan.csv
-      - name: Verify all critical field changes and their single-record alternatives
-        run: |
           .lake/build/bin/GTemplateStudy | cmp - Research/Data/GTemplate.csv
-      - name: Move the last interior query and compare valid and invalid alternatives
-        run: |
           .lake/build/bin/GWorstStudy | cmp - Research/Data/GWorst.csv
-      - name: Match the decision tree minimax bound on every eligible gzip region size
-        run: |
           .lake/build/bin/GReuseStudy | cmp - Research/Data/GReuse.csv
-      - name: Check interruption after a fixed probe count including duplicate requests
-        run: |
           .lake/build/bin/GPrefixStudy | cmp - Research/Data/GPrefix.csv
-      - name: Change an interior answer and preserve earlier probes across surrounding records
-        run: |
           .lake/build/bin/GSwitchStudy | cmp - Research/Data/GSwitch.csv
-      - name: Check exterior counts and repeated query charges on long-record layouts
-        run: |
           .lake/build/bin/GExteriorStudy | cmp - Research/Data/GExterior.csv
-      - name: Test the complete feasible size range and compare per-layout probe counts
-        run: |
           .lake/build/bin/GMinimaxStudy | cmp - Research/Data/GMinimax.csv
-      - name: Check observation ranks across possible unfinished length continuations
-        run: |
           .lake/build/bin/CWidthStudy | cmp - Research/Data/CWidth.csv
       - name: Compare header transitions with the wire parser and all flag combinations
         run: |
@@ -1175,875 +1085,333 @@ jobs:
         run: |
           .lake/build/bin/CReachStudy | cmp - Research/Data/CReach.csv
           .lake/build/bin/CMinStudy | cmp - Research/Data/CMin.csv
-      - name: Check independent lane restoration and exact checkpoint width thresholds
+      - name: Compare CSV outputs from CPackStudy through OProofStudy
         run: |
           .lake/build/bin/CPackStudy | cmp - Research/Data/CPack.csv
-      - name: Compare adaptive polling with legal request schedules on each workload
-        run: |
           .lake/build/bin/CWhenStudy | cmp - Research/Data/CWhen.csv
-      - name: Cross-check packet partitions and nonminimal Shared Brotli lengths
-        run: |
           .lake/build/bin/VLexStudy | cmp - Research/Data/VLex.csv
-      - name: Test distinguishing tails and the 57-bit state boundary
-        run: |
           .lake/build/bin/VWidthStudy | cmp - Research/Data/VWidth.csv
-      - name: Replay the fixed-register transition and overflow cases
-        run: |
           .lake/build/bin/VStepStudy | cmp - Research/Data/VStep.csv
-      - name: Compare lane reductions and scalar byte consumption
-        run: |
           .lake/build/bin/VWordStudy | cmp - Research/Data/VWord.csv
-      - name: Test dependency trees and sensitivity witnesses
-        run: |
           .lake/build/bin/VDepthStudy | cmp - Research/Data/VDepth.csv
-      - name: Check nondominated probe schedules under separate workloads
-        run: |
           .lake/build/bin/VCutStudy | cmp - Research/Data/VCut.csv
-      - name: Check partial payload progress and exact unread tails
-        run: |
           .lake/build/bin/OBodyStudy | cmp - Research/Data/OBody.csv
-      - name: Verify repeated chunk delivery and fold composition
-        run: |
           .lake/build/bin/ORepeatStudy | cmp - Research/Data/ORepeat.csv
-      - name: Compare framing under every selected segmentation
-        run: |
           .lake/build/bin/OFrameStudy | cmp - Research/Data/OFrame.csv
-      - name: Check ordered role transitions and malformed event traces
-        run: |
           .lake/build/bin/OOrderStudy | cmp - Research/Data/OOrder.csv
-      - name: Compare compact profile recognition and separating suffixes
-        run: |
           .lake/build/bin/ORoleStudy | cmp - Research/Data/ORole.csv
-      - name: Check footer promises and terminal padding behavior
-        run: |
           .lake/build/bin/OCloseStudy | cmp - Research/Data/OClose.csv
-      - name: Compare both directory orders and row mismatch detection
-        run: |
           .lake/build/bin/ODebtStudy | cmp - Research/Data/ODebt.csv
-      - name: Test continuation witnesses and entry accounting
-        run: |
           .lake/build/bin/OProofStudy | cmp - Research/Data/OProof.csv
-      - name: Compare sorted activation sweeps with exhaustive roots
+      - name: Compare CSV outputs from DFlowStudy through OLimitStudy
         run: |
           .lake/build/bin/DFlowStudy | cmp - Research/Data/DFlow.csv
-      - name: Compare self-consistent spans and single-step repricing
-        run: |
           .lake/build/bin/DWidthStudy | cmp - Research/Data/DWidth.csv
-      - name: Check bounded placement selection against exhaustive candidates
-        run: |
           .lake/build/bin/DPlaceStudy | cmp - Research/Data/DPlace.csv
-      - name: Verify threshold updates against direct address evaluation
-        run: |
           .lake/build/bin/TMergeStudy | cmp - Research/Data/TMerge.csv
-      - name: Exercise placed writers and complete layout checks
-        run: |
           .lake/build/bin/DFrontStudy | cmp - Research/Data/DFront.csv
-      - name: Cross-check event positions and width transitions
-        run: |
           .lake/build/bin/DTimeStudy | cmp - Research/Data/DTime.csv
-      - name: Compare array queries and reference schedules
-        run: |
           .lake/build/bin/DBumpStudy | cmp - Research/Data/DBump.csv
-      - name: Check activation work and placement costs independently
-        run: |
           .lake/build/bin/DStepsStudy | cmp - Research/Data/DSteps.csv
-      - name: Verify positive-size thresholds and initial charges
-        run: |
           .lake/build/bin/DBaseStudy | cmp - Research/Data/DBase.csv
-      - name: Check pointer release against recomputed values
-        run: |
           .lake/build/bin/DLocusStudy | cmp - Research/Data/DLocus.csv
-      - name: Compare merged price columns with direct evaluation
-        run: |
           .lake/build/bin/DPassStudy | cmp - Research/Data/DPass.csv
-      - name: Replay complete size vectors across all insertion gaps
-        run: |
           .lake/build/bin/DSizeStudy | cmp - Research/Data/DSize.csv
-      - name: Check structural placement costs and the ordering of cost differences
-        run: |
           .lake/build/bin/OTradeStudy | cmp - Research/Data/OTrade.csv
-      - name: Validate a width cascade on the complete resource and metadata streams
-        run: |
           .lake/build/bin/OEdgeStudy | cmp - Research/Data/OEdge.csv
-      - name: Check insertion legality and retain failures of physical adjacency
-        run: |
           .lake/build/bin/OGapStudy | cmp - Research/Data/OGap.csv
-      - name: Compare suffix address and length guards at the nine-group limit
-        run: |
           .lake/build/bin/OLimitStudy | cmp - Research/Data/OLimit.csv
-      - name: Compare placement cursors at every cut without assembling header copies
+      - name: Compare CSV outputs from OCursorStudy through LPauseStudy
         run: |
           .lake/build/bin/OCursorStudy | cmp - Research/Data/OCursor.csv
-      - name: Check profile independence and full file costs for every directory candidate
-        run: |
           .lake/build/bin/OPriceStudy | cmp - Research/Data/OPrice.csv
-      - name: Verify candidate completeness and geometric order at every split
-        run: |
           .lake/build/bin/OVectorStudy | cmp - Research/Data/OVector.csv
-      - name: Check directional comparisons and tie preservation against strict dominance
-        run: |
           .lake/build/bin/TLexStudy | cmp - Research/Data/TLex.csv
-      - name: Validate the streaming comparison and its ordering premise
-        run: |
           .lake/build/bin/TStreamStudy | cmp - Research/Data/TStream.csv
-      - name: Compare the bidirectional eligibility scan with an all-pairs filter
-        run: |
           .lake/build/bin/TScanStudy | cmp - Research/Data/TScan.csv
-      - name: Compare dual scans with a global Pareto filter and retain duplicate scores
-        run: |
           .lake/build/bin/TDualStudy | cmp - Research/Data/TDual.csv
-      - name: Check exact head traffic and score slots on ties and unequal sides
-        run: |
           .lake/build/bin/TWorkStudy | cmp - Research/Data/TWork.csv
-      - name: Verify global frontier order and traffic on real placement scores
-        run: |
           .lake/build/bin/TWingStudy | cmp - Research/Data/TWing.csv
-      - name: Check all retained placements against extraction and independent selection
-        run: |
           .lake/build/bin/TPlanStudy | cmp - Research/Data/TPlan.csv
-      - name: Compare packet layout validation with inspection at every cut and bit change
-        run: |
           .lake/build/bin/LCheckStudy | cmp - Research/Data/LCheck.csv
-      - name: Verify early rejection without confusing an incomplete directory with a mismatch
-        run: |
           .lake/build/bin/LDeadStudy | cmp - Research/Data/LDead.csv
-      - name: Verify consumer admission and all complete-frame results with packet caps
-        run: |
           .lake/build/bin/LPairStudy | cmp - Research/Data/LPair.csv
-      - name: Compare packet archives and chunk caps across codec and continuation fixtures
-        run: |
           .lake/build/bin/LExecStudy | cmp - Research/Data/LExec.csv
-      - name: Check two independent packet budgets, residuals and arbitrary-cut round trips
-        run: |
           .lake/build/bin/LCreditStudy | cmp - Research/Data/LCredit.csv
-      - name: Compare private states with complete prefix parsing at each possible pause
-        run: |
           .lake/build/bin/LPauseStudy | cmp - Research/Data/LPause.csv
-      - name: Recover the exact delivered prefix and partial chunk at arbitrary cuts
+      - name: Compare CSV outputs from LActiveStudy through TRegStudy
         run: |
           .lake/build/bin/LActiveStudy | cmp - Research/Data/LActive.csv
-      - name: Check paused charge, retained fragments and earlier deliveries at every prefix
-        run: |
           .lake/build/bin/LBacklogStudy | cmp - Research/Data/LBacklog.csv
-      - name: Test exact row and header limits including a zero-copy advertisement
-        run: |
           .lake/build/bin/LBufferStudy | cmp - Research/Data/LBuffer.csv
-      - name: Audit logical live storage against the delivered and received byte counts
-        run: |
           .lake/build/bin/LResidentStudy | cmp - Research/Data/LResident.csv
-      - name: Check distinct header offsets and equal-length resource prefixes
-        run: |
           .lake/build/bin/LGapStudy | cmp - Research/Data/LGap.csv
-      - name: Test crossed auxiliary directories with uniform prefix length and both flag profiles
-        run: |
           .lake/build/bin/LSepStudy | cmp - Research/Data/LSep.csv
-      - name: Check all crossed zero-byte extractions in both whole and packetized modes
-        run: |
           .lake/build/bin/LEmptyStudy | cmp - Research/Data/LEmpty.csv
-      - name: Verify checkpoint capacities and dense inverses under the RFC address cap
-        run: |
           .lake/build/bin/LCountStudy | cmp - Research/Data/LCount.csv
-      - name: Verify packed offset records and reject noncanonical equal-row inputs
-        run: |
           .lake/build/bin/LPackStudy | cmp - Research/Data/LPack.csv
-      - name: Verify order-preserving checkpoint concatenation and shift boundaries
-        run: |
           .lake/build/bin/LBatchStudy | cmp - Research/Data/LBatch.csv
-      - name: Enumerate tile words with arbitrary padding and hidden flags
-        run: |
           .lake/build/bin/TWordStudy | cmp - Research/Data/TWord.csv
-      - name: Check dense tile ranks and inverses against exhaustive word enumeration
-        run: |
           .lake/build/bin/TCountStudy | cmp - Research/Data/TCount.csv
-      - name: Compare full and packet syntax on crossed tilings and repeated offsets
-        run: |
           .lake/build/bin/TTrailStudy | cmp - Research/Data/TTrail.csv
-      - name: Use directory continuations to distinguish visibility and padding histories
-        run: |
           .lake/build/bin/TZeroStudy | cmp - Research/Data/TZero.csv
-      - name: Compare rolling ranks, checkpoint resumption and the exact inverse
-        run: |
           .lake/build/bin/TRankStudy | cmp - Research/Data/TRank.csv
-      - name: Test packed count windows and checkpoint validity across the exact capacity boundary
-        run: |
           .lake/build/bin/TRegStudy | cmp - Research/Data/TReg.csv
-      - name: Check reverse window arithmetic and both rejection boundaries
+      - name: Compare CSV outputs from TReadStudy through TAggregateStudy
         run: |
           .lake/build/bin/TReadStudy | cmp - Research/Data/TRead.csv
-      - name: Bound rank bits by translated counts over multiple block lengths
-        run: |
           .lake/build/bin/TDensityStudy | cmp - Research/Data/TDensity.csv
-      - name: Compare binary shift powers with a linear count oracle
-        run: |
           .lake/build/bin/TDoubleStudy | cmp - Research/Data/TDouble.csv
-      - name: Cross-check quantized shifts and expose precision failures
-        run: |
           .lake/build/bin/TRoundStudy | cmp - Research/Data/TRound.csv
-      - name: Compare the constant arithmetic reservation with exact tile populations
-        run: |
           .lake/build/bin/TEstimateStudy | cmp - Research/Data/TEstimate.csv
-      - name: Search product seeds and recheck their inequalities against exact recurrence values
-        run: |
           .lake/build/bin/TProductStudy | cmp - Research/Data/TProduct.csv
-      - name: Validate scaled power certificates and recover the intercept precision threshold
-        run: |
           .lake/build/bin/TPowersStudy | cmp - Research/Data/TPowers.csv
-      - name: Check affine width bounds against independent recurrence windows
-        run: |
           .lake/build/bin/TPlaneStudy | cmp - Research/Data/TPlane.csv
-      - name: Verify compact rational recovery, 128-bit safety and full-domain width boundaries
-        run: |
           .lake/build/bin/TExactStudy | cmp - Research/Data/TExact.csv
-      - name: Compare scaled high halves to exact division including refusal and carry cases
-        run: |
           .lake/build/bin/TShiftStudy | cmp - Research/Data/TShift.csv
-      - name: Compare direct products, cached prices and reusable admission cutoffs
-        run: |
           .lake/build/bin/TBudgetStudy | cmp - Research/Data/TBudget.csv
-      - name: Check checkpoint language, every suffix law and normalization boundaries
-        run: |
           .lake/build/bin/TCodecStudy | cmp - Research/Data/TCodec.csv
-      - name: Cross-check the specialized byte scanner and its exact fuel threshold
-        run: |
           .lake/build/bin/TScannerStudy | cmp - Research/Data/TScanner.csv
-      - name: Check exact acceptance, refused ranks and valid byte mutations
-        run: |
           .lake/build/bin/TFuseStudy | cmp - Research/Data/TFuse.csv
-      - name: Cross unequal prefix extents and compare directories with stale pointers
-        run: |
           .lake/build/bin/TExtentStudy | cmp - Research/Data/TExtent.csv
-      - name: Check the mixed-extent inverse and the one-word transition
-        run: |
           .lake/build/bin/TAggregateStudy | cmp - Research/Data/TAggregate.csv
-      - name: Compare aggregate reservation arithmetic with exact cumulative counts
+      - name: Compare CSV outputs from TAWidthStudy through TScheduleStudy
         run: |
           .lake/build/bin/TAWidthStudy | cmp - Research/Data/TAWidth.csv
-      - name: Check all aggregate endpoints and recover ranks from the live window
-        run: |
           .lake/build/bin/TMixedStudy | cmp - Research/Data/TMixed.csv
-      - name: Probe every transition and recover bounded leading-bit coefficients
-        run: |
           .lake/build/bin/TPredictStudy | cmp - Research/Data/TPredict.csv
-      - name: Check shared-boundary inverse ranking and record window reconstruction work
-        run: |
           .lake/build/bin/TLookupStudy | cmp - Research/Data/TLookup.csv
-      - name: Compare placement certificates with an independent interval covering DP
-        run: |
           .lake/build/bin/TAnchorStudy | cmp - Research/Data/TAnchor.csv
-      - name: Check all cached providers and measure directional step counts
-        run: |
           .lake/build/bin/TAnchoredStudy | cmp - Research/Data/TAnchored.csv
-      - name: Compare packet cuts, partial tiles and early length refusals with whole encoding
-        run: |
           .lake/build/bin/TPacketStudy | cmp - Research/Data/TPacket.csv
-      - name: Recover all five checkpoint ranges and their live machine states
-        run: |
           .lake/build/bin/TCutStudy | cmp - Research/Data/TCut.csv
-      - name: Verify shortest separating continuations for packet checkpoint states
-        run: |
           .lake/build/bin/TMinCutStudy | cmp - Research/Data/TMinCut.csv
-      - name: Check every byte restart against direct and cached window reconstruction
-        run: |
           .lake/build/bin/TCutRegStudy | cmp - Research/Data/TCutReg.csv
-      - name: Check the eight exceptional padding spans and the full varint ceiling
-        run: |
           .lake/build/bin/PWidthStudy | cmp - Research/Data/PWidth.csv
-      - name: Check width selection under independent payload budgets
-        run: |
           .lake/build/bin/PChoiceStudy | cmp - Research/Data/PChoice.csv
-      - name: Check padding replacement, terminal policies and the payload cap counterexample
-        run: |
           .lake/build/bin/PSwapStudy | cmp - Research/Data/PSwap.csv
-      - name: Compare packed and expanded resource prefixes on all closing variants
-        run: |
           .lake/build/bin/PRunsStudy | cmp - Research/Data/PRuns.csv
-      - name: Check normalized directories and cross every sampled pair of histories
-        run: |
           .lake/build/bin/PStatesStudy | cmp - Research/Data/PStates.csv
-      - name: Verify ordered partitions against exhaustive cuts and the slack bound
-        run: |
           .lake/build/bin/TScheduleStudy | cmp - Research/Data/TSchedule.csv
-      - name: Cross-check block bits, unused codes and one-bit truncation
+      - name: Compare CSV outputs from TBlockStudy through QSeriesStudy
         run: |
           .lake/build/bin/TBlockStudy | cmp - Research/Data/TBlock.csv
-      - name: Compare dependency depth, peak extent and bit counts per workload
-        run: |
           .lake/build/bin/TTradeStudy | cmp - Research/Data/TTrade.csv
-      - name: Enumerate attainable prices and test the rank width envelope
-        run: |
           .lake/build/bin/TPriceStudy | cmp - Research/Data/TPrice.csv
-      - name: Check triangular rank codes, reserved fields and partial tags
-        run: |
           .lake/build/bin/TTagStudy | cmp - Research/Data/TTag.csv
-      - name: Decode selected ranges and check altered headers against exact re-emission
-        run: |
           .lake/build/bin/TRestartStudy | cmp - Research/Data/TRestart.csv
-      - name: Compare reset prices with actual bit lengths on every small cut pattern
-        run: |
           .lake/build/bin/TFeeStudy | cmp - Research/Data/TFee.csv
-      - name: Compare the selected run directory with all supported cut masks
-        run: |
           .lake/build/bin/TOptStudy | cmp - Research/Data/TOpt.csv
-      - name: Compare queue minima with all active starts including tied plans
-        run: |
           .lake/build/bin/TQueueStudy | cmp - Research/Data/TQueue.csv
-      - name: Replay every state of the two-class restart queues
-        run: |
           .lake/build/bin/TFifoStudy | cmp - Research/Data/TFifo.csv
-      - name: Charge queue reversals, expiry tests and one-pass plan reconstruction
-        run: |
           .lake/build/bin/TMeterStudy | cmp - Research/Data/TMeter.csv
-      - name: Verify prepared transitions and end-to-end rank partitioning
-        run: |
           .lake/build/bin/TPreparedStudy | cmp - Research/Data/TPrepared.csv
-      - name: Check all configuration fields and resume width guards on the checkpoint stream
-        run: |
           .lake/build/bin/TEnvelopeStudy | cmp - Research/Data/TEnvelope.csv
-      - name: Check all 12800 profiles per input and serialize every surviving plan
-        run: |
           .lake/build/bin/TMenuStudy | cmp - Research/Data/TMenu.csv
-      - name: Check online row reconciliation against whole-directory comparison
-        run: |
           .lake/build/bin/QMatchStudy | cmp - Research/Data/QMatch.csv
-      - name: Replay pointer, length and payload decisions at every byte split
-        run: |
           .lake/build/bin/QRowStudy | cmp - Research/Data/QRow.csv
-      - name: Compare state-dependent directory scanning with whole-sequence parsing
-        run: |
           .lake/build/bin/QSeriesStudy | cmp - Research/Data/QSeries.csv
-      - name: Cross-check the streamed directory across redundant fields and packet splits
+      - name: Compare CSV outputs from QDirStudy through KFieldStudy
         run: |
           .lake/build/bin/QDirStudy | cmp - Research/Data/QDir.csv
-      - name: Check on-time finalization and pause counters at every declared size
-        run: |
           .lake/build/bin/QLimitStudy | cmp - Research/Data/QLimit.csv
-      - name: Exercise tag selection and exact segment consumption on all body paths
-        run: |
           .lake/build/bin/QBodyStudy | cmp - Research/Data/QBody.csv
-      - name: Compare routed chunk series and final extraction with the original driver
-        run: |
           .lake/build/bin/QActionStudy | cmp - Research/Data/QAction.csv
-      - name: Replay archive outputs, checksum profiles, edits and packet cuts
-        run: |
           .lake/build/bin/QArchiveStudy | cmp - Research/Data/QArchive.csv
-      - name: Check retained header charge including unfinished copies and malformed input
-        run: |
           .lake/build/bin/QSpaceStudy | cmp - Research/Data/QSpace.csv
-      - name: Validate promised offsets, copied length fields and full extraction after admission
-        run: |
           .lake/build/bin/QGuardStudy | cmp - Research/Data/QGuard.csv
-      - name: Check the minimal complete spelling register
-        run: |
           .lake/build/bin/JFieldStudy | cmp - Research/Data/JField.csv
-      - name: Check complete, partial and invalid sparse register images
-        run: |
           .lake/build/bin/JUnionStudy | cmp - Research/Data/JUnion.csv
-      - name: Check packed varint updates and every workload cut
-        run: |
           .lake/build/bin/JRelayStudy | cmp - Research/Data/JRelay.csv
-      - name: Inspect delayed length materialization after every byte
-        run: |
           .lake/build/bin/JPackedStudy | cmp - Research/Data/JPacked.csv
-      - name: Check exact byte echoes and packed archive refusal boundaries
-        run: |
           .lake/build/bin/JFileStudy | cmp - Research/Data/JFile.csv
-      - name: Cross-check online occupancy with independent prefix replays
-        run: |
           .lake/build/bin/KCutStudy | cmp - Research/Data/KCut.csv
-      - name: Check directory peaks at the final segment transition
-        run: |
           .lake/build/bin/KSegStudy | cmp - Research/Data/KSeg.csv
-      - name: Compare local peak arithmetic at all successful insertion points
-        run: |
           .lake/build/bin/KBodyStudy | cmp - Research/Data/KBody.csv
-      - name: Test raw spellings against exact packed body and endpoint costs
-        run: |
           .lake/build/bin/KFieldStudy | cmp - Research/Data/KField.csv
-      - name: Separate length storage from streamed body occupancy
+      - name: Compare CSV outputs from KRawStudy through MPlanStudy
         run: |
           .lake/build/bin/KRawStudy | cmp - Research/Data/KRaw.csv
-      - name: Reproduce all three byte-cut peak measurements across accepted frames
-        run: |
           .lake/build/bin/KChainStudy | cmp - Research/Data/KChain.csv
-      - name: Test the peak savings criterion on early and late directory pairs
-        run: |
           .lake/build/bin/KOrderStudy | cmp - Research/Data/KOrder.csv
-      - name: Check variable width directories and arithmetic near the largest fields
-        run: |
           .lake/build/bin/KFillStudy | cmp - Research/Data/KFill.csv
-      - name: Read back size, row and footer positions across both conventions
-        run: |
           .lake/build/bin/KWireStudy | cmp - Research/Data/KWire.csv
-      - name: Check witness extraction with zero decoded credit and byte edits
-        run: |
           .lake/build/bin/KValidStudy | cmp - Research/Data/KValid.csv
-      - name: Verify sharp maxima and their critical packet cuts
-        run: |
           .lake/build/bin/KSharpStudy | cmp - Research/Data/KSharp.csv
-      - name: Check the minimum content and directory caps across interpretation profiles
-        run: |
           .lake/build/bin/KSmallStudy | cmp - Research/Data/KSmall.csv
-      - name: Compare unindexed compact and extended pressure for every small feasible cap
-        run: |
           .lake/build/bin/KSparseStudy | cmp - Research/Data/KSparse.csv
-      - name: Check exact peak envelopes and their materialized witnesses
-        run: |
           .lake/build/bin/KBestStudy | cmp - Research/Data/KBest.csv
-      - name: Compare associatively merged pressure summaries with independent all-cut queries
-        run: |
           .lake/build/bin/MPeakStudy | cmp - Research/Data/MPeak.csv
-      - name: Validate split summaries against full archive replays
-        run: |
           .lake/build/bin/MPairStudy | cmp - Research/Data/MPair.csv
-      - name: Compare direct peak planning with repricing a restricted queue frontier
-        run: |
           .lake/build/bin/MRoleStudy | cmp - Research/Data/MRole.csv
-      - name: Check three empty resource placements and export counterexample bytes
-        run: |
           .lake/build/bin/MTrueStudy | cmp - Research/Data/MTrue.csv
-      - name: Compare complete pressure vectors and directional work counts
-        run: |
           .lake/build/bin/MScanStudy | cmp - Research/Data/MScan.csv
-      - name: Emit every jointly selected archive and compare charges with direct reads
-        run: |
           .lake/build/bin/MPlanStudy | cmp - Research/Data/MPlan.csv
-      - name: Vary directory and footer widths and check stale displacements
+      - name: Compare CSV outputs from MFormStudy through WJumpStudy
         run: |
           .lake/build/bin/MFormStudy | cmp - Research/Data/MForm.csv
-      - name: Test nonminimal spellings with relocated rows and metadata echoes
-        run: |
           .lake/build/bin/MMinStudy | cmp - Research/Data/MMin.csv
-      - name: Compare expanded all-pairs spelling oracles with planned cost triples
-        run: |
           .lake/build/bin/MFrontStudy | cmp - Research/Data/MFront.csv
-      - name: Compare transported and stale dictionary targets under order-preserving shifts
-        run: |
           .lake/build/bin/NMoveStudy | cmp - Research/Data/NMove.csv
-      - name: Check multipart drafts and completed resources across inserted spans
-        run: |
           .lake/build/bin/NResourceStudy | cmp - Research/Data/NResource.csv
-      - name: Cross-check relabeled runs and unadjusted controls on compressed and raw items
-        run: |
           .lake/build/bin/NRunStudy | cmp - Research/Data/NRun.csv
-      - name: Compare continuation classification across padding and interrupted streams
-        run: |
           .lake/build/bin/NKeepStudy | cmp - Research/Data/NKeep.csv
-      - name: Check complete archive outcomes at continued and reference-bearing gaps
-        run: |
           .lake/build/bin/NGapStudy | cmp - Research/Data/NGap.csv
-      - name: Check threshold stability across positive insertion widths
-        run: |
           .lake/build/bin/NBoundStudy | cmp - Research/Data/NBound.csv
-      - name: Check the source mask against actual execution and pointer identity
-        run: |
           .lake/build/bin/NMaskStudy | cmp - Research/Data/NMask.csv
-      - name: Compare filtered placement plans with all-pairs execution and spelling costs
-        run: |
           .lake/build/bin/NFrontStudy | cmp - Research/Data/NFront.csv
-      - name: Verify relocation alias vectors across both pointer types and all cuts
-        run: |
           .lake/build/bin/NAliasStudy | cmp - Research/Data/NAlias.csv
-      - name: Check retained source menus, refusal classes and emitted packet budgets
-        run: |
           .lake/build/bin/NWriteStudy | cmp - Research/Data/NWrite.csv
-      - name: Cross-check validated byte programs with independent scalar replay
-        run: |
           .lake/build/bin/WOpStudy | cmp - Research/Data/WOp.csv
-      - name: Compare symbolic lane equations with direct reads and scalar execution
-        run: |
           .lake/build/bin/WLaneStudy | cmp - Research/Data/WLane.csv
-      - name: Check pointer powers and gather completion across mixed lane patterns
-        run: |
           .lake/build/bin/WJumpStudy | cmp - Research/Data/WJump.csv
-      - name: Check exact forwarding thresholds against smaller stage budgets
+      - name: Compare CSV outputs from WDepthStudy through WSpectrumStudy
         run: |
           .lake/build/bin/WDepthStudy | cmp - Research/Data/WDepth.csv
-      - name: Compare cross-token issue plans and reject invalid schedules
-        run: |
           .lake/build/bin/WExecStudy | cmp - Research/Data/WExec.csv
-      - name: Compare dense, prefix-trimmed and active table substitutions
-        run: |
           .lake/build/bin/WCostStudy | cmp - Research/Data/WCost.csv
-      - name: Check all wave intervals against fresh table execution
-        run: |
           .lake/build/bin/WLimitsStudy | cmp - Research/Data/WLimits.csv
-      - name: Compare every legal small partition with actual issued bytes
-        run: |
           .lake/build/bin/WOracleStudy | cmp - Research/Data/WOracle.csv
-      - name: Test prefix contraction and start relocation against all small schedules
-        run: |
           .lake/build/bin/WPrefixStudy | cmp - Research/Data/WPrefix.csv
-      - name: Compare adaptive scheduling to the best single mode and exhaustive minima
-        run: |
           .lake/build/bin/WDPStudy | cmp - Research/Data/WDP.csv
-      - name: Check full antichains, dominated rows and ties under a partial order
-        run: |
           .lake/build/bin/WOrderStudy | cmp - Research/Data/WOrder.csv
-      - name: Compare Pareto issue counts and total or peak stages with exhaustive searches
-        run: |
           .lake/build/bin/WFrontStudy | cmp - Research/Data/WFront.csv
-      - name: Record per-workload schedule frontiers and scalarization misses
-        run: |
           .lake/build/bin/WProfileStudy | cmp - Research/Data/WProfile.csv
-      - name: Compare constructive frontier capacity with uniform and mixed traces
-        run: |
           .lake/build/bin/WCapacityStudy | cmp - Research/Data/WCapacity.csv
-      - name: Exhaust small equal-budget allocations against the dyadic capacity formula
-        run: |
           .lake/build/bin/WConcStudy | cmp - Research/Data/WConc.csv
-      - name: Compare numerical capacity bounds with every DP price at small widths
-        run: |
           .lake/build/bin/WEnvStudy | cmp - Research/Data/WEnv.csv
-      - name: Replay direct uniform schedules at all retained stage levels
-        run: |
           .lake/build/bin/WWitnessStudy | cmp - Research/Data/WWitness.csv
-      - name: Check repeated issue groups and large symbolic lengths without expansion
-        run: |
           .lake/build/bin/WGroupsStudy | cmp - Research/Data/WGroups.csv
-      - name: Check every useful stage limit and compact schedule against Pareto DP
-        run: |
           .lake/build/bin/WSpectrumStudy | cmp - Research/Data/WSpectrum.csv
-      - name: Compare direct depth spectra on unit chains and mixed operations
+      - name: Compare CSV outputs from WPeakStudy through WScanStudy
         run: |
           .lake/build/bin/WPeakStudy | cmp - Research/Data/WPeak.csv
-      - name: Compare local lag arithmetic and archive cutoffs with absolute predecessor powers
-        run: |
           .lake/build/bin/WLagStudy | cmp - Research/Data/WLag.csv
-      - name: Check paired traces whose oldest useful predecessor controls full-width readiness
-        run: |
           .lake/build/bin/WAgeStudy | cmp - Research/Data/WAge.csv
-      - name: Check circular slot addresses and oldest-before-write ordering
-        run: |
           .lake/build/bin/WIndexStudy | cmp - Research/Data/WIndex.csv
-      - name: Compare every tested age observation and valid fixed-width image
-        run: |
           .lake/build/bin/WCodeStudy | cmp - Research/Data/WCode.csv
-      - name: Verify slot savings separately from per-cell alphabet reductions
-        run: |
           .lake/build/bin/WDyadStudy | cmp - Research/Data/WDyad.csv
-      - name: Check multi-level bank histories against synchronous absolute lane tables
-        run: |
           .lake/build/bin/WBankStudy | cmp - Research/Data/WBank.csv
-      - name: Compare capped suffix lengths to the global prefix equations
-        run: |
           .lake/build/bin/WReachStudy | cmp - Research/Data/WReach.csv
-      - name: Check all stream prefixes and packet cuts including invalid operation lists
-        run: |
           .lake/build/bin/WStateStudy | cmp - Research/Data/WState.csv
-      - name: Compare each weighted and Pareto table row including reconstruction traces
-        run: |
           .lake/build/bin/WTableStudy | cmp - Research/Data/WTable.csv
-      - name: Check warm-up costs and tight relative table traffic on long traces
-        run: |
           .lake/build/bin/WTrafficStudy | cmp - Research/Data/WTraffic.csv
-      - name: Compare a bounded price history with the reconstructed tables through multiple wraps
-        run: |
           .lake/build/bin/WWindowStudy | cmp - Research/Data/WWindow.csv
-      - name: Verify inclusive mode price bounds and retain short-word failures
-        run: |
           .lake/build/bin/WNormStudy | cmp - Research/Data/WNorm.csv
-      - name: Check automatic price widths and totals through repeated wraps
-        run: |
           .lake/build/bin/WBitsStudy | cmp - Research/Data/WBits.csv
-      - name: Check record coverage, exposed candidates and equal-fee behavior
-        run: |
           .lake/build/bin/WPruneStudy | cmp - Research/Data/WPrune.csv
-      - name: Compare full and filtered residue prices and derive per-input break-even charges
-        run: |
           .lake/build/bin/WScanStudy | cmp - Research/Data/WScan.csv
-      - name: Check exact operation counts and packetized price results before length expansion
+      - name: Compare CSV outputs from WTokenStudy through WKeysStudy
         run: |
           .lake/build/bin/WTokenStudy | cmp - Research/Data/WToken.csv
-      - name: Cross-check farther distances and same-chain shortcut eligibility
-        run: |
           .lake/build/bin/WShortStudy | cmp - Research/Data/WShort.csv
-      - name: Compare maximum eligible periodic shortcuts with exhaustive multiples and scalar bytes
-        run: |
           .lake/build/bin/WRemapStudy | cmp - Research/Data/WRemap.csv
-      - name: Compare transformed and original legal schedules and exact prices
-        run: |
           .lake/build/bin/WEquivStudy | cmp - Research/Data/WEquiv.csv
-      - name: Reuse clipped-address schedules only on the original operand streams
-        run: |
           .lake/build/bin/WClipStudy | cmp - Research/Data/WClip.csv
-      - name: Check sharp history allowances and equivalence across adjacent token programs
-        run: |
           .lake/build/bin/WSatStudy | cmp - Research/Data/WSat.csv
-      - name: Check increasing jumps against controlled and uncontrolled chain order
-        run: |
           .lake/build/bin/WOrderChainStudy | cmp - Research/Data/WOrderChain.csv
-      - name: Compare stepwise schedule and frontier preservation as shortcut allowances grow
-        run: |
           .lake/build/bin/WMonStudy | cmp - Research/Data/WMon.csv
-      - name: Check independent lane choices, family sizes and actual history requirements
-        run: |
           .lake/build/bin/WFamilyStudy | cmp - Research/Data/WFamily.csv
-      - name: Compare the maximal schedule frontier against irregular independent rewrites
-        run: |
           .lake/build/bin/WOptStudy | cmp - Research/Data/WOpt.csv
-      - name: Compare paired operand and schedule enumeration with one maximal program
-        run: |
           .lake/build/bin/WListStudy | cmp - Research/Data/WList.csv
-      - name: Verify history thresholds against the joint oracle and a comparison lower bound
-        run: |
           .lake/build/bin/WSearchStudy | cmp - Research/Data/WSearch.csv
-      - name: Check equal-view intervals and exact counts for each copy distance
-        run: |
           .lake/build/bin/WClassStudy | cmp - Research/Data/WClass.csv
-      - name: Compare the least history of entire signatures with exhaustive program demand
-        run: |
           .lake/build/bin/WAxisStudy | cmp - Research/Data/WAxis.csv
-      - name: Compare regular and class-skipping decision costs with every price threshold
-        run: |
           .lake/build/bin/WSkipStudy | cmp - Research/Data/WSkip.csv
-      - name: Cross-check history transitions under a 32-bit numeric ceiling
-        run: |
           .lake/build/bin/WKeysStudy | cmp - Research/Data/WKeys.csv
-      - name: Check the width-only ceiling and a family attaining every width
+      - name: Compare CSV outputs from WBreakStudy through WFoldRunStudy
         run: |
           .lake/build/bin/WBreakStudy | cmp - Research/Data/WBreak.csv
-      - name: Test all isolated-copy partitions, permutations and invalid byte substitutions
-        run: |
           .lake/build/bin/WUniformStudy | cmp - Research/Data/WUniform.csv
-      - name: Check exact capacities, plan replay and distinct optimal history prices
-        run: |
           .lake/build/bin/WCurveStudy | cmp - Research/Data/WCurve.csv
-      - name: Cross-check closed-form minimum history against schedule searches and adjacent caps
-        run: |
           .lake/build/bin/WQuotStudy | cmp - Research/Data/WQuot.csv
-      - name: Compare every price rank to a dense scan through consecutive square ranges
-        run: |
           .lake/build/bin/WRankStudy | cmp - Research/Data/WRank.csv
-      - name: Compare direct rank access with every dense record and check large sparse requests
-        run: |
           .lake/build/bin/WPickStudy | cmp - Research/Data/WPick.csv
-      - name: Compare the arithmetic frontier to actual history demand and every legal plan
-        run: |
           .lake/build/bin/WActualStudy | cmp - Research/Data/WActual.csv
-      - name: Compare adjacent Pareto differences to complete history archives
-        run: |
           .lake/build/bin/WNewStudy | cmp - Research/Data/WNew.csv
-      - name: Compare whole mixed-token frontiers with all partitions including a pipeline metric
-        run: |
           .lake/build/bin/WSweepStudy | cmp - Research/Data/WSweep.csv
-      - name: Check streaming collection, comparison budgets and ordered replay
-        run: |
           .lake/build/bin/WBatchStudy | cmp - Research/Data/WBatch.csv
-      - name: Verify cap truncation and width-only bounds for weighted planning
-        run: |
           .lake/build/bin/WDecideStudy | cmp - Research/Data/WDecide.csv
-      - name: Compare exact demand and tie prices with every program and schedule
-        run: |
           .lake/build/bin/WChoiceStudy | cmp - Research/Data/WChoice.csv
-      - name: Separate source refusal, policy infeasibility and exact execution under credit
-        run: |
           .lake/build/bin/WReadStudy | cmp - Research/Data/WRead.csv
-      - name: Check minimal run counts against all adjacent changes and replay operands
-        run: |
           .lake/build/bin/WBandStudy | cmp - Research/Data/WBand.csv
-      - name: Verify streamed run counts, exact small expansions and long saturated tails
-        run: |
           .lake/build/bin/WRunGenStudy | cmp - Research/Data/WRunGen.csv
-      - name: Compare token-only probes with byte folds, packet splits and all short partitions
-        run: |
           .lake/build/bin/WFoldRunStudy | cmp - Research/Data/WFoldRun.csv
-      - name: Compare checked probe decisions, cost, task and output preservation
+      - name: Compare CSV outputs from WProbeStudy through WDelayStudy
         run: |
           .lake/build/bin/WProbeStudy | cmp - Research/Data/WProbe.csv
-      - name: Count distinct cap probes, actual run work and setup tradeoffs
-        run: |
           .lake/build/bin/WTraceStudy | cmp - Research/Data/WTrace.csv
-      - name: Compare cached mixed schedules with all address-generation choices
-        run: |
           .lake/build/bin/WSwitchStudy | cmp - Research/Data/WSwitch.csv
-      - name: Compare endpoint regret with every rate and assignment on short workloads
-        run: |
           .lake/build/bin/WRobStudy | cmp - Research/Data/WRob.csv
-      - name: Verify preorder coverage and tight comparison counts on tied and incomparable pools
-        run: |
           .lake/build/bin/WKeepStudy | cmp - Research/Data/WKeep.csv
-      - name: Compare pruned endpoint mixtures to exhaustive assignment prices
-        run: |
           .lake/build/bin/WPairStudy | cmp - Research/Data/WPair.csv
-      - name: Check robust cost and all-rate dominance for every assignment
-        run: |
           .lake/build/bin/WGuardStudy | cmp - Research/Data/WGuard.csv
-      - name: Replay all binary-weight survivor masks and check the full loss spectrum
-        run: |
           .lake/build/bin/WHardStudy | cmp - Research/Data/WHard.csv
-      - name: Check complete weight systems and direct access to exponentially large assignment sets
-        run: |
           .lake/build/bin/WBalanceStudy | cmp - Research/Data/WBalance.csv
-      - name: Cross-check every reachable target and exact minimax cost on small weight lists
-        run: |
           .lake/build/bin/WSpaceBoundStudy | cmp - Research/Data/WSpaceBound.csv
-      - name: Check the hybrid regret guarantee on every short weight vector
-        run: |
           .lake/build/bin/WLightStudy | cmp - Research/Data/WLight.csv
-      - name: Compare all selected labels and task order without expanded input lists
-        run: |
           .lake/build/bin/WPickPathStudy | cmp - Research/Data/WPickPath.csv
-      - name: Check every replay prefix, buffered counts and malformed task admission
-        run: |
           .lake/build/bin/WBufferStudy | cmp - Research/Data/WBuffer.csv
-      - name: Check sink state and bounded-history completion over every short legal partition
-        run: |
           .lake/build/bin/WFinishIssueStudy | cmp - Research/Data/WFinishIssue.csv
-      - name: Test exact consumer and retained history after each received operand
-        run: |
           .lake/build/bin/WPartialStudy | cmp - Research/Data/WPartial.csv
-      - name: Compare actual sink delays with the exact task-length criterion
-        run: |
           .lake/build/bin/WDelayStudy | cmp - Research/Data/WDelay.csv
-      - name: Check collapsed modes, original-price recovery and lag-constrained plan minima
+      - name: Compare CSV outputs from WMenuStudy through DShiftStudy
         run: |
           .lake/build/bin/WMenuStudy | cmp - Research/Data/WMenu.csv
-      - name: Compare all lag, fee and actual history thresholds with the joint short oracle
-        run: |
           .lake/build/bin/WLagChoiceStudy | cmp - Research/Data/WLagChoice.csv
-      - name: Compare checked sink and byte outcomes against scalar expansion at every lag
-        run: |
           .lake/build/bin/WConsumeStudy | cmp - Research/Data/WConsume.csv
-      - name: Check raw descriptor feasibility against the occupancy rule on short streams
-        run: |
           .lake/build/bin/DUnitStudy | cmp - Research/Data/DUnit.csv
-      - name: Check all occupancy pairs against distinguishing literals and mixed continuations
-        run: |
           .lake/build/bin/DOrderStudy | cmp - Research/Data/DOrder.csv
-      - name: Compare minimum issues and task replay with every legal short partition
-        run: |
           .lake/build/bin/DGreedyStudy | cmp - Research/Data/DGreedy.csv
-      - name: Separate tied partitions by literal continuations and check task logs
-        run: |
           .lake/build/bin/DTieStudy | cmp - Research/Data/DTie.csv
-      - name: Compare arithmetic occupancy transfers, split runs and periodic callbacks
-        run: |
           .lake/build/bin/DJumpStudy | cmp - Research/Data/DJump.csv
-      - name: Compare whole-copy transfers to all byte steps, run scans and naive uniform capacity
-        run: |
           .lake/build/bin/DPeriodStudy | cmp - Research/Data/DPeriod.csv
-      - name: Check visible and delayed carry errors for uniform shortcut estimates
-        run: |
           .lake/build/bin/DEnvelopeStudy | cmp - Research/Data/DEnvelope.csv
-      - name: Compare token transfers against per-byte estimators, packet cuts and replay
-        run: |
           .lake/build/bin/DTokenStudy | cmp - Research/Data/DToken.csv
-      - name: Compare the token-only inverse with all admissible programs and direct schedules
-        run: |
           .lake/build/bin/DPolicyStudy | cmp - Research/Data/DPolicy.csv
-      - name: Check direct admission, selected costs, alternative ties and scalar replay
-        run: |
           .lake/build/bin/DReplayStudy | cmp - Research/Data/DReplay.csv
-      - name: Check all incoming carries and independent suffix partitions over short words
-        run: |
           .lake/build/bin/DBackStudy | cmp - Research/Data/DBack.csv
-      - name: Compare every realized profile pair against all incoming occupancies
-        run: |
           .lake/build/bin/DBackOrderStudy | cmp - Research/Data/DBackOrder.csv
-      - name: Exercise exact residue thresholds, whole issues and large naturals
-        run: |
           .lake/build/bin/DShiftStudy | cmp - Research/Data/DShift.csv
-      - name: Compare reverse jumps to byte folds and every forward projection
+      - name: Compare CSV outputs from DBackJumpStudy through PSpaceStudy
         run: |
           .lake/build/bin/DBackJumpStudy | cmp - Research/Data/DBackJump.csv
-      - name: Compare forward and backward projections over all token splits
-        run: |
           .lake/build/bin/DBackTokenStudy | cmp - Research/Data/DBackToken.csv
-      - name: Check constant-cost joins and interior-fragment prices at all cuts
-        run: |
           .lake/build/bin/DSeamStudy | cmp - Research/Data/DSeam.csv
-      - name: Expose the cost of erasing distinct entropy continuation states
-        run: |
           .lake/build/bin/PModelStudy | cmp - Research/Data/PModel.csv
-      - name: Check joint price pruning against quadratic dominance and executable schedules
-        run: |
           .lake/build/bin/PObjStudy | cmp - Research/Data/PObj.csv
-      - name: Compare joint products with profile projections over short binary inputs
-        run: |
           .lake/build/bin/POracleStudy | cmp - Research/Data/POracle.csv
-      - name: Compare independent four-way products with certified projections and byte witnesses
-        run: |
           .lake/build/bin/PProjectStudy | cmp - Research/Data/PProject.csv
-      - name: Compare bounded graph suffix domains with independent expansion paths
-        run: |
           .lake/build/bin/PPathsStudy | cmp - Research/Data/PPaths.csv
-      - name: Compare graph expansions against all path and code labels at each position
-        run: |
           .lake/build/bin/PPoolStudy | cmp - Research/Data/PPool.csv
-      - name: Compare recursive suffix answers with graph products and fuel-invariant witnesses
-        run: |
           .lake/build/bin/PRowsStudy | cmp - Research/Data/PRows.csv
-      - name: Verify table cells, replay and all short product prices with longer workloads
-        run: |
           .lake/build/bin/PTableStudy | cmp - Research/Data/PTable.csv
-      - name: Compare every live ring cell, terminal label and task to the full table
-        run: |
           .lake/build/bin/PRingStudy | cmp - Research/Data/PRing.csv
-      - name: Compare the actual graph horizon to edge maxima and undersized storage
-        run: |
           .lake/build/bin/PHorizonStudy | cmp - Research/Data/PHorizon.csv
-      - name: Compare original and history-limited visits, horizons, routes and prices
-        run: |
           .lake/build/bin/PHistoryStudy | cmp - Research/Data/PHistory.csv
-      - name: Check workload budgets, oracle membership and lost shallow-search options
-        run: |
           .lake/build/bin/PAPIStudy | cmp - Research/Data/PAPI.csv
-      - name: Check both antichain projections and separate live label and path charges
-        run: |
           .lake/build/bin/PSpaceStudy | cmp - Research/Data/PSpace.csv
-      - name: Compare exact output, Adler, CRC and length from every parser witness
+      - name: Compare CSV outputs from PDeliveryStudy through FBitsStudy
         run: |
           .lake/build/bin/PDeliveryStudy | cmp - Research/Data/PDelivery.csv
-      - name: Check additive pair membership and realized token prices on unrestricted graphs
-        run: |
           .lake/build/bin/PFlatStudy | cmp - Research/Data/PFlat.csv
-      - name: Probe safe replacements and both failure directions of distance-only pruning
-        run: |
           .lake/build/bin/PEnvelopeStudy | cmp - Research/Data/PEnvelope.csv
-      - name: Check both charge levels and ending occupancy at every paired input occupancy
-        run: |
           .lake/build/bin/PShapeStudy | cmp - Research/Data/PShape.csv
-      - name: Compare two samples with every carry and measure failures of single-probe rules
-        run: |
           .lake/build/bin/PTwoStudy | cmp - Research/Data/PTwo.csv
-      - name: Compare all suffix thresholds and construct counterexamples for every rejected direction
-        run: |
           .lake/build/bin/PEquivStudy | cmp - Research/Data/PEquiv.csv
-      - name: Realize rejected directions as legal token streams with different issue minima
-        run: |
           .lake/build/bin/PBadStudy | cmp - Research/Data/PBad.csv
-      - name: Measure unsafe matches admitted by checking only the initial coding state
-        run: |
           .lake/build/bin/POrderMatchStudy | cmp - Research/Data/POrderMatch.csv
-      - name: Check legal surviving edges and replacement coverage on two coding models
-        run: |
           .lake/build/bin/PFilterStudy | cmp - Research/Data/PFilter.csv
-      - name: Check interval coverage, proposal counts and directional comparison work
-        run: |
           .lake/build/bin/PSpanStudy | cmp - Research/Data/PSpan.csv
-      - name: Compare span comparisons and avoided coding transitions on identical rows
-        run: |
           .lake/build/bin/PSpanCostStudy | cmp - Research/Data/PSpanCost.csv
-      - name: Compare token and span selectors with the full graph including tied witnesses
-        run: |
           .lake/build/bin/PSelectedStudy | cmp - Research/Data/PSelected.csv
-      - name: Recover a missing 63-bit two-issue stream and count binary counterexamples
-        run: |
           .lake/build/bin/PExistingStudy | cmp - Research/Data/PExisting.csv
-      - name: Check fixed price frontiers across raw and filtered joint parser backends
-        run: |
           .lake/build/bin/FParseStudy | cmp - Research/Data/FParse.csv
-      - name: Roundtrip every selected fixed block through raw and suffix-preserving readers
-        run: |
           .lake/build/bin/FWireStudy | cmp - Research/Data/FWire.csv
-      - name: Enumerate every permitted tail padding and compare global fixed-bit minima
-        run: |
           .lake/build/bin/FBitsStudy | cmp - Research/Data/FBits.csv
-      - name: Compare rounded frontiers with explicit serializers and exact schedules
+      - name: Compare CSV outputs from FBytesStudy through FBudgetStudy
         run: |
           .lake/build/bin/FBytesStudy | cmp - Research/Data/FBytes.csv
-      - name: Check budget thresholds, early rejection and exact stored sizes on every admissible parse
-        run: |
           .lake/build/bin/FBudgetStudy | cmp - Research/Data/FBudget.csv
       - name: Check cross-token DEFLATE, gzip and preset zlib plans against packet readers
         run: |
@@ -2060,275 +1428,107 @@ jobs:
               .lake/build/bin/Pipe deflate 1 2 4096 < "$base.raw" | cmp - "$base.bin"
             fi
           done
-      - name: Check exact match retention limits on repeated-prefix workloads
+      - name: Compare CSV outputs from FPruneStudy through ZSearchStudy
         run: |
           .lake/build/bin/FPruneStudy | cmp - Research/Data/FPrune.csv
-      - name: Compare per-length selection with global pruning and find unsaturated price ties
-        run: |
           .lake/build/bin/FLengthStudy | cmp - Research/Data/FLength.csv
-      - name: Check exact saturated price classes and failures below the threshold
-        run: |
           .lake/build/bin/FSatStudy | cmp - Research/Data/FSat.csv
-      - name: Check all fixed distance charge classes and short-prefix retention limits
-        run: |
           .lake/build/bin/FBandLimitStudy | cmp - Research/Data/FBandLimit.csv
-      - name: Verify per-class array representatives on the full distance alphabet
-        run: |
           .lake/build/bin/FBucketStudy | cmp - Research/Data/FBucket.csv
-      - name: Compare exact span endpoint buckets, size and activation counts
-        run: |
           .lake/build/bin/FCalendarStudy | cmp - Research/Data/FCalendar.csv
-      - name: Compare activation order, active sets and output at every length
-        run: |
           .lake/build/bin/FActiveStudy | cmp - Research/Data/FActive.csv
-      - name: Check covered copies, physical distance prices and remaining redundant edge counts
-        run: |
           .lake/build/bin/FSelectStudy | cmp - Research/Data/FSelect.csv
-      - name: Check exact activation counts and price array utilization on mixed match workloads
-        run: |
           .lake/build/bin/FScanBoundStudy | cmp - Research/Data/FScanBound.csv
-      - name: Check trimmed distance representatives against quadratic and exact per-token filters
-        run: |
           .lake/build/bin/FOverlapStudy | cmp - Research/Data/FOverlap.csv
-      - name: Count removed edge and extension work after suppressing equal-price overlap
-        run: |
           .lake/build/bin/FCompactStudy | cmp - Research/Data/FCompact.csv
-      - name: Compare adaptive and original bit and byte frontiers with wire recovery
-        run: |
           .lake/build/bin/FPolicyStudy | cmp - Research/Data/FPolicy.csv
-      - name: Check split FSE prices across classes, last sequences and boundary fields
-        run: |
           .lake/build/bin/ZDelayStudy | cmp - Research/Data/ZDelay.csv
-      - name: Compare deferred pricing with full FSE paths and outstanding literal counts
-        run: |
           .lake/build/bin/ZFoldStudy | cmp - Research/Data/ZFold.csv
-      - name: Compare every small-path transducer charge with the grouped block score
-        run: |
           .lake/build/bin/ZBitStudy | cmp - Research/Data/ZBit.csv
-      - name: Compare complete bit search, legal group execution and exhaustive issue choices
-        run: |
           .lake/build/bin/ZSearchStudy | cmp - Research/Data/ZSearch.csv
-      - name: Verify deferred state packing across every field value and actual suffix rows
+      - name: Compare CSV outputs from ZClassStudy through ZPolicyStudy
         run: |
           .lake/build/bin/ZClassStudy | cmp - Research/Data/ZClass.csv
-      - name: Check equal joint prices and reduced edge sets under explicit offsets
-        run: |
           .lake/build/bin/ZOfferStudy | cmp - Research/Data/ZOffer.csv
-      - name: Check unequal-state savings and count reversals of immediate bit choices
-        run: |
           .lake/build/bin/ZPricesStudy | cmp - Research/Data/ZPrices.csv
-      - name: Check pruning gains, transducer prices and a strict literal reversal
-        run: |
           .lake/build/bin/ZOrderStudy | cmp - Research/Data/ZOrder.csv
-      - name: Check the generic simulation step against the original comparison policy
-        run: |
           .lake/build/bin/ZRuleStudy | cmp - Research/Data/ZRule.csv
-      - name: Compare all stored rows, cursors and labels with the original policy
-        run: |
           .lake/build/bin/ZRecStudy | cmp - Research/Data/ZRec.csv
-      - name: Check relaxed rows, fewer successor proposals and exact optimal replay prices
-        run: |
           .lake/build/bin/ZParserStudy | cmp - Research/Data/ZParser.csv
-      - name: Sweep delayed literal boundaries and sentinels
-        run: |
           .lake/build/bin/ZBandsStudy | cmp - Research/Data/ZBands.csv
-      - name: Compare indexed and exhaustive prefix orders
-        run: |
           .lake/build/bin/ZIndexStudy | cmp - Research/Data/ZIndex.csv
-      - name: Check sharp ledger thresholds with both charge directions
-        run: |
           .lake/build/bin/ZGateStudy | cmp - Research/Data/ZGate.csv
-      - name: Replay preorder decisions and count oriented comparisons
-        run: |
           .lake/build/bin/WCallsStudy | cmp - Research/Data/WCalls.csv
-      - name: Exercise hybrid check thresholds and repeated shifts
-        run: |
           .lake/build/bin/ZHybridStudy | cmp - Research/Data/ZHybrid.csv
-      - name: Cross-check linear merging against sorted endpoint sets
-        run: |
           .lake/build/bin/ZMergeStudy | cmp - Research/Data/ZMerge.csv
-      - name: Check workload-independent early-exit probe bounds
-        run: |
           .lake/build/bin/ZEffortStudy | cmp - Research/Data/ZEffort.csv
-      - name: Replay the decoder-first Zstandard search and count price probes
-        run: |
           .lake/build/bin/ZFastStudy | cmp - Research/Data/ZFast.csv
-      - name: Enumerate nondominated cutoff policies by input and issue width
-        run: |
           .lake/build/bin/ZPolicyStudy | cmp - Research/Data/ZPolicy.csv
-      - name: Cross-check the exact per-horizon optimum and replay witnesses
+      - name: Compare CSV outputs from ZFitStudy through ZCountersStudy
         run: |
           .lake/build/bin/ZFitStudy | cmp - Research/Data/ZFit.csv
-      - name: Check literal support with and without seeded history
-        run: |
           .lake/build/bin/WSupportStudy | cmp - Research/Data/WSupport.csv
-      - name: Check exact raw and run-length prices through full block size
-        run: |
           .lake/build/bin/ZLiteralStudy | cmp - Research/Data/ZLiteral.csv
-      - name: Check every adjacent state at the last header increase
-        run: |
           .lake/build/bin/ZDistStudy | cmp - Research/Data/ZDist.csv
-      - name: Compare shifted rise tests with full future headers
-        run: |
           .lake/build/bin/ZHeaderRiseStudy | cmp - Research/Data/ZHeaderRise.csv
-      - name: Validate signed maxima against direct prefix enumeration
-        run: |
           .lake/build/bin/ZMarginStudy | cmp - Research/Data/ZMargin.csv
-      - name: Check finite residuals against explicit future vectors
-        run: |
           .lake/build/bin/ZResidualStudy | cmp - Research/Data/ZResidual.csv
-      - name: Check reconstruction on tight and widely separated rises
-        run: |
           .lake/build/bin/ZPairStudy | cmp - Research/Data/ZPair.csv
-      - name: Cross-check direct keys with the opposing-margin equality
-        run: |
           .lake/build/bin/ZKeysStudy | cmp - Research/Data/ZKeys.csv
-      - name: Check the exact state image across threshold horizons
-        run: |
           .lake/build/bin/ZCensusStudy | cmp - Research/Data/ZCensus.csv
-      - name: Check multiple residual transitions after count replacement
-        run: |
           .lake/build/bin/ZAdvanceStudy | cmp - Research/Data/ZAdvance.csv
-      - name: Check the bounded joint ledger around all header thresholds
-        run: |
           .lake/build/bin/ZRecordStudy | cmp - Research/Data/ZRecord.csv
-      - name: Compare rounded prices against both real section writers
-        run: |
           .lake/build/bin/ZPaymentStudy | cmp - Research/Data/ZPayment.csv
-      - name: Match stored search with independently serialized path prices
-        run: |
           .lake/build/bin/ZStoredStudy | cmp - Research/Data/ZStored.csv
-      - name: Compare stored bytes against exhaustive parsings and packet cuts
-        run: |
           .lake/build/bin/ZOracleStudy | cmp - Research/Data/ZOracle.csv
-      - name: Check horizon changes and header deposits across token kinds
-        run: |
           .lake/build/bin/ZCountersStudy | cmp - Research/Data/ZCounters.csv
-      - name: Compare every short parse and measure compact row labels
+      - name: Compare CSV outputs from ZTinyStudy through ZFanStudy
         run: |
           .lake/build/bin/ZTinyStudy | cmp - Research/Data/ZTiny.csv
-      - name: Check the residual solver with filtered explicit offers
-        run: |
           .lake/build/bin/ZOffersStudy | cmp - Research/Data/ZOffers.csv
-      - name: Exercise packed residual coding keys and class boundaries
-        run: |
           .lake/build/bin/ZPackedStudy | cmp - Research/Data/ZPacked.csv
-      - name: Check profile bounds in each live residual row
-        run: |
           .lake/build/bin/ZSpaceStudy | cmp - Research/Data/ZSpace.csv
-      - name: Sweep every source row across header size regimes
-        run: |
           .lake/build/bin/ZVolumeStudy | cmp - Research/Data/ZVolume.csv
-      - name: Round-trip row-specific mixed-radix keys
-        run: |
           .lake/build/bin/ZDigitsStudy | cmp - Research/Data/ZDigits.csv
-      - name: Check token suffix budgets and delayed-state shape
-        run: |
           .lake/build/bin/ZLayoutStudy | cmp - Research/Data/ZLayout.csv
-      - name: Check folded sequence fields throughout the common block budget
-        run: |
           .lake/build/bin/ZFoldKeyStudy | cmp - Research/Data/ZFoldKey.csv
-      - name: Exercise every region in nine candidate partitions
-        run: |
           .lake/build/bin/ZRegionStudy | cmp - Research/Data/ZRegion.csv
-      - name: Check mixed-radix bijections and large layout boundaries
-        run: |
           .lake/build/bin/ZOrdinalStudy | cmp - Research/Data/ZOrdinal.csv
-      - name: Check continuous addresses across all 37 coding regions
-        run: |
           .lake/build/bin/ZReserveStudy | cmp - Research/Data/ZReserve.csv
-      - name: Compare total space and table size across uniform layouts
-        run: |
           .lake/build/bin/ZCatalogStudy | cmp - Research/Data/ZCatalog.csv
-      - name: Recover all shape branches from region coordinates
-        run: |
           .lake/build/bin/ZDenseStudy | cmp - Research/Data/ZDense.csv
-      - name: Check binary address lookup against sorted boundary scans
-        run: |
           .lake/build/bin/ZUnrankStudy | cmp - Research/Data/ZUnrank.csv
-      - name: Exercise mixed lane counts and undersized address schedules
-        run: |
           .lake/build/bin/ZLanesStudy | cmp - Research/Data/ZLanes.csv
-      - name: Check mask reconstruction with unsorted and repeated comparisons
-        run: |
           .lake/build/bin/ZFanStudy | cmp - Research/Data/ZFan.csv
-      - name: Check every capacity optimum against short enumeration
+      - name: Compare CSV outputs from ZRoundStudy through ZCornersStudy
         run: |
           .lake/build/bin/ZRoundStudy | cmp - Research/Data/ZRound.csv
-      - name: Check decision trees against path-specific resource limits
-        run: |
           .lake/build/bin/ZTreeStudy | cmp - Research/Data/ZTree.csv
-      - name: Check synthesized comparison trees at all region indices
-        run: |
           .lake/build/bin/ZAddressStudy | cmp - Research/Data/ZAddress.csv
-      - name: Round-trip full coding states through 40-bit scalar and parallel paths
-        run: |
           .lake/build/bin/ZSmallKeyStudy | cmp - Research/Data/ZSmallKey.csv
-      - name: Check all fixed-group endpoint encodings by shifts and masks
-        run: |
           .lake/build/bin/ZWordStudy | cmp - Research/Data/ZWord.csv
-      - name: Check both ByteArray layouts at all live and boundary indices
-        run: |
           .lake/build/bin/ZColumnsStudy | cmp - Research/Data/ZColumns.csv
-      - name: Test reordered, repeated and missing key columns
-        run: |
           .lake/build/bin/ZKeysSelectStudy | cmp - Research/Data/ZKeysSelect.csv
-      - name: Check staged filtering across data shapes and lane widths
-        run: |
           .lake/build/bin/ZPlaneCostStudy | cmp - Research/Data/ZPlaneCost.csv
-      - name: Check all short-circuit column permutations against scalar keys
-        run: |
           .lake/build/bin/ZOrdersStudy | cmp - Research/Data/ZOrders.csv
-      - name: Check repeated-column normalization and trace costs
-        run: |
           .lake/build/bin/ZKeyOnceStudy | cmp - Research/Data/ZKeyOnce.csv
-      - name: Compare column Pareto sets with pairwise elimination
-        run: |
           .lake/build/bin/ZOrderCostsStudy | cmp - Research/Data/ZOrderCosts.csv
-      - name: Check each first-byte choice against all complete continuations
-        run: |
           .lake/build/bin/ZGreedyGapStudy | cmp - Research/Data/ZGreedyGap.csv
-      - name: Validate packed-key comparisons and workload order tradeoffs
-        run: |
           .lake/build/bin/ZColumnRowsStudy | cmp - Research/Data/ZColumnRows.csv
-      - name: Check complete residual-price boxes on parser rows
-        run: |
           .lake/build/bin/ZBoxStudy | cmp - Research/Data/ZBox.csv
-      - name: Compare price factor maxima with scalar scans through 4096
-        run: |
           .lake/build/bin/ZFactorsStudy | cmp - Research/Data/ZFactors.csv
-      - name: Check price corners against a Cartesian oracle and restricted prefixes
-        run: |
           .lake/build/bin/ZCornersStudy | cmp - Research/Data/ZCorners.csv
-      - name: Cross-check both header shifts through future budgets
+      - name: Compare CSV outputs from ZShiftStudy through ZFrameStudy
         run: |
           .lake/build/bin/ZShiftStudy | cmp - Research/Data/ZShift.csv
-      - name: Check copy transitions on both sides of entropy initialization
-        run: |
           .lake/build/bin/ZCarryStudy | cmp - Research/Data/ZCarry.csv
-      - name: Recheck dominance after every sampled legal predecessor
-        run: |
           .lake/build/bin/ZPriorStudy | cmp - Research/Data/ZPrior.csv
-      - name: Compare price-box search against the direct physical oracle at three history caps
-        run: |
           .lake/build/bin/ZSolverStudy | cmp - Research/Data/ZSolver.csv
-      - name: Compare shallow residual solvers and count factor workloads
-        run: |
           .lake/build/bin/ZStatsStudy | cmp - Research/Data/ZStats.csv
-      - name: Check actual header parsing at the transmitted payload limit
-        run: |
           .lake/build/bin/ZBlockStudy | cmp - Research/Data/ZBlock.csv
-      - name: Compare dependency-free issue counts with distance-one replay
-        run: |
           .lake/build/bin/ZPlainIssueStudy | cmp - Research/Data/ZPlainIssue.csv
-      - name: Check block offers with both flags and three history limits
-        run: |
           .lake/build/bin/ZEscapeStudy | cmp - Research/Data/ZEscape.csv
-      - name: Compare both raw block kinds with the physical product oracle
-        run: |
           .lake/build/bin/ZAdmittedStudy | cmp - Research/Data/ZAdmitted.csv
-      - name: Check joint frames under both window policies and short output budgets
-        run: |
           .lake/build/bin/ZFrameStudy | cmp - Research/Data/ZFrame.csv
       - name: Cross-check concatenated wire vectors through both streaming modes
         run: |
@@ -2339,20 +1539,12 @@ jobs:
             .lake/build/bin/Pipe zstd 1 4096 < "$f" | cmp - "$base.bin"
             .lake/build/bin/Pipe zstd-inclusive 9 4096 < "$f" | cmp - "$base.bin"
           done
-      - name: Check every token path around the header reversal
+      - name: Compare CSV outputs from ZGapStudy through ZWitnessStudy
         run: |
           .lake/build/bin/ZGapStudy | cmp - Research/Data/ZGap.csv
-      - name: Sweep synchronized header limits across all nontrivial block lengths
-        run: |
           .lake/build/bin/ZTiersStudy | cmp - Research/Data/ZTiers.csv
-      - name: Check physical costs against bounded old-price covers
-        run: |
           .lake/build/bin/ZLossStudy | cmp - Research/Data/ZLoss.csv
-      - name: Replay small frame frontiers with byte-repriced bit witnesses
-        run: |
           .lake/build/bin/ZEscapeLossStudy | cmp - Research/Data/ZEscapeLoss.csv
-      - name: Audit all 71 parses on the first lost frame
-        run: |
           .lake/build/bin/ZWitnessStudy | cmp - Research/Data/ZWitness.csv
       - name: Replay the unique bit optimum and faster byte-optimal 39-byte witness
         run: |
@@ -2361,59 +1553,27 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 3 39 < "$f" | cmp - .lake/joint-zstd-regret/source.bin
           done
-      - name: Check actual prefix shapes against independent scalar expansion
+      - name: Compare CSV outputs from ZTotalsStudy through ZBridgesStudy
         run: |
           .lake/build/bin/ZTotalsStudy | cmp - Research/Data/ZTotals.csv
-      - name: Check the constructive shape inverse through the full block limit
-        run: |
           .lake/build/bin/ZZeroStudy | cmp - Research/Data/ZZero.csv
-      - name: Count additional orders at short literal-only horizons
-        run: |
           .lake/build/bin/ZShapeTestStudy | cmp - Research/Data/ZShapeTest.csv
-      - name: Preserve feasible triple dominance through live predecessor edges
-        run: |
           .lake/build/bin/ZShapeLawStudy | cmp - Research/Data/ZShapeLaw.csv
-      - name: Cover positive match contexts across full prefix horizons
-        run: |
           .lake/build/bin/ZRisesStudy | cmp - Research/Data/ZRises.csv
-      - name: Cover all literal counts on both sides of each opposing step
-        run: |
           .lake/build/bin/ZCeilingStudy | cmp - Research/Data/ZCeiling.csv
-      - name: Cross-check reduced feasible comparisons against the full count grid
-        run: |
           .lake/build/bin/ZBasisStudy | cmp - Research/Data/ZBasis.csv
-      - name: Compare bounded shared charges with the direct reduced test
-        run: |
           .lake/build/bin/ZFactorSetStudy | cmp - Research/Data/ZFactorSet.csv
-      - name: Check the two independent inner maxima across signed credits
-        run: |
           .lake/build/bin/ZMaxStudy | cmp - Research/Data/ZMax.csv
-      - name: Account for all eligibility filters before short circuits
-        run: |
           .lake/build/bin/ZSampleCostStudy | cmp - Research/Data/ZSampleCost.csv
-      - name: Compare feasible copy maxima with whole triple tests
-        run: |
           .lake/build/bin/ZLimitsStudy | cmp - Research/Data/ZLimits.csv
-      - name: Check ordered compatibility with ties and maximal scan length
-        run: |
           .lake/build/bin/ZLineStudy | cmp - Research/Data/ZLine.csv
-      - name: Compare early-exiting projections with a shared ordered pass
-        run: |
           .lake/build/bin/ZSortedStudy | cmp - Research/Data/ZSorted.csv
-      - name: Decode every sampled row after literal completion and check stored size
-        run: |
           .lake/build/bin/ZCompleteStudy | cmp - Research/Data/ZComplete.csv
-      - name: Check internal state identity and changed suffix prices
-        run: |
           .lake/build/bin/ZPureStudy | cmp - Research/Data/ZPure.csv
-      - name: Test selector transfer across bounded graph depths
-        run: |
           .lake/build/bin/ZBridgesStudy | cmp - Research/Data/ZBridges.csv
-      - name: Compare row survivors across all certified context checks
+      - name: Compare CSV outputs from ZAdaptStudy through ZSolvedStudy
         run: |
           .lake/build/bin/ZAdaptStudy | cmp - Research/Data/ZAdapt.csv
-      - name: Test four exact comparisons on all short binary controls
-        run: |
           .lake/build/bin/ZSolvedStudy | cmp - Research/Data/ZSolved.csv
       - name: Replay correlated prefix frame vectors at bounded credit
         run: |
@@ -2422,128 +1582,52 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 5 4096 < "$f" | cmp - "${f%.zst}.bin"
           done
-      - name: Trace active fee checks and filtered parser proposals by workload
+      - name: Compare CSV outputs from ZSwitchContextStudy through YPotentialStudy
         run: |
           .lake/build/bin/ZSwitchContextStudy | cmp - Research/Data/ZSwitchContext.csv
-      - name: Check partial repeat-history assignments and model counts
-        run: |
           .lake/build/bin/YCubeStudy | cmp - Research/Data/YCube.csv
-      - name: Enumerate inverse repeat constraints against individual moves
-        run: |
           .lake/build/bin/YInverseStudy | cmp - Research/Data/YInverse.csv
-      - name: Replay all boundary-sensitive inverse choices through the forward resolver
-        run: |
           .lake/build/bin/YStepStudy | cmp - Research/Data/YStep.csv
-      - name: Check exact history coverage and no-interference under prepending
-        run: |
           .lake/build/bin/YOrderStudy | cmp - Research/Data/YOrder.csv
-      - name: Compare zero and positive literal preconditions over repeat histories
-        run: |
           .lake/build/bin/YPairsStudy | cmp - Research/Data/YPairs.csv
-      - name: Compare factored repeat history constraints with the full boundary
-        run: |
           .lake/build/bin/YShapeStudy | cmp - Research/Data/YShape.csv
-      - name: Check canonical repeat linkage and the four-tag lower bound
-        run: |
           .lake/build/bin/YNormalStudy | cmp - Research/Data/YNormal.csv
-      - name: Check predecessor overflow without widening any stored field
-        run: |
           .lake/build/bin/YBoundStudy | cmp - Research/Data/YBound.csv
-      - name: Round-trip the packed key at the extreme distance fields
-        run: |
           .lake/build/bin/YRecordStudy | cmp - Research/Data/YRecord.csv
-      - name: Test all forced equality patterns after tagged updates
-        run: |
           .lake/build/bin/YShapeCodeStudy | cmp - Research/Data/YShapeCode.csv
-      - name: Compare the reverse catalog size with direct structural enumeration
-        run: |
           .lake/build/bin/YSpaceStudy | cmp - Research/Data/YSpace.csv
-      - name: Compare raw and distinct input alphabets and semantic duplicates
-        run: |
           .lake/build/bin/YDistinctStudy | cmp - Research/Data/YDistinct.csv
-      - name: Construct short witnesses for entire distance alphabets
-        run: |
           .lake/build/bin/YReachStudy | cmp - Research/Data/YReach.csv
-      - name: Enumerate all reachable reverse records through six tags
-        run: |
           .lake/build/bin/YReachableStudy | cmp - Research/Data/YReachable.csv
-      - name: Measure additions and losses in the symbolic repeat state
-        run: |
           .lake/build/bin/YPotentialStudy | cmp - Research/Data/YPotential.csv
-      - name: Check the obstruction to generating a free-link state with a repeat
+      - name: Compare CSV outputs from YExtraStudy through YOffersStudy
         run: |
           .lake/build/bin/YExtraStudy | cmp - Research/Data/YExtra.csv
-      - name: Check short tagged suffixes against three lower bounds
-        run: |
           .lake/build/bin/YMinimumStudy | cmp - Research/Data/YMinimum.csv
-      - name: Count zero-literal rotations with sparse lower constraints
-        run: |
           .lake/build/bin/YLowerStudy | cmp - Research/Data/YLower.csv
-      - name: Check normalized final choices and literal projections
-        run: |
           .lake/build/bin/YLastStudy | cmp - Research/Data/YLast.csv
-      - name: Compare optimal and initial generators over whole repeat catalogs
-        run: |
           .lake/build/bin/YMakeStudy | cmp - Research/Data/YMake.csv
-      - name: Cross-check 15180 resource queries against short tagged products
-        run: |
           .lake/build/bin/YLengthStudy | cmp - Research/Data/YLength.csv
-      - name: Check the repeat-state reachability curve across alphabet sizes
-        run: |
           .lake/build/bin/YCountStudy | cmp - Research/Data/YCount.csv
-      - name: Replay all shortest demand witnesses under concrete histories
-        run: |
           .lake/build/bin/YRealizeStudy | cmp - Research/Data/YRealize.csv
-      - name: Check fixed incoming repeats against the full domain catalog
-        run: |
           .lake/build/bin/YRootStudy | cmp - Research/Data/YRoot.csv
-      - name: Compare fixed projections with full catalogs over concrete repeats
-        run: |
           .lake/build/bin/YFixedStudy | cmp - Research/Data/YFixed.csv
-      - name: Enumerate binary token paths with every offset alias
-        run: |
           .lake/build/bin/YTokenStudy | cmp - Research/Data/YToken.csv
-      - name: Replay every offset assignment under both window interpretations
-        run: |
           .lake/build/bin/YSeqStudy | cmp - Research/Data/YSeq.csv
-      - name: Compare delayed charges against explicit grouped sequence tallies
-        run: |
           .lake/build/bin/YMoveStudy | cmp - Research/Data/YMove.csv
-      - name: Read every short tagged encoding as an actual compressed frame
-        run: |
           .lake/build/bin/YCostStudy | cmp - Research/Data/YCost.csv
-      - name: Reconstruct every tagged state and settlement over suffixes
-        run: |
           .lake/build/bin/YLedgerStudy | cmp - Research/Data/YLedger.csv
-      - name: Test repeat alternatives and terminal admission over full domains
-        run: |
           .lake/build/bin/YOffersStudy | cmp - Research/Data/YOffers.csv
-      - name: Check every short symbolic encoding before and after final feasibility
+      - name: Compare CSV outputs from YResultStudy through YFrameStudy
         run: |
           .lake/build/bin/YResultStudy | cmp - Research/Data/YResult.csv
-      - name: Check exact per-path coverage under three incoming repeat triples
-        run: |
           .lake/build/bin/YProofStudy | cmp - Research/Data/YProof.csv
-      - name: Check repeat-aware solver outputs against independent replay
-        run: |
           .lake/build/bin/YStrategyStudy | cmp - Research/Data/YStrategy.csv
-      - name: Compare reverse solver prices with every forward assignment and direct plan
-        run: |
           .lake/build/bin/YPriceStudy | cmp - Research/Data/YPrice.csv
-      - name: Compare short binary requests across full alias and issue products
-        run: |
           .lake/build/bin/YOracleStudy | cmp - Research/Data/YOracle.csv
-      - name: Audit intermediate history growth before stronger pruning
-        run: |
           .lake/build/bin/YSearchStudy | cmp - Research/Data/YSearch.csv
-      - name: Check the row profile under three decoder history caps
-        run: |
           .lake/build/bin/YTableStudy | cmp - Research/Data/YTable.csv
-      - name: Compare repeat blocks with exhaustive short and factored longer products
-        run: |
           .lake/build/bin/YBlocksStudy | cmp - Research/Data/YBlocks.csv
-      - name: Verify initial repeat frames and output-credit refusal
-        run: |
           .lake/build/bin/YFrameStudy | cmp - Research/Data/YFrame.csv
       - name: Check repeat-coded frames and their concatenation through the streaming decoder
         run: |
@@ -2552,68 +1636,30 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 3 512 < "$f" | cmp - "${f%.zst}.bin"
           done
-      - name: Check issue budgets on two-run workloads with full match depth
+      - name: Compare CSV outputs from YTradeStudy through YFreqStudy
         run: |
           .lake/build/bin/YTradeStudy | cmp - Research/Data/YTrade.csv
-      - name: Enumerate the cost floor over all 12 successor classes
-        run: |
           .lake/build/bin/YFloorStudy | cmp - Research/Data/YFloor.csv
-      - name: Round-trip command floor witnesses across the amount boundary
-        run: |
           .lake/build/bin/YMatchStudy | cmp - Research/Data/YMatch.csv
-      - name: Check command capacity for every block-size budget
-        run: |
           .lake/build/bin/YQuotaStudy | cmp - Research/Data/YQuota.csv
-      - name: Check all single-copy shapes through fifteen bytes
-        run: |
           .lake/build/bin/YSmallStudy | cmp - Research/Data/YSmall.csv
-      - name: Compare both complete frame solvers on all short binary strings
-        run: |
           .lake/build/bin/YNoLossStudy | cmp - Research/Data/YNoLoss.csv
-      - name: Check every assignment of the two-run witness against the writer
-        run: |
           .lake/build/bin/YTenStudy | cmp - Research/Data/YTen.csv
-      - name: Compare all predicted price sets at widths one through thirty-two
-        run: |
           .lake/build/bin/YPointStudy | cmp - Research/Data/YPoint.csv
-      - name: Compare tie-preserving selection with direct wire and execution prices
-        run: |
           .lake/build/bin/YAfterStudy | cmp - Research/Data/YAfter.csv
-      - name: Compare post-selection repricing with joint search
-        run: |
           .lake/build/bin/YSavedStudy | cmp - Research/Data/YSaved.csv
-      - name: Check all 290 aliases in the strict tie-preserving separation
-        run: |
           .lake/build/bin/YPostGapStudy | cmp - Research/Data/YPostGap.csv
-      - name: Check local offset minima including duplicate histories
-        run: |
           .lake/build/bin/YLocalStudy | cmp - Research/Data/YLocal.csv
-      - name: Enumerate all short request strings and record anchor slack
-        run: |
           .lake/build/bin/YRateStudy | cmp - Research/Data/YRate.csv
-      - name: Check all cost ties and next anchors with and without final updates
-        run: |
           .lake/build/bin/YClearStudy | cmp - Research/Data/YClear.csv
-      - name: Check optimum traces and terminal histories under duplicate starts
-        run: |
           .lake/build/bin/YCleanStudy | cmp - Research/Data/YClean.csv
-      - name: Check exact counts against independent request enumeration
-        run: |
           .lake/build/bin/YFreqStudy | cmp - Research/Data/YFreq.csv
-      - name: Check every binary-input parse through ten bytes against the adjacency test
+      - name: Compare CSV outputs from YChainStudy through YCycleStudy
         run: |
           .lake/build/bin/YChainStudy | cmp - Research/Data/YChain.csv
-      - name: Check price shifts before and after section rounding
-        run: |
           .lake/build/bin/YDeltaStudy | cmp - Research/Data/YDelta.csv
-      - name: Compare projected and realized prices for every short parse
-        run: |
           .lake/build/bin/YPlateStudy | cmp - Research/Data/YPlate.csv
-      - name: Cross-check certified fixed-parse prices including rounded failures
-        run: |
           .lake/build/bin/YGateStudy | cmp - Research/Data/YGate.csv
-      - name: Check unique realizations of repeated requests and exact bit deficits
-        run: |
           .lake/build/bin/YCycleStudy | cmp - Research/Data/YCycle.csv
       - name: Replay fixed-parse deficit vectors with a segmented stream decoder
         run: |
@@ -2622,29 +1668,15 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 17 8192 < "$f" | cmp - "${f%.zst}.bin"
           done
-      - name: Check byte optimality and divergent terminal histories
+      - name: Compare CSV outputs from YFastStudy through UPrefixStudy
         run: |
           .lake/build/bin/YFastStudy | cmp - Research/Data/YFast.csv
-      - name: Check retained ties and fallback counts against full assignment enumeration
-        run: |
           .lake/build/bin/YScreenStudy | cmp - Research/Data/YScreen.csv
-      - name: Compare screened and joint algorithms on every short binary input
-        run: |
           .lake/build/bin/YCensusStudy | cmp - Research/Data/YCensus.csv
-      - name: Compare all literal-state debits including prefix effects
-        run: |
           .lake/build/bin/ULitStudy | cmp - Research/Data/ULit.csv
-      - name: Check match transition costs against every feasible band triple
-        run: |
           .lake/build/bin/UMatchStudy | cmp - Research/Data/UMatch.csv
-      - name: Exercise terminal and interior columns around merged band thresholds
-        run: |
           .lake/build/bin/UTransferStudy | cmp - Research/Data/UTransfer.csv
-      - name: Verify accumulated price credit on 135 command chains
-        run: |
           .lake/build/bin/UPriceStudy | cmp - Research/Data/UPrice.csv
-      - name: Exercise section savings across both sequence-count field changes
-        run: |
           .lake/build/bin/UPrefixStudy | cmp - Research/Data/UPrefix.csv
       - name: Replay both sides of a sharp merge through the streaming decoder
         run: |
@@ -2653,38 +1685,18 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 2 128 < "$f" | cmp - "${f%.zst}.bin"
           done
-      - name: Validate merged expansions and reject overlength DEFLATE copies
+      - name: Compare CSV outputs from UCopyStudy through UEndStudy
         run: |
           .lake/build/bin/UCopyStudy | cmp - Research/Data/UCopy.csv
-      - name: Compare every short direct partition before and after fusion
-        run: |
           .lake/build/bin/UPlanStudy | cmp - Research/Data/UPlan.csv
-      - name: Check normal forms, literal pools and deletion counts on every short token string
-        run: |
           .lake/build/bin/UBindingStudy | cmp - Research/Data/UBinding.csv
-      - name: Compare grouped prices under three entering repeat histories
-        run: |
           .lake/build/bin/UGroupsStudy | cmp - Research/Data/UGroups.csv
-      - name: Compare fused payloads with each fixed-parse optimum and replay every change
-        run: |
           .lake/build/bin/UChargeStudy | cmp - Research/Data/UCharge.csv
-      - name: Measure distance tests and retained commands on four token families
-        run: |
           .lake/build/bin/UMeterStudy | cmp - Research/Data/UMeter.csv
-      - name: Compare complete assignment minima with deterministic normal pricing
-        run: |
           .lake/build/bin/UFrontStudy | cmp - Research/Data/UFront.csv
-      - name: Check bounded routes at multiple depths, history budgets and slot counts
-        run: |
           .lake/build/bin/UGraphStudy | cmp - Research/Data/UGraph.csv
-      - name: Compare deterministic and branching prices and replay the selected plans
-        run: |
           .lake/build/bin/UOracleStudy | cmp - Research/Data/UOracle.csv
-      - name: Compare replayed prices and repeat histories after discarding tags
-        run: |
           .lake/build/bin/UAnswerStudy | cmp - Research/Data/UAnswer.csv
-      - name: Check terminal states of every bit-price tie on bounded binary inputs
-        run: |
           .lake/build/bin/UEndStudy | cmp - Research/Data/UEnd.csv
       - name: Check distinct equal-cost offset encodings of the same short input
         run: |
@@ -2693,11 +1705,9 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 1 32 < "$f" | cmp - "${f%.zst}.bin"
           done
-      - name: Compare normalized block prices including plain competition
+      - name: Compare CSV outputs from UMenuStudy through UFrameStudy
         run: |
           .lake/build/bin/UMenuStudy | cmp - Research/Data/UMenu.csv
-      - name: Verify both window conventions on every binary input of lengths nine and ten
-        run: |
           .lake/build/bin/UFrameStudy | cmp - Research/Data/UFrame.csv
       - name: Replay deterministic frame families and their concatenation
         run: |
@@ -2706,71 +1716,31 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 3 512 < "$f" | cmp - "${f%.zst}.bin"
           done
-      - name: Check move-to-front history resets and duplicate absorption
+      - name: Compare CSV outputs from UPriorStudy through UTariffStudy
         run: |
           .lake/build/bin/UPriorStudy | cmp - Research/Data/UPrior.csv
-      - name: Check delayed price ranges and the literal-sensitive cases
-        run: |
           .lake/build/bin/UAtomStudy | cmp - Research/Data/UAtom.csv
-      - name: Check idempotent offset effects through long literal stretches
-        run: |
           .lake/build/bin/ULiteralStudy | cmp - Research/Data/ULiteral.csv
-      - name: Check reverse charge transfer across all three entry levels
-        run: |
           .lake/build/bin/UAbsorbStudy | cmp - Research/Data/UAbsorb.csv
-      - name: Check the release predicate across twelve distance alphabets
-        run: |
           .lake/build/bin/UReleaseStudy | cmp - Research/Data/URelease.csv
-      - name: Check pairwise order under all short-alphabet distance updates
-        run: |
           .lake/build/bin/UOrderStudy | cmp - Research/Data/UOrder.csv
-      - name: Cross-check one-pass collection against separate filtering and charging
-        run: |
           .lake/build/bin/ULedgerStudy | cmp - Research/Data/ULedger.csv
-      - name: Check offset occupancy and ledger work through 4096 tokens
-        run: |
           .lake/build/bin/UBoundStudy | cmp - Research/Data/UBound.csv
-      - name: Exhaust the small ledger cost model at every length through eight
-        run: |
           .lake/build/bin/ULimitsStudy | cmp - Research/Data/ULimits.csv
-      - name: Exercise forward and reverse charge ledgers across terminal and literal modes
-        run: |
           .lake/build/bin/UBillStudy | cmp - Research/Data/UBill.csv
-      - name: Check ordinary and last-command deductions at each reachable logarithm
-        run: |
           .lake/build/bin/UOffsetStudy | cmp - Research/Data/UOffset.csv
-      - name: Check header thresholds with independent offset payment accounting
-        run: |
           .lake/build/bin/UBalanceStudy | cmp - Research/Data/UBalance.csv
-      - name: Compare three scaled prices with every forward assignment on small requests
-        run: |
           .lake/build/bin/UBaselineStudy | cmp - Research/Data/UBaseline.csv
-      - name: Check the base state and offset occupancy of the new tariff
-        run: |
           .lake/build/bin/UPositionStudy | cmp - Research/Data/UPosition.csv
-      - name: Reprice one record under 108 entering triples in both literal modes
-        run: |
           .lake/build/bin/UStateStudy | cmp - Research/Data/UState.csv
-      - name: Compare the deterministic tariff with all short binary parses
-        run: |
           .lake/build/bin/UTariffStudy | cmp - Research/Data/UTariff.csv
-      - name: Compare both ring sizes and replay scaled frontier rows
+      - name: Compare CSV outputs from UResultStudy through UBankStudy
         run: |
           .lake/build/bin/UResultStudy | cmp - Research/Data/UResult.csv
-      - name: Check the optimistic counterexamples cannot reach the frontier
-        run: |
           .lake/build/bin/UNormalStudy | cmp - Research/Data/UNormal.csv
-      - name: Compare deferred results with exhaustive normal route minima
-        run: |
           .lake/build/bin/UReductionStudy | cmp - Research/Data/UReduction.csv
-      - name: Compare both solvers with exhaustive path, assignment and schedule products
-        run: |
           .lake/build/bin/UAdmissionStudy | cmp - Research/Data/UAdmission.csv
-      - name: Replay deterministic block choices at four credit levels
-        run: |
           .lake/build/bin/USmallSweepStudy | cmp - Research/Data/USmallSweep.csv
-      - name: Compare shared root settlement with independent full searches
-        run: |
           .lake/build/bin/UBankStudy | cmp - Research/Data/UBank.csv
       - name: Stream both single and concatenated frames from shared deterministic search
         run: |
@@ -2779,134 +1749,54 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 7 512 < "$f" | cmp - "${f%.zst}.bin"
           done
-      - name: Compare generated and retained labels under both exact tariffs
+      - name: Compare CSV outputs from UEffortStudy through HStressStudy
         run: |
           .lake/build/bin/UEffortStudy | cmp - Research/Data/UEffort.csv
-      - name: Track candidate growth and output-sensitive comparison lower bounds
-        run: |
           .lake/build/bin/HCostStudy | cmp - Research/Data/HCost.csv
-      - name: Check locality of pruning in colliding buckets
-        run: |
           .lake/build/bin/HKeyStudy | cmp - Research/Data/HKey.csv
-      - name: Keep the same occurrence under repeated equivalent inputs
-        run: |
           .lake/build/bin/HIndexStudy | cmp - Research/Data/HIndex.csv
-      - name: Compare independent bucket selection to the full ordered result
-        run: |
           .lake/build/bin/HFilterStudy | cmp - Research/Data/HFilter.csv
-      - name: Check empty, colliding and separated map lookups
-        run: |
           .lake/build/bin/HMapStudy | cmp - Research/Data/HMap.csv
-      - name: Expose duplicate inflation from value-only restoration
-        run: |
           .lake/build/bin/HStableStudy | cmp - Research/Data/HStable.csv
-      - name: Compare two selection strategies under three key moduli and thresholds
-        run: |
           .lake/build/bin/HSelectStudy | cmp - Research/Data/HSelect.csv
-      - name: Compare exact insertion calls with the original list scan
-        run: |
           .lake/build/bin/HWorkStudy | cmp - Research/Data/HWork.csv
-      - name: Check bucket collision pairs and ordinal visit bounds
-        run: |
           .lake/build/bin/HCapacityStudy | cmp - Research/Data/HCapacity.csv
-      - name: Check full row identity across skewed state buckets and cutoffs
-        run: |
           .lake/build/bin/HRowStudy | cmp - Research/Data/HRow.csv
-      - name: Check circular root and plan equality at restricted horizons
-        run: |
           .lake/build/bin/HRingStudy | cmp - Research/Data/HRing.csv
-      - name: Test hashed state projections against every row of the reference machine
-        run: |
           .lake/build/bin/HCodeStudy | cmp - Research/Data/HCode.csv
-      - name: Replay grouped search through 28-byte stress inputs and compare decoder credit
-        run: |
           .lake/build/bin/HFastStudy | cmp - Research/Data/HFast.csv
-      - name: Check weighted break-even limits for four projection keys
-        run: |
           .lake/build/bin/HCompareStudy | cmp - Research/Data/HCompare.csv
-      - name: Check the large frontier counts and full-search cost ledger
-        run: |
           .lake/build/bin/HStressStudy | cmp - Research/Data/HStress.csv
-      - name: Recover ordered pending entries from five logical flags
+      - name: Compare CSV outputs from UPatternStudy through IPayStudy
         run: |
           .lake/build/bin/UPatternStudy | cmp - Research/Data/UPattern.csv
-      - name: Compare every compact transition over six distance alphabets
-        run: |
           .lake/build/bin/UAdvanceStudy | cmp - Research/Data/UAdvance.csv
-      - name: Recover complete records for every five-token alphabet path through length six
-        run: |
           .lake/build/bin/UFormStudy | cmp - Research/Data/UForm.csv
-      - name: Check all constructed token lists on alphabets through seven
-        run: |
           .lake/build/bin/UReachableStudy | cmp - Research/Data/UReachable.csv
-      - name: Replay compact witness suffixes with seeded and explicit histories
-        run: |
           .lake/build/bin/UReadyStudy | cmp - Research/Data/UReady.csv
-      - name: Check active and unused distance fields on within-cap parses
-        run: |
           .lake/build/bin/UFieldsStudy | cmp - Research/Data/UFields.csv
-      - name: Check every pattern for zero through seven distances
-        run: |
           .lake/build/bin/UPackStudy | cmp - Research/Data/UPack.csv
-      - name: Exhaust short distance code spaces and test invalid byte lengths
-        run: |
           .lake/build/bin/UWidthStudy | cmp - Research/Data/UWidth.csv
-      - name: Cross-check packed offsets at every retained position
-        run: |
           .lake/build/bin/UKeyedStudy | cmp - Research/Data/UKeyed.csv
-      - name: Compare every code point and compact pattern on small alphabets
-        run: |
           .lake/build/bin/UCatalogStudy | cmp - Research/Data/UCatalog.csv
-      - name: Project storage widths up to the full block window
-        run: |
           .lake/build/bin/UCardStudy | cmp - Research/Data/UCard.csv
-      - name: Check sparse alphabets and preserve a duplicate alphabet failure
-        run: |
           .lake/build/bin/UUniqueStudy | cmp - Research/Data/UUnique.csv
-      - name: Witness failures of truncation and distinguish state reconstruction from pricing
-        run: |
           .lake/build/bin/UFloorStudy | cmp - Research/Data/UFloor.csv
-      - name: Compare every measured row with the active-domain storage bound
-        run: |
           .lake/build/bin/UTableBoundStudy | cmp - Research/Data/UTableBound.csv
-      - name: Check both orientations and shifted-repeat charges under five histories
-        run: |
           .lake/build/bin/IThirdStudy | cmp - Research/Data/IThird.csv
-      - name: Compare normalized pending charges over ten boundary conditions
-        run: |
           .lake/build/bin/IPayStudy | cmp - Research/Data/IPay.csv
-      - name: Sweep every reachable distance and preserve the two-rate counterexample
+      - name: Compare CSV outputs from IMarkStudy through IStressStudy
         run: |
           .lake/build/bin/IMarkStudy | cmp - Research/Data/IMark.csv
-      - name: Compare deferred charges before and after normalization
-        run: |
           .lake/build/bin/INormStudy | cmp - Research/Data/INorm.csv
-      - name: Check normalized pattern equality and projection multiplicities
-        run: |
           .lake/build/bin/IFormStudy | cmp - Research/Data/IForm.csv
-      - name: Check bounded normalized keys against multiple boundary histories
-        run: |
           .lake/build/bin/IPackStudy | cmp - Research/Data/IPack.csv
-      - name: Check state shape and payments on literal and copy updates
-        run: |
           .lake/build/bin/IStepStudy | cmp - Research/Data/IStep.csv
-      - name: Compare full and reduced price ledgers over mixed offset alphabets
-        run: |
           .lake/build/bin/ICarryStudy | cmp - Research/Data/ICarry.csv
-      - name: Check distinct running totals and identical closed prices
-        run: |
           .lake/build/bin/IMachineStudy | cmp - Research/Data/IMachine.csv
-      - name: Compare internal Pareto prices and token witnesses
-        run: |
           .lake/build/bin/IProofStudy | cmp - Research/Data/IProof.csv
-      - name: Verify reduced prices and complete block availability on short binary sources
-        run: |
           .lake/build/bin/IPlannerStudy | cmp - Research/Data/IPlanner.csv
-      - name: Check recovered keys and frame prices at three grouping cutoffs
-        run: |
           .lake/build/bin/IGroupStudy | cmp - Research/Data/IGroup.csv
-      - name: Record per-workload label counts and pricing overhead thresholds
-        run: |
           .lake/build/bin/IStressStudy | cmp - Research/Data/IStress.csv
       - name: Cross-check selected detailed and reduced frame outputs including concatenation
         run: |
@@ -2915,29 +1805,15 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 7 512 < "$f" | cmp - "${f%.zst}.bin"
           done
-      - name: Check every distance against the transmitted symbol and extra bits
+      - name: Compare CSV outputs from JChargeStudy through JHistoryStudy
         run: |
           .lake/build/bin/JChargeStudy | cmp - Research/Data/JCharge.csv
-      - name: Exhaust five-width profiles with unavoidable extra fields
-        run: |
           .lake/build/bin/JSlotsStudy | cmp - Research/Data/JSlots.csv
-      - name: Check the low-price gap on varying learned distance books
-        run: |
           .lake/build/bin/JGapStudy | cmp - Research/Data/JGap.csv
-      - name: Check price inversion and all active symbol orderings
-        run: |
           .lake/build/bin/JIndexStudy | cmp - Research/Data/JIndex.csv
-      - name: Compare trained symbol counts with distinct price occupancy
-        run: |
           .lake/build/bin/JPeakStudy | cmp - Research/Data/JPeak.csv
-      - name: Parse the sharp distance-price witness and preserve untouched tail bits
-        run: |
           .lake/build/bin/JTreeStudy | cmp - Research/Data/JTree.csv
-      - name: Round-trip supported paths under three independent codebooks
-        run: |
           .lake/build/bin/JBlockStudy | cmp - Research/Data/JBlock.csv
-      - name: Decode the complete sharp-price block and check output credit
-        run: |
           .lake/build/bin/JHistoryStudy | cmp - Research/Data/JHistory.csv
       - name: Cross-check a dynamic header exhibiting all 27 price levels
         run: |
@@ -2955,356 +1831,138 @@ jobs:
               .lake/build/bin/Pipe deflate 1 2 16594 < "$base.raw" | cmp - "$base.bin"
             fi
           done
-      - name: Enumerate ordered support templates with three missing slots
+      - name: Compare CSV outputs from JSearchStudy through JBridgeStudy
         run: |
           .lake/build/bin/JSearchStudy | cmp - Research/Data/JSearch.csv
-      - name: Classify supported learned paths and verify actual emitted sizes
-        run: |
           .lake/build/bin/JLearnStudy | cmp - Research/Data/JLearn.csv
-      - name: Compare post-search support filtering with independent supported paths
-        run: |
           .lake/build/bin/JSupportStudy | cmp - Research/Data/JSupport.csv
-      - name: Compare early rejection with original nondeterministic assignments
-        run: |
           .lake/build/bin/JGuardStudy | cmp - Research/Data/JGuard.csv
-      - name: Compare per-symbol and local-charge guards with five codebooks
-        run: |
           .lake/build/bin/JLocalStudy | cmp - Research/Data/JLocal.csv
-      - name: Compare early and final support filtering with three histories
-        run: |
           .lake/build/bin/JEarlyStudy | cmp - Research/Data/JEarly.csv
-      - name: Check downward filtering and retain wrong-direction counterexamples
-        run: |
           .lake/build/bin/JDownStudy | cmp - Research/Data/JDown.csv
-      - name: Check ordered filtering costs over multiple group counts
-        run: |
           .lake/build/bin/JLessStudy | cmp - Research/Data/JLess.csv
-      - name: Compare joint proposal lists at every position with a preset
-        run: |
           .lake/build/bin/JGatedStudy | cmp - Research/Data/JGated.csv
-      - name: Compare full and filtered tables with nonzero starting positions
-        run: |
           .lake/build/bin/JFilteredStudy | cmp - Research/Data/JFiltered.csv
-      - name: Check row-by-row proposal and preference savings on preset histories
-        run: |
           .lake/build/bin/JBoundedStudy | cmp - Research/Data/JBounded.csv
-      - name: Check complete witness order and emitted bytes with varying graph depth
-        run: |
           .lake/build/bin/JLawStudy | cmp - Research/Data/JLaw.csv
-      - name: Count skipped suffix visits at unsupported edges
-        run: |
           .lake/build/bin/JEdgeStudy | cmp - Research/Data/JEdge.csv
-      - name: Check replacement coverage after symbol preselection
-        run: |
           .lake/build/bin/JPickerStudy | cmp - Research/Data/JPicker.csv
-      - name: Compare exact witnesses and price sets after early selection
-        run: |
           .lake/build/bin/JFastGateStudy | cmp - Research/Data/JFastGate.csv
-      - name: Track visits before early symbol checks and substitution
-        run: |
           .lake/build/bin/JBridgeStudy | cmp - Research/Data/JBridge.csv
-      - name: Check probe thresholds against direct row operations
+      - name: Compare CSV outputs from JBillsStudy through JBreakStudy
         run: |
           .lake/build/bin/JBillsStudy | cmp - Research/Data/JBills.csv
-      - name: Check learned fees and support at all distances
-        run: |
           .lake/build/bin/JQuoteStudy | cmp - Research/Data/JQuote.csv
-      - name: Check mixed packed widths and boundary reads
-        run: |
           .lake/build/bin/JSlabStudy | cmp - Research/Data/JSlab.csv
-      - name: Verify arithmetic symbol addressing and the 258 exception
-        run: |
           .lake/build/bin/JSymbolPriceStudy | cmp - Research/Data/JSymbolPrice.csv
-      - name: Check both nibble positions and arithmetic length fees
-        run: |
           .lake/build/bin/JNibbleStudy | cmp - Research/Data/JNibble.csv
-      - name: Compare packed table trade-offs on literal and match workloads
-        run: |
           .lake/build/bin/JTablesStudy | cmp - Research/Data/JTables.csv
-      - name: Verify cached prices on every reachable position
-        run: |
           .lake/build/bin/JFeesStudy | cmp - Research/Data/JFees.csv
-      - name: Check ordered witnesses from each table layout and replay bytes
-        run: |
           .lake/build/bin/JHoistStudy | cmp - Research/Data/JHoist.csv
-      - name: Separate price probes from suffix pointer requests
-        run: |
           .lake/build/bin/JProbeStudy | cmp - Research/Data/JProbe.csv
-      - name: Verify bitmap reads before and after multiple ring wraps
-        run: |
           .lake/build/bin/JMarkStudy | cmp - Research/Data/JMark.csv
-      - name: Verify occupancy, output ordering and slot limits through wraparound
-        run: |
           .lake/build/bin/JPresenceStudy | cmp - Research/Data/JPresence.csv
-      - name: Test short circuits at and beyond the learned ring boundary
-        run: |
           .lake/build/bin/JEmptyStudy | cmp - Research/Data/JEmpty.csv
-      - name: Compare band-start availability to every DEFLATE distance
-        run: |
           .lake/build/bin/JReachStudy | cmp - Research/Data/JReach.csv
-      - name: Compare exact length support with concrete graph horizons
-        run: |
           .lake/build/bin/JExtentStudy | cmp - Research/Data/JExtent.csv
-      - name: Cross-check length masks against enumeration
-        run: |
           .lake/build/bin/JMaskingStudy | cmp - Research/Data/JMasking.csv
-      - name: Compare skipped rows and edge counts across alphabet masks
-        run: |
           .lake/build/bin/JBreakStudy | cmp - Research/Data/JBreak.csv
-      - name: Verify bounded-ring row equality at every retained age
+      - name: Compare CSV outputs from JBriefStudy through JFloorStudy
         run: |
           .lake/build/bin/JBriefStudy | cmp - Research/Data/JBrief.csv
-      - name: Test per-book cutoffs with and without supported tails
-        run: |
           .lake/build/bin/JCutoffStudy | cmp - Research/Data/JCutoff.csv
-      - name: Enumerate exact and unsound mask skips on small alphabets
-        run: |
           .lake/build/bin/JShiftStudy | cmp - Research/Data/JShift.csv
-      - name: Check mask ladder widths and construction work
-        run: |
           .lake/build/bin/JLevelsStudy | cmp - Research/Data/JLevels.csv
-      - name: Compare ladder choices against complete prefix scans
-        run: |
           .lake/build/bin/JBestSkipStudy | cmp - Research/Data/JBestSkip.csv
-      - name: Compare exact jumps against independent scans
-        run: |
           .lake/build/bin/JBinaryStudy | cmp - Research/Data/JBinary.csv
-      - name: Reject stale slot values through repeated rotations
-        run: |
           .lake/build/bin/JClockStudy | cmp - Research/Data/JClock.csv
-      - name: Check whole-window eviction and shift composition
-        run: |
           .lake/build/bin/JBlankStudy | cmp - Research/Data/JBlank.csv
-      - name: Check mixed cache updates against materialized history
-        run: |
           .lake/build/bin/JTickStudy | cmp - Research/Data/JTick.csv
-      - name: Compare skipped intervals and every retained suffix label
-        run: |
           .lake/build/bin/JSparseWorkStudy | cmp - Research/Data/JSparseWork.csv
-      - name: Check four skip policies against exhaustive prefixes
-        run: |
           .lake/build/bin/JHybridStudy | cmp - Research/Data/JHybrid.csv
-      - name: Ensure full-gap termination excludes a feasible root
-        run: |
           .lake/build/bin/JEndRunStudy | cmp - Research/Data/JEndRun.csv
-      - name: Check conservation of positions and parser work for each skip policy
-        run: |
           .lake/build/bin/JSweepStudy | cmp - Research/Data/JSweep.csv
-      - name: Cross twelve fused strategies and replay final dynamic blocks
-        run: |
           .lake/build/bin/JOrbitStudy | cmp - Research/Data/JOrbit.csv
-      - name: Check certificate tests against every indistinguishable alternative
-        run: |
           .lake/build/bin/JExistStudy | cmp - Research/Data/JExist.csv
-      - name: Compare minimum certificate prices to exhaustive masks
-        run: |
           .lake/build/bin/JFloorStudy | cmp - Research/Data/JFloor.csv
-      - name: Separate peak and aggregate regret over complete probe cubes
+      - name: Compare CSV outputs from JRegretStudy through JOrdersStudy
         run: |
           .lake/build/bin/JRegretStudy | cmp - Research/Data/JRegret.csv
-      - name: Check transcript capture with repetition and omission
-        run: |
           .lake/build/bin/JChoiceStudy | cmp - Research/Data/JChoice.csv
-      - name: Expose repeated last queries and their first appearances
-        run: |
           .lake/build/bin/JLookStudy | cmp - Research/Data/JLook.csv
-      - name: Check adaptive prefix strategies against singleton challenges
-        run: |
           .lake/build/bin/JMinimaxStudy | cmp - Research/Data/JMinimax.csv
-      - name: Check both trees and their exact query paths
-        run: |
           .lake/build/bin/JStrategiesStudy | cmp - Research/Data/JStrategies.csv
-      - name: Check the optimal selector and aggregate-cost reversals
-        run: |
           .lake/build/bin/JCompareStudy | cmp - Research/Data/JCompare.csv
-      - name: Check stopping leaves and all outputs by input and query budget
-        run: |
           .lake/build/bin/JProbeTreeStudy | cmp - Research/Data/JProbeTree.csv
-      - name: Check complete keyed truth tables and small strategy libraries
-        run: |
           .lake/build/bin/JWorldStudy | cmp - Research/Data/JWorld.csv
-      - name: Eliminate repeated and redundant checks in tree witnesses
-        run: |
           .lake/build/bin/JCoverStudy | cmp - Research/Data/JCover.csv
-      - name: Check no repeated probes across all generated paths
-        run: |
           .lake/build/bin/JCostsStudy | cmp - Research/Data/JCosts.csv
-      - name: Compare adaptive probe frontiers on skewed workload cubes
-        run: |
           .lake/build/bin/JTradeStudy | cmp - Research/Data/JTrade.csv
-      - name: Cross-check best aggregate cost with and without the minimax cap
-        run: |
           .lake/build/bin/JAdaptiveStudy | cmp - Research/Data/JAdaptive.csv
-      - name: Compare first-hit scanning with complete fee passes
-        run: |
           .lake/build/bin/JFirstStudy | cmp - Research/Data/JFirst.csv
-      - name: Check path inclusion for every small synthesized strategy
-        run: |
           .lake/build/bin/JFamilyStudy | cmp - Research/Data/JFamily.csv
-      - name: Measure distinct strategy forms and strict reductions
-        run: |
           .lake/build/bin/JNormalStudy | cmp - Research/Data/JNormal.csv
-      - name: Verify completeness and identify unique scan keys
-        run: |
           .lake/build/bin/JOrdersStudy | cmp - Research/Data/JOrders.csv
-      - name: Check small catalogues and extrapolate exact form counts
+      - name: Compare CSV outputs from JVolumeStudy through JDirectStudy
         run: |
           .lake/build/bin/JVolumeStudy | cmp - Research/Data/JVolume.csv
-      - name: Check peak and total probe costs through six edges
-        run: |
           .lake/build/bin/JCoverMenuStudy | cmp - Research/Data/JCoverMenu.csv
-      - name: Differentially check every reduced two-objective result
-        run: |
           .lake/build/bin/JReducedStudy | cmp - Research/Data/JReduced.csv
-      - name: Check every six-edge ordering and disabled suffix assignment
-        run: |
           .lake/build/bin/JHitStudy | cmp - Research/Data/JHit.csv
-      - name: Check weighted charges for all three probe outcomes
-        run: |
           .lake/build/bin/JHitCostStudy | cmp - Research/Data/JHitCost.csv
-      - name: Test the score decomposition on all inputs through nine edges
-        run: |
           .lake/build/bin/JPenaltyStudy | cmp - Research/Data/JPenalty.csv
-      - name: Check workload score reconstruction across fee orders
-        run: |
           .lake/build/bin/JWorkloadsStudy | cmp - Research/Data/JWorkloads.csv
-      - name: Compare one-step updates to sequenced scan traces
-        run: |
           .lake/build/bin/JTransferStudy | cmp - Research/Data/JTransfer.csv
-      - name: Compare merged subproblem witnesses with permutation oracles
-        run: |
           .lake/build/bin/JStepStudy | cmp - Research/Data/JStep.csv
-      - name: Check recursive Pareto pruning with a strict ranking trade-off
-        run: |
           .lake/build/bin/JRecStudy | cmp - Research/Data/JRec.csv
-      - name: Verify stable filtering with different query prefixes
-        run: |
           .lake/build/bin/JFilterStudy | cmp - Research/Data/JFilter.csv
-      - name: Check subset layer cardinalities and transition sums
-        run: |
           .lake/build/bin/JSubsetsStudy | cmp - Research/Data/JSubsets.csv
-      - name: Check rolling subset layers and their realized rankings
-        run: |
           .lake/build/bin/JDPStudy | cmp - Research/Data/JDP.csv
-      - name: Separate transition counts from position lookup work
-        run: |
           .lake/build/bin/JStateCostStudy | cmp - Research/Data/JStateCost.csv
-      - name: Cross-check direct child addresses through thirteen edges
-        run: |
           .lake/build/bin/JBinaryIndexStudy | cmp - Research/Data/JBinaryIndex.csv
-      - name: Check direct tables, row bounds and all ordered roots
-        run: |
           .lake/build/bin/JDirectStudy | cmp - Research/Data/JDirect.csv
-      - name: Compare peak rolling layers with full array sizes
+      - name: Compare CSV outputs from JPopStudy through JMinimalStudy
         run: |
           .lake/build/bin/JPopStudy | cmp - Research/Data/JPop.csv
-      - name: Cross-check direct array operation counts and storage ceilings
-        run: |
           .lake/build/bin/JDirectCostStudy | cmp - Research/Data/JDirectCost.csv
-      - name: Recompose weighted strategies and check against enumerated menus
-        run: |
           .lake/build/bin/JGridStudy | cmp - Research/Data/JGrid.csv
-      - name: Cross decision trees, fee order permutations and subset dispatch
-        run: |
           .lake/build/bin/JDispatchStudy | cmp - Research/Data/JDispatch.csv
-      - name: Compare four decision strategies on groups of DEFLATE edges
-        run: |
           .lake/build/bin/JCensusStudy | cmp - Research/Data/JCensus.csv
-      - name: Check bounded query traces outside the training workload
-        run: |
           .lake/build/bin/JDepthStudy | cmp - Research/Data/JDepth.csv
-      - name: Validate learned policies on concrete six-edge DEFLATE groups
-        run: |
           .lake/build/bin/JDeployStudy | cmp - Research/Data/JDeploy.csv
-      - name: Check fee variation across complete and repeated band samples
-        run: |
           .lake/build/bin/JShareFeeStudy | cmp - Research/Data/JShareFee.csv
-      - name: Check all distinct distance proposals after fee caching
-        run: |
           .lake/build/bin/JFeeIndexStudy | cmp - Research/Data/JFeeIndex.csv
-      - name: Verify grouped gating with stale and live suffix frontiers
-        run: |
           .lake/build/bin/JBandPolicyStudy | cmp - Research/Data/JBandPolicy.csv
-      - name: Check every final alignment and trailing bytes for learned dynamic blocks
-        run: |
           .lake/build/bin/JWireStudy | cmp - Research/Data/JWire.csv
-      - name: Check learned prices against full parse and issue products
-        run: |
           .lake/build/bin/JProductStudy | cmp - Research/Data/JProduct.csv
-      - name: Compare entire physical frontiers including strict trade-offs
-        run: |
           .lake/build/bin/JPhysicalStudy | cmp - Research/Data/JPhysical.csv
-      - name: Check byte projection against the physical product
-        run: |
           .lake/build/bin/JByteFrontStudy | cmp - Research/Data/JByteFront.csv
-      - name: Check concrete 113-bit header, all prices and training aliases
-        run: |
           .lake/build/bin/JStampStudy | cmp - Research/Data/JStamp.csv
-      - name: Enumerate small input and history splits under the rounding witness
-        run: |
           .lake/build/bin/JMinimalStudy | cmp - Research/Data/JMinimal.csv
-      - name: Cross a seeded rounding witness with history and width changes
+      - name: Compare CSV outputs from JSeededStudy through JLongSequenceStudy
         run: |
           .lake/build/bin/JSeededStudy | cmp - Research/Data/JSeeded.csv
-      - name: Check width and issue ceilings across exhaustive seeded schedules
-        run: |
           .lake/build/bin/JGapBoundStudy | cmp - Research/Data/JGapBound.csv
-      - name: Check rounding sensitivity across nineteen training histograms
-        run: |
           .lake/build/bin/JSevenStudy | cmp - Research/Data/JSeven.csv
-      - name: Verify strict equal-byte witnesses against independent products
-        run: |
           .lake/build/bin/JByteCaseStudy | cmp - Research/Data/JByteCase.csv
-      - name: Check the two run books and sixteen monotone issue witnesses
-        run: |
           .lake/build/bin/JLongSeedStudy | cmp - Research/Data/JLongSeed.csv
-      - name: Compare exact charges to literal and copy tilings
-        run: |
           .lake/build/bin/JLongWeightStudy | cmp - Research/Data/JLongWeight.csv
-      - name: Enumerate and compare all run tilings under the period model
-        run: |
           .lake/build/bin/JLongLowerStudy | cmp - Research/Data/JLongLower.csv
-      - name: Test placement independence and smaller-width counterexamples
-        run: |
           .lake/build/bin/JLongRoleStudy | cmp - Research/Data/JLongRole.csv
-      - name: Match all sixteen witness schedules to the joint search
-        run: |
           .lake/build/bin/JLongWitnessStudy | cmp - Research/Data/JLongWitness.csv
-      - name: Cross every learned search variant on the full eight-point run pair
-        run: |
           .lake/build/bin/JLongFrontStudy | cmp - Research/Data/JLongFront.csv
-      - name: Check rounded bucket widths across twenty lane regimes
-        run: |
           .lake/build/bin/JColWidthStudy | cmp - Research/Data/JColWidth.csv
-      - name: Separate minimum bits from maximum issue savings without changing bytes
-        run: |
           .lake/build/bin/JLongSharpStudy | cmp - Research/Data/JLongSharp.csv
-      - name: Test width-sensitive occupancy floors across literal placements
-        run: |
           .lake/build/bin/JLongLanesStudy | cmp - Research/Data/JLongLanes.csv
-      - name: Check closed-form limits against integer threshold search
-        run: |
           .lake/build/bin/JLongFloorStudy | cmp - Research/Data/JLongFloor.csv
-      - name: Compare grouped and interleaved run placements at eleven widths
-        run: |
           .lake/build/bin/JLongSpreadStudy | cmp - Research/Data/JLongSpread.csv
-      - name: Cross all interleaved witnesses and verify bit charges and replay
-        run: |
           .lake/build/bin/JLongSequenceStudy | cmp - Research/Data/JLongSequence.csv
-      - name: Check the closed form at 8192 width and path settings
+      - name: Compare CSV outputs from JLongMinimumStudy through JLongBudgetStudy
         run: |
           .lake/build/bin/JLongMinimumStudy | cmp - Research/Data/JLongMinimum.csv
-      - name: Exercise strict growth and scalar equality across thirteen widths
-        run: |
           .lake/build/bin/JLongGrowthStudy | cmp - Research/Data/JLongGrowth.csv
-      - name: Compare the physical classification with exact graph search at 46 settings
-        run: |
           .lake/build/bin/JLongAllStudy | cmp - Research/Data/JLongAll.csv
-      - name: Check the exact width-dependent rounding penalty
-        run: |
           .lake/build/bin/JLongGapsStudy | cmp - Research/Data/JLongGaps.csv
-      - name: Check forty thousand width and joint threshold comparisons
-        run: |
           .lake/build/bin/JLongBudgetStudy | cmp - Research/Data/JLongBudget.csv
       - name: Compare original and learned placement vectors with external gzip and Lean packet decoders
         run: |
@@ -3322,143 +1980,57 @@ jobs:
               .lake/build/bin/Pipe deflate 1 2 128 < "$base.raw" | cmp - "$base.bin"
             fi
           done
-      - name: Test same-length replacements at the exact saturation threshold
+      - name: Compare CSV outputs from JReplaceStudy through JBridgeScanStudy
         run: |
           .lake/build/bin/JReplaceStudy | cmp - Research/Data/JReplace.csv
-      - name: Detect a byte and issue loss below the saturation limit
-        run: |
           .lake/build/bin/JMissStudy | cmp - Research/Data/JMiss.csv
-      - name: Replay the kernel-checked farther-is-cheaper example
-        run: |
           .lake/build/bin/JUnequalStudy | cmp - Research/Data/JUnequal.csv
-      - name: Check retained matches and extreme distance charges
-        run: |
           .lake/build/bin/JRankedStudy | cmp - Research/Data/JRanked.csv
-      - name: Check each shared key against both replacement directions
-        run: |
           .lake/build/bin/JAntichainStudy | cmp - Research/Data/JAntichain.csv
-      - name: Cross all 16385 admissible widths and their exact key transitions
-        run: |
           .lake/build/bin/JStartsStudy | cmp - Research/Data/JStarts.csv
-      - name: Verify every selected distance and key at the cap boundaries
-        run: |
           .lake/build/bin/JEnvelopeStudy | cmp - Research/Data/JEnvelope.csv
-      - name: Check all twenty-seven exact width regimes
-        run: |
           .lake/build/bin/JTransitionStudy | cmp - Research/Data/JTransition.csv
-      - name: Compare independently chosen representatives across complete near sets
-        run: |
           .lake/build/bin/JSharpStudy | cmp - Research/Data/JSharp.csv
-      - name: Check all history addresses including the two partial-match boundaries
-        run: |
           .lake/build/bin/JGeometryStudy | cmp - Research/Data/JGeometry.csv
-      - name: Exercise actual graph enumeration at the first twenty-seven-slot width
-        run: |
           .lake/build/bin/JOccurrenceStudy | cmp - Research/Data/JOccurrence.csv
-      - name: Validate one-coordinate elimination in either key direction
-        run: |
           .lake/build/bin/JBothWaysStudy | cmp - Research/Data/JBothWays.csv
-      - name: Check direct insertions for learned distance cover
-        run: |
           .lake/build/bin/JBankedStudy | cmp - Research/Data/JBanked.csv
-      - name: Check key order after compacting mixed bands
-        run: |
           .lake/build/bin/JAscendingStudy | cmp - Research/Data/JAscending.csv
-      - name: Check every cut of the compact distance lists
-        run: |
           .lake/build/bin/JSkyStudy | cmp - Research/Data/JSky.csv
-      - name: Compare all cuts at eighteen boundary conditions
-        run: |
           .lake/build/bin/JBridgeScanStudy | cmp - Research/Data/JBridgeScan.csv
-      - name: Compare each retained position against every rival
+      - name: Compare CSV outputs from JInteriorStudy through JSkyFullStudy
         run: |
           .lake/build/bin/JInteriorStudy | cmp - Research/Data/JInterior.csv
-      - name: Verify all live distances and tied coordinate choices
-        run: |
           .lake/build/bin/JExactFrontStudy | cmp - Research/Data/JExactFront.csv
-      - name: Cross empty lanes and arbitrary scan partitions
-        run: |
           .lake/build/bin/JJoinedStudy | cmp - Research/Data/JJoined.csv
-      - name: Check scalar and tree output order with empty and padded lanes
-        run: |
           .lake/build/bin/JVectorScanStudy | cmp - Research/Data/JVectorScan.csv
-      - name: Separate ranking and network work across 216 profiles
-        run: |
           .lake/build/bin/JTotalStudy | cmp - Research/Data/JTotal.csv
-      - name: Check scalar and parallel reuse across supported match lengths
-        run: |
           .lake/build/bin/JCalendarStudy | cmp - Research/Data/JCalendar.csv
-      - name: Check every token after a complete preset history
-        run: |
           .lake/build/bin/JSkyGraphStudy | cmp - Research/Data/JSkyGraph.csv
-      - name: Check actual omitted edges against the general replacement test
-        run: |
           .lake/build/bin/JSkyPickStudy | cmp - Research/Data/JSkyPick.csv
-      - name: Check both sides of the saturation threshold and replay all solutions
-        run: |
           .lake/build/bin/JSkyPolicyStudy | cmp - Research/Data/JSkyPolicy.csv
-      - name: Exercise the extremal seeded graph through the actual selectors
-        run: |
           .lake/build/bin/JSkyMaximumStudy | cmp - Research/Data/JSkyMaximum.csv
-      - name: Verify exact invalidation and repeated distance stability
-        run: |
           .lake/build/bin/JSkyUpdatesStudy | cmp - Research/Data/JSkyUpdates.csv
-      - name: Track cache credit and batched refreshes for two scan methods
-        run: |
           .lake/build/bin/JSkyCacheStudy | cmp - Research/Data/JSkyCache.csv
-      - name: Compare lazy and direct activation traces across 100 length requests
-        run: |
           .lake/build/bin/JEpochStudy | cmp - Research/Data/JEpoch.csv
-      - name: Compare grouped, staggered and reversed match endpoints
-        run: |
           .lake/build/bin/JSkyBudgetStudy | cmp - Research/Data/JSkyBudget.csv
-      - name: Compare complete cached solutions to eager scalar and tree search
-        run: |
           .lake/build/bin/JSkyCachedStudy | cmp - Research/Data/JSkyCached.csv
-      - name: Compare 1260 full-graph requests with exhaustive spelling and schedule products
-        run: |
           .lake/build/bin/JSkyFullStudy | cmp - Research/Data/JSkyFull.csv
-      - name: Exercise direct and repeated width commands in four real metadata trees
+      - name: Compare CSV outputs from KCStepStudy through KCDecodeStudy
         run: |
           .lake/build/bin/KCStepStudy | cmp - Research/Data/KCStep.csv
-      - name: Enumerate all two-long three-unit header orders at combined length 258
-        run: |
           .lake/build/bin/KCBarrierStudy | cmp - Research/Data/KCBarrier.csv
-      - name: Check all three-coordinate assignments through depth fifteen
-        run: |
           .lake/build/bin/KCTwoStudy | cmp - Research/Data/KCTwo.csv
-      - name: Test the coupled occupancy and header floor against trained paths
-        run: |
           .lake/build/bin/KCBodyStudy | cmp - Research/Data/KCBody.csv
-      - name: Check every literal and legal transmitted literal alphabet length
-        run: |
           .lake/build/bin/KCGapStudy | cmp - Research/Data/KCGap.csv
-      - name: Check both zero runs at the nineteen-bit command floor
-        run: |
           .lake/build/bin/KCIsolatedStudy | cmp - Research/Data/KCIsolated.csv
-      - name: Test the integer relaxation across all 256 literal placements
-        run: |
           .lake/build/bin/KCPrefixStudy | cmp - Research/Data/KCPrefix.csv
-      - name: Replay short zero runs with every possible command width
-        run: |
           .lake/build/bin/KCDirectStudy | cmp - Research/Data/KCDirect.csv
-      - name: Verify every capacity-compatible metadata price triple
-        run: |
           .lake/build/bin/KCMetaStudy | cmp - Research/Data/KCMeta.csv
-      - name: Compare global one-literal witnesses with exact fixed-book header prices
-        run: |
           .lake/build/bin/KCWitnessStudy | cmp - Research/Data/KCWitness.csv
-      - name: Check every minimal-position header and raw replay
-        run: |
           .lake/build/bin/KCCatalogueStudy | cmp - Research/Data/KCCatalogue.csv
-      - name: Compare each possible byte with its complete width certificate
-        run: |
           .lake/build/bin/KCPositionsStudy | cmp - Research/Data/KCPositions.csv
-      - name: Check three- and four-bit leaves near the end symbol
-        run: |
           .lake/build/bin/KCLateStudy | cmp - Research/Data/KCLate.csv
-      - name: Replay every minimum position in raw and wrapped streams
-        run: |
           .lake/build/bin/KCDecodeStudy | cmp - Research/Data/KCDecode.csv
       - name: Replay 47 single-literal blocks, gzip members and zlib streams
         run: |
@@ -3476,47 +2048,21 @@ jobs:
               .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
             fi
           done
-      - name: Check every width command against the detailed expansion bounds
+      - name: Compare CSV outputs from KCDetailStudy through KCPriceStudy
         run: |
           .lake/build/bin/KCDetailStudy | cmp - Research/Data/KCDetail.csv
-      - name: Compare four-price tax to all admissible depth-seven assignments
-        run: |
           .lake/build/bin/KCRentStudy | cmp - Research/Data/KCRent.csv
-      - name: Replay count bounds under optimized relaxed prices
-        run: |
           .lake/build/bin/KCSizesStudy | cmp - Research/Data/KCSizes.csv
-      - name: Vary the number and placement of long zero commands
-        run: |
           .lake/build/bin/KCGapsStudy | cmp - Research/Data/KCGaps.csv
-      - name: Check the exact two-gap positions and one-slot sensitivity
-        run: |
           .lake/build/bin/KCZoneStudy | cmp - Research/Data/KCZone.csv
-      - name: Check contiguous support across direct and repeated zeros
-        run: |
           .lake/build/bin/KCShapeStudy | cmp - Research/Data/KCShape.csv
-      - name: Check the Kraft threshold on uniform final segments
-        run: |
           .lake/build/bin/KCSolidStudy | cmp - Research/Data/KCSolid.csv
-      - name: Audit the metadata permutation and four possible height ranges
-        run: |
           .lake/build/bin/KCCountStudy | cmp - Research/Data/KCCount.csv
-      - name: Compare universal single-byte lower bounds to training
-        run: |
           .lake/build/bin/KCFitStudy | cmp - Research/Data/KCFit.csv
-      - name: Verify the five sparse headers at each supported symbol
-        run: |
           .lake/build/bin/KCBandStudy | cmp - Research/Data/KCBand.csv
-      - name: Replay the header selector and count alternatives
-        run: |
           .lake/build/bin/KCEarlyStudy | cmp - Research/Data/KCEarly.csv
-      - name: Check dynamic headers for all payload-optimal literal positions
-        run: |
           .lake/build/bin/KCWideStudy | cmp - Research/Data/KCWide.csv
-      - name: Classify all four-table literal programs by total bit cost
-        run: |
           .lake/build/bin/KCEveryStudy | cmp - Research/Data/KCEvery.csv
-      - name: Compare the selected encoder with gap-only programs and training
-        run: |
           .lake/build/bin/KCPriceStudy | cmp - Research/Data/KCPrice.csv
       - name: Replay 256 dynamic byte optima in raw, gzip and zlib streams
         run: |
@@ -3535,14 +2081,10 @@ jobs:
               .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
             fi
           done
-      - name: Delete each compact header and count lost positions
+      - name: Compare CSV outputs from KCMenuStudy through KCAssignStudy
         run: |
           .lake/build/bin/KCMenuStudy | cmp - Research/Data/KCMenu.csv
-      - name: Enumerate all 64 submenus and compare to the support cap
-        run: |
           .lake/build/bin/KCMinimalStudy | cmp - Research/Data/KCMinimal.csv
-      - name: Check an optimal ordering across all header-count budgets
-        run: |
           .lake/build/bin/KCAssignStudy | cmp - Research/Data/KCAssign.csv
       - name: Check all 242 contiguous alphabets and six selected origins
         run: |
