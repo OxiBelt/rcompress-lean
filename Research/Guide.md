@@ -1226,3 +1226,15 @@ Each study gives its own model, scope and reproducible checks.
 - [Bound scans by the smaller of spans and supported lengths](DeflateSkylineRefreshCost.md) gives separate bounds for refresh, update and token counts.
 - [Reuse frontier scans in a complete joint parse](DeflateSkylineCachedSolver.md) preserves ordered solutions across both scalar and tree readouts.
 - [Verify cached pricing against the full wire and schedule product](DeflateSkylinePhysical.md) closes both objectives and the replay contract through the optimized path.
+
+## Coupled header and payload optimization
+
+- [What a width command can buy](DeflateCommandLimits.md) bounds slots and costs before choosing either data tree.
+- [The cost of crossing two marked widths](DeflateMarkedWidths.md) derives a 19-bit floor for the width program.
+- [Two unit leaves exhaust a tree](DeflateTwoLeaves.md) uses a three-index Kraft proof with arbitrary depth.
+- [Every single-literal dynamic block costs at least 92 bits](DeflateCoupledFloor.md) includes header and payload prices in the same inequality.
+- [Reconstruct a payload-optimal literal book](DeflatePairShape.md) fixes every width even when HLIT is extended.
+- [Isolate the two positive width commands](DeflatePairSplit.md) factors separated marks and retains the entire suffix.
+- [Charge the two zero strings separately](DeflatePairCapacity.md) locates the exact 16-bit boundary.
+- [Two zeros require two direct zero commands](DeflateDirectZeros.md) rules out repetition shortcuts for a residual of length two.
+- [Lower bounds for a two-bit body](DeflatePairMetadata.md) proves the 92-bit position restriction and a stronger obstruction at 253.

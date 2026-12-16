@@ -11986,3 +11986,84 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateSkylinePhysical.md).
 
 **Next.** Move from one header to a portfolio of valid block alternatives.
+
+## 255 · What a width command can buy
+
+**Proof.** Each run consumes positive bits and slots. A non-unit run produces at least three entries. A positive repeated width occupies at most six slots.
+
+**Evidence.** Four metadata tables and four possible initial states exercise every enabled symbol and extra field.
+[Derivation and limits](DeflateCommandLimits.md).
+
+**Next.** Place two marked positive widths in the command stream.
+
+## 255.01 · The cost of crossing two marked widths
+
+**Proof.** With a positive width at 256, an earlier positive width and a nonempty suffix, the program needs at least 19 bits.
+
+**Evidence.** The one-bit command alphabet yields 66 placements with two long runs, two live literal symbols and a live distance.
+[Derivation and limits](DeflateMarkedWidths.md).
+
+**Next.** Add the data-tree Kraft constraint.
+
+## 255.02 · Two unit leaves exhaust a tree
+
+**Proof.** Two distinct width-one symbols in a fitting binary code force every other width to zero. With three active symbols any pair costs at least three bits.
+
+**Evidence.** All fitting triples at caps 2 through 15 give minimum pair price three when all are live.
+[Derivation and limits](DeflateTwoLeaves.md).
+
+**Next.** Account for the price of the two mandatory symbols in the block.
+
+## 255.03 · Every single-literal dynamic block costs at least 92 bits
+
+**Proof.** A supported literal and the mandatory end marker cost at least two bits. A 92-bit block requires exactly two payload bits and a transmitted header of length 87.
+
+**Evidence.** All 23 trained examples pass the identity and the lower bound. Training alone need not attain it.
+[Derivation and limits](DeflateCoupledFloor.md).
+
+**Next.** Reconstruct the whole literal book at equality.
+
+## 255.04 · Reconstruct a payload-optimal literal book
+
+**Proof.** At payload cost two the only live literal widths are one at the source byte and one at index 256. All remaining positions are zero.
+
+**Evidence.** The 7,680 vectors at all legal literal counts pass the exact Kraft sum and two-leaf check.
+[Derivation and limits](DeflatePairShape.md).
+
+**Next.** Split the command program without assuming a boundary at the distance tree.
+
+## 255.05 · Isolate the two positive width commands
+
+**Proof.** For i below 255, each isolated one forces a direct command. The program separates into two zero strings, two direct ones and a nonempty continuation.
+
+**Evidence.** The 22 interior two-long-run examples each spend eight bits per zero string and three bits on positive commands.
+[Derivation and limits](DeflatePairSplit.md).
+
+**Next.** Bound attainable zero lengths by the available bits.
+
+## 255.06 · Charge the two zero strings separately
+
+**Proof.** A gap of n zeros at cost c admits a long-command count l with 2n ≤ 5c + 236l and 8l ≤ c. A combined allowance of 16 bits fixes both gap costs.
+
+**Evidence.** The relaxed screen rejects every position through 15 bits. It retains 24 at 16, 32 at 17 and 44 at 18.
+[Derivation and limits](DeflatePairCapacity.md).
+
+**Next.** Examine short residual gaps where generic capacity is loose.
+
+## 255.07 · Two zeros require two direct zero commands
+
+**Proof.** With at most two zero entries, the first command is necessarily direct. Two entries therefore cost exactly twice the price of symbol zero.
+
+**Evidence.** The study tests each nonzero price up to seven with three different initial states.
+[Derivation and limits](DeflateDirectZeros.md).
+
+**Next.** Combine the small residual charge with three live code-length symbols.
+
+## 255.08 · Lower bounds for a two-bit body
+
+**Proof.** Only 0, 255 and 117 through 138 can attain the block floor. For literal 253, every two-bit-body model needs at least 98 bits.
+
+**Evidence.** All 324 admissible price triples clear the 98-bit lower bound, with equality permitted.
+[Derivation and limits](DeflatePairMetadata.md).
+
+**Next.** Construct a complete spelling that sacrifices payload bits and wins a byte.

@@ -3418,3 +3418,30 @@ jobs:
       - name: Compare 1260 full-graph requests with exhaustive spelling and schedule products
         run: |
           .lake/build/bin/JSkyFullStudy | cmp - Research/Data/JSkyFull.csv
+      - name: Exercise direct and repeated width commands in four real metadata trees
+        run: |
+          .lake/build/bin/KCStepStudy | cmp - Research/Data/KCStep.csv
+      - name: Enumerate all two-long three-unit header orders at combined length 258
+        run: |
+          .lake/build/bin/KCBarrierStudy | cmp - Research/Data/KCBarrier.csv
+      - name: Check all three-coordinate assignments through depth fifteen
+        run: |
+          .lake/build/bin/KCTwoStudy | cmp - Research/Data/KCTwo.csv
+      - name: Test the coupled occupancy and header floor against trained paths
+        run: |
+          .lake/build/bin/KCBodyStudy | cmp - Research/Data/KCBody.csv
+      - name: Check every literal and legal transmitted literal alphabet length
+        run: |
+          .lake/build/bin/KCGapStudy | cmp - Research/Data/KCGap.csv
+      - name: Check both zero runs at the nineteen-bit command floor
+        run: |
+          .lake/build/bin/KCIsolatedStudy | cmp - Research/Data/KCIsolated.csv
+      - name: Test the integer relaxation across all 256 literal placements
+        run: |
+          .lake/build/bin/KCPrefixStudy | cmp - Research/Data/KCPrefix.csv
+      - name: Replay short zero runs with every possible command width
+        run: |
+          .lake/build/bin/KCDirectStudy | cmp - Research/Data/KCDirect.csv
+      - name: Verify every capacity-compatible metadata price triple
+        run: |
+          .lake/build/bin/KCMetaStudy | cmp - Research/Data/KCMeta.csv

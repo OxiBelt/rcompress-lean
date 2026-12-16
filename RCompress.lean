@@ -1408,3 +1408,12 @@ import RCompress.Formats.Deflate.Learned.SkylineRefresh
 import RCompress.Formats.Deflate.Learned.SkylineRefreshCost
 import RCompress.Formats.Deflate.Learned.SkylineCachedSolver
 import RCompress.Formats.Deflate.Learned.SkylineProduct
+import RCompress.Formats.Deflate.Coupled.CommandLimits
+import RCompress.Formats.Deflate.Coupled.CommandBarrier
+import RCompress.Formats.Deflate.Coupled.TwoLeaves
+import RCompress.Formats.Deflate.Coupled.WidthFloor
+import RCompress.Formats.Deflate.Coupled.UnitGap
+import RCompress.Formats.Deflate.Coupled.IsolatedWidth
+import RCompress.Formats.Deflate.Coupled.ZeroPrefix
+import RCompress.Formats.Deflate.Coupled.TwoDirect
+import RCompress.Formats.Deflate.Coupled.TinyMetadata
