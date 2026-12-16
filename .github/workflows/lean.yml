@@ -2902,3 +2902,16 @@ jobs:
       - name: Verify reduced prices and complete block availability on short binary sources
         run: |
           .lake/build/bin/IPlannerStudy | cmp - Research/Data/IPlanner.csv
+      - name: Check recovered keys and frame prices at three grouping cutoffs
+        run: |
+          .lake/build/bin/IGroupStudy | cmp - Research/Data/IGroup.csv
+      - name: Record per-workload label counts and pricing overhead thresholds
+        run: |
+          .lake/build/bin/IStressStudy | cmp - Research/Data/IStress.csv
+      - name: Cross-check selected detailed and reduced frame outputs including concatenation
+        run: |
+          .lake/build/bin/IWireStudy .lake/zstd-price-vectors | cmp - Research/Data/IWire.csv
+          for f in .lake/zstd-price-vectors/*.zst
+          do
+            .lake/build/bin/Pipe zstd 7 512 < "$f" | cmp - "${f%.zst}.bin"
+          done

@@ -10528,3 +10528,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPricePlanner.md).
 
 **Next.** Route comparisons by compact fields and stress larger frontiers, including compressed outputs.
+
+## 253.49 · Route reduced states through the grouped circular table
+
+**Proof.** Grouping preserves the selected token plans including tie order for the normalized machine. Every returned normalized offset key fits in 54 bits and reconstructs its reduced state. The two pricing systems have identical frame price sets.
+
+**Evidence.** Six sources, two widths and three cutoffs exercise 57 choices, including 42 compressed actions.
+[Derivation and limits](ZstdPriceSelection.md).
+
+**Next.** Record both memory and price-work effects and retain cases with no benefit.
+
+## 253.491 · Measure the price reduction on growing search rows
+
+**Proof.** A proved integer threshold characterizes whether the recorded proposal, comparison and inspection totals can fund extra work per normalized proposal under selected weights.
+
+**Evidence.** On a 28-byte binary source normalization lowers peak retained labels from 34,592 to 13,651. At 18 bytes the number of full tests increases.
+[Derivation and limits](ZstdPriceStress.md).
+
+**Next.** Permit algorithm selection without changing the physical output-price contract.
+
+## 253.492 · Select an exact offset planner per workload
+
+**Proof.** Any query-dependent choice of detailed or reduced grouping and cutoff preserves the physical frame price set, credit threshold and full-depth optimum under the modeled grammar.
+
+**Evidence.** 30 individual frame cases and their concatenation matched Zstandard 1.5.7. The two opposite planning policies returned identical price sets.
+[Derivation and limits](ZstdPriceFrames.md).
+
+**Next.** Extend the shared price-and-schedule architecture to learned DEFLATE books while retaining the distinct format assumptions.

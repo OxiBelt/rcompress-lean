@@ -1043,3 +1043,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Close the smaller machine at an identical scaled price](ZstdPriceMachine.md) retains complete charge equality while permitting different intermediate totals.
 - [Transfer the complete internal price frontier](ZstdPriceAnswer.md) permits changes of representative while preserving minimum costs.
 - [Certify reduced planning against the complete oracle](ZstdPricePlanner.md) projects price-only states back to legal token and frame choices.
+- [Route reduced states through the grouped circular table](ZstdPriceSelection.md) combines stable buckets and history-price reduction.
+- [Measure the price reduction on growing search rows](ZstdPriceStress.md) reports per-workload counts and the exact margin for additional normalization costs.
+- [Select an exact offset planner per workload](ZstdPriceFrames.md) provides an implementation handoff for the deterministic price machines and their common frame contract.
