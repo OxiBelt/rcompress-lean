@@ -3057,3 +3057,24 @@ jobs:
       - name: Test per-book cutoffs with and without supported tails
         run: |
           .lake/build/bin/JCutoffStudy | cmp - Research/Data/JCutoff.csv
+      - name: Enumerate exact and unsound mask skips on small alphabets
+        run: |
+          .lake/build/bin/JShiftStudy | cmp - Research/Data/JShift.csv
+      - name: Check mask ladder widths and construction work
+        run: |
+          .lake/build/bin/JLevelsStudy | cmp - Research/Data/JLevels.csv
+      - name: Compare ladder choices against complete prefix scans
+        run: |
+          .lake/build/bin/JBestSkipStudy | cmp - Research/Data/JBestSkip.csv
+      - name: Compare exact jumps against independent scans
+        run: |
+          .lake/build/bin/JBinaryStudy | cmp - Research/Data/JBinary.csv
+      - name: Reject stale slot values through repeated rotations
+        run: |
+          .lake/build/bin/JClockStudy | cmp - Research/Data/JClock.csv
+      - name: Check whole-window eviction and shift composition
+        run: |
+          .lake/build/bin/JBlankStudy | cmp - Research/Data/JBlank.csv
+      - name: Check mixed cache updates against materialized history
+        run: |
+          .lake/build/bin/JTickStudy | cmp - Research/Data/JTick.csv

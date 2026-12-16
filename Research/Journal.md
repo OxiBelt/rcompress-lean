@@ -10942,3 +10942,66 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedBound.md).
 
 **Next.** Skip consecutive impossible positions with a bounded test on shifted masks.
+
+## 254.119.3.6.1 · Test a whole interval of suffix ages
+
+**Proof.** Combining right-shifted support masks gives an exact test for disjointness over k successive left shifts of the live bitmap. Every shorter prefix inherits the exclusion.
+
+**Evidence.** Across 122,304 combinations the interval test matches explicit shifts. Extending the first-row test blindly would fail on 8,167 combinations.
+[Derivation and limits](LZCoverMasks.md).
+
+**Next.** Share masks by doubling interval length.
+
+## 254.119.3.6.2 · Build reusable skip masks by doubling
+
+**Proof.** A cover of length a+b is the union of the first a positions and a b-cover shifted by a. The ladder stores exactly one mask per level, with the same bit bound as the support mask.
+
+**Evidence.** At width 258 nine levels use eight dependent shifts. Building each level independently takes 502 nontrivial shifts.
+[Derivation and limits](LZMaskLadder.md).
+
+**Next.** Find the largest single certified level within the remaining input.
+
+## 254.119.3.6.3 · Choose the largest safe power-of-two jump
+
+**Proof.** The chosen jump is safe, zero or a power of two, and at least every other safe level. Any safe distance below two to the level count is at most twice the choice.
+
+**Evidence.** Across 192,192 small mask and cap combinations, 5,783 permit longer gaps than the largest single eligible level.
+[Derivation and limits](LZDyadicJump.md).
+
+**Next.** Recover the residual part of the gap in the same descending pass.
+
+## 254.119.3.6.4 · Recover the longest certified gap
+
+**Proof.** With n levels the result is the largest clear prefix fitting the cap and shorter than 2^n. The proof composes interval certificates after shifting the live mask.
+
+**Evidence.** All 192,192 exhaustive cases agree with scanning individual positions. At cap fifteen on seven-bit masks the exact rule recovers 4,128 additional positions across the queries.
+[Derivation and limits](LZExactJump.md).
+
+**Next.** Model a sparse ring where a jump requires no individual row writes.
+
+## 254.119.3.6.5 · Leave stale entries behind inactive bits
+
+**Proof.** Inserting a nonempty row writes one slot. An empty insertion changes only the bitmap. All surviving reads return their original contents and the newest read agrees with the inserted row.
+
+**Evidence.** On 518,525 queries at valid ages an unconditional raw lookup disagrees 188,099 times. The guarded lookup matches explicit history on all queries.
+[Derivation and limits](LZStampedRows.md).
+
+**Next.** Advance the clock by more than one without repeated memory updates.
+
+## 254.119.3.6.6 · Advance a sparse ring without writing blanks
+
+**Proof.** A bulk skip composes exactly with a second skip and agrees with repeated empty updates. Its bitmap is bounded, and the row array is unchanged.
+
+**Evidence.** Ninety cases compare one bulk action per range with 7,555 empty updates, including jumps beyond the entire window.
+[Derivation and limits](LZBlankRanges.md).
+
+**Next.** Prove a complete mixed-history invariant for skipped and materialized rows.
+
+## 254.119.3.6.7 · Prove mixed sparse history updates
+
+**Proof.** The cache holds the specified reference history at every valid age after ordinary insertions and jumps. A missing live bit entails an empty reference value.
+
+**Evidence.** Forty-five mixed runs compare 83,696 reads against independent arrays. They include 720 bulk operations with lengths ranging through 258.
+[Derivation and limits](LZSparseHistory.md).
+
+**Next.** Connect the abstract cache contract to the supported DEFLATE recurrence.

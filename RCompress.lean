@@ -1292,3 +1292,10 @@ import RCompress.Formats.Deflate.Learned.LearnedMask
 import RCompress.Formats.Deflate.Learned.LearnedExpiry
 import RCompress.Formats.Deflate.Learned.LearnedTerminal
 import RCompress.Formats.Deflate.Learned.LearnedBound
+import RCompress.Algorithms.Waves.CoverMasks
+import RCompress.Algorithms.Waves.MaskLadder
+import RCompress.Algorithms.Waves.DyadicJump
+import RCompress.Algorithms.Waves.ExactJump
+import RCompress.Algorithms.Waves.StampedRows
+import RCompress.Algorithms.Waves.BlankRanges
+import RCompress.Algorithms.Waves.SparseHistory

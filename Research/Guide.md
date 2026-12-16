@@ -1095,3 +1095,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Bypass expansion on a failed intersection](DeflateLearnedExpiry.md) moves the mask test before candidate enumeration.
 - [Relate a shortened ring to the complete suffix trace](DeflateLearnedTerminal.md) retains every relevant age while discarding inactive positions.
 - [Stop at the first empty learned horizon](DeflateLearnedBound.md) combines book-specific retention, row skipping and early failure.
+- [Test a whole interval of suffix ages](LZCoverMasks.md) distinguishes a one-row exclusion from a safe multirow jump.
+- [Build reusable skip masks by doubling](LZMaskLadder.md) uses one extra shift and OR per level.
+- [Choose the largest safe power-of-two jump](LZDyadicJump.md) proves a factor-two bound for a first-hit policy.
+- [Recover the longest certified gap](LZExactJump.md) adds the accepted powers in descending order.
+- [Leave stale entries behind inactive bits](LZStampedRows.md) ties circular addressing to an absolute row counter.
+- [Advance a sparse ring without writing blanks](LZBlankRanges.md) replaces repeated empty updates by one clipped shift.
+- [Prove mixed sparse history updates](LZSparseHistory.md) covers arbitrary alternation of real rows and certified blank ranges.
