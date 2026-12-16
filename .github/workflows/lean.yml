@@ -2369,3 +2369,21 @@ jobs:
             zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
             .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
           done
+      - name: Compare CSV outputs from KQModelStudy through KQLiveStudy
+        run: |
+          .lake/build/bin/KQModelStudy | cmp - Research/Data/KQModel.csv
+          .lake/build/bin/KQEntryStudy | cmp - Research/Data/KQEntry.csv
+          .lake/build/bin/KQGainStudy | cmp - Research/Data/KQGain.csv
+          .lake/build/bin/KQBidStudy | cmp - Research/Data/KQBid.csv
+          .lake/build/bin/KQMoveStudy | cmp - Research/Data/KQMove.csv
+          .lake/build/bin/KQStepStudy | cmp - Research/Data/KQStep.csv
+          .lake/build/bin/KQBoundStudy | cmp - Research/Data/KQBound.csv
+          .lake/build/bin/KQUpperStudy | cmp - Research/Data/KQUpper.csv
+          .lake/build/bin/KQOptStudy | cmp - Research/Data/KQOpt.csv
+          .lake/build/bin/KQOrderStudy | cmp - Research/Data/KQOrder.csv
+          .lake/build/bin/KQIndexStudy | cmp - Research/Data/KQIndex.csv
+          .lake/build/bin/KQTableStudy | cmp - Research/Data/KQTable.csv
+          .lake/build/bin/KQWorkStudy | cmp - Research/Data/KQWork.csv
+          .lake/build/bin/KQOracleStudy | cmp - Research/Data/KQOracle.csv
+          .lake/build/bin/KQWindowStudy | cmp - Research/Data/KQWindow.csv
+          .lake/build/bin/KQLiveStudy | cmp - Research/Data/KQLive.csv

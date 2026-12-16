@@ -1444,3 +1444,22 @@ Each study gives its own model, scope and reproducible checks.
 - [Counting the price of local decisions](ZstdTemplateWorkload.md) derives the precise joint crossover below the four-stream threshold.
 - [Four two-block schedules reduce to one extra comparison](ZstdTemplateLookahead.md) proves the exact maximum cost of immediate installation decisions in a fixed-book model.
 - [Interoperability vectors for paired literal frames](ZstdTemplateVectors.md) exports 259 complete Zstandard frames and their independent plaintext files.
+
+## Optimal scheduling and bounded lookahead for Zstandard book reuse
+
+- [A fixed-block schedule independent of its solver](ZstdScheduleGrammar.md) defines all legal state paths and charges, including unprofitable choices.
+- [A table can be worth only its own installation price](ZstdScheduleCredit.md) bounds the cost of replaying a route under a different predecessor.
+- [Representing every state price with a common fallback](ZstdScheduleRelative.md) bounds the useful per-origin advantage by fourteen.
+- [Only positive free-reuse gains need proposals](ZstdScheduleActive.md) separates using a stored book from paying for a new installation.
+- [One shared proposal covers every incoming table](ZstdScheduleCommon.md) reduces installations to a single maximum over active origins.
+- [Updating only the origins with a positive reuse gain](ZstdScheduleUpdate.md) lifts one shared maximum into all effective predecessor values.
+- [Why some legal actions require no work](ZstdScheduleDominance.md) proves the pruning rule for every possible continuation.
+- [Induction for the shared and private tickets](ZstdScheduleSolve.md) constructs exact continuation values for every state at once.
+- [From maximum savings to a minimum byte count](ZstdScheduleMinimum.md) returns an optimal path under every initial origin.
+- [Unambiguous sparse reconstruction](ZstdScheduleMarks.md) proves ordering, range and uniqueness of the path price.
+- [Only active rows are physically patched](ZstdSchedulePatch.md) proves the lookup semantics of bounded array writes.
+- [A shared fallback and a 241-row array](ZstdScheduleArray.md) realizes the functional recurrence with one backwards fold.
+- [Exact logical edits and bounded reconstruction](ZstdScheduleWork.md) distinguishes private slot writes from the cost of initialization and replay.
+- [An exact enumerator independent of pruning](ZstdScheduleOracle.md) keeps every permitted action even when reuse is unprofitable.
+- [At most sixteen possible origins on a nonempty block](ZstdScheduleInterval.md) replaces 241 support checks by an exact closed interval.
+- [From abstract jobs to exact block charges](ZstdScheduleBytes.md) proves a sixteen-edit cap for every physical chunk, including empty input.

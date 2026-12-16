@@ -13624,3 +13624,147 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdTemplateVectors.md).
 
 **Next.** Generalize the two-block rule to sparse exact scheduling over the full origin family.
+
+## 259 · A fixed-block schedule independent of its solver
+
+**Proof.** Each path keeps the incoming table through an ordinary block or installs a covering origin. The no-table path always exists and the number of marked blocks never exceeds the job count.
+
+**Evidence.** All 241 origins charged the published fee from a missing or different table and zero from the same one.
+[Derivation and limits](ZstdScheduleGrammar.md).
+
+**Next.** Bound the value of the incoming state over an arbitrary suffix.
+
+## 259.01 · A table can be worth only its own installation price
+
+**Proof.** A path from state s transfers to every other state with the same marks and at most credit(s) extra bytes. The credit is zero if absent and the table charge otherwise.
+
+**Evidence.** All 242 initial states attained their upper bound in 1,446 comparisons per state.
+[Derivation and limits](ZstdScheduleCredit.md).
+
+**Next.** Store a common value and only the residual value of each specific state.
+
+## 259.02 · Representing every state price with a common fallback
+
+**Proof.** An exact profile supplies feasible paths and an upper bound on all possible savings. Every state can use the common ticket, and its best advantage over that ticket is at most its own credit.
+
+**Evidence.** All 241 credit ceilings were attained in the gain sweep. The largest relative value fits in four bits.
+[Derivation and limits](ZstdScheduleRelative.md).
+
+**Next.** Implement active offers while retaining exact reconstruction data.
+
+## 259.03 · Only positive free-reuse gains need proposals
+
+**Proof.** An active extension has a feasible log from its own state. Deducting the new-table fee when affordable gives a ticket feasible from any predecessor. Plain fallback preserves feasibility.
+
+**Evidence.** The 192 trials crossed both the free-reuse threshold and the installation price at representative origins.
+[Derivation and limits](ZstdScheduleActive.md).
+
+**Next.** Find the best shared installation and prove why omitted choices cannot improve it.
+
+## 259.04 · One shared proposal covers every incoming table
+
+**Proof.** The shared winner is feasible from every state, preserves the old common saving and captures each active extension up to the cost of installing its table.
+
+**Evidence.** The 210 synthetic settings agreed with explicit maximization, including empty and full-width candidate sets.
+[Derivation and limits](ZstdScheduleCommon.md).
+
+**Next.** Show why inactive private rows can be left unchanged.
+
+## 259.05 · Updating only the origins with a positive reuse gain
+
+**Proof.** For origin a, the new effective saving is the maximum of the new common saving and its previous effective saving plus its active gain. The effective value never decreases.
+
+**Evidence.** The 42 update settings include one in which sixteen private writes improved all 241 effective rows.
+[Derivation and limits](ZstdScheduleUpdate.md).
+
+**Next.** Bound the saving of every omitted action against this compact update.
+
+## 259.06 · Why some legal actions require no work
+
+**Proof.** When free reuse costs at least as much as plain storage, no action for that job can improve the effective value. The comparison extends to every permitted active action.
+
+**Evidence.** All 3,000 predecessor and action comparisons satisfied the one-step inequality.
+[Derivation and limits](ZstdScheduleDominance.md).
+
+**Next.** Close both directions of the optimality invariant for arbitrary job lists.
+
+## 259.07 · Induction for the shared and private tickets
+
+**Proof.** The empty profile is exact. Every update preserves both attainability and the upper bound on all competing savings, so the recursive profile is exact for arbitrary finite jobs.
+
+**Evidence.** All 242 states were examined at each of 31 horizons, with the credit bound and log-length invariant preserved.
+[Derivation and limits](ZstdScheduleSolve.md).
+
+**Next.** Extract the minimum price and tie it to a specific mark sequence.
+
+## 259.08 · From maximum savings to a minimum byte count
+
+**Proof.** The baseline minus the best certified saving equals the cost of the returned route and is no greater than any legal alternative. A supplied predecessor saves between zero and its credit.
+
+**Evidence.** For each origin and six run lengths, a repeated-job test matched the closed form for empty and preinstalled states.
+[Derivation and limits](ZstdScheduleMinimum.md).
+
+**Next.** Verify that the mark record is sufficient for unambiguous replay.
+
+## 259.09 · Unambiguous sparse reconstruction
+
+**Proof.** Every mark is in range and remaining counts strictly decrease. A fixed initial state, job list and legal mark list determine a unique total.
+
+**Evidence.** The 35 sparse and dense cases checked the position order, absence of duplicate positions and countdown limits.
+[Derivation and limits](ZstdScheduleMarks.md).
+
+**Next.** Use an indexed table while retaining the mark representation.
+
+## 259.1 · Only active rows are physically patched
+
+**Proof.** On a 241-entry array, changes computed from a fixed next-row function replace exactly the requested indices and preserve array size. Duplicate origins in that list are harmless.
+
+**Evidence.** The 42 patches checked every one of 241 destinations, including repetitions and intervals clipped at origin 240.
+[Derivation and limits](ZstdSchedulePatch.md).
+
+**Next.** Combine the shared award and the indexed patch into one fold.
+
+## 259.11 · A shared fallback and a 241-row array
+
+**Proof.** The ledger has exactly 241 rows, its counter equals the processed job count and its view equals the recursive solution. Every result includes the same selected log.
+
+**Evidence.** Eleven horizons through 96 jobs compared complete tickets at all 242 initial states.
+[Derivation and limits](ZstdScheduleArray.md).
+
+**Next.** Account for the number of writes and live witness lengths.
+
+## 259.12 · Exact logical edits and bounded reconstruction
+
+**Proof.** The number of logical patch operations equals the sum of active-list lengths, hence at most jobs times their largest width. Every selected log fits the job count, and effective credit fits four bits.
+
+**Evidence.** At 2,048 jobs and width cap sixteen the mixed workload used 20,480 edits versus 493,568 dense updates. The final common path contained 941 marks.
+[Derivation and limits](ZstdScheduleWork.md).
+
+**Next.** Compare against a separately generated complete list of path costs.
+
+## 259.13 · An exact enumerator independent of pruning
+
+**Proof.** A value appears in the enumerated costs exactly when some route realizes it. The indexed planner attains the minimum for every job list and initial state.
+
+**Evidence.** The sweep covered 1,365 job lists, four initial states and 444,444 path prices, with 277 cases having multiple minimum paths.
+[Derivation and limits](ZstdScheduleOracle.md).
+
+**Next.** Compute all admissible origins from extrema, without enumerating tables.
+
+## 259.14 · At most sixteen possible origins on a nonempty block
+
+**Proof.** A table covers a chunk precisely when its origin lies from the saturated maximum minus fifteen through the minimum clipped to 240. The interval has at most sixteen elements on nonempty input.
+
+**Evidence.** A sweep of 32,896 pairs of extrema matched the full 241-book scan, with 3,976 covered pairs and 32,776 legal origin entries.
+[Derivation and limits](ZstdScheduleInterval.md).
+
+**Next.** Handle the degenerate empty chunk and connect the work bound to emitted bytes.
+
+## 259.15 · From abstract jobs to exact block charges
+
+**Proof.** Plain, fresh and inherited prices equal serialized block lengths independently of the last flag. Empty inputs never activate. Total plain cost is at most raw length plus three bytes per block.
+
+**Evidence.** The 294 cases cover empty blocks, constant runs, narrow data, outliers and the size thresholds of fresh and reused plans.
+[Derivation and limits](ZstdScheduleBytes.md).
+
+**Next.** Lift each physical action through the decoder's state transfer.
