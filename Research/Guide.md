@@ -1188,3 +1188,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Attain the issue-gap ceiling for every nonscalar width](DeflateLearnedRunAllGaps.md) shows how a seven-bit saving can require the maximum additional work.
 - [Decide bit, byte and issue caps without search](DeflateLearnedRunBudget.md) turns the characterized frontier into direct integer tests.
 - [Replay sharp equal-byte examples through wrappers](DeflateLearnedVectors.md) connects seeded streams to zlib and fresh ones to gzip and zlib.
+
+## Sharp bounds and parallel selection under learned distance prices
+
+- [Derive exact replacement for two supported distances](DeflateLearnedReplace.md) combines the trained price and the incoming lane capacity.
+- [Exhibit a false replacement below saturation](DeflateLearnedUnsaturated.md) shows how removing two valid copies loses an attainable byte and issue price.
+- [Disprove nearest-only matching beyond the width](DeflateLearnedPriceDip.md) isolates a strict byte penalty even with a saturated history.
+- [Bound every independent distance set by 27](DeflateLearnedOrder.md) uses the canonical alphabet restriction on real supported prices.
+- [Assign comparable matches to a width-sensitive key](DeflateLearnedAntichain.md) constructs a bounded representative array without assuming monotone learned prices.

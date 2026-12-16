@@ -11698,3 +11698,48 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedVectors.md).
 
 **Next.** Use learned widths to derive which same-length distances can be removed during joint search.
+
+## 254.15 · Derive exact replacement for two supported distances
+
+**Proof.** At positive width w and allowance at least 2w−2, a supported copy replaces another of equal positive length exactly when it costs no more and its capped distance is at least as large. This remains true for guarded tariffs.
+
+**Evidence.** All 30,509 saturated tests agree with general replacement. Below the threshold, 15,909 tests include 58 false acceptances and 62 false rejections.
+[Derivation and limits](DeflateLearnedReplace.md).
+
+**Next.** Find an actual lost price from applying the width shortcut too early.
+
+## 254.15.1 · Exhibit a false replacement below saturation
+
+**Proof.** On a four-byte request with width and allowance four, distance three appears preferable under the shortcut but fails the actual transfer relation. Applying the cut loses the efficient pair (17,1).
+
+**Evidence.** The full and prematurely cut frontiers disagree at caps four and five. The tested discrepancy disappears at cap six.
+[Derivation and limits](DeflateLearnedUnsaturated.md).
+
+**Next.** Check whether retaining only the nearest far candidate is safe after saturation.
+
+## 254.15.2 · Disprove nearest-only matching beyond the width
+
+**Proof.** At width two and allowance three, distance three replaces distance two and the converse fails. Removing distance three increases the minimum from 21 to 22 bytes at two issues.
+
+**Evidence.** All three copies decode correctly. Their charges are two, two and one for the respective distance fields.
+[Derivation and limits](DeflateLearnedPriceDip.md).
+
+**Next.** Identify the geometric structure of the incomparable candidates.
+
+## 254.15.3 · Bound every independent distance set by 27
+
+**Proof.** In ascending distance order two incomparable candidates strictly increase both capped capacity and fee. They use different symbols. Hence there are at most 27 mutually incomparable candidates.
+
+**Evidence.** The test exercises three books and sixteen widths with 90 offers per setting. The extreme book reaches 27 survivors at width 16,385.
+[Derivation and limits](DeflateLearnedOrder.md).
+
+**Next.** Reduce the bound for widths below full distance coverage.
+
+## 254.16 · Assign comparable matches to a width-sensitive key
+
+**Proof.** The minimum of two coordinate ranks maps incomparable matches to different keys. At width one there is one slot. For larger widths the cap follows the last near symbol, its extra bits and the global price limit.
+
+**Evidence.** Sixty-three boundary tests check both directions of every key collision. The limits are seven at width eight, nine at width sixteen and thirteen at width 64.
+[Derivation and limits](DeflateLearnedAntichain.md).
+
+**Next.** Determine whether this capacity can be reached at each width.

@@ -1,0 +1,4 @@
+distance,price,bits,bytes,issues,frontier
+1,2,169,22,2,false
+2,2,169,22,2,false
+3,1,168,21,2,true

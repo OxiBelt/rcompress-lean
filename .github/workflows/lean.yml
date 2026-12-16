@@ -3322,3 +3322,18 @@ jobs:
               .lake/build/bin/Pipe deflate 1 2 128 < "$base.raw" | cmp - "$base.bin"
             fi
           done
+      - name: Test same-length replacements at the exact saturation threshold
+        run: |
+          .lake/build/bin/JReplaceStudy | cmp - Research/Data/JReplace.csv
+      - name: Detect a byte and issue loss below the saturation limit
+        run: |
+          .lake/build/bin/JMissStudy | cmp - Research/Data/JMiss.csv
+      - name: Replay the kernel-checked farther-is-cheaper example
+        run: |
+          .lake/build/bin/JUnequalStudy | cmp - Research/Data/JUnequal.csv
+      - name: Check retained matches and extreme distance charges
+        run: |
+          .lake/build/bin/JRankedStudy | cmp - Research/Data/JRanked.csv
+      - name: Check each shared key against both replacement directions
+        run: |
+          .lake/build/bin/JAntichainStudy | cmp - Research/Data/JAntichain.csv
