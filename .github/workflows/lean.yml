@@ -2327,3 +2327,15 @@ jobs:
       - name: Compare both raw block kinds with the physical product oracle
         run: |
           .lake/build/bin/ZAdmittedStudy | cmp - Research/Data/ZAdmitted.csv
+      - name: Check joint frames under both window policies and short output budgets
+        run: |
+          .lake/build/bin/ZFrameStudy | cmp - Research/Data/ZFrame.csv
+      - name: Cross-check concatenated wire vectors through both streaming modes
+        run: |
+          .lake/build/bin/ZVectorsStudy .lake/joint-zstd-vectors | cmp - Research/Data/ZVectors.csv
+          for f in .lake/joint-zstd-vectors/*.zst
+          do
+            base=${f%.zst}
+            .lake/build/bin/Pipe zstd 1 4096 < "$f" | cmp - "$base.bin"
+            .lake/build/bin/Pipe zstd-inclusive 9 4096 < "$f" | cmp - "$base.bin"
+          done

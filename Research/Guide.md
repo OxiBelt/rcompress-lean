@@ -843,3 +843,5 @@ Each study gives its own model, scope and reproducible checks.
 - [Removing dependencies can reuse every issue cut](WavePlainIssues.md) bounds a raw or repeated supplied output by any equal-length direct replay.
 - [Emit a shrinking payload or a plain block](ZstdPhysicalMenu.md) adds the raw or repeated-byte winner and filters the compressed choices by transmitted size.
 - [A physical block frontier with both escapes](ZstdAdmittedFrontier.md) includes all plain partitions and every admitted explicit compressed payload in the price specification.
+- [Bounded round trips for the admitted frontier](ZstdFrameSearch.md) wraps a chosen action in a six-byte unknown-size frame and proves full physical price coverage for this envelope.
+- [Concatenation and independent frame vectors](ZstdFrameVectors.md) proves series composition and records replayable standard-format byte strings.

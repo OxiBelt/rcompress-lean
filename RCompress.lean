@@ -1067,3 +1067,5 @@ import RCompress.Formats.Zstd.Joint.PhysicalBlock
 import RCompress.Algorithms.Waves.PlainIssues
 import RCompress.Formats.Zstd.Joint.PhysicalMenu
 import RCompress.Formats.Zstd.Joint.AdmittedFrontier
+import RCompress.Formats.Zstd.Joint.FrameSearch
+import RCompress.Formats.Zstd.Joint.FrameVectors

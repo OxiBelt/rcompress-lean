@@ -8917,3 +8917,21 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdAdmittedFrontier.md).
 
 **Next.** Add the actual frame envelope, length and bounded decode theorem.
+
+## 251.2 · Bounded round trips for the admitted frontier
+
+**Proof.** The 128 KiB window is within the HTTP profile. The frame stream and decoder agree under both modeled window rules. Insufficient output credit rejects. Adding six bytes preserves the block frontier.
+
+**Evidence.** 30 selected frames pass 60 Lean decoding checks and 54 short-budget refusals. Two byte-and-issue prices survive at width eight for the 48-byte sample.
+[Derivation and limits](ZstdFrameSearch.md).
+
+**Next.** Verify concatenation and replay the serialized files through an external reference.
+
+## 251.3 · Concatenation and independent frame vectors
+
+**Proof.** A nonempty sequence of certified actions yields an admitted stream under either rule, with source-order output and at most nine bytes of overhead per frame.
+
+**Evidence.** 26 single frames and one combined stream matched Zstandard CLI 1.5.7. Both Lean stream profiles passed on all files, with input chunk sizes one and nine.
+[Derivation and limits](ZstdFrameVectors.md).
+
+**Next.** Distinguish losses caused by the older bit objective from losses caused by choosing one tied witness.
