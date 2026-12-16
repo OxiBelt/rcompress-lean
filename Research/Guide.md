@@ -1178,3 +1178,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Recover eight bit prices and the stored-size frontier](DeflateLearnedRunFront.md) separates physical token choices from the exact prices they realize.
 - [Prove an eight-point capacity per byte count](DeflateLearnedRunBuckets.md) makes the maximum rounding collapse independent of the codec.
 - [Attain maximum issue loss at fixed output size](DeflateLearnedRunSharp.md) joins the shortest bit cost, largest padding difference and maximum direct issue spread.
+- [Account for unusable lanes inside a dependency chain](DeflateLearnedRunLanes.md) explains the strict width penalty of a distance-one copy.
+- [Combine seed and lane lower bounds](DeflateLearnedRunFloor.md) gives the least integer satisfying both independent scheduling constraints.
+- [Fill partial issues between successive copies](DeflateLearnedRunSpread.md) places remaining literals while retaining the exact same copy count.
+- [Construct valid interleaved streams](DeflateLearnedRunSequence.md) supplies an executable spelling for each point and width.
+- [Meet the exact issue floor at any positive width](DeflateLearnedRunMinimum.md) joins the interleaving formula to an independent physical lower bound.

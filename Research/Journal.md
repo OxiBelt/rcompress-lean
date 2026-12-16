@@ -11608,3 +11608,48 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedRunSharp.md).
 
 **Next.** Find the correct issue formula and a better placement for arbitrary widths.
+
+## 254.144.3.7.1 · Account for unusable lanes inside a dependency chain
+
+**Proof.** For k ten-byte copies at width w, any legal optimal direct execution satisfies wJ ≥ N + 9k(w−1). The bound holds for all positive widths and token placements in the specified family.
+
+**Evidence.** At width four and three copies, all 41 grouped placements use 40 issues against a lane lower bound of 38.
+[Derivation and limits](DeflateLearnedRunLanes.md).
+
+**Next.** Combine the occupancy floor with the number of mandatory starts.
+
+## 254.144.3.7.2 · Combine seed and lane lower bounds
+
+**Proof.** Every feasible schedule price satisfies the maximum of the required issue starts and the ceiling from useful plus unavailable lanes. The closed form decides both inequalities at once.
+
+**Evidence.** Integer search over budgets from zero through 71 agrees in all 176 settings. Different values of k and w make each constraint separately decisive.
+[Derivation and limits](DeflateLearnedRunFloor.md).
+
+**Next.** Find a schedule meeting the maximum of the two bounds.
+
+## 254.144.3.7.3 · Fill partial issues between successive copies
+
+**Proof.** From a one-lane carry with z issued groups, k more copies and m literals cost z+10k+⌊max(0,m−k(w−1))/w⌋ issues in total under the proposed order.
+
+**Evidence.** In 2,387 preset placements the interleaved policy improves 706 cases and saves up to four modeled issues. None cost more in the sweep.
+[Derivation and limits](DeflateLearnedRunSpread.md).
+
+**Next.** Verify the interleaved token ordering against the expansion relation.
+
+## 254.144.3.7.4 · Construct valid interleaved streams
+
+**Proof.** The placed sequence expands to the requested zero run, uses only the allowed forms and retains exactly k copies for every admissible k.
+
+**Evidence.** Of 176 streams, 110 change the order and 57 save modeled issues. All decode correctly with the prescribed history and retain their bit length.
+[Derivation and limits](DeflateLearnedRunSequence.md).
+
+**Next.** Certify that the new placement meets the lower bound.
+
+## 254.144.3.7.5 · Meet the exact issue floor at any positive width
+
+**Proof.** For every permitted copy count, the constructed witness has exactly 232−k bits and exactly F(k,w) issues. Every other spelling at that price needs at least that many.
+
+**Evidence.** All 8,192 checks for widths one through 512 match. In 347 settings interleaving is strictly better than grouping.
+[Derivation and limits](DeflateLearnedRunMinimum.md).
+
+**Next.** Prove the marginal change when trading one bit for another copy.

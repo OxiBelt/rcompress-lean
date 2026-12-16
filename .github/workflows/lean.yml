@@ -3279,3 +3279,18 @@ jobs:
       - name: Separate minimum bits from maximum issue savings without changing bytes
         run: |
           .lake/build/bin/JLongSharpStudy | cmp - Research/Data/JLongSharp.csv
+      - name: Test width-sensitive occupancy floors across literal placements
+        run: |
+          .lake/build/bin/JLongLanesStudy | cmp - Research/Data/JLongLanes.csv
+      - name: Check closed-form limits against integer threshold search
+        run: |
+          .lake/build/bin/JLongFloorStudy | cmp - Research/Data/JLongFloor.csv
+      - name: Compare grouped and interleaved run placements at eleven widths
+        run: |
+          .lake/build/bin/JLongSpreadStudy | cmp - Research/Data/JLongSpread.csv
+      - name: Cross all interleaved witnesses and verify bit charges and replay
+        run: |
+          .lake/build/bin/JLongSequenceStudy | cmp - Research/Data/JLongSequence.csv
+      - name: Check the closed form at 8192 width and path settings
+        run: |
+          .lake/build/bin/JLongMinimumStudy | cmp - Research/Data/JLongMinimum.csv

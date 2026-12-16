@@ -1366,3 +1366,8 @@ import RCompress.Formats.Deflate.Learned.LearnedRunOptima
 import RCompress.Formats.Deflate.Learned.LearnedRunFront
 import RCompress.Formats.Deflate.Learned.LearnedRunBuckets
 import RCompress.Formats.Deflate.Learned.LearnedRunSharp
+import RCompress.Formats.Deflate.Learned.LearnedRunLanes
+import RCompress.Formats.Deflate.Learned.LearnedRunFloor
+import RCompress.Formats.Deflate.Learned.LearnedRunSpread
+import RCompress.Formats.Deflate.Learned.LearnedRunSequence
+import RCompress.Formats.Deflate.Learned.LearnedRunMinimum
