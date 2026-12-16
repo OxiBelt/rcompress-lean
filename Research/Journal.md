@@ -12904,3 +12904,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPairSection.md).
 
 **Next.** Optimize the cost of installing a flat book when the direct form is unavailable or costly.
+
+## 256.23 · The two terminal cells of a weight stream
+
+**Proof.** The first source cell for a symbol has zero directed order penalty relative to any other cell for it. The final two symbols need no update bits in the chosen spelling.
+
+**Evidence.** The 188 symbol rows cover all positive binary splits at accuracies five and six, including cells that transition without consuming bits.
+[Derivation and limits](ZstdDuoStart.md).
+
+**Next.** Lift the one-state directed inequality through alternation.
+
+## 256.24 · A telescoping inequality for alternating FSE
+
+**Proof.** If the writer starts at (i,j) and a legal competitor at (a,b), the chosen bit count plus [i>a]+[j>b] is bounded by the competitor's. The reverse direction loses at most log+1.
+
+**Evidence.** In 20 table and word settings, 7,544 terminal pairs produced 2,991 bit ties. The canonical writer always attained the minimum.
+[Derivation and limits](ZstdDuoGap.md).
+
+**Next.** Price the result after both initial states, the stop bit and byte rounding.
+
+## 256.25 · A one-byte spread for all legal terminal choices
+
+**Proof.** Whenever a valid payload exists under the layout assumptions, the canonical writer succeeds and is shortest. At accuracy at most six every competing payload costs at most one additional byte.
+
+**Evidence.** Across 1,120 alternatives in 56 settings, twenty settings exhibited two byte lengths.
+[Derivation and limits](ZstdDuoRound.md).
+
+**Next.** Extend the minimum to the count description and the compressed size field.
+
+## 256.26 · A replacement theorem for complete compressed descriptions
+
+**Proof.** Every admitted fixed-distribution form is a weight witness and can be replaced by the canonical writer at no greater total length.
+
+**Evidence.** Of 674 configurations, 664 fit. The successful cases recovered the weights while preserving two unread bytes.
+[Derivation and limits](ZstdDuoForm.md).
+
+**Next.** State optimality and feasibility as a total interface, and exhibit a strict byte gap.
+
+## 256.27 · A sharp terminal counterexample in an eight-byte book
+
+**Proof.** For a valid description and at most 255 weights, failure of the chosen writer is equivalent to absence of a legal form. Success attains the least total length for that description.
+
+**Evidence.** The log-five split [25,7] at origin one gives eight and nine bytes before the same 13-byte stream. Both regenerate 24 literals.
+[Derivation and limits](ZstdDuoSharp.md).
+
+**Next.** Calculate the minimum price without serializing either contender.
+
+## 256.28 · Pricing one inverse transition by rank
+
+**Proof.** The ranked transition returns the same predecessor and charge as materializing the inverse edge.
+
+**Evidence.** All 10,048 successor probes matched a linear search, including zero-width and wide intervals.
+[Derivation and limits](ZstdDuoRank.md).
+
+**Next.** Forecast the entire update stream using two states and an accumulated integer.
+
+## 256.29 · Forecasting two-state payloads without storing their bits
+
+**Proof.** The precomputed bank agrees with the uncached index on every symbol, including misses. Successful encoding implies an identical forecast and payload length.
+
+**Evidence.** Across 264 configurations the two states, total update bits and rounded bytes matched the emitted values.
+[Derivation and limits](ZstdDuoCursor.md).
+
+**Next.** Prove the converse so a failed forecast is meaningful to a selector.

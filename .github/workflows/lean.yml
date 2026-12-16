@@ -2255,3 +2255,12 @@ jobs:
           .lake/build/bin/KLCoverStudy | cmp - Research/Data/KLCover.csv
           .lake/build/bin/KLRouteStudy | cmp - Research/Data/KLRoute.csv
           .lake/build/bin/KLLiteralStudy | cmp - Research/Data/KLLiteral.csv
+      - name: Compare CSV outputs from KMFirstStudy through KMViewStudy
+        run: |
+          .lake/build/bin/KMFirstStudy | cmp - Research/Data/KMFirst.csv
+          .lake/build/bin/KMDuoStudy | cmp - Research/Data/KMDuo.csv
+          .lake/build/bin/KMMinStudy | cmp - Research/Data/KMMin.csv
+          .lake/build/bin/KMDescStudy | cmp - Research/Data/KMDesc.csv
+          .lake/build/bin/KMCountStudy | cmp - Research/Data/KMCount.csv
+          .lake/build/bin/KMPriceStudy | cmp - Research/Data/KMPrice.csv
+          .lake/build/bin/KMViewStudy | cmp - Research/Data/KMView.csv

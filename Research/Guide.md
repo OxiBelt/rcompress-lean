@@ -1355,3 +1355,13 @@ Each study gives its own model, scope and reproducible checks.
 - [The exact byte certificate for four-stream admission](ZstdPairOptimal.md) proves a lower bound that applies on each accepting input.
 - [Recognize the codebook once and reuse the dispatch](ZstdPairDispatch.md) proves specialization safe even for arbitrary prior books.
 - [Full literal-section substitution](ZstdPairSection.md) preserves output, inherited tree, unread bytes and failure.
+
+## Two-state entropy prices for Zstandard Huffman descriptions
+
+- [The two terminal cells of a weight stream](ZstdDuoStart.md) orders both starting states at the base of backward FSE encoding.
+- [A telescoping inequality for alternating FSE](ZstdDuoGap.md) rules out terminal search as a way to save update bits on a fixed table.
+- [A one-byte spread for all legal terminal choices](ZstdDuoRound.md) bounds variation after rounding a two-state weight payload.
+- [A replacement theorem for complete compressed descriptions](ZstdDuoForm.md) repairs arbitrary count and payload spellings without losing feasibility.
+- [A sharp terminal counterexample in an eight-byte book](ZstdDuoSharp.md) proves that a legal alternative costs nine bytes for the same table and literals.
+- [Pricing one inverse transition by rank](ZstdDuoRank.md) replaces bit construction with a state and a width lookup.
+- [Forecasting two-state payloads without storing their bits](ZstdDuoCursor.md) preserves both final state numbers as well as the bit count.

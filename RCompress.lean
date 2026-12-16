@@ -1510,3 +1510,10 @@ import RCompress.Formats.Zstd.Huffman.Pairs.TenProbes
 import RCompress.Formats.Zstd.Huffman.Pairs.FourCertificate
 import RCompress.Formats.Zstd.Huffman.Pairs.StreamDispatch
 import RCompress.Formats.Zstd.Huffman.Pairs.LiteralReader
+import RCompress.Formats.Zstd.Huffman.Alternating.LowestStates
+import RCompress.Formats.Zstd.Huffman.Alternating.AlternatingGap
+import RCompress.Formats.Zstd.Huffman.Alternating.DuoMinimum
+import RCompress.Formats.Zstd.Huffman.Alternating.DescriptionMinimum
+import RCompress.Formats.Zstd.Huffman.Alternating.CompleteCost
+import RCompress.Formats.Zstd.Huffman.Alternating.PriceCursor
+import RCompress.Formats.Zstd.Huffman.Alternating.PriceScan
