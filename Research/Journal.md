@@ -9871,3 +9871,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdMergeMeasure.md).
 
 **Next.** Show the complete physical price frontier can be found entirely within normal parses.
+
+## 253.33 · Exclude every obstructed optimum
+
+**Proof.** Any sound route set closed under the coalescing fold has the same compressed Pareto prices with normal deterministic traces as with arbitrary repeat assignments. Every efficient price witness is normal.
+
+**Evidence.** Across 36 requests, all 63 efficient parse instances and 49 efficient prices survive. The experiment compares 7,612 assignments with 2,492 projected parses.
+[Derivation and limits](ZstdMergeFrontier.md).
+
+**Next.** Prove the graph closure condition for bounded search, then reconstruct executable frame witnesses.
+
+## 253.331 · Coalescing stays inside the bounded match graph
+
+**Proof.** Graph routes factor into legality and distance visits at token starts. Coalescing preserves the visits condition and the active history cap. Every positive-width bounded solver admits the deterministic price characterization.
+
+**Evidence.** 80 configurations include zero depth and one hash slot. Of 2,833 admitted path instances, 350 fold into existing normal alternatives.
+[Derivation and limits](ZstdMergeGrammar.md).
+
+**Next.** Implement a deterministic parse enumerator with the same exact prices as the bounded joint search.
+
+## 253.332 · Enumerate the bounded frontier with deterministic tags
+
+**Proof.** Filtering the bounded path graph for normal parses and projecting the direct minimum per parse yields exactly the original joint prices for distinct entering first two slots.
+
+**Evidence.** 60 requests with two starting histories, two widths and three match depths compare 1,544 normal parses and replay all 76 prices.
+[Derivation and limits](ZstdMergeOracle.md).
+
+**Next.** Expose the proof obligations for any alternative planner and lift its witnesses to the frame boundary.

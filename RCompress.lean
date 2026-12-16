@@ -1173,3 +1173,6 @@ import RCompress.Formats.Zstd.Reverse.MergeBinding
 import RCompress.Formats.Zstd.Reverse.MergeGroups
 import RCompress.Formats.Zstd.Reverse.MergeCharge
 import RCompress.Formats.Zstd.Reverse.MergeMeasure
+import RCompress.Formats.Zstd.Reverse.MergeFrontier
+import RCompress.Formats.Zstd.Reverse.MergeGrammar
+import RCompress.Formats.Zstd.Reverse.MergeOracle

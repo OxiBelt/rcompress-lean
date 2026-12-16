@@ -2671,3 +2671,12 @@ jobs:
       - name: Measure distance tests and retained commands on four token families
         run: |
           .lake/build/bin/UMeterStudy | cmp - Research/Data/UMeter.csv
+      - name: Compare complete assignment minima with deterministic normal pricing
+        run: |
+          .lake/build/bin/UFrontStudy | cmp - Research/Data/UFront.csv
+      - name: Check bounded routes at multiple depths, history budgets and slot counts
+        run: |
+          .lake/build/bin/UGraphStudy | cmp - Research/Data/UGraph.csv
+      - name: Compare deterministic and branching prices and replay the selected plans
+        run: |
+          .lake/build/bin/UOracleStudy | cmp - Research/Data/UOracle.csv

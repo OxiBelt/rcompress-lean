@@ -961,3 +961,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Transfer entropy savings through the token fold](ZstdMergeGroups.md) handles pending literals and an arbitrary entering anchor.
 - [Emit a strictly smaller payload for every obstruction](ZstdMergeCharge.md) converts the predicted saving to a legal offset assignment and wire offer.
 - [Count merge comparisons and retained commands](ZstdMergeMeasure.md) accounts for linear local work and preserves a workload with no opportunity to merge.
+- [Exclude every obstructed optimum](ZstdMergeFrontier.md) proves equal frontiers using one deterministic trace per normal parse.
+- [Coalescing stays inside the bounded match graph](ZstdMergeGrammar.md) carries the price reduction into every search depth and clipped history graph.
+- [Enumerate the bounded frontier with deterministic tags](ZstdMergeOracle.md) recovers both schedule and group-offer witnesses without offset branching.
