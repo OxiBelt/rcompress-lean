@@ -10555,3 +10555,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPriceFrames.md).
 
 **Next.** Extend the shared price-and-schedule architecture to learned DEFLATE books while retaining the distinct format assumptions.
+
+## 254 · Price active DEFLATE distances by transmitted bits
+
+**Proof.** Distance tariff lookup and arithmetic distance encoding agree on every supported symbol. The sum of codeword and extra widths is between one and 28 bits.
+
+**Evidence.** Every legal distance was checked for the complete dense example tree.
+[Derivation and limits](DeflateLearnedCharge.md).
+
+**Next.** Use prefix-tree capacity to restrict which combinations of charges can coexist.
+
+## 254.01 · Spend the low-price Kraft budget
+
+**Proof.** Five distinct symbol indices must include a positive extra width. The first five positive charge values then require at least the whole 15-bit prefix-tree capacity.
+
+**Evidence.** Only one of 119 candidate width profiles with a forced extra field fits, and it fills the tree.
+[Derivation and limits](DeflateDistanceCapacity.md).
+
+**Next.** Exclude simultaneous support of six cheap prices in any learned book.
+
+## 254.02 · Find a missing learned distance price
+
+**Proof.** Every pair of fitting data books has at least one missing positive distance charge in the first six, without a completeness assumption.
+
+**Evidence.** Eighteen synthetic histograms cover empty, singleton and complete trees. Every one exhibits the required hole.
+[Derivation and limits](DeflateDistanceHole.md).
+
+**Next.** Remove one guaranteed hole to encode the order of supported charges in 27 slots.
+
+## 254.03 · Index every supported learned distance cost
+
+**Proof.** The selected missing charge always lies in one through six. Removing it gives an order-preserving, reversible index on supported prices with addresses below 27.
+
+**Evidence.** Nine trained examples check inversion and all pairs of active symbols. The empty case has no occupied slot.
+[Derivation and limits](DeflateDistanceOrdinal.md).
+
+**Next.** Prove a cardinal bound for arbitrary distinct charge sets and find a tree that fills every slot.
+
+## 254.04 · Bound the learned price alphabet by 27
+
+**Proof.** Every list of distinct active charges has length at most 27. The executable alphabet contains exactly those prices.
+
+**Evidence.** Twenty-four generated histograms compare symbol population, distinct prices and occupied slots.
+[Derivation and limits](DeflateDistanceMaximum.md).
+
+**Next.** Construct a complete transmitted tree attaining all 27 prices.
+
+## 254.05 · Fill every learned price slot in a complete tree
+
+**Proof.** A legal complete distance tree realizes prices 1, 2, 3 and 5 through 28. Its ordered indices cover all 27 addresses and its header has a valid decoding.
+
+**Evidence.** The executable header takes 449 bits under the existing three-tree header menu. Parsing recovers both books and the exact supplied tail.
+[Derivation and limits](DeflateDistanceWitness.md).
+
+**Next.** Exercise every price in one legal LZ expansion and its zlib and gzip streams.

@@ -1046,3 +1046,12 @@ Each study gives its own model, scope and reproducible checks.
 - [Route reduced states through the grouped circular table](ZstdPriceSelection.md) combines stable buckets and history-price reduction.
 - [Measure the price reduction on growing search rows](ZstdPriceStress.md) reports per-workload counts and the exact margin for additional normalization costs.
 - [Select an exact offset planner per workload](ZstdPriceFrames.md) provides an implementation handoff for the deterministic price machines and their common frame contract.
+
+## Learned DEFLATE prices and direct replay
+
+- [Price active DEFLATE distances by transmitted bits](DeflateLearnedCharge.md) includes the learned width and the distance band's extra field.
+- [Spend the low-price Kraft budget](DeflateDistanceCapacity.md) exploits the first four zero-extra distance symbols.
+- [Find a missing learned distance price](DeflateDistanceHole.md) rules out any tree supporting charges one through six at once.
+- [Index every supported learned distance cost](DeflateDistanceOrdinal.md) uses a guaranteed gap to reduce the address range to 27 ordered slots.
+- [Bound the learned price alphabet by 27](DeflateDistanceMaximum.md) establishes a ceiling for distinct distance charges in arbitrary fitting books.
+- [Fill every learned price slot in a complete tree](DeflateDistanceWitness.md) turns the 27-price bound into a sharp theorem with a transmitted header.

@@ -1,0 +1,6 @@
+final_width,profiles,with_extras,min_capacity,fit,minimum_excess
+1,24,24,47104,0,14336
+2,24,24,38912,0,6144
+3,24,24,34816,0,2048
+4,24,24,32768,1,0
+5,24,23,33792,0,1024

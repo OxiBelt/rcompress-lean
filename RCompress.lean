@@ -1249,3 +1249,9 @@ import RCompress.Formats.Zstd.Reverse.PricePlanner
 import RCompress.Formats.Zstd.Reverse.PriceSelection
 import RCompress.Formats.Zstd.Reverse.PriceStress
 import RCompress.Formats.Zstd.Reverse.PriceFrames
+import RCompress.Formats.Deflate.Learned.DistanceCharge
+import RCompress.Formats.Deflate.Learned.DistanceCapacity
+import RCompress.Formats.Deflate.Learned.DistanceHole
+import RCompress.Formats.Deflate.Learned.DistanceOrdinal
+import RCompress.Formats.Deflate.Learned.DistanceMaximum
+import RCompress.Formats.Deflate.Learned.DistanceWitness

@@ -2915,3 +2915,21 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 7 512 < "$f" | cmp - "${f%.zst}.bin"
           done
+      - name: Check every distance against the transmitted symbol and extra bits
+        run: |
+          .lake/build/bin/JChargeStudy | cmp - Research/Data/JCharge.csv
+      - name: Exhaust five-width profiles with unavoidable extra fields
+        run: |
+          .lake/build/bin/JSlotsStudy | cmp - Research/Data/JSlots.csv
+      - name: Check the low-price gap on varying learned distance books
+        run: |
+          .lake/build/bin/JGapStudy | cmp - Research/Data/JGap.csv
+      - name: Check price inversion and all active symbol orderings
+        run: |
+          .lake/build/bin/JIndexStudy | cmp - Research/Data/JIndex.csv
+      - name: Compare trained symbol counts with distinct price occupancy
+        run: |
+          .lake/build/bin/JPeakStudy | cmp - Research/Data/JPeak.csv
+      - name: Parse the sharp distance-price witness and preserve untouched tail bits
+        run: |
+          .lake/build/bin/JTreeStudy | cmp - Research/Data/JTree.csv
