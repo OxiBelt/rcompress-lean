@@ -3571,3 +3571,18 @@ jobs:
       - name: Vary suffix, output budget and literal count around the exact result
         run: |
           .lake/build/bin/KNFrameStudy | cmp - Research/Data/KNFrame.csv
+      - name: Compare table bytes under five metadata classes
+        run: |
+          .lake/build/bin/KNLookupStudy | cmp - Research/Data/KNLookup.csv
+      - name: Compare the affine rows and ten exceptions against packed headers
+        run: |
+          .lake/build/bin/KNDeltaStudy | cmp - Research/Data/KNDelta.csv
+      - name: Rebuild bit-exact header hex from seven formulas and ten exceptions
+        run: |
+          .lake/build/bin/KNSeedStudy | cmp - Research/Data/KNSeed.csv
+      - name: Export the packed seed image and reconstruct every header
+        run: |
+          .lake/build/bin/KNDeriveStudy | cmp - Research/Data/KNDerive.csv
+      - name: Enumerate fixed byte subsets over the common eleven-byte probe range
+        run: |
+          .lake/build/bin/KNInverseStudy | cmp - Research/Data/KNInverse.csv

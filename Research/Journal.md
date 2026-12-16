@@ -12364,3 +12364,48 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateNibbleBlock.md).
 
 **Next.** Factor shared metadata before searching for arithmetic alternatives.
+
+## 255.29.9 · Factor common whole-byte metadata
+
+**Proof.** Taking the shared prefix and appending the origin-specific tail recovers the exact header. Prefixes occupy six or seven bytes. Tails occupy five or six.
+
+**Evidence.** The five classes take 196, 27, 27, 198 and 991 bytes when the common data are stored once.
+[Derivation and limits](DeflateNibbleCache.md).
+
+**Next.** Search for arithmetic structure in the remaining tails.
+
+## 255.29.901 · Find arithmetic progressions in header tails
+
+**Proof.** All seven ranges have ordered endpoints, increasing field significance and a safe decreasing step. All exceptional tails fit in 40 bits.
+
+**Evidence.** The predicted tail word equals the little-endian value of each emitted tail in the experiment.
+[Derivation and limits](DeflateNibbleDelta.md).
+
+**Next.** Verify the entire bit sequence and the exact field lengths in the kernel.
+
+## 255.29.902 · Prove affine synthesis against the actual lead bits
+
+**Proof.** Dropping the shared bits from each independently encoded lead gives exactly the low bits of the computed word. Prefix and tail concatenation recovers the full lead.
+
+**Evidence.** All headers agree as bytes and unpacked bits. The table records the hexadecimal result by origin.
+[Derivation and limits](DeflateNibbleAffine.md).
+
+**Next.** Export range records and exceptional words in a packed array.
+
+## 255.29.903 · Read every lead from a 163-byte image
+
+**Proof.** The packed array has exactly 163 octets. Reading its records recovers all arithmetic lines, exceptional values and shared prefixes. Reconstruction equals the reference lead.
+
+**Evidence.** All 242 reconstructions pass and every byte of the image is exported.
+[Derivation and limits](DeflateNibbleSeeds.md).
+
+**Next.** Emit the small integers directly and find byte probes for the inverse map.
+
+## 255.29.904 · Search fixed probes over the first eleven bytes
+
+**Proof.** Extracting little-endian octets by division from the packed image gives the exact lead for every origin.
+
+**Evidence.** Exhaustive subsets of sizes one through four give maximal distinct counts of 66, 164, 242 and 242. Only the triple 7, 8, 9 attains full three-byte separation.
+[Derivation and limits](DeflateNibbleInverse.md).
+
+**Next.** Derive a direct classifier and prove fixed-probe necessity without assuming the enumeration is complete.

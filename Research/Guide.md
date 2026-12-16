@@ -1280,3 +1280,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Group arbitrary independent symbol pairs](DeflateNibbleLanes.md) proves scalar and abstract lane equivalence with an explicit terminal path.
 - [Emit aligned pairs without a general bit writer](DeflateNibbleBody.md) proves byte-for-byte equality on every admitted source.
 - [Prove exact stream behavior around the output limit](DeflateNibbleBlock.md) handles extra input and one-byte optimality.
+
+## Header synthesis and exact dispatch
+
+- [Factor common whole-byte metadata](DeflateNibbleCache.md) cuts the packed header data from 3,030 to 1,439 bytes.
+- [Find arithmetic progressions in header tails](DeflateNibbleDelta.md) replaces 232 individual payload constants by seven families and retains ten exceptions.
+- [Prove affine synthesis against the actual lead bits](DeflateNibbleAffine.md) establishes equality for all 242 dynamic headers.
+- [Read every lead from a 163-byte image](DeflateNibbleSeeds.md) includes constants and range descriptors in the storage model.
+- [Search fixed probes over the first eleven bytes](DeflateNibbleInverse.md) identifies three adjacent positions sufficient for classification.

@@ -1450,3 +1450,8 @@ import RCompress.Formats.Deflate.Coupled.NibblePack
 import RCompress.Formats.Deflate.Coupled.NibbleLanes
 import RCompress.Formats.Deflate.Coupled.NibbleBody
 import RCompress.Formats.Deflate.Coupled.NibbleBlock
+import RCompress.Formats.Deflate.Coupled.NibbleCache
+import RCompress.Formats.Deflate.Coupled.NibbleDelta
+import RCompress.Formats.Deflate.Coupled.NibbleAffine
+import RCompress.Formats.Deflate.Coupled.NibbleSeeds
+import RCompress.Formats.Deflate.Coupled.NibbleInverse
