@@ -8989,3 +8989,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdEarliestLoss.md).
 
 **Next.** Return to the conservative context box and eliminate provably impossible combinations.
+
+## 252 · Which triples can be a closed prefix
+
+**Proof.** A forward fold of an actual expansion has only two shapes. All literals fill the whole prefix, or at least one literal lies before the last copy and every copy consumes three or more bytes.
+
+**Evidence.** At length eleven, enumeration of 1,241 paths on zero bytes realizes 55 different triples. Independent bounds admit 576.
+[Derivation and limits](ZstdPrefixShape.md).
+
+**Next.** Construct a legal stream reaching every permitted triple through the block limit.
+
+## 252.1 · Every permitted triple has a legal witness
+
+**Proof.** For a positive sequence count, emit the nontrailing literals, one extended distance-one match, the remaining minimum matches, then the trailing literals. This realizes exactly the desired output and shape.
+
+**Evidence.** Decoded 2,611 small cases plus three independent full-limit shape and length checks. The latter include 43,690 minimum-length copies with two literals.
+[Derivation and limits](ZstdPrefixWitness.md).
+
+**Next.** Use exact shape constraints in the price order, with a separate all-literal condition.
+
+## 252.2 · Compare only feasible incoming shapes
+
+**Proof.** This preorder includes every box comparison. Before position four it reduces exactly to one final price, even across different raw or nonempty statuses.
+
+**Evidence.** 1,876 ordered pairs yield 1,078 successes, up from 851. Sixty-two accepted comparisons cross the former terminal-status partition.
+[Derivation and limits](ZstdFeasiblePrices.md).
+
+**Next.** Prove that every legal predecessor preserves the new relation, especially a first copy near the origin.
+
+## 252.3 · Preserve the smaller relation through a copy
+
+**Proof.** A legal preceding copy has positive earlier history. The old active comparison therefore covers its new all-literal completion, and all other contexts follow the counter laws.
+
+**Evidence.** Of 2,777 tested pairs, 1,550 pass the new relation. Every accepted witness transfers, including 97 outside the old box order.
+[Derivation and limits](ZstdFeasibleSteps.md).
+
+**Next.** Discard most count probes while preserving a feasible witness for rejection.

@@ -2361,3 +2361,15 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 3 39 < "$f" | cmp - .lake/joint-zstd-regret/source.bin
           done
+      - name: Check actual prefix shapes against independent scalar expansion
+        run: |
+          .lake/build/bin/ZTotalsStudy | cmp - Research/Data/ZTotals.csv
+      - name: Check the constructive shape inverse through the full block limit
+        run: |
+          .lake/build/bin/ZZeroStudy | cmp - Research/Data/ZZero.csv
+      - name: Count additional orders at short literal-only horizons
+        run: |
+          .lake/build/bin/ZShapeTestStudy | cmp - Research/Data/ZShapeTest.csv
+      - name: Preserve feasible triple dominance through live predecessor edges
+        run: |
+          .lake/build/bin/ZShapeLawStudy | cmp - Research/Data/ZShapeLaw.csv

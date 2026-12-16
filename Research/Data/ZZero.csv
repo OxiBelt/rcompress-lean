@@ -1,0 +1,14 @@
+length,kind,shapes,total_tokens,longest_copy
+0,decoded,1,0,0
+1,decoded,1,1,0
+3,decoded,1,3,0
+4,decoded,2,6,3
+5,decoded,4,13,4
+8,decoded,19,89,7
+12,decoded,73,507,11
+16,decoded,186,1721,15
+24,decoded,673,9362,23
+32,decoded,1651,30667,31
+131072,shape,1,2,131071
+131072,shape,1,43692,3
+131072,shape,1,131072,0

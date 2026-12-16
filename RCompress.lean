@@ -1075,3 +1075,7 @@ import RCompress.Formats.Zstd.Joint.IssueRegret
 import RCompress.Formats.Zstd.Joint.FrameRegret
 import RCompress.Formats.Zstd.Joint.EscapeWitness
 import RCompress.Formats.Zstd.Joint.EarliestLoss
+import RCompress.Formats.Zstd.Joint.PrefixShape
+import RCompress.Formats.Zstd.Joint.PrefixWitness
+import RCompress.Formats.Zstd.Joint.FeasiblePrices
+import RCompress.Formats.Zstd.Joint.FeasibleSteps

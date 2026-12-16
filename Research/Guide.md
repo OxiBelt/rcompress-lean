@@ -851,3 +851,7 @@ Each study gives its own model, scope and reproducible checks.
 - [No frame loss through 38 bytes](ZstdFrameRegret.md) translates the pointwise estimate through Pareto pruning and frame headers.
 - [Three prices on the first threshold fixture](ZstdEscapeWitness.md) finds a 279-bit parse meeting the simultaneous lower bounds on bytes and issues.
 - [The first unavoidable loss is at 39 bytes](ZstdEarliestLoss.md) excludes every bit-optimum tie choice and exhibits the actual shorter frame at equal issue count.
+- [Which triples can be a closed prefix](ZstdPrefixShape.md) derives necessary joint constraints on literal, match and trailing literal counts.
+- [Every permitted triple has a legal witness](ZstdPrefixWitness.md) proves sufficiency through the block limit on the all-zero source.
+- [Compare only feasible incoming shapes](ZstdFeasiblePrices.md) separates a literal-only payment from all contexts still needing another entropy state.
+- [Preserve the smaller relation through a copy](ZstdFeasibleSteps.md) proves extension even after deleting the old terminal constraints.
