@@ -888,3 +888,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Every listed domain is different](ZstdDemandDistinct.md) proves exact membership and semantic separation given a distinct distance list.
 - [Three copies can generate every eligible record](ZstdCompleteDomains.md) constructs a tagged suffix of at most six tokens and twelve output bytes.
 - [The catalog covers exactly the compiler states](ZstdOffsetPreimage.md) matches the cubic upper bound with a constructive inverse and discovers shorter witnesses.
+- [Count the constraints produced by a copy](ZstdFieldPotential.md) bounds the number of bound coordinates by the number of copy tokens.
+- [When an identity link costs an extra token](ZstdIdentityDebt.md) derives a structural obstruction to adding the last fixed coordinate.
+- [Three lower bounds for a required history](ZstdDemandMinimum.md) counts extra tokens and output span in addition to copy requests.
+- [Two lower fields without extra literals](ZstdLowerBuilder.md) constructs a fresh requirement using only the coordinates it must bind.
+- [Install the last bound field](ZstdLastSubstitution.md) finishes the short seed using one matched distance and retains exactly its normalized tag.
+- [A shortest generator for each repeat requirement](ZstdDemandSynthesis.md) chooses the last operation to meet all three lower bounds at once.
+- [Exact simultaneous repeat-demand budgets](ZstdShortestDemand.md) turns the attained minima into a capacity criterion for arbitrary budgets.
+- [Exactly which records need the fourth token](ZstdDemandCurve.md) counts the deficit at three tokens by choosing the middle slot first.

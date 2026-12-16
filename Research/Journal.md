@@ -9295,3 +9295,75 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdOffsetPreimage.md).
 
 **Next.** Characterize minimum generating length from bound fields and nonredundant tags.
+
+## 253.7.1 · Count the constraints produced by a copy
+
+**Proof.** The fresh field never binds more positions than the positive case. Literal and explicit steps cannot increase that count. A repeat choice adds at most one.
+
+**Evidence.** 7,700 trials permit increments only at repeat values one through three. Each such value increased the bound count 244 times.
+[Derivation and limits](ZstdFieldPotential.md).
+
+**Next.** Identify the targets that force one additional non-increasing step.
+
+## 253.7.2 · When an identity link costs an extra token
+
+**Proof.** Values one and two normalize to identity only with an equal bound pair. Value three cannot normalize to identity. Every remaining way to obtain a nonempty identity pattern leaves the fixed-slot count unchanged or lower.
+
+**Evidence.** At six distances there are 264 nonempty identity triples without a qualifying adjacent pair. All 6,936 tested transitions into them have nonincreasing potential.
+[Derivation and limits](ZstdIdentityDebt.md).
+
+**Next.** Turn this obstruction into simultaneous lower bounds for copy count, token count and output length.
+
+## 253.7.3 · Three lower bounds for a required history
+
+**Proof.** A result with t fixed slots and extra indicator e requires at least t copies, t+e tokens and, for length-three-or-longer copies, 3t+e nominal output bytes.
+
+**Evidence.** Of 28,561 length-four tagged sequences in a three-distance alphabet, 8,773 are live and 72 attain all three lower bounds together.
+[Derivation and limits](ZstdDemandMinimum.md).
+
+**Next.** Build only the bound portions of the lower pair, then select a final rotation or a literal.
+
+## 253.7.4 · Two lower fields without extra literals
+
+**Proof.** An empty pair needs no tokens. A single field uses its zero-literal offset alias. Two fields use two rotations in reverse order. The total copy and span charges are exact.
+
+**Evidence.** With 32 possible distances all 1,089 lower pairs compare with the original two-write construction. Token count falls from 4,356 to 2,112.
+[Derivation and limits](ZstdLowerBuilder.md).
+
+**Next.** Add the final repeat operation and normalize identity cases carefully.
+
+## 253.7.4.1 · Install the last bound field
+
+**Proof.** Choose value one, two or three to install a bound coordinate, then arrange the two remaining requirements in the fresh lower pair. A literal can force the identity interpretation without changing the positive record.
+
+**Evidence.** Of 294 controls per operation, the first and second swaps each normalize to identity in 42 cases. All 882 outputs and literal projections agree.
+[Derivation and limits](ZstdLastSubstitution.md).
+
+**Next.** Choose the operation so that an extra literal is used only when the lower bound requires it.
+
+## 253.7.5 · A shortest generator for each repeat requirement
+
+**Proof.** A nonidentity record uses its tagged field. Identity chooses a bound equal pair if present, any bound field otherwise, with one leading literal exactly when required. The generator uses no external fallback distance.
+
+**Evidence.** For 7,969 states over twelve requested distances, token count drops from 42,042 to 24,384 and represented length from 89,856 to 69,360 bytes.
+[Derivation and limits](ZstdDemandSynthesis.md).
+
+**Next.** Package the pointwise optimum, the four-token maximum and a shortest counterexample to three-token coverage.
+
+## 253.7.6 · Exact simultaneous repeat-demand budgets
+
+**Proof.** Every live record has a witness within three copies, four tokens and ten bytes. The identity pattern (1,2,1) forces all three bounds, and the four-token obstruction is characterized exactly.
+
+**Evidence.** All 15,180 budget checks on the two-distance alphabet agree with the explicit path product. Of these, 2,112 are feasible.
+[Derivation and limits](ZstdShortestDemand.md).
+
+**Next.** Count the records that require four tokens and verify the compiler against forward executions.
+
+## 253.7.7 · Exactly which records need the fourth token
+
+**Proof.** An identity pattern requires four tokens precisely when all three fields are fixed and neither adjacent pair agrees. There are D(D−1)² such records in a distinct alphabet of D values.
+
+**Evidence.** For eight distances 392 of 2,529 states require four tokens. The case of four distances recovers the observed deficit 36.
+[Derivation and limits](ZstdDemandCurve.md).
+
+**Next.** Connect the tag compiler to the forward relation, including a concrete starting history for each witness.

@@ -2467,3 +2467,27 @@ jobs:
       - name: Enumerate all reachable reverse records through six tags
         run: |
           .lake/build/bin/YReachableStudy | cmp - Research/Data/YReachable.csv
+      - name: Measure additions and losses in the symbolic repeat state
+        run: |
+          .lake/build/bin/YPotentialStudy | cmp - Research/Data/YPotential.csv
+      - name: Check the obstruction to generating a free-link state with a repeat
+        run: |
+          .lake/build/bin/YExtraStudy | cmp - Research/Data/YExtra.csv
+      - name: Check short tagged suffixes against three lower bounds
+        run: |
+          .lake/build/bin/YMinimumStudy | cmp - Research/Data/YMinimum.csv
+      - name: Count zero-literal rotations with sparse lower constraints
+        run: |
+          .lake/build/bin/YLowerStudy | cmp - Research/Data/YLower.csv
+      - name: Check normalized final choices and literal projections
+        run: |
+          .lake/build/bin/YLastStudy | cmp - Research/Data/YLast.csv
+      - name: Compare optimal and initial generators over whole repeat catalogs
+        run: |
+          .lake/build/bin/YMakeStudy | cmp - Research/Data/YMake.csv
+      - name: Cross-check 15180 resource queries against short tagged products
+        run: |
+          .lake/build/bin/YLengthStudy | cmp - Research/Data/YLength.csv
+      - name: Check the repeat-state reachability curve across alphabet sizes
+        run: |
+          .lake/build/bin/YCountStudy | cmp - Research/Data/YCount.csv
