@@ -8350,3 +8350,48 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPendingGuard.md).
 
 **Next.** Choose a direct or bounded check when the constant-time guards cannot decide.
+
+## 250.5.6.1 · Which ordered comparisons run during pruning
+
+**Proof.** The instrumented run yields the same retained list and exact comparison count. Agreement on the emitted oriented pairs suffices for identical replay.
+
+**Evidence.** At 32 inputs the linear orders need 31 and 62 comparisons. The incomparable case takes all 992, and a repeated-key example uses four distinct pairs.
+[Derivation and limits](WavePreferenceTrace.md).
+
+**Next.** Apply the trace to charge the costs of different implementations of a single order.
+
+## 250.5.6.2 · Adaptive comparison can lose on early exit
+
+**Proof.** The guarded hybrid implements the exact order. Its indexed branch can revisit zero 35 times before seeing a failing position one.
+
+**Evidence.** Six paired cases at ten horizons confirm the cutoff, the repeated-zero regression and large savings when the bound decides.
+[Derivation and limits](ZstdPendingHybrid.md).
+
+**Next.** Merge ordered limits, skip duplicates and prove improvement relative to an early-exiting direct scan.
+
+## 250.5.6.3 · Merge shifted limits in one pass
+
+**Proof.** The literal upper limits stay ordered under saturating subtraction. Merging their two streams and retaining only strict increases preserves all required points.
+
+**Evidence.** 128 grids agree with a separate sort and deduplication. The 36-visit case falls to two.
+[Derivation and limits](ZstdPendingMerge.md).
+
+**Next.** Compare the exact visit count to a direct scan that also stops on failure.
+
+## 250.5.6.4 · A probe bound against early-exiting scans
+
+**Proof.** A potential failure in the direct scan has a failing endpoint no later. Strict order puts that endpoint within the same visit budget. The merged policy is also capped at 73.
+
+**Evidence.** The 4,000 comparisons match the full decision. At horizon 2,048 a hundred comparisons visit 550 prices versus 74,852 in the early-exiting direct version.
+[Derivation and limits](ZstdPendingEffort.md).
+
+**Next.** Include direct decoder feasibility in the comparison order and charge the actual parser trace.
+
+## 250.5.7 · Test the decoder continuation before delayed prices
+
+**Proof.** Reordering the conjunction and changing price evaluation preserve the entire solver result. The row uses at most the direct price probes and at most 73 per ordered pair.
+
+**Evidence.** 19,094 traced order tests use 305,657 direct probes, 93,889 with a guarded merge and 81,678 when the decoder is checked first.
+[Derivation and limits](ZstdPendingSchedule.md).
+
+**Next.** Account for the overhead of constructing a merge and keep separate cutoff tradeoffs by input and width.

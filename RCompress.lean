@@ -1004,3 +1004,8 @@ import RCompress.Formats.Zstd.Joint.PendingParser
 import RCompress.Formats.Zstd.Joint.PendingBands
 import RCompress.Formats.Zstd.Joint.PendingIndex
 import RCompress.Formats.Zstd.Joint.PendingBound
+import RCompress.Algorithms.Waves.PreferenceTrace
+import RCompress.Formats.Zstd.Joint.PendingHybrid
+import RCompress.Formats.Zstd.Joint.PendingMerge
+import RCompress.Formats.Zstd.Joint.PendingEffort
+import RCompress.Formats.Zstd.Joint.PendingSearch

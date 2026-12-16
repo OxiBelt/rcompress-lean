@@ -2138,3 +2138,18 @@ jobs:
       - name: Check sharp ledger thresholds with both charge directions
         run: |
           .lake/build/bin/ZGateStudy | cmp - Research/Data/ZGate.csv
+      - name: Replay preorder decisions and count oriented comparisons
+        run: |
+          .lake/build/bin/WCallsStudy | cmp - Research/Data/WCalls.csv
+      - name: Exercise hybrid check thresholds and repeated shifts
+        run: |
+          .lake/build/bin/ZHybridStudy | cmp - Research/Data/ZHybrid.csv
+      - name: Cross-check linear merging against sorted endpoint sets
+        run: |
+          .lake/build/bin/ZMergeStudy | cmp - Research/Data/ZMerge.csv
+      - name: Check workload-independent early-exit probe bounds
+        run: |
+          .lake/build/bin/ZEffortStudy | cmp - Research/Data/ZEffort.csv
+      - name: Replay the decoder-first Zstandard search and count price probes
+        run: |
+          .lake/build/bin/ZFastStudy | cmp - Research/Data/ZFast.csv
