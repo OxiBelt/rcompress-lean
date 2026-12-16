@@ -845,3 +845,9 @@ Each study gives its own model, scope and reproducible checks.
 - [A physical block frontier with both escapes](ZstdAdmittedFrontier.md) includes all plain partitions and every admitted explicit compressed payload in the price specification.
 - [Bounded round trips for the admitted frontier](ZstdFrameSearch.md) wraps a chosen action in a six-byte unknown-size frame and proves full physical price coverage for this envelope.
 - [Concatenation and independent frame vectors](ZstdFrameVectors.md) proves series composition and records replayable standard-format byte strings.
+- [When a payload reversal survives plain escape](ZstdModelGap.md) links arbitrary legal paths to the older byte-price theorem and derives a seven-byte source constraint.
+- [A smaller joint header allowance](ZstdHeaderEnvelope.md) charges simultaneous literal and sequence counts and postpones each loss threshold.
+- [A byte allowance at every issue budget](ZstdIssueRegret.md) extends the per-path header bound to any complete variable-bit frontier without increasing output issues.
+- [No frame loss through 38 bytes](ZstdFrameRegret.md) translates the pointwise estimate through Pareto pruning and frame headers.
+- [Three prices on the first threshold fixture](ZstdEscapeWitness.md) finds a 279-bit parse meeting the simultaneous lower bounds on bytes and issues.
+- [The first unavoidable loss is at 39 bytes](ZstdEarliestLoss.md) excludes every bit-optimum tie choice and exhibits the actual shorter frame at equal issue count.

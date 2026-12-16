@@ -2339,3 +2339,25 @@ jobs:
             .lake/build/bin/Pipe zstd 1 4096 < "$f" | cmp - "$base.bin"
             .lake/build/bin/Pipe zstd-inclusive 9 4096 < "$f" | cmp - "$base.bin"
           done
+      - name: Check every token path around the header reversal
+        run: |
+          .lake/build/bin/ZGapStudy | cmp - Research/Data/ZGap.csv
+      - name: Sweep synchronized header limits across all nontrivial block lengths
+        run: |
+          .lake/build/bin/ZTiersStudy | cmp - Research/Data/ZTiers.csv
+      - name: Check physical costs against bounded old-price covers
+        run: |
+          .lake/build/bin/ZLossStudy | cmp - Research/Data/ZLoss.csv
+      - name: Replay small frame frontiers with byte-repriced bit witnesses
+        run: |
+          .lake/build/bin/ZEscapeLossStudy | cmp - Research/Data/ZEscapeLoss.csv
+      - name: Audit all 71 parses on the first lost frame
+        run: |
+          .lake/build/bin/ZWitnessStudy | cmp - Research/Data/ZWitness.csv
+      - name: Replay the unique bit optimum and faster byte-optimal 39-byte witness
+        run: |
+          .lake/build/bin/ZSharpStudy .lake/joint-zstd-regret | cmp - Research/Data/ZSharp.csv
+          for f in .lake/joint-zstd-regret/*.zst
+          do
+            .lake/build/bin/Pipe zstd 3 39 < "$f" | cmp - .lake/joint-zstd-regret/source.bin
+          done

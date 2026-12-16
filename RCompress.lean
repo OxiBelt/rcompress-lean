@@ -1069,3 +1069,9 @@ import RCompress.Formats.Zstd.Joint.PhysicalMenu
 import RCompress.Formats.Zstd.Joint.AdmittedFrontier
 import RCompress.Formats.Zstd.Joint.FrameSearch
 import RCompress.Formats.Zstd.Joint.FrameVectors
+import RCompress.Formats.Zstd.Joint.ModelGap
+import RCompress.Formats.Zstd.Joint.HeaderEnvelope
+import RCompress.Formats.Zstd.Joint.IssueRegret
+import RCompress.Formats.Zstd.Joint.FrameRegret
+import RCompress.Formats.Zstd.Joint.EscapeWitness
+import RCompress.Formats.Zstd.Joint.EarliestLoss

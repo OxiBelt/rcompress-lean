@@ -8935,3 +8935,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdFrameVectors.md).
 
 **Next.** Distinguish losses caused by the older bit objective from losses caused by choosing one tied witness.
+
+## 251.4 · When a payload reversal survives plain escape
+
+**Proof.** A scaled bit price below source length minus four requires a copy and at least seven source bytes outside the pool. For active paths, both actual header counts bound stored bytes.
+
+**Evidence.** On five mixed bytes the bit-minimal parse loses one payload byte but both choices lose to raw storage. On a 39-byte example, the one-byte loss survives.
+[Derivation and limits](ZstdModelGap.md).
+
+**Next.** Use the coupled count inequalities to refine the earlier overhead staircase.
+
+## 251.4.1 · A smaller joint header allowance
+
+**Proof.** For every pair of valid token streams ordered by bit price, the first escaped payload is at most the second plus a five-tier allowance. The new allowance is pointwise no larger than the earlier bound.
+
+**Evidence.** Of 131,064 source lengths from nine through 131,072, 4,519 receive a smaller bound. Witness count pairs attain every tier of the relaxed count problem.
+[Derivation and limits](ZstdHeaderEnvelope.md).
+
+**Next.** Lift the per-pair inequality to the set of possible issue budgets.
+
+## 251.4.2 · A byte allowance at every issue budget
+
+**Proof.** Repricing a selected bit witness uses the plain action whenever its payload cannot shrink. Every result is attainable and every physical pair has a cover satisfying the joint bound.
+
+**Evidence.** 72 workload and history settings supply 83 physical pairs. The older choices match 75 exactly and lose one byte on the other eight.
+[Derivation and limits](ZstdIssueRegret.md).
+
+**Next.** Turn a zero allowance into frontier equality and certify the first nonzero case independent of ties.
+
+## 251.4.3 · No frame loss through 38 bytes
+
+**Proof.** Any complete bit answer, after repricing and plain escape, has the exact physical frame frontier on all inputs through 38 bytes. Longer inputs retain the same issue bound and additive byte allowance.
+
+**Evidence.** All 1,108 controls match over 1,111 prices, including three multiple-price requests.
+[Derivation and limits](ZstdFrameRegret.md).
+
+**Next.** Decide whether length 39 already forces a loss independent of all tie choices.
+
+## 251.4.4 · Three prices on the first threshold fixture
+
+**Proof.** The kernel checks uniqueness of the bit minimizer through full enumeration. Every legal physical payload costs at least 38 bytes and needs at least ten issues at width four. Both bounds are attained.
+
+**Evidence.** 71 parses include three 38-byte payloads. With full history the 278-bit case takes eleven issues while the two 279-bit cases each take ten.
+[Derivation and limits](ZstdEscapeWitness.md).
+
+**Next.** Exclude tie-selection effects by quantifying over all complete bit answers.
+
+## 251.4.5 · The first unavoidable loss is at 39 bytes
+
+**Proof.** All entries in any complete variable-bit answer on the witness have the unique token path and ten issues. Repricing yields only (48,10), while the physical search must include (47,10). The previous small-input theorem establishes earliest length.
+
+**Evidence.** Lean and Zstandard CLI 1.5.7 decode four frame controls, including both 47-byte parses and the independently chosen joint output.
+[Derivation and limits](ZstdEarliestLoss.md).
+
+**Next.** Return to the conservative context box and eliminate provably impossible combinations.
