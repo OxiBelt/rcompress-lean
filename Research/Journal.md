@@ -12472,3 +12472,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateNibbleGate.md).
 
 **Next.** Specify the byte grammar that may follow a confirmed lead.
+
+## 255.29.91 · Accept every legal terminal half-byte
+
+**Proof.** A pair sequence ending in the first half accepts any second four-bit value. The other terminal form leaves no padding. The spelling gives a full dynamic stream with exactly floor(n / 2) + 1 payload bytes.
+
+**Evidence.** All 336 varied-padding cases decode. Only zero padding reproduces the encoder output exactly.
+[Derivation and limits](DeflateNibblePrefix.md).
+
+**Next.** Turn the grammar into a necessary condition for successful decoding.
+
+## 255.29.92 · Invert decoding by appending one end byte
+
+**Proof.** On an exact lead, general stream success is equivalent to a bounded byte-grammar prefix and the given suffix. The result holds for all histories, windows and limits.
+
+**Evidence.** The test supplies no end marker, then adds one with a known follower and varies the limit.
+[Derivation and limits](DeflateNibbleSuffix.md).
+
+**Next.** Implement a tail-recursive decoder with bounded writes.
+
+## 255.29.921 · Bound a tail-recursive pair reader
+
+**Proof.** For allowance k, inspected bytes are at most min(input length, floor(k / 2) + 1). Successful output appends at most k bytes. Consumption is exact.
+
+**Evidence.** Tests with prefilled output cover missing markers, partial pairs and both terminal forms through 1,024 complete pairs.
+[Derivation and limits](DeflateNibbleScan.md).
+
+**Next.** Prove that every grammar spelling is accepted with its exact suffix.
+
+## 255.29.922 · Preserve all prior output and the exact byte suffix
+
+**Proof.** Any spelling at sufficient credit appends exactly its literals to an arbitrary initial array and leaves the supplied suffix.
+
+**Evidence.** All 7,744 combinations of origin and length from zero through 31 preserve four initial and three following bytes.
+[Derivation and limits](DeflateNibbleSuccess.md).
+
+**Next.** Invert successful execution on arbitrary byte lists.
+
+## 255.29.923 · Prove a grammar witness for every successful scan
+
+**Proof.** Each successful scan determines a grammar spelling consumed from the input, with the append identity and an explicit output bound.
+
+**Evidence.** A separate bit oracle agrees on all 327,680 combinations of a two-byte payload and allowance zero through four.
+[Derivation and limits](DeflateNibbleInversion.md).
+
+**Next.** Substitute the scanner behind a verified header gate on all input streams.
+
+## 255.29.93 · Preserve the entire complete-profile stream decoder
+
+**Proof.** All three probes followed by guarded pair scanning or ordinary decoding return exactly the original result for every history, window, limit and input. Strict decoding follows.
+
+**Evidence.** Across ten origins and four windows and limits each, 1,600 stream cases exercise all three modes.
+[Derivation and limits](DeflateNibbleDecode.md).
+
+**Next.** Connect the array writer to the three reader policies.

@@ -1295,3 +1295,12 @@ Each study gives its own model, scope and reproducible checks.
 - [Pointwise optimality with a two-read cap](DeflateNibbleOptimal.md) proves an individual lower bound for all 242 paths.
 - [Classify under different workload distributions](DeflateNibbleDistribution.md) compares a fixed triple, an adaptive pair and a biased shortcut.
 - [Validate the whole lead after classification](DeflateNibbleGate.md) proves recognition equivalent to a genuine template prefix.
+
+## Exact pair decoding
+
+- [Accept every legal terminal half-byte](DeflateNibblePrefix.md) lifts a byte grammar to complete streams under arbitrary history and window.
+- [Invert decoding by appending one end byte](DeflateNibbleSuffix.md) uses a completion argument to avoid a second bit-parser inversion.
+- [Bound a tail-recursive pair reader](DeflateNibbleScan.md) charges at most one payload inspection per pair plus a terminal check.
+- [Preserve all prior output and the exact byte suffix](DeflateNibbleSuccess.md) proves successful scanning for the byte grammar including nonzero padding.
+- [Prove a grammar witness for every successful scan](DeflateNibbleInversion.md) supplies the inverse required for rejection equivalence.
+- [Preserve the entire complete-profile stream decoder](DeflateNibbleDecode.md) proves equivalence on success and rejection for every input.

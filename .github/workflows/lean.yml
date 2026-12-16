@@ -3607,3 +3607,21 @@ jobs:
       - name: Test three header probes on every truncation and single-bit neighbor
         run: |
           .lake/build/bin/KNGateStudy | cmp - Research/Data/KNGate.csv
+      - name: Vary all sixteen ignored final high nibbles at three even lengths
+        run: |
+          .lake/build/bin/KNMemoStudy | cmp - Research/Data/KNMemo.csv
+      - name: Check missing end markers, completions and exact output budgets
+        run: |
+          .lake/build/bin/KNSuffixStudy | cmp - Research/Data/KNSuffix.csv
+      - name: Check budget-limited pair scans with a pre-populated output buffer
+        run: |
+          .lake/build/bin/KNScanStudy | cmp - Research/Data/KNScan.csv
+      - name: Check byte-for-byte append semantics for all windows and both parities
+        run: |
+          .lake/build/bin/KNReadStudy | cmp - Research/Data/KNRead.csv
+      - name: Check all 65,536 two-byte payloads at five limits against a bit oracle
+        run: |
+          .lake/build/bin/KNParseStudy | cmp - Research/Data/KNParse.csv
+      - name: Compare all three fallback policies on admitted and rejected streams
+        run: |
+          .lake/build/bin/KNExecStudy | cmp - Research/Data/KNExec.csv
