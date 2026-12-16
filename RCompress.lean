@@ -1241,3 +1241,8 @@ import RCompress.Formats.Zstd.Reverse.PriceTerminal
 import RCompress.Formats.Zstd.Reverse.PriceNormal
 import RCompress.Formats.Zstd.Reverse.PricePattern
 import RCompress.Formats.Zstd.Reverse.PricePacked
+import RCompress.Formats.Zstd.Reverse.PriceSimulation
+import RCompress.Formats.Zstd.Reverse.PriceReverse
+import RCompress.Formats.Zstd.Reverse.PriceMachine
+import RCompress.Formats.Zstd.Reverse.PriceAnswer
+import RCompress.Formats.Zstd.Reverse.PricePlanner

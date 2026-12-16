@@ -10483,3 +10483,48 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPricePacked.md).
 
 **Next.** Integrate the reduction into the actual parser transition and prove equality of the objective.
+
+## 253.48 · Preserve deferred prices at every token transition
+
+**Proof.** Both token kinds return valid reduced patterns with the correct terminal indicator. Including the extra payment gives the original amount for all initial histories and literal counts.
+
+**Evidence.** Three alphabets generate 44,121 updates and 264,726 price comparisons.
+[Derivation and limits](ZstdPriceSimulation.md).
+
+**Next.** Prove that the local identity composes through whole token paths and retains the active alphabet.
+
+## 253.481 · Compose reduced records over complete paths
+
+**Proof.** After every reversed token the stored state is valid and canonical and it marks the same terminal condition. Closed cost equals the forward prediction and the active distance bound survives.
+
+**Evidence.** Six-token strings reach 460 reduced states against 1,741 detailed ledgers on the tested alphabet.
+[Derivation and limits](ZstdPriceReverse.md).
+
+**Next.** Integrate the reduced charge into the incremental machine without changing the final cost.
+
+## 253.482 · Close the smaller machine at an identical scaled price
+
+**Proof.** For every path and starting history the normalized and unnormalized deterministic machines compute the same closed price.
+
+**Evidence.** Twenty of 45 path cases change the running price. All 180 complete prices agree.
+[Derivation and limits](ZstdPriceMachine.md).
+
+**Next.** Transfer the efficient-domain proof and check the token witnesses under actual graph search.
+
+## 253.483 · Transfer the complete internal price frontier
+
+**Proof.** The fine feasible and efficient price domains of both machines coincide. Every reduced winner is normal and its price recovers the original physical charge and direct issue count.
+
+**Evidence.** All 51 sampled prices and token witnesses agreed across 30 requests.
+[Derivation and limits](ZstdPriceAnswer.md).
+
+**Next.** Apply byte selection and the original exhaustive product criterion to the reduced algorithm.
+
+## 253.484 · Certify reduced planning against the complete oracle
+
+**Proof.** A reduced token planner implements the exact physical frontier for every admitted query and agrees with all independent parse, offset and schedule products at full depth.
+
+**Evidence.** All 777 efficient prices agree in the 328,235-product census. Plain alternatives win every one of the 765 very short block requests.
+[Derivation and limits](ZstdPricePlanner.md).
+
+**Next.** Route comparisons by compact fields and stress larger frontiers, including compressed outputs.

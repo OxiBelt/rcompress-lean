@@ -1038,3 +1038,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Combine two charge-preserving reductions](ZstdPriceNormal.md) canonicalizes the remaining price observation, including paid terms.
 - [Recover reduced patterns from three flags](ZstdPricePattern.md) proves the remaining three distances and three flags suffice after price settlement.
 - [Pack the price observation in 54 bits](ZstdPricePacked.md) reconstructs the reduced price state, with already paid cost accounted separately.
+- [Preserve deferred prices at every token transition](ZstdPriceSimulation.md) makes settlement part of the reverse recurrence.
+- [Compose reduced records over complete paths](ZstdPriceReverse.md) establishes an invariant against all incoming histories and literal counts.
+- [Close the smaller machine at an identical scaled price](ZstdPriceMachine.md) retains complete charge equality while permitting different intermediate totals.
+- [Transfer the complete internal price frontier](ZstdPriceAnswer.md) permits changes of representative while preserving minimum costs.
+- [Certify reduced planning against the complete oracle](ZstdPricePlanner.md) projects price-only states back to legal token and frame choices.

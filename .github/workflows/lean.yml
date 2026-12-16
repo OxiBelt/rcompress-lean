@@ -2887,3 +2887,18 @@ jobs:
       - name: Check bounded normalized keys against multiple boundary histories
         run: |
           .lake/build/bin/IPackStudy | cmp - Research/Data/IPack.csv
+      - name: Check state shape and payments on literal and copy updates
+        run: |
+          .lake/build/bin/IStepStudy | cmp - Research/Data/IStep.csv
+      - name: Compare full and reduced price ledgers over mixed offset alphabets
+        run: |
+          .lake/build/bin/ICarryStudy | cmp - Research/Data/ICarry.csv
+      - name: Check distinct running totals and identical closed prices
+        run: |
+          .lake/build/bin/IMachineStudy | cmp - Research/Data/IMachine.csv
+      - name: Compare internal Pareto prices and token witnesses
+        run: |
+          .lake/build/bin/IProofStudy | cmp - Research/Data/IProof.csv
+      - name: Verify reduced prices and complete block availability on short binary sources
+        run: |
+          .lake/build/bin/IPlannerStudy | cmp - Research/Data/IPlanner.csv
