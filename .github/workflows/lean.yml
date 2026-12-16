@@ -2355,3 +2355,17 @@ jobs:
           .lake/build/bin/KPPureStudy | cmp - Research/Data/KPPure.csv
           .lake/build/bin/KPSingleBlockStudy | cmp - Research/Data/KPSingleBlock.csv
           .lake/build/bin/KPTwoStudy | cmp - Research/Data/KPTwo.csv
+      - name: Compare CSV outputs from KPTieStudy through KPBenchStudy
+        run: |
+          .lake/build/bin/KPTieStudy | cmp - Research/Data/KPTie.csv
+          .lake/build/bin/KPWorkStudy | cmp - Research/Data/KPWork.csv
+          .lake/build/bin/KPBenchStudy | cmp - Research/Data/KPBench.csv
+      - name: Cross-decode the flat alphabet catalogue, empty lanes and installation witnesses
+        run: |
+          .lake/build/bin/KPWireStudy .lake/zstd-windows | cmp - Research/Data/KPWire.csv
+          test "$(find .lake/zstd-windows -maxdepth 1 -name '*.zst' | wc -l)" = 259
+          for f in .lake/zstd-windows/*.zst
+          do
+            zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
+            .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
+          done

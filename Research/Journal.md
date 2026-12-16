@@ -13588,3 +13588,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdTemplatePair.md).
 
 **Next.** Construct a counterexample to choosing plain storage on every size tie.
+
+## 258.13 · A block-size tie can waste fourteen bytes
+
+**Proof.** At 37 copies of byte 240 followed by 255, the first fresh payload ties raw at 38 bytes. The strict local selector takes raw. The two-raw frame costs 88 bytes and installation plus reuse costs 74.
+
+**Evidence.** The serialized sweep saw a fourteen-byte gap at both 37 and 38, and none at 39.
+[Derivation and limits](ZstdTemplateTie.md).
+
+**Next.** Determine the joint crossover and frequency of missed opportunities at fixed prices.
+
+## 258.14 · Counting the price of local decisions
+
+**Proof.** For lengths n and m below 1,024, fresh then reuse beats two raw blocks exactly when ceil(n/2)+ceil(m/2) exceeds ten plus the chosen header price.
+
+**Evidence.** Among 956,529 origin and length triples, joint installation beat raw 753,956 times and the immediate policy 245,220 times.
+[Derivation and limits](ZstdTemplateWorkload.md).
+
+**Next.** Compare immediate choices with every two-block schedule in the restricted model.
+
+## 258.15 · Four two-block schedules reduce to one extra comparison
+
+**Proof.** The minimum of the immediate path and the install-both path equals the minimum over the four modeled schedules. The immediate loss is at most the chosen header price, hence at most fourteen.
+
+**Evidence.** All seventy cases at the ten fee changes reached their corresponding header-price gap.
+[Derivation and limits](ZstdTemplateLookahead.md).
+
+**Next.** Cross-check legal frames at the small exceptional counts and changes of header size.
+
+## 258.16 · Interoperability vectors for paired literal frames
+
+**Proof.** The explicit four-stream writer is legal for covered lengths from six through the block maximum, including the two empty fourth-lane cases.
+
+**Evidence.** Every generated frame was accepted by the Lean paths and cross-decoded to the same bytes with the Zstandard 1.5.7 command line.
+[Derivation and limits](ZstdTemplateVectors.md).
+
+**Next.** Generalize the two-block rule to sparse exact scheduling over the full origin family.

@@ -1440,3 +1440,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Finishing a compressed block with no sequences](ZstdTemplateZeroSequences.md) accounts for the final control byte and the outer header.
 - [A complete no-match block transition](ZstdTemplateLiteralBlock.md) proves the exact output and new entropy state for either window policy.
 - [An installation that benefits the next block](ZstdTemplatePair.md) exposes the full price of carrying the first book into a second literal block.
+- [A block-size tie can waste fourteen bytes](ZstdTemplateTie.md) exhibits two complete frames with the same 76-byte output.
+- [Counting the price of local decisions](ZstdTemplateWorkload.md) derives the precise joint crossover below the four-stream threshold.
+- [Four two-block schedules reduce to one extra comparison](ZstdTemplateLookahead.md) proves the exact maximum cost of immediate installation decisions in a fixed-book model.
+- [Interoperability vectors for paired literal frames](ZstdTemplateVectors.md) exports 259 complete Zstandard frames and their independent plaintext files.

@@ -1586,3 +1586,7 @@ import RCompress.Formats.Zstd.Templates.PhaseChanges
 import RCompress.Formats.Zstd.Templates.EmptySections
 import RCompress.Formats.Zstd.Templates.LiteralBlock
 import RCompress.Formats.Zstd.Templates.ReusedPair
+import RCompress.Formats.Zstd.Templates.PriceTies
+import RCompress.Formats.Zstd.Templates.Workload
+import RCompress.Formats.Zstd.Templates.TreeComparison
+import RCompress.Formats.Zstd.Templates.TemplateVectors
