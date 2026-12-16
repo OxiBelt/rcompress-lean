@@ -3021,3 +3021,21 @@ jobs:
       - name: Compare packed table trade-offs on literal and match workloads
         run: |
           .lake/build/bin/JTablesStudy | cmp - Research/Data/JTables.csv
+      - name: Verify cached prices on every reachable position
+        run: |
+          .lake/build/bin/JFeesStudy | cmp - Research/Data/JFees.csv
+      - name: Check ordered witnesses from each table layout and replay bytes
+        run: |
+          .lake/build/bin/JHoistStudy | cmp - Research/Data/JHoist.csv
+      - name: Separate price probes from suffix pointer requests
+        run: |
+          .lake/build/bin/JProbeStudy | cmp - Research/Data/JProbe.csv
+      - name: Verify bitmap reads before and after multiple ring wraps
+        run: |
+          .lake/build/bin/JMarkStudy | cmp - Research/Data/JMark.csv
+      - name: Verify occupancy, output ordering and slot limits through wraparound
+        run: |
+          .lake/build/bin/JPresenceStudy | cmp - Research/Data/JPresence.csv
+      - name: Test short circuits at and beyond the learned ring boundary
+        run: |
+          .lake/build/bin/JEmptyStudy | cmp - Research/Data/JEmpty.csv

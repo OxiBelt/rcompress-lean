@@ -1083,3 +1083,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Pack precharged symbols in 165 bytes](DeflateLearnedSymbols.md) shares an unaligned boundary across both copy fields.
 - [Recover prices from 158 bytes of widths](DeflateLearnedNibbles.md) proves single-byte access to each canonical width.
 - [Choose a price layout by workload](DeflateLearnedLayouts.md) derives an exact four-coordinate frontier for three readers.
+- [Hoist each supported fee out of the suffix walk](DeflateLearnedFused.md) unifies testing and pricing for all three readers.
+- [Execute the learned parser with captured prices](DeflateLearnedRing.md) proves ordered equality for packed layouts at every ring step.
+- [Test suffix occupancy before probing a fee](DeflateLearnedProbes.md) separates price requests, row pointers and label visits.
+- [Track relative suffix occupancy in a rolling bitmap](LZSuffixBitmap.md) stores a single bit per history position.
+- [Bound live suffix metadata by 258 bits](DeflateLearnedBitmap.md) uses the graph horizon to justify every one-based age.
+- [Stop at an absorbing empty suffix ring](DeflateLearnedEmpty.md) gives a failure certificate for early return.

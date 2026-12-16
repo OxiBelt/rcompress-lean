@@ -1280,3 +1280,9 @@ import RCompress.Formats.Deflate.Learned.LearnedPacked
 import RCompress.Formats.Deflate.Learned.LearnedSymbols
 import RCompress.Formats.Deflate.Learned.LearnedNibbles
 import RCompress.Formats.Deflate.Learned.LearnedLayouts
+import RCompress.Formats.Deflate.Learned.LearnedFused
+import RCompress.Formats.Deflate.Learned.LearnedRing
+import RCompress.Formats.Deflate.Learned.LearnedProbes
+import RCompress.Algorithms.Waves.SuffixBitmap
+import RCompress.Formats.Deflate.Learned.LearnedBitmap
+import RCompress.Formats.Deflate.Learned.LearnedEmpty

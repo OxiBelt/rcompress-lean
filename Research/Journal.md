@@ -10834,3 +10834,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedLayouts.md).
 
 **Next.** Use the shared reader interface to fuse the lookup with proposal generation.
+
+## 254.117 · Hoist each supported fee out of the suffix walk
+
+**Proof.** A positive quote is equivalent to support and equals the additive tariff for every legal edge. Mapping that single charge over the suffix rows reproduces the restricted proposal list exactly.
+
+**Evidence.** All three readers agree on 191 edges in each of five models. For one sparse model 26 supported edges generate 43 proposals. Another has six supported edges and generates none.
+[Derivation and limits](DeflateLearnedFused.md).
+
+**Next.** Eliminate the duplicate reads inside the ring recurrence.
+
+## 254.118 · Execute the learned parser with captured prices
+
+**Proof.** The ring constructed from any packed reader agrees with the early solver at arbitrary slot counts. The request-sized ring agrees with ordered baseline witnesses at positive width.
+
+**Evidence.** All 2,925 comparisons over 975 requests pass. The 722 retained blocks occupy 30,137 bytes in total and decode with their supplied history.
+[Derivation and limits](DeflateLearnedRing.md).
+
+**Next.** Avoid lookup work on dead suffixes with occupancy metadata.
+
+## 254.119 · Test suffix occupancy before probing a fee
+
+**Proof.** A correct occupancy hint preserves proposals. Price probes are bounded by fitting edges and by prefilter label visits. Row pointer requests are bounded by both supported edges and tested edges.
+
+**Evidence.** On 80 queries, early prices require 12,990 probes. Occupancy reduces this to 9,764 and row pointer requests from 3,575 to 3,373.
+[Derivation and limits](DeflateLearnedProbes.md).
+
+**Next.** Maintain hints independently of row data through every overwrite.
+
+## 254.119.1 · Track relative suffix occupancy in a rolling bitmap
+
+**Proof.** The least significant bit represents the newest row. Every in-range age agrees with ring occupancy after any update, and the bitmap is below two raised to the capacity.
+
+**Evidence.** Ten capacities from zero to 258 survive 1,033 updates each and 822,268 age checks.
+[Derivation and limits](LZSuffixBitmap.md).
+
+**Next.** Attach this invariant to the learned search and prove that every access lies in range.
+
+## 254.119.2 · Bound live suffix metadata by 258 bits
+
+**Proof.** The occupancy-aware parser returns the same ordered list as fused ring search and satisfies the supported frontier specification at positive width. The maximum bitmap has 258 bits.
+
+**Evidence.** Thirty requests exercise the empty boundary, 257 through 259 bytes and a 517-byte history of updates. The row and bit checks agree.
+[Derivation and limits](DeflateLearnedBitmap.md).
+
+**Next.** Stop early when the bitmap shows that no suffix can be reached.
+
+## 254.119.3 · Stop at an absorbing empty suffix ring
+
+**Proof.** Inside a nonempty source, if all reachable suffix ages are empty then the next row is empty and all earlier rows stay empty. The short-circuiting solver returns the exact original list and expands at most the source length in nonterminal rows.
+
+**Evidence.** The literal-only experiment skips 1,804 rows over 36 test calls. In the 775-byte case with an unsupported final byte the parser stops after 258 rows.
+[Derivation and limits](DeflateLearnedEmpty.md).
+
+**Next.** Use the alphabet itself to bound the maximum reachable age.
