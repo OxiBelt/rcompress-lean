@@ -14335,3 +14335,75 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdExactStorage.md).
 
 **Next.** Transfer both exact regret and this storage result through the complete frame API.
+
+## 260.23 · A complete byte and risk contract for robust frames
+
+**Proof.** For clipped widths, horizons and every budget the writer produces a valid frame and recovers the input. The paired-body excess controls carry through the six-byte header exactly.
+
+**Evidence.** All 240 actual frame cases met the global minimum, accumulated risk and plain bounds, and both window rules recovered the source.
+[Derivation and limits](ZstdPolicyFrame.md).
+
+**Next.** Compare work and resident input prices on a common basis.
+
+## 260.23.1 · The logical work of terminal decisions
+
+**Proof.** For c cuts, there are at most c seed edits and at most min(242c,c+E) visits, with E the ordinary active edits. Their combined total with E is bounded by 32N+2c for N input blocks.
+
+**Evidence.** The seventy measurements vary the literal range width and horizon on 192 blocks. With constant chunks and one-block batches, 191 visits suffice instead of 46,222 dense visits.
+[Derivation and limits](ZstdPolicyWork.md).
+
+**Next.** Record wire size and logical effort for alternative policies with identical partition parameters.
+
+## 260.23.2 · Four independent prices for each workload
+
+**Proof.** Every metric reports the emitted wire length and a bounded retention value. The ordinary and capped paths decode to the original bytes under either profile rule.
+
+**Evidence.** The 224 repeated-tie settings compared eight widths, seven horizons and four policy settings.
+[Derivation and limits](ZstdPolicyMetric.md).
+
+**Next.** Compute the complete nondominated set at each input separately.
+
+## 260.24 · Minimax and ordinary policies on six independent workloads
+
+**Proof.** The filtered set is precisely the nondominated set. If a matching ordinary row is present and a minimax plan makes exit probes, that plan must emit fewer bytes to be nondominated.
+
+**Evidence.** All 2,016 frames met their predictions and decoded correctly. Thirty-one minimax settings improved on the corresponding local wire, concentrated on three workloads.
+[Derivation and limits](ZstdPolicyFrontier.md).
+
+**Next.** Identify when the cheap tie policy can remove all uncertainty.
+
+## 260.24.1 · When one exit eliminates all future risk
+
+**Proof.** If a minimum prefix ends at the sole useful table and all other benefits vanish, every capped choice also attains that minimum, ends at that table and has zero worst-case loss.
+
+**Evidence.** All 5,784 cases across 241 origins passed, including interruptions before, after and between useful chunks.
+[Derivation and limits](ZstdZeroRisk.md).
+
+**Next.** Apply the condition to every member of the equal-width adversarial family.
+
+## 260.24.2 · A free table for every adverse tie batch
+
+**Proof.** The original adverse batch has a shortest path ending at 240 for both cold and matching starts. The capped policy carries that origin at zero risk across every non-final batch.
+
+**Evidence.** All 64 cases retained the exit and matched the fully informed price with each of five test continuations.
+[Derivation and limits](ZstdGuaranteedTies.md).
+
+**Next.** Lift the zero-risk result through the original width and horizon splitter.
+
+## 260.24.3 · Removing the entire fourteen-byte-per-cut loss
+
+**Proof.** For the actual 38-byte cuts and each positive horizon, any cap including zero gives the same frame length as the full planner and saves exactly fourteen bytes per cut against the original batched policy.
+
+**Evidence.** Thirty-six input and horizon settings matched. At horizon sixteen with eleven cuts the original frame was 7,878 bytes and both capped policies achieved 7,724.
+[Derivation and limits](ZstdEliminateTieLoss.md).
+
+**Next.** Retain these witnesses alongside cases where the same policy expands the body.
+
+## 260.25 · Replaying insured and ordinary choices with external decoders
+
+**Proof.** For all input, width, cap and horizon combinations, the series reader returns the original bytes exactly when the budget suffices and rejects smaller budgets. Encodings with different policies concatenate correctly.
+
+**Evidence.** Both window interpretations and the external Zstandard 1.5.7 command line reproduced the plaintext of all 81 exported cases.
+[Derivation and limits](ZstdRobustVectors.md).
+
+**Next.** Keep workload-specific policies and test their data-access costs independently of the byte-optimization claims.

@@ -2468,3 +2468,21 @@ jobs:
           .lake/build/bin/KRAmortizedStudy | cmp - Research/Data/KRAmortized.csv
           .lake/build/bin/KRCycleStudy | cmp - Research/Data/KRCycle.csv
           .lake/build/bin/KRAttainStudy | cmp - Research/Data/KRAttain.csv
+      - name: Compare CSV outputs from KRPolicyStudy through KRReverseStudy
+        run: |
+          .lake/build/bin/KRPolicyStudy | cmp - Research/Data/KRPolicy.csv
+          .lake/build/bin/KRWorkStudy | cmp - Research/Data/KRWork.csv
+          .lake/build/bin/KRMetricsStudy | cmp - Research/Data/KRMetrics.csv
+          .lake/build/bin/KRCurveStudy | cmp - Research/Data/KRCurve.csv
+          .lake/build/bin/KRPerfectStudy | cmp - Research/Data/KRPerfect.csv
+          .lake/build/bin/KRCureStudy | cmp - Research/Data/KRCure.csv
+          .lake/build/bin/KRReverseStudy | cmp - Research/Data/KRReverse.csv
+      - name: Cross-decode worst cases, loss elimination, forks and concatenation
+        run: |
+          .lake/build/bin/KRWireStudy .lake/zstd-risk | cmp - Research/Data/KRWire.csv
+          test "$(find .lake/zstd-risk -maxdepth 1 -name '*.zst' | wc -l)" = 81
+          for f in .lake/zstd-risk/*.zst
+          do
+            zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
+            .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
+          done

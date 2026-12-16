@@ -1535,3 +1535,14 @@ Each study gives its own model, scope and reproducible checks.
 - [A sharp candidate envelope for plain-storage excess](ZstdAmortizedStorage.md) bounds stream expansion by six plus three per additional pair of cuts.
 - [How to spend six and then three every two cuts](ZstdStorageCycle.md) establishes concrete charges and exact decoder states for a repeating input.
 - [Actual chunks meet the amortized ceiling at every cut count](ZstdExactStorage.md) constructs a complete infinite family of upper-bound witnesses.
+- [A complete byte and risk contract for robust frames](ZstdPolicyFrame.md) combines the additive regret limit with both plain-storage bounds.
+
+## Workload frontiers and recovery of the adverse equal-width family
+
+- [The logical work of terminal decisions](ZstdPolicyWork.md) adds virtual seed edits and exit visits to the ordinary scheduler.
+- [Four independent prices for each workload](ZstdPolicyMetric.md) records actual bytes, peak source retention, logical slot writes and exit visits.
+- [Minimax and ordinary policies on six independent workloads](ZstdPolicyFrontier.md) proves why a charged exit scan needs a strict wire improvement to survive.
+- [When one exit eliminates all future risk](ZstdZeroRisk.md) proves a structural condition under which even zero premium is enough.
+- [A free table for every adverse tie batch](ZstdGuaranteedTies.md) protects the delayed opportunity across any number of spacer chunks.
+- [Removing the entire fourteen-byte-per-cut loss](ZstdEliminateTieLoss.md) recovers the global minimum at every horizon on the delayed-tie family.
+- [Replaying insured and ordinary choices with external decoders](ZstdRobustVectors.md) exports complete adverse, beneficial and mixed-policy vectors.

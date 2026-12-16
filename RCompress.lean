@@ -1669,3 +1669,11 @@ import RCompress.Formats.Zstd.Templates.Schedule.Robust.TwoStepPotential
 import RCompress.Formats.Zstd.Templates.Schedule.Robust.AmortizedExpansion
 import RCompress.Formats.Zstd.Templates.Schedule.Robust.AlternatingCharges
 import RCompress.Formats.Zstd.Templates.Schedule.Robust.ExactExpansion
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.PolicyFrame
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.ExitWork
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.CappedMetrics
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.HorizonCurves
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.ZeroRisk
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.GuaranteedTie
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.EliminateLoss
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.RobustVectors
