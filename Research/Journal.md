@@ -9169,3 +9169,48 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPrefixPolicy.md).
 
 **Next.** Investigate distances carried across sequence boundaries instead of treating every copy as explicit.
+
+## 253 · Reverse constraints for Zstandard repeat history
+
+**Proof.** Each open slot is unconstrained. Every present record has a model obtained by filling its open slots. A missing record accepts no history.
+
+**Evidence.** Finite enumeration over five domains checks all patterns, including equal slots and zero values as abstract states.
+[Derivation and limits](ZstdRepeatRequirement.md).
+
+**Next.** Invert each individual offset operation and prove closure of this representation under reversal.
+
+## 253.1 · A closed inverse for each repeat operation
+
+**Proof.** With a fixed actual distance the new first slot is known. Each operation therefore gives either an empty preimage or one partial equality record. The predecessor rule additionally checks the second slot against d+1.
+
+**Evidence.** 312,500 forward and backward membership comparisons agree. The predecessor branch rejects 450 out of 500 input requirements before reading any incoming triple.
+[Derivation and limits](ZstdRepeatInverse.md).
+
+**Next.** Connect the five operations directly to the literal-sensitive RFC offset relation.
+
+## 253.2 · Exact backward semantics for offset values
+
+**Proof.** Incoming membership is equivalent to the existence of a forward transition using the requested distance and satisfying the outgoing constraint. Only the zero or positive status of the literal count matters.
+
+**Evidence.** The reverse test matches 121,500 concrete resolver checks including 4,743 successes. Invalid values and predecessor boundaries are included.
+[Derivation and limits](ZstdDemandStep.md).
+
+**Next.** Derive exact inclusion of history constraints without scanning a history domain.
+
+## 253.3 · Two models decide history inclusion
+
+**Proof.** Filling every free slot of the second requirement with one and then two suffices to test universal coverage. A single fixed model can miss a restriction. Preimages preserve the order.
+
+**Evidence.** 67,190 pattern pairs across three finite alphabets agree with complete enumeration. One default fill alone gives 837 false accepts.
+[Derivation and limits](ZstdDemandOrder.md).
+
+**Next.** Represent both leading-literal cases of a fixed suffix and bound its reverse state.
+
+## 253.4 · Carry both literal statuses backward
+
+**Proof.** A prepended literal selects the positive case for both statuses. A copy uses only the next fresh case and computes its own two preimages. Inclusion is decidable and stable through every fixed tagged step.
+
+**Evidence.** 18,000 paired resolver checks agree. On the tested concrete histories the two statuses give different answers 112 times.
+[Derivation and limits](ZstdBoundaryPair.md).
+
+**Next.** Factor their correlated slot requirements to avoid storing two complete triples.

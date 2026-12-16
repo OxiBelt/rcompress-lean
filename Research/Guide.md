@@ -871,3 +871,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Run the feasible order throughout the ring](ZstdPrefixSearch.md) projects the correlated solver back to the direct price oracle and proves equality across methods.
 - [Direct wire output from the refined solver](ZstdPrefixFrontiers.md) uses the common provider to recover bounded frame decoding and physical Pareto equality.
 - [Choose how to check the prefix](ZstdPrefixPolicy.md) proves dispatch invariance and measures small savings from tighter feasibility on real solver calls.
+- [Reverse constraints for Zstandard repeat history](ZstdRepeatRequirement.md) models a suffix by an optional conjunction of three slot equalities.
+- [A closed inverse for each repeat operation](ZstdRepeatInverse.md) propagates partial slot requirements backward in constant field work.
+- [Exact backward semantics for offset values](ZstdDemandStep.md) links the operation-level inverse to the existing declarative transition and alias set.
+- [Two models decide history inclusion](ZstdDemandOrder.md) gives an exact finite inclusion test over an unbounded history domain.
+- [Carry both literal statuses backward](ZstdBoundaryPair.md) represents one fixed suffix assignment by a pair of optional slot constraints.

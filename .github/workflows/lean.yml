@@ -2425,3 +2425,18 @@ jobs:
       - name: Trace active fee checks and filtered parser proposals by workload
         run: |
           .lake/build/bin/ZSwitchContextStudy | cmp - Research/Data/ZSwitchContext.csv
+      - name: Check partial repeat-history assignments and model counts
+        run: |
+          .lake/build/bin/YCubeStudy | cmp - Research/Data/YCube.csv
+      - name: Enumerate inverse repeat constraints against individual moves
+        run: |
+          .lake/build/bin/YInverseStudy | cmp - Research/Data/YInverse.csv
+      - name: Replay all boundary-sensitive inverse choices through the forward resolver
+        run: |
+          .lake/build/bin/YStepStudy | cmp - Research/Data/YStep.csv
+      - name: Check exact history coverage and no-interference under prepending
+        run: |
+          .lake/build/bin/YOrderStudy | cmp - Research/Data/YOrder.csv
+      - name: Compare zero and positive literal preconditions over repeat histories
+        run: |
+          .lake/build/bin/YPairsStudy | cmp - Research/Data/YPairs.csv
