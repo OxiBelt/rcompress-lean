@@ -2315,3 +2315,15 @@ jobs:
       - name: Compare shallow residual solvers and count factor workloads
         run: |
           .lake/build/bin/ZStatsStudy | cmp - Research/Data/ZStats.csv
+      - name: Check actual header parsing at the transmitted payload limit
+        run: |
+          .lake/build/bin/ZBlockStudy | cmp - Research/Data/ZBlock.csv
+      - name: Compare dependency-free issue counts with distance-one replay
+        run: |
+          .lake/build/bin/ZPlainIssueStudy | cmp - Research/Data/ZPlainIssue.csv
+      - name: Check block offers with both flags and three history limits
+        run: |
+          .lake/build/bin/ZEscapeStudy | cmp - Research/Data/ZEscape.csv
+      - name: Compare both raw block kinds with the physical product oracle
+        run: |
+          .lake/build/bin/ZAdmittedStudy | cmp - Research/Data/ZAdmitted.csv

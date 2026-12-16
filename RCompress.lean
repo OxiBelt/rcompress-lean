@@ -1063,3 +1063,7 @@ import RCompress.Formats.Zstd.Joint.PricePrepend
 import RCompress.Formats.Zstd.Joint.PriceDominance
 import RCompress.Formats.Zstd.Joint.ContextSolver
 import RCompress.Formats.Zstd.Joint.ContextProfile
+import RCompress.Formats.Zstd.Joint.PhysicalBlock
+import RCompress.Algorithms.Waves.PlainIssues
+import RCompress.Formats.Zstd.Joint.PhysicalMenu
+import RCompress.Formats.Zstd.Joint.AdmittedFrontier

@@ -839,3 +839,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Lift incoming price comparisons through the graph](ZstdPriceDominance.md) derives transition safety from viable suffixes, aligned positions and representable matches.
 - [Physical lookup laws inside the circular solver](ZstdContextSolver.md) combines compact prices, predecessor preservation, candidate filtering and actual replay.
 - [Pricing the actual parser rows](ZstdContextProfile.md) proves equivalence on restricted candidate graphs and measures additions as well as savings.
+- [Admit real Zstandard block offers](ZstdPhysicalBlock.md) transfers every selected expansion to a valid two-section interpretation and a separate block-size check.
+- [Removing dependencies can reuse every issue cut](WavePlainIssues.md) bounds a raw or repeated supplied output by any equal-length direct replay.
+- [Emit a shrinking payload or a plain block](ZstdPhysicalMenu.md) adds the raw or repeated-byte winner and filters the compressed choices by transmitted size.
+- [A physical block frontier with both escapes](ZstdAdmittedFrontier.md) includes all plain partitions and every admitted explicit compressed payload in the price specification.

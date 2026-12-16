@@ -8881,3 +8881,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdContextProfile.md).
 
 **Next.** Test the stored search as an end-to-end block encoder, then revisit correlations between context dimensions.
+
+## 251 · Admit real Zstandard block offers
+
+**Proof.** The explicit sequence writer works under both window rules from any prior tracks. Admission is exactly the payload length check. Smaller plain blocks preserve prior state.
+
+**Evidence.** Candidate lengths 131,072 and 131,073 show acceptance and rejection at the exact boundary. The fallback emits a valid smaller block in both cases.
+[Derivation and limits](ZstdPhysicalBlock.md).
+
+**Next.** Show how plain execution competes with the compressed schedule frontier.
+
+## 251.1 · Removing dependencies can reuse every issue cut
+
+**Proof.** Replace every operation by the corresponding output byte. The original cuts are still legal. With width w>0 the optimal issue count is the ceiling of n/w.
+
+**Evidence.** 78 controls compare the original partition, a new optimal direct partition and an independently computed quotient.
+[Derivation and limits](WavePlainIssues.md).
+
+**Next.** Use this simulation to price block alternatives and remove oversized or non-shrinking compressed candidates.
+
+## 251.1.1 · Emit a shrinking payload or a plain block
+
+**Proof.** Every admitted action has a valid block, the requested last flag, exact byte length and direct replay under both window rules. No choice exceeds the selected plain size.
+
+**Evidence.** Across 36 requests 14 of 42 compressed witnesses strictly reduce the payload. All 50 admitted actions pass block reading and direct replay with both flags.
+[Derivation and limits](ZstdPhysicalMenu.md).
+
+**Next.** Characterize the surviving Pareto set over all physical blocks in this menu.
+
+## 251.1.2 · A physical block frontier with both escapes
+
+**Proof.** A coded path losing to plain storage can be replaced without extra output issues. A shrinking coded optimum has a surviving no-larger representative, which must itself be admitted.
+
+**Evidence.** 774 requests return 776 efficient pairs including eleven coded options. A separate escape comparison agrees with every set.
+[Derivation and limits](ZstdAdmittedFrontier.md).
+
+**Next.** Add the actual frame envelope, length and bounded decode theorem.
