@@ -1017,3 +1017,7 @@ import RCompress.Formats.Zstd.Joint.HeaderDistinction
 import RCompress.Formats.Zstd.Joint.HeaderHorizons
 import RCompress.Formats.Zstd.Joint.HeaderMargins
 import RCompress.Formats.Zstd.Joint.HeaderResiduals
+import RCompress.Formats.Zstd.Joint.PairedRises
+import RCompress.Formats.Zstd.Joint.ExactKeys
+import RCompress.Formats.Zstd.Joint.ExactClasses
+import RCompress.Formats.Zstd.Joint.ResidualTransition

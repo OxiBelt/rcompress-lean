@@ -2177,3 +2177,15 @@ jobs:
       - name: Check finite residuals against explicit future vectors
         run: |
           .lake/build/bin/ZResidualStudy | cmp - Research/Data/ZResidual.csv
+      - name: Check reconstruction on tight and widely separated rises
+        run: |
+          .lake/build/bin/ZPairStudy | cmp - Research/Data/ZPair.csv
+      - name: Cross-check direct keys with the opposing-margin equality
+        run: |
+          .lake/build/bin/ZKeysStudy | cmp - Research/Data/ZKeys.csv
+      - name: Check the exact state image across threshold horizons
+        run: |
+          .lake/build/bin/ZCensusStudy | cmp - Research/Data/ZCensus.csv
+      - name: Check multiple residual transitions after count replacement
+        run: |
+          .lake/build/bin/ZAdvanceStudy | cmp - Research/Data/ZAdvance.csv

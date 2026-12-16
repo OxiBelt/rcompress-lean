@@ -793,3 +793,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Only the proposed replacement’s rises matter](ZstdHeaderHorizons.md) certifies at most four probes per fee across any future horizon.
 - [Signed worst-case header differences](ZstdHeaderMargins.md) computes the exact surcharge and an attaining prefix in at most four samples.
 - [One silent class and the live rises](ZstdHeaderResiduals.md) bounds normalized continuation classes by 1+3h for horizon h and gives a constant-size equality check.
+- [The last visible increase is a complete index](ZstdPairedRises.md) recovers a pair of equal rises from one distance and proves exact distinction.
+- [Direct indices for all three header meters](ZstdExactKeys.md) uses one optional distance per count and classifies equivalence in both directions.
+- [Exact finite-horizon header counts](ZstdExactClasses.md) enumerates all reachable indices and proves state separation under arbitrary early credits.
+- [Replace the count after every advance](ZstdResidualTransition.md) updates normalized charges from a canonical representative with no original count.

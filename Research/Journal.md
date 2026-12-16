@@ -8467,3 +8467,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdHeaderResiduals.md).
 
 **Next.** Derive exact class counts and direct indexing for the concrete rise spacing.
+
+## 250.6.4.1 · The last visible increase is a complete index
+
+**Proof.** For thresholds A and B with 0 < A ≤ B−A, a second visible rise implies the first is exactly B−A positions earlier. The largest visible distance distinguishes all residuals.
+
+**Evidence.** Four shapes include equality in the spacing assumption and the literal and sequence spacings. The scan checks 1,647,870 points.
+[Derivation and limits](ZstdPairedRises.md).
+
+**Next.** Treat unequal initial rises without sacrificing the direct paired index.
+
+## 250.6.4.2 · Direct indices for all three header meters
+
+**Proof.** The unequal 33-bit opening is exceptional at every positive horizon. The repeated-literal opening needs a special index only at horizon 32 and above. Otherwise the paired-rise signal applies.
+
+**Evidence.** Matched opposing margins on 7,056 ordered pairs with 1,068 equal-current but future-distinct cases.
+[Derivation and limits](ZstdExactKeys.md).
+
+**Next.** Count the exact image of each direct index and construct representatives.
+
+## 250.6.4.3 · Exact finite-horizon header counts
+
+**Proof.** A direct representative recovers each distance and each exceptional state. Any machine factoring off a prepaid fee must still distinguish all these representatives.
+
+**Evidence.** The observed images match every listed index through all count cutoffs at 45 meter and horizon settings.
+[Derivation and limits](ZstdExactClasses.md).
+
+**Next.** Advance an index directly and account for the change in its fee.
+
+## 250.6.4.4 · Replace the count after every advance
+
+**Proof.** Under d plus the new horizon at most the previous horizon, advancing a representative restores the actual residual key. The increment recovers the exact payment over any sequence of legal changes.
+
+**Evidence.** 1,099,089 transition scenarios check the accumulated fee and final state, including horizons shrinking faster than the counter advances.
+[Derivation and limits](ZstdResidualTransition.md).
+
+**Next.** Compose the two counters with delayed entropy pricing, then project to stored bytes.
