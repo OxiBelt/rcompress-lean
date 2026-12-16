@@ -8719,3 +8719,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdAddressOptimum.md).
 
 **Next.** Recover five-byte state keys and compare direct lookup costs with smaller catalogs.
+
+## 250.9.5.9.3 · A reversible five-byte coding state
+
+**Proof.** For every positive width through 134 the natural address survives truncation to 40 bits. Scalar and mixed-lane lookup restore the complete state given the position. Equality of words is exact within the row.
+
+**Evidence.** 98,328 full address controls across four layouts agree with both inverses. Every variant exercises the 40th bit.
+[Derivation and limits](ZstdPackedPosition.md).
+
+**Next.** Expose the five octets and test independent storage and comparison layouts.
+
+## 250.9.5.9.3.1 · Five octets in a fixed internal order
+
+**Proof.** The numeric inverse is exact and bounded. Uniqueness proves the inverse on all five-octet records, even those outside the valid state image.
+
+**Evidence.** Checked 74 boundaries of the 37-region partition against separate bit shifts and masks.
+[Derivation and limits](ZstdKeyOctets.md).
+
+**Next.** Prove indexed access for row-major and column-major byte storage.
+
+## 250.9.5.9.3.2 · Contiguous records or five byte columns
+
+**Proof.** For every input word array and every index the row-major and column-major reads agree with the original option-valued access. Both allocate five payload bytes per value.
+
+**Evidence.** Thirteen lengths cover empty and misaligned tails. Two absent indices are checked for each layout.
+[Derivation and limits](ZstdKeyColumns.md).
+
+**Next.** Schedule column comparisons and determine when early rejection helps.
+
+## 250.9.5.9.3.3 · Reject by byte planes in any complete order
+
+**Proof.** All five planes in any order suffice, even with repetitions. The result equals scalar 40-bit filtering at every index. Four low planes admit a formal false positive.
+
+**Evidence.** Four orders over five row lengths include duplicate and out-of-range query indices. Omitting the high plane produces 1,009 excess matches for the longest control.
+[Derivation and limits](ZstdKeySelect.md).
+
+**Next.** Account for the active index list and synthesize complete comparison orders.

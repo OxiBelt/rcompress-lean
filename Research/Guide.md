@@ -821,3 +821,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Synthesize lane schedules under three budgets](ZstdProbeSynthesis.md) optimizes capacity for given rounds, lane cap and total comparison work.
 - [An upper bound even for adaptive threshold trees](ZstdAdaptiveLower.md) charges only executed probes and lets the complete mask determine the next batch.
 - [Exact threshold-query budgets](ZstdAddressOptimum.md) matches the adaptive lower bound by compiling synthesized schedules to decision trees.
+- [A reversible five-byte coding state](ZstdPackedPosition.md) combines the dependent-field rank, address search and reconstruction for every legal suffix.
+- [Five octets in a fixed internal order](ZstdKeyOctets.md) converts any 40-bit word to five little-endian bytes with both round trips.
+- [Contiguous records or five byte columns](ZstdKeyColumns.md) proves equal payload lengths and exact indexed reads for two concrete ByteArray layouts.
+- [Reject by byte planes in any complete order](ZstdKeySelect.md) intersects survivor masks without changing the ordered match list.

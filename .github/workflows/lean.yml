@@ -2261,3 +2261,15 @@ jobs:
       - name: Check synthesized comparison trees at all region indices
         run: |
           .lake/build/bin/ZAddressStudy | cmp - Research/Data/ZAddress.csv
+      - name: Round-trip full coding states through 40-bit scalar and parallel paths
+        run: |
+          .lake/build/bin/ZSmallKeyStudy | cmp - Research/Data/ZSmallKey.csv
+      - name: Check all fixed-group endpoint encodings by shifts and masks
+        run: |
+          .lake/build/bin/ZWordStudy | cmp - Research/Data/ZWord.csv
+      - name: Check both ByteArray layouts at all live and boundary indices
+        run: |
+          .lake/build/bin/ZColumnsStudy | cmp - Research/Data/ZColumns.csv
+      - name: Test reordered, repeated and missing key columns
+        run: |
+          .lake/build/bin/ZKeysSelectStudy | cmp - Research/Data/ZKeysSelect.csv

@@ -1045,3 +1045,7 @@ import RCompress.Formats.Zstd.Joint.AdaptiveCapacity
 import RCompress.Formats.Zstd.Joint.ProbeSynthesis
 import RCompress.Formats.Zstd.Joint.AdaptiveLower
 import RCompress.Formats.Zstd.Joint.AddressOptimum
+import RCompress.Formats.Zstd.Joint.PackedPosition
+import RCompress.Formats.Zstd.Joint.KeyOctets
+import RCompress.Formats.Zstd.Joint.KeyColumns
+import RCompress.Formats.Zstd.Joint.KeySelect
