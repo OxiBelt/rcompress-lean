@@ -1100,3 +1100,12 @@ import RCompress.Formats.Zstd.Reverse.RepeatInverse
 import RCompress.Formats.Zstd.Reverse.DemandStep
 import RCompress.Formats.Zstd.Reverse.DemandOrder
 import RCompress.Formats.Zstd.Reverse.BoundaryPair
+import RCompress.Formats.Zstd.Reverse.BoundaryPacking
+import RCompress.Formats.Zstd.Reverse.CanonicalLinks
+import RCompress.Formats.Zstd.Reverse.PackedRepeatKeys
+import RCompress.Formats.Zstd.Reverse.RepeatRecord
+import RCompress.Formats.Zstd.Reverse.BoundarySpace
+import RCompress.Formats.Zstd.Reverse.DemandAlphabet
+import RCompress.Formats.Zstd.Reverse.DemandDistinct
+import RCompress.Formats.Zstd.Reverse.CompleteDomains
+import RCompress.Formats.Zstd.Reverse.OffsetPreimage

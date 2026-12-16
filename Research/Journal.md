@@ -9214,3 +9214,84 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdBoundaryPair.md).
 
 **Next.** Factor their correlated slot requirements to avoid storing two complete triples.
+
+## 253.5 · One triple recovers both repeat cases
+
+**Proof.** The zero-literal preimage is derived from the positive one by identity, one of two adjacent swaps or the predecessor check. If the positive case is empty the whole pair is empty.
+
+**Evidence.** 13,020 tagged transitions match both full boundary fields. The grid includes one-sided failures and duplicate encodings for equivalent pairs.
+[Derivation and limits](ZstdBoundaryPacking.md).
+
+**Next.** Normalize equal-slot aliases and characterize the minimum tag distinction.
+
+## 253.5.1 · Remove redundant repeat tags
+
+**Proof.** The only redundant link is an operation producing the identical positive record. Membership equivalence implies equal coordinate constraints. At one fixed positive pattern all four links are distinct.
+
+**Evidence.** For sixteen positive values and a wildcard the 19,652 tagged records reduce to 19,074 distinct keys. At a single value they reduce from 32 to 24.
+[Derivation and limits](ZstdCanonicalLinks.md).
+
+**Next.** Prove which numeric values need to be carried across a real suffix, including the predecessor-plus-one exception.
+
+## 253.5.2 · The incremented predecessor need never be stored
+
+**Proof.** Only the derived first slot can contain a value outside the original domain. The next reverse operation checks that coordinate and retains only the other two. The positive preimage introduces only the requested distance.
+
+**Evidence.** The 131,071 control reconstructs 131,072 without retaining it. Across 2,592 operations, 119 derived first slots leave the supplied distance set while all stored fields stay inside it.
+[Derivation and limits](ZstdRepeatFields.md).
+
+**Next.** Pack all three stored fields and the relation tag at fixed block-local widths.
+
+## 253.5.3 · A 53-bit canonical requirement
+
+**Proof.** Three 17-bit fields plus a two-bit link fit the full normalized requirement. The all-open first-swap combination is redundant, so zero can stand for the empty set. Word equality is equivalent to semantic inclusion both ways.
+
+**Evidence.** 8,788 nonempty test records include the upper 53-bit value and all four tags. The separate zero code recovers no histories.
+[Derivation and limits](ZstdRepeatRecord.md).
+
+**Next.** Count the state space over a smaller domain of requested distances.
+
+## 253.6 · A forced coordinate for each surviving tag
+
+**Proof.** Every nonidentity output has a bound field at the selected slot. The two surviving swaps must exchange distinct fields. These conditions hold even for arbitrary earlier packed input.
+
+**Evidence.** An alphabet of five possible distances yields 696 structurally eligible codes out of 864. One final copy alone reaches 566 in the sampled grid.
+[Derivation and limits](ZstdBoundarySpace.md).
+
+**Next.** Count the restricted family and construct witnesses for its reachable states.
+
+## 253.6.1 · Count reverse states in the requested alphabet
+
+**Proof.** For D distance entries and M=D+1 fields, the list has M³+2D²M+DM² records. Every structurally eligible record using the supplied values appears.
+
+**Evidence.** For eight distances, 2,529 distinct normalized keys occur, compared with 2,916 unrestricted tags and cubes. The empty distance alphabet admits the all-open record.
+[Derivation and limits](ZstdDemandAlphabet.md).
+
+**Next.** Prove duplicate freedom for a distinct alphabet and construct realizing suffixes.
+
+## 253.6.1.1 · Every listed domain is different
+
+**Proof.** The four tag families are disjoint. Nested enumeration of injective triples has no duplicates, and all listed records are fixed points of normalization. Equality of accepted histories implies equality of listed records.
+
+**Evidence.** An input list [8,4,1,8] generates 385 entries but only 184 semantic domains. The three distinct distances generate exactly 184.
+[Derivation and limits](ZstdDemandDistinct.md).
+
+**Next.** Produce a legal tag and distance suffix for every eligible requirement.
+
+## 253.6.2 · Three copies can generate every eligible record
+
+**Proof.** A literal and a copy write one desired field. Two writes install the lower slots. An appropriate final operation supplies any eligible tag. The distance values stay in the input alphabet.
+
+**Evidence.** Across six nonempty positive alphabets, all 3,879 witnesses compile to their requested keys. The largest case covers 2,529 distinct domains.
+[Derivation and limits](ZstdCompleteDomains.md).
+
+**Next.** Combine reachability with the upper bound and prove exact agreement with forward-tag assignments.
+
+## 253.7 · The catalog covers exactly the compiler states
+
+**Proof.** For a distinct alphabet containing a positive fallback, membership of a live record is equivalent to generation within six tokens and twelve represented bytes. Compiling a suffix never needs distances beyond the suffix alphabet.
+
+**Evidence.** Breadth-first closure reaches 16, 69, 184 and 385 records for alphabet sizes one through four. Every grid saturates by four steps, earlier than the six-step upper bound.
+[Derivation and limits](ZstdOffsetPreimage.md).
+
+**Next.** Characterize minimum generating length from bound fields and nonredundant tags.

@@ -876,3 +876,15 @@ Each study gives its own model, scope and reproducible checks.
 - [Exact backward semantics for offset values](ZstdDemandStep.md) links the operation-level inverse to the existing declarative transition and alias set.
 - [Two models decide history inclusion](ZstdDemandOrder.md) gives an exact finite inclusion test over an unbounded history domain.
 - [Carry both literal statuses backward](ZstdBoundaryPair.md) represents one fixed suffix assignment by a pair of optional slot constraints.
+
+## Finite reverse repeat histories
+
+- [One triple recovers both repeat cases](ZstdBoundaryPacking.md) represents both incoming requirements by a positive case and four possible relations.
+- [Remove redundant repeat tags](ZstdCanonicalLinks.md) equates normalized keys exactly with the two accepted history sets.
+- [The incremented predecessor need never be stored](ZstdRepeatFields.md) proves a domain-preserving update despite the predecessor distance plus one.
+- [A 53-bit canonical requirement](ZstdRepeatRecord.md) reserves zero for contradictions without an additional flag.
+- [A forced coordinate for each surviving tag](ZstdBoundarySpace.md) removes relation tags that cannot follow an actual offset operation.
+- [Count reverse states in the requested alphabet](ZstdDemandAlphabet.md) constructs a covering list without introducing the incremented predecessor into the alphabet.
+- [Every listed domain is different](ZstdDemandDistinct.md) proves exact membership and semantic separation given a distinct distance list.
+- [Three copies can generate every eligible record](ZstdCompleteDomains.md) constructs a tagged suffix of at most six tokens and twelve output bytes.
+- [The catalog covers exactly the compiler states](ZstdOffsetPreimage.md) matches the cubic upper bound with a constructive inverse and discovers shorter witnesses.

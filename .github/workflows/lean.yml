@@ -2440,3 +2440,30 @@ jobs:
       - name: Compare zero and positive literal preconditions over repeat histories
         run: |
           .lake/build/bin/YPairsStudy | cmp - Research/Data/YPairs.csv
+      - name: Compare factored repeat history constraints with the full boundary
+        run: |
+          .lake/build/bin/YShapeStudy | cmp - Research/Data/YShape.csv
+      - name: Check canonical repeat linkage and the four-tag lower bound
+        run: |
+          .lake/build/bin/YNormalStudy | cmp - Research/Data/YNormal.csv
+      - name: Check predecessor overflow without widening any stored field
+        run: |
+          .lake/build/bin/YBoundStudy | cmp - Research/Data/YBound.csv
+      - name: Round-trip the packed key at the extreme distance fields
+        run: |
+          .lake/build/bin/YRecordStudy | cmp - Research/Data/YRecord.csv
+      - name: Test all forced equality patterns after tagged updates
+        run: |
+          .lake/build/bin/YShapeCodeStudy | cmp - Research/Data/YShapeCode.csv
+      - name: Compare the reverse catalog size with direct structural enumeration
+        run: |
+          .lake/build/bin/YSpaceStudy | cmp - Research/Data/YSpace.csv
+      - name: Compare raw and distinct input alphabets and semantic duplicates
+        run: |
+          .lake/build/bin/YDistinctStudy | cmp - Research/Data/YDistinct.csv
+      - name: Construct short witnesses for entire distance alphabets
+        run: |
+          .lake/build/bin/YReachStudy | cmp - Research/Data/YReach.csv
+      - name: Enumerate all reachable reverse records through six tags
+        run: |
+          .lake/build/bin/YReachableStudy | cmp - Research/Data/YReachable.csv
