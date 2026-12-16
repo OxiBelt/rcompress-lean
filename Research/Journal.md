@@ -11005,3 +11005,48 @@ the same workload and each directory placement.
 [Derivation and limits](LZSparseHistory.md).
 
 **Next.** Connect the abstract cache contract to the supported DEFLATE recurrence.
+
+## 254.119.3.7 · Skip real parser rows without touching stale witnesses
+
+**Proof.** Each reached row agrees with the full suffix parser. If support and shifted occupancy are disjoint over a nonterminal interval, all intermediate reference rows are empty and one bulk advancement preserves the cache invariant.
+
+**Evidence.** The two-source test skips 159 of 345 positions in 33 jumps. A successful three-byte-copy case skips 24 of 37 positions.
+[Derivation and limits](DeflateLearnedSkipping.md).
+
+**Next.** Choose jump lengths cheaply and prove that jumping past the root implies failure.
+
+## 254.119.3.7.1 · Cut off obvious cases before searching the ladder
+
+**Proof.** An overlap at the present position precludes every positive clear prefix. Either zero mask permits the whole remaining input. Applying these short circuits never reduces the length selected by a safe policy.
+
+**Evidence.** In 16,384 seven-bit pairs, 14,197 overlap and 255 include an empty mask. Only 1,932 require the underlying search.
+[Derivation and limits](LZJumpPolicy.md).
+
+**Next.** Guard the terminal position and determine when no root can be produced.
+
+## 254.119.3.7.2 · Protect the terminal row and certify final gaps
+
+**Proof.** No policy may skip the terminal row. A safe jump covering every remaining nonterminal position implies an empty root in the reference solver.
+
+**Evidence.** The 476 policy probes include 119 jumps through the root. Every such case has an empty reference result.
+[Derivation and limits](DeflateLearnedLast.md).
+
+**Next.** Account for exactly which positions are expanded and skipped.
+
+## 254.119.3.7.3 · Account for every backward search position
+
+**Proof.** For sufficient fuel the reported root equals the reference trace. Expanded plus skipped positions equals the remaining size. A nonfinal call expands a row and a final all-skip call can add at most one further call.
+
+**Evidence.** Over 1,512 positions each, scalar, single, dyadic and binary policies expand 1,313, 934, 656 and 606 rows respectively.
+[Derivation and limits](DeflateLearnedWalk.md).
+
+**Next.** Close the root with the actual learned header and price all requested layout and schedule combinations.
+
+## 254.119.3.8 · Close twelve sparse parser variants against the baseline
+
+**Proof.** All twelve strategies preserve the late solver's exact witness list at positive width. The depth hypothesis upgrades candidate coverage to every supported parse within the cap.
+
+**Evidence.** All 3,024 ordered comparisons on 252 requests pass. The 148 selected raw blocks decode exactly. The binary policy skips 576 of 1,638 positions.
+[Derivation and limits](DeflateLearnedSweep.md).
+
+**Next.** Measure the intrinsic price of discovering which local pairs of predicates to test.

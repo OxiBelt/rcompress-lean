@@ -3078,3 +3078,18 @@ jobs:
       - name: Check mixed cache updates against materialized history
         run: |
           .lake/build/bin/JTickStudy | cmp - Research/Data/JTick.csv
+      - name: Compare skipped intervals and every retained suffix label
+        run: |
+          .lake/build/bin/JSparseWorkStudy | cmp - Research/Data/JSparseWork.csv
+      - name: Check four skip policies against exhaustive prefixes
+        run: |
+          .lake/build/bin/JHybridStudy | cmp - Research/Data/JHybrid.csv
+      - name: Ensure full-gap termination excludes a feasible root
+        run: |
+          .lake/build/bin/JEndRunStudy | cmp - Research/Data/JEndRun.csv
+      - name: Check conservation of positions and parser work for each skip policy
+        run: |
+          .lake/build/bin/JSweepStudy | cmp - Research/Data/JSweep.csv
+      - name: Cross twelve fused strategies and replay final dynamic blocks
+        run: |
+          .lake/build/bin/JOrbitStudy | cmp - Research/Data/JOrbit.csv

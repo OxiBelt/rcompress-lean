@@ -1102,3 +1102,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Leave stale entries behind inactive bits](LZStampedRows.md) ties circular addressing to an absolute row counter.
 - [Advance a sparse ring without writing blanks](LZBlankRanges.md) replaces repeated empty updates by one clipped shift.
 - [Prove mixed sparse history updates](LZSparseHistory.md) covers arbitrary alternation of real rows and certified blank ranges.
+- [Skip real parser rows without touching stale witnesses](DeflateLearnedSkipping.md) transfers interval certificates to the full ordered reference trace.
+- [Cut off obvious cases before searching the ladder](LZJumpPolicy.md) offers a verified interface for selecting any safe interval.
+- [Protect the terminal row and certify final gaps](DeflateLearnedLast.md) settles skipping at both ends of the backward search.
+- [Account for every backward search position](DeflateLearnedWalk.md) bounds calls, jumps and ordinary rows with a single invariant.
+- [Close twelve sparse parser variants against the baseline](DeflateLearnedSweep.md) certifies every table and schedule combination to the ordered solution list.

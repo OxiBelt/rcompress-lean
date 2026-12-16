@@ -1299,3 +1299,8 @@ import RCompress.Algorithms.Waves.ExactJump
 import RCompress.Algorithms.Waves.StampedRows
 import RCompress.Algorithms.Waves.BlankRanges
 import RCompress.Algorithms.Waves.SparseHistory
+import RCompress.Formats.Deflate.Learned.LearnedSkipping
+import RCompress.Algorithms.Waves.JumpPolicy
+import RCompress.Formats.Deflate.Learned.LearnedLast
+import RCompress.Formats.Deflate.Learned.LearnedWalk
+import RCompress.Formats.Deflate.Learned.LearnedSweep
