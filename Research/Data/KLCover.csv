@@ -1,0 +1,16 @@
+symbols,bytes,mandatory,interior,zero_interior_ok,changed_mark_reject
+6,13,10,3,true,10
+7,13,10,3,true,10
+8,14,10,4,true,10
+9,13,10,3,true,10
+10,13,10,3,true,10
+11,14,10,4,true,10
+12,14,10,4,true,10
+13,16,10,6,true,10
+21,20,10,10,true,10
+64,42,10,32,true,10
+65,41,10,31,true,10
+1023,521,10,511,true,10
+1024,522,10,512,true,10
+8192,4106,10,4096,true,10
+131072,65546,10,65536,true,10

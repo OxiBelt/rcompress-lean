@@ -2245,3 +2245,13 @@ jobs:
           .lake/build/bin/KLScheduleStudy | cmp - Research/Data/KLSchedule.csv
           .lake/build/bin/KLWaveStudy | cmp - Research/Data/KLWave.csv
           .lake/build/bin/KLLaneStudy | cmp - Research/Data/KLLane.csv
+      - name: Compare CSV outputs from KLLayoutStudy through KLLiteralStudy
+        run: |
+          .lake/build/bin/KLLayoutStudy | cmp - Research/Data/KLLayout.csv
+          .lake/build/bin/KLPartsStudy | cmp - Research/Data/KLParts.csv
+          .lake/build/bin/KLMarkStudy | cmp - Research/Data/KLMark.csv
+          .lake/build/bin/KLCheckStudy | cmp - Research/Data/KLCheck.csv
+          .lake/build/bin/KLTouchStudy | cmp - Research/Data/KLTouch.csv
+          .lake/build/bin/KLCoverStudy | cmp - Research/Data/KLCover.csv
+          .lake/build/bin/KLRouteStudy | cmp - Research/Data/KLRoute.csv
+          .lake/build/bin/KLLiteralStudy | cmp - Research/Data/KLLiteral.csv

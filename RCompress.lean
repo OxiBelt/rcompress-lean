@@ -1502,3 +1502,11 @@ import RCompress.Formats.Zstd.Huffman.Pairs.LaneDecoder
 import RCompress.Formats.Zstd.Huffman.Pairs.FourCosts
 import RCompress.Formats.Zstd.Huffman.Pairs.ParallelPairs
 import RCompress.Formats.Zstd.Huffman.Pairs.LaneTiming
+import RCompress.Formats.Zstd.Huffman.Pairs.FourLengths
+import RCompress.Formats.Zstd.Huffman.Pairs.FourMarkers
+import RCompress.Formats.Zstd.Huffman.Pairs.MarkerPositions
+import RCompress.Formats.Zstd.Huffman.Pairs.FourCheck
+import RCompress.Formats.Zstd.Huffman.Pairs.TenProbes
+import RCompress.Formats.Zstd.Huffman.Pairs.FourCertificate
+import RCompress.Formats.Zstd.Huffman.Pairs.StreamDispatch
+import RCompress.Formats.Zstd.Huffman.Pairs.LiteralReader

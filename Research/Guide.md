@@ -1347,3 +1347,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Early literal availability versus issue rounds](ZstdPairCritical.md) separates two benefits often ascribed to physical splitting.
 - [Expanding each physical byte without a bit cursor](ZstdPairIndependent.md) removes the serial Huffman traversal inside the flat-book specialization.
 - [An optimal width-parametric issue schedule](ZstdPairStriping.md) proves scalar equivalence and the capacity lower bound for regrouped bytes.
+- [Separating structural cuts from payload legality](ZstdPairExtents.md) determines four disjoint ranges without inspecting the interior.
+- [Reducing the four slices to four end conditions](ZstdPairEnds.md) factors the success predicate without retaining decoded lists.
+- [Direct marker offsets for all four lanes](ZstdPairOffsets.md) removes temporary slicing from the admission path.
+- [Exact admission with ten indexed bytes](ZstdPairProbe.md) checks four-stream entropy payloads without reconstructing output.
+- [Ten independently falsifiable byte positions](ZstdPairRequired.md) identifies a rejecting substitution for every required field byte.
+- [The exact byte certificate for four-stream admission](ZstdPairOptimal.md) proves a lower bound that applies on each accepting input.
+- [Recognize the codebook once and reuse the dispatch](ZstdPairDispatch.md) proves specialization safe even for arbitrary prior books.
+- [Full literal-section substitution](ZstdPairSection.md) preserves output, inherited tree, unread bytes and failure.

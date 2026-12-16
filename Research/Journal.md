@@ -12832,3 +12832,75 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPairStriping.md).
 
 **Next.** Quantify which bytes must be read if a caller wants only admission.
+
+## 256.15 · Separating structural cuts from payload legality
+
+**Proof.** A matching total extent and six predicted jump bytes provide a decomposition into four slices with exact sizes, regardless of validity.
+
+**Evidence.** The 31 arithmetic examples include both sides of the jump-field limit, 524,276 and 524,277.
+[Derivation and limits](ZstdPairExtents.md).
+
+**Next.** Derive a terminal predicate on these slices.
+
+## 256.16 · Reducing the four slices to four end conditions
+
+**Proof.** Inside a structural split each stream succeeds exactly when its end byte has the marker position dictated by its own regenerated count.
+
+**Evidence.** Every end position for n from 6 through 21 was replaced by each possible byte, giving 16,384 checks.
+[Derivation and limits](ZstdPairEnds.md).
+
+**Next.** Replace the slice-level accesses with offsets in the original region.
+
+## 256.17 · Direct marker offsets for all four lanes
+
+**Proof.** All four terminal indices are distinct, ordered, in range and refer to the same bytes as the split witnesses.
+
+**Evidence.** Nineteen lengths through 131,072 were exercised. Writing zero at any of the four indices forced rejection.
+[Derivation and limits](ZstdPairOffsets.md).
+
+**Next.** Combine the offsets with the six jump-byte comparisons.
+
+## 256.18 · Exact admission with ten indexed bytes
+
+**Proof.** After checking n and total length, six jump comparisons and four marker tests equal the success predicate of the generic reader on every input.
+
+**Evidence.** The sparse and full readers agreed on 3,740 mutants. They accepted 2,618 and rejected 1,122.
+[Derivation and limits](ZstdPairProbe.md).
+
+**Next.** Test whether a smaller set of observed bytes could certify acceptance.
+
+## 256.19 · Ten independently falsifiable byte positions
+
+**Proof.** The six jump positions and four end indices are distinct and in range. Each has a local predicate with at least one rejecting value.
+
+**Evidence.** All 256 values were classified at each of 100 required positions across ten sizes.
+[Derivation and limits](ZstdPairRequired.md).
+
+**Next.** Prove a certificate lower bound for arbitrary adaptive observation sets.
+
+## 256.2 · The exact byte certificate for four-stream admission
+
+**Proof.** An observation list certifies an accepted stream exactly when it contains all ten positions. Repeated observations cannot lower the count.
+
+**Evidence.** At 131,072 literals the region is 65,546 bytes. The other 65,536 bytes can all change freely for admission. All ten targeted corruptions were rejected at each sampled size.
+[Derivation and limits](ZstdPairOptimal.md).
+
+**Next.** Select the specialization by proving an exact book recognizer.
+
+## 256.21 · Recognize the codebook once and reuse the dispatch
+
+**Proof.** The recognizer returns a precisely matching origin if and only if the complete book is the corresponding flat book. Both decode and validation dispatch agree with their general counterparts.
+
+**Evidence.** All 241 books routed correctly for one and four streams, with shortened or incomplete inputs rejected and a synthetic alternative left to fallback.
+[Derivation and limits](ZstdPairDispatch.md).
+
+**Next.** Integrate the specialization at the literal-section parser.
+
+## 256.22 · Full literal-section substitution
+
+**Proof.** For every prior book, bound and byte string the specialized parser agrees with the baseline. Acceptance is equivalent to a section witness, a bounded output and the exact residual suffix.
+
+**Evidence.** The 112 rows combine fresh and reused one- and four-stream inputs, suffix checks, missing-book failures and short budgets.
+[Derivation and limits](ZstdPairSection.md).
+
+**Next.** Optimize the cost of installing a flat book when the direct form is unavailable or costly.
