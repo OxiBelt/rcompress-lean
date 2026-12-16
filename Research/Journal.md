@@ -9511,3 +9511,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdChoiceFrontier.md).
 
 **Next.** Integrate direct block escapes before comparing wire prices.
+
+## 253.22 · Admit the best physical repeat blocks
+
+**Proof.** For any incoming repeat triple and either block flag, selected plans emit the charged byte count and replay correctly under either window rule. Projection is exact on each sound search domain with an answer.
+
+**Evidence.** Three widths agree with 328,235 short combinations and 18,117 larger parse and assignment witnesses.
+[Derivation and limits](ZstdChoiceBlocks.md).
+
+**Next.** Lift physical prices to standard frames and test both success and rejection.
+
+## 253.23 · Lift repeat assignments to standard frames
+
+**Proof.** One final block starting from the standard repeat state yields a valid stream with either window rule and an exact decoder credit threshold. At full depth the frame price frontier equals the translated physical optimum.
+
+**Evidence.** 29 price witnesses include two different priorities at width eight on the same 16-byte input.
+[Derivation and limits](ZstdChoiceFrames.md).
+
+**Next.** Cross-check the bytes and challenge early commitment to explicit offsets.
+
+## 253.24 · Replay concatenated repeat frames
+
+**Proof.** A nonempty list of certified frames decodes to the source concatenation, with encoded size at most the total source length plus nine bytes per frame.
+
+**Evidence.** Zstandard 1.5.7 agreed on 37 individual frame cases and a 649-byte concatenation yielding 394 source bytes.
+[Derivation and limits](ZstdChoiceVectors.md).
+
+**Next.** Quantify the loss from early block and offset selection.
+
+## 253.25 · Embed the explicit-offset frame frontier
+
+**Proof.** Every available explicit-offset price admits a weakly better repeat candidate for a complete search. This comparison retains the same literal policy, sequence tables, header and direct execution model.
+
+**Evidence.** The two-run workload saved one frame byte at 147 of 256 budgets. Sixteen gains occurred at the issue floor.
+[Derivation and limits](ZstdChoiceTradeoffs.md).
+
+**Next.** Find the first length admitting a strict frontier change and examine pruning before repricing.

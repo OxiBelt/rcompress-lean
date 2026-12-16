@@ -915,3 +915,7 @@ Each study gives its own model, scope and reproducible checks.
 - [An oracle with all four independent choices](ZstdChoiceOracle.md) enumerates legal paths, forward assignments, readdressed byte programs and issue partitions.
 - [Search parses and repeat values together](ZstdChoiceSearch.md) uses the weighted joint parser for nondeterministic repeat choices.
 - [Bound live rows by the active distance alphabet](ZstdChoiceFrontier.md) combines repeat constraints with sequence states and decoder room.
+- [Admit the best physical repeat blocks](ZstdChoiceBlocks.md) cuts off payloads that cannot improve the plain block under the direct schedule model.
+- [Lift repeat assignments to standard frames](ZstdChoiceFrames.md) adds the fixed six-byte envelope, transport profile and output credit.
+- [Replay concatenated repeat frames](ZstdChoiceVectors.md) checks offset tags and exact bytes against an independent decoder.
+- [Embed the explicit-offset frame frontier](ZstdChoiceTradeoffs.md) preserves an explicit parse and its issue schedule inside the larger assignment grammar.

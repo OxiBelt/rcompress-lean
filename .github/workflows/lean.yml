@@ -2539,3 +2539,19 @@ jobs:
       - name: Check the row profile under three decoder history caps
         run: |
           .lake/build/bin/YTableStudy | cmp - Research/Data/YTable.csv
+      - name: Compare repeat blocks with exhaustive short and factored longer products
+        run: |
+          .lake/build/bin/YBlocksStudy | cmp - Research/Data/YBlocks.csv
+      - name: Verify initial repeat frames and output-credit refusal
+        run: |
+          .lake/build/bin/YFrameStudy | cmp - Research/Data/YFrame.csv
+      - name: Check repeat-coded frames and their concatenation through the streaming decoder
+        run: |
+          .lake/build/bin/YWireStudy .lake/repeat-joint-vectors | cmp - Research/Data/YWire.csv
+          for f in .lake/repeat-joint-vectors/*.zst
+          do
+            .lake/build/bin/Pipe zstd 3 512 < "$f" | cmp - "${f%.zst}.bin"
+          done
+      - name: Check issue budgets on two-run workloads with full match depth
+        run: |
+          .lake/build/bin/YTradeStudy | cmp - Research/Data/YTrade.csv
