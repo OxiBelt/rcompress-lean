@@ -12634,3 +12634,66 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateNibbleVectors.md).
 
 **Next.** Return to two-bit-body optimality and determine which additional byte wins require changing the data trees.
+
+## 255.3 · Restart the zero-gap census at real changes
+
+**Proof.** An isolated zero string has no direct positive seed. If nonempty and entered at a change, it must contain a zero-producing command other than a previous-width repeat.
+
+**Evidence.** All gap lengths from zero to 255 meet the capacity and extra-bit equations.
+[Derivation and limits](DeflatePairCounts.md).
+
+**Next.** Charge three heavily used leaves at their actual minimum premium.
+
+## 255.31 · A four-bit premium for three busy leaves
+
+**Proof.** When three live leaves are each used at least twice, Kraft space requires at least four bits above their joint unit-price bill.
+
+**Evidence.** For two long commands and two direct unit widths the premium rises from three at one zero to four at two zeros.
+[Derivation and limits](DeflatePairTax.md).
+
+**Next.** Enumerate the affordable residual count patterns and prove their necessary properties.
+
+## 255.32 · Six residual patterns below 100 bits
+
+**Proof.** Below 100 bits both gaps together use exactly two long commands. Either one previous-value repeat is used without small zero commands, or the non-long capacity is limited to ten slots and drops at tighter prices.
+
+**Evidence.** The independent enumeration retains six count patterns with minimum relaxed prices between 92 and 99 bits.
+[Derivation and limits](DeflateResidualBounds.md).
+
+**Next.** Place the repeat using the constraint on the first zero in each gap.
+
+## 255.33 · A repeat needs a zero seed in its own gap
+
+**Proof.** With positive gaps, two long commands and a single repeat but no other zero command, each side consumes one long run. The excess of the larger side above 138 is at most six.
+
+**Evidence.** The one-repeat enumeration admits 34 interior positions. Aggregate capacity would also keep twelve unreachable values.
+[Derivation and limits](DeflateMissingSeed.md).
+
+**Next.** Use placement and price together to prove a matching lower bound.
+
+## 255.34 · Prove the exact gap-program lower bound
+
+**Proof.** Every complete dynamic spelling of a single literal at payload price two costs at least the piecewise price of the four-table construction.
+
+**Evidence.** Projecting the six count patterns onto each of 256 literal positions agrees with the constructed price at every position.
+[Derivation and limits](DeflateGapPrice.md).
+
+**Next.** Compare the closed-form result with the independent exact fixed-book header oracle.
+
+## 255.35 · Certify the minimum against a second exact optimizer
+
+**Proof.** The payload-restricted optimum is exactly the derived price for all 256 values. On each constructed pair of books the general packed header optimizer has the same header length.
+
+**Evidence.** All 256 executable oracle calls match in length. Only 42 produce identical bits. The other 214 use an equally short spelling.
+[Derivation and limits](DeflatePairMinimum.md).
+
+**Next.** Project the price separation onto rounded byte lengths and isolate forced losses.
+
+## 255.36 · Locate all 52 compulsory byte losses
+
+**Proof.** A two-bit body forces one more stored byte exactly on four intervals. Every byte-optimal spelling inside them spends at least three payload bits.
+
+**Evidence.** The 52 forced losses are one byte each. Byte 254 instead saves three bits at equal stored length with the selected writer.
+[Derivation and limits](DeflatePairPenalty.md).
+
+**Next.** Investigate which of the paired operations persist under a reversed literal stream.

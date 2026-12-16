@@ -1480,3 +1480,10 @@ import RCompress.Formats.Deflate.Coupled.WindowMinimum
 import RCompress.Formats.Deflate.Coupled.WindowStudy
 import RCompress.Formats.Deflate.Coupled.NibbleWrap
 import RCompress.Formats.Deflate.Coupled.NibbleVectors
+import RCompress.Formats.Deflate.Coupled.PairCounts
+import RCompress.Formats.Deflate.Coupled.PairTax
+import RCompress.Formats.Deflate.Coupled.ResidualBounds
+import RCompress.Formats.Deflate.Coupled.MissingSeed
+import RCompress.Formats.Deflate.Coupled.GapPrice
+import RCompress.Formats.Deflate.Coupled.PairMinimum
+import RCompress.Formats.Deflate.Coupled.PairPenalty

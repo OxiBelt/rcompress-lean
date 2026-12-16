@@ -2217,3 +2217,12 @@ jobs:
               .lake/build/bin/Pipe zlib 2 40 < "$f" | cmp - "$base.bin"
             fi
           done
+      - name: Compare CSV outputs from KCCountPairStudy through KCProfitStudy
+        run: |
+          .lake/build/bin/KCCountPairStudy | cmp - Research/Data/KCCountPair.csv
+          .lake/build/bin/KCTariffStudy | cmp - Research/Data/KCTariff.csv
+          .lake/build/bin/KCProofPairStudy | cmp - Research/Data/KCProofPair.csv
+          .lake/build/bin/KCPaidStudy | cmp - Research/Data/KCPaid.csv
+          .lake/build/bin/KCMinPairStudy | cmp - Research/Data/KCMinPair.csv
+          .lake/build/bin/KCOracleStudy | cmp - Research/Data/KCOracle.csv
+          .lake/build/bin/KCProfitStudy | cmp - Research/Data/KCProfit.csv

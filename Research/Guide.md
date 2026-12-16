@@ -1319,3 +1319,13 @@ Each study gives its own model, scope and reproducible checks.
 - [A literal-only minimum can miss a four-byte match](DeflateWindowWorkloads.md) keeps workload-specific costs and a strict counterexample.
 - [Preserve full wrapper decoding on arbitrary input](DeflateNibbleWrap.md) substitutes the paired reader inside gzip and zlib.
 - [Replay all origins and all zlib flag combinations](DeflateNibbleVectors.md) ties exact header synthesis to independent wrapper checks.
+
+## Exact cost of payload-first optimization
+
+- [Restart the zero-gap census at real changes](DeflatePairCounts.md) counts command capacity without admitting a fictitious previous zero.
+- [A four-bit premium for three busy leaves](DeflatePairTax.md) tightens the price when each live category occurs at least twice.
+- [Six residual patterns below 100 bits](DeflateResidualBounds.md) rules out every combination of a previous-value repeat and a small zero command at this budget.
+- [A repeat needs a zero seed in its own gap](DeflateMissingSeed.md) rejects twelve false candidates from merged capacity.
+- [Prove the exact gap-program lower bound](DeflateGapPrice.md) prices arbitrary complete headers with a two-bit payload.
+- [Certify the minimum against a second exact optimizer](DeflatePairMinimum.md) proves equality in length even when the programs disagree on bits.
+- [Locate all 52 compulsory byte losses](DeflatePairPenalty.md) distinguishes an unavoidable payload sacrifice from a different bit tie.
