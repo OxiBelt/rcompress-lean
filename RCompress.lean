@@ -1230,3 +1230,8 @@ import RCompress.Formats.Zstd.Reverse.DeferredKey
 import RCompress.Formats.Zstd.Reverse.DeferredPack
 import RCompress.Formats.Zstd.Reverse.DeferredWidth
 import RCompress.Formats.Zstd.Reverse.DeferredProjection
+import RCompress.Formats.Zstd.Reverse.DeferredCatalog
+import RCompress.Formats.Zstd.Reverse.DeferredCount
+import RCompress.Formats.Zstd.Reverse.DeferredUnique
+import RCompress.Formats.Zstd.Reverse.DeferredMinimum
+import RCompress.Formats.Zstd.Reverse.DeferredRows

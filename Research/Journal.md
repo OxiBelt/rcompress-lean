@@ -10384,3 +10384,48 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdDeferredProjection.md).
 
 **Next.** Compute the exact cardinality and prove a lower bound on any lossless fixed-width serialization of the full pattern.
+
+## 253.462 · Enumerate the exact compact ledger language
+
+**Proof.** The enumeration over any duplicate-free distance list contains exactly the valid in-alphabet patterns. For the active range this agrees with the wire-independent field predicate.
+
+**Evidence.** At cap eight, the catalog matches the 11,233 valid codes among 23,328 possible integer values.
+[Derivation and limits](ZstdDeferredCatalog.md).
+
+**Next.** Count the catalog analytically and prove uniqueness before using it for a bit lower bound.
+
+## 253.4621 · Derive the capacity by distance count
+
+**Proof.** For alphabet length D, the generated list length is 1 + 4D + 8D(D−1) + 32D(D−1)(D−2). This count includes multiplicities until uniqueness is proved.
+
+**Evidence.** At D = 131,071 the catalog size is 72,054,432,985,513,805. At D = 131,053 it is 72,024,751,116,396,053.
+[Derivation and limits](ZstdDeferredCount.md).
+
+**Next.** Establish the distinctness needed for a general information bound.
+
+## 253.46211 · Certify distinct compact entries
+
+**Proof.** First, second and third fields recover the corresponding loop index. Each constructor's flag list is duplicate-free, and different lengths cannot coincide.
+
+**Evidence.** Sparse and reversed alphabets agree. An alphabet containing a repeated distance yields 253 entries and only 129 different packed records.
+[Derivation and limits](ZstdDeferredUnique.md).
+
+**Next.** Apply the finite cardinality argument to arbitrary fixed-width encoders on real in-block suffixes.
+
+## 253.4622 · Prove 56 bits necessary and sufficient
+
+**Proof.** A fixed-width representation with a decoder recovering each pending list from a legal in-block normal suffix exists exactly at widths 56 or greater.
+
+**Evidence.** Five explicit orientation pairs collide after truncating the chosen representation to 55 bits. In three pairs the fees also differ.
+[Derivation and limits](ZstdDeferredMinimum.md).
+
+**Next.** Connect the catalog to a live-row bound, then investigate coarser representations for future prices only.
+
+## 253.463 · Bound a live frontier by the exact pattern catalog
+
+**Proof.** The compact position count times the exact deferred-pattern count times the decoder profile bound controls every viable frontier on the clipped graph.
+
+**Evidence.** 32 requests verify all row lengths. The last root retains 395 labels against a bound of 3,812,526,080.
+[Derivation and limits](ZstdDeferredRows.md).
+
+**Next.** Avoid dense materialization. Investigate a smaller key when the only observable effect is remaining price.

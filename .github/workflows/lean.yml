@@ -2854,3 +2854,18 @@ jobs:
       - name: Cross-check packed offsets at every retained position
         run: |
           .lake/build/bin/UKeyedStudy | cmp - Research/Data/UKeyed.csv
+      - name: Compare every code point and compact pattern on small alphabets
+        run: |
+          .lake/build/bin/UCatalogStudy | cmp - Research/Data/UCatalog.csv
+      - name: Project storage widths up to the full block window
+        run: |
+          .lake/build/bin/UCardStudy | cmp - Research/Data/UCard.csv
+      - name: Check sparse alphabets and preserve a duplicate alphabet failure
+        run: |
+          .lake/build/bin/UUniqueStudy | cmp - Research/Data/UUnique.csv
+      - name: Witness failures of truncation and distinguish state reconstruction from pricing
+        run: |
+          .lake/build/bin/UFloorStudy | cmp - Research/Data/UFloor.csv
+      - name: Compare every measured row with the active-domain storage bound
+        run: |
+          .lake/build/bin/UTableBoundStudy | cmp - Research/Data/UTableBound.csv

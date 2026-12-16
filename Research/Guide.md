@@ -1027,3 +1027,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Pack the offset ledger into one bounded integer](ZstdDeferredPack.md) uses three distance digits and five independent flags.
 - [Verify a canonical seven-byte offset record](ZstdDeferredWidth.md) checks every reachable internal cache entry at the full block window.
 - [Recover every viable pending state from 56 bits](ZstdDeferredProjection.md) proves an equality test for live states under a common search allowance.
+- [Enumerate the exact compact ledger language](ZstdDeferredCatalog.md) checks membership by distinct target selection and available flags.
+- [Derive the capacity by distance count](ZstdDeferredCount.md) counts every flag and ordered selection without allocating the large catalog.
+- [Certify distinct compact entries](ZstdDeferredUnique.md) proves disjointness of ordered distance and flag combinations.
+- [Prove 56 bits necessary and sufficient](ZstdDeferredMinimum.md) establishes a lossless fixed-width threshold for recoverable pending lists.
+- [Bound a live frontier by the exact pattern catalog](ZstdDeferredRows.md) separates the complete state count from the sparsity of individual search positions.
