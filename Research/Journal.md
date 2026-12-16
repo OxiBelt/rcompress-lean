@@ -11545,3 +11545,66 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedRunHeader.md).
 
 **Next.** Exclude other legal paths from improving these prices.
+
+## 254.144.3.2 · Classify every legal run parse by copy count
+
+**Proof.** Every supported in-budget parse in either family uses only literal zero and a distance-one copy of length ten. Its bit length plus its copy count equals 232 and there are at most seven copies.
+
+**Evidence.** The local accounting test checks 234 literal and copy tilings on lengths up to 27. It verifies the fee identity independently of scheduling.
+[Derivation and limits](DeflateLearnedRunWeight.md).
+
+**Next.** Bound the issues needed by each copy for the source-wide width.
+
+## 254.144.3.3 · Charge each ten-byte direct dependency chain
+
+**Proof.** With one byte of execution history every distance-one copy forces ten issues. An empty initial dictionary requires a leading literal. These charges and the nonempty output give the lower envelope.
+
+**Evidence.** The experiment enumerates 121,244 arrangements in each run family. With a preset and three copies, the minimum is 30 and the maximum 31 under optimal placement-specific scheduling.
+[Derivation and limits](DeflateLearnedRunIssues.md).
+
+**Next.** Prove the exact placement effect rather than relying on the observed extrema.
+
+## 254.144.3.3.1 · Determine the wide-issue cost from the first token
+
+**Proof.** When width covers output length and the allowance is one, the optimal issue count is ten per copy plus one exactly when a literal starts the nonempty path.
+
+**Evidence.** The 240 placement checks include 96 violations of the formula below the required width and none within the theorem's range.
+[Derivation and limits](DeflateLearnedRunPlacement.md).
+
+**Next.** Construct physical token sequences and schedules attaining the lower bound for all eight copy counts.
+
+## 254.144.3.4 · Attain every cost with a legal direct program
+
+**Proof.** For both headers and all k from zero through seven, a specified sequence expands correctly and admits a physical spelling at 232−k bits and the predicted minimum issues.
+
+**Evidence.** All sixteen explicit task lists match their predicted counts and the optimized solver returns each price. Each block decodes with the requested history.
+[Derivation and limits](DeflateLearnedRunOptima.md).
+
+**Next.** Show there are no missing efficient prices in either direction.
+
+## 254.144.3.5 · Recover eight bit prices and the stored-size frontier
+
+**Proof.** At width N the entire bit frontier is (232−k,max(1,s+10k)) for k from zero to seven, with s the emitted seed length. All legal streams occupy 29 bytes and the byte frontier contains only (29,1).
+
+**Evidence.** The twelve verified layout and jump implementations all recover the expected frontier for each seed convention.
+[Derivation and limits](DeflateLearnedRunFront.md).
+
+**Next.** Bound how many efficient bit prices can ever share a byte count.
+
+## 254.144.3.6 · Prove an eight-point capacity per byte count
+
+**Proof.** A duplicate-free family of efficient two-coordinate prices with one rounded byte size has at most eight elements. Both run families reach this bound.
+
+**Evidence.** The width sweep finds all eight entries from width two through the tested upper widths. At width one there is only one efficient bit price.
+[Derivation and limits](DeflateLearnedRunBuckets.md).
+
+**Next.** Prove how much issue cost can be hidden by seven bits of alignment.
+
+## 254.144.3.7 · Attain maximum issue loss at fixed output size
+
+**Proof.** Every minimum-bit solution at width N takes N issues. The equal-byte literal solution takes one. All seven other efficient bit prices lose their rounded efficiency.
+
+**Evidence.** Both endpoint streams have 29 bytes. At their respective widths the observed penalties are 69 issues with the preset and 70 issues without one.
+[Derivation and limits](DeflateLearnedRunSharp.md).
+
+**Next.** Find the correct issue formula and a better placement for arbitrary widths.

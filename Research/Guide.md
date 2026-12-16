@@ -1171,3 +1171,10 @@ Each study gives its own model, scope and reproducible checks.
 ## Sharp equal-byte schedules for overlapping copies
 
 - [Construct an eight-price run family](DeflateLearnedRunHeader.md) fixes two legal headers to align the entire trade-off within one byte.
+- [Classify every legal run parse by copy count](DeflateLearnedRunWeight.md) proves exact bit accounting without a giant product enumeration.
+- [Charge each ten-byte direct dependency chain](DeflateLearnedRunIssues.md) obtains a lower bound on all physical schedules at each bit price.
+- [Determine the wide-issue cost from the first token](DeflateLearnedRunPlacement.md) isolates the one-issue difference between two placements.
+- [Attain every cost with a legal direct program](DeflateLearnedRunOptima.md) closes the lower bound by constructing actual schedules and compressed bytes.
+- [Recover eight bit prices and the stored-size frontier](DeflateLearnedRunFront.md) separates physical token choices from the exact prices they realize.
+- [Prove an eight-point capacity per byte count](DeflateLearnedRunBuckets.md) makes the maximum rounding collapse independent of the codec.
+- [Attain maximum issue loss at fixed output size](DeflateLearnedRunSharp.md) joins the shortest bit cost, largest padding difference and maximum direct issue spread.

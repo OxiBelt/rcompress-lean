@@ -3258,3 +3258,24 @@ jobs:
       - name: Check the two run books and sixteen monotone issue witnesses
         run: |
           .lake/build/bin/JLongSeedStudy | cmp - Research/Data/JLongSeed.csv
+      - name: Compare exact charges to literal and copy tilings
+        run: |
+          .lake/build/bin/JLongWeightStudy | cmp - Research/Data/JLongWeight.csv
+      - name: Enumerate and compare all run tilings under the period model
+        run: |
+          .lake/build/bin/JLongLowerStudy | cmp - Research/Data/JLongLower.csv
+      - name: Test placement independence and smaller-width counterexamples
+        run: |
+          .lake/build/bin/JLongRoleStudy | cmp - Research/Data/JLongRole.csv
+      - name: Match all sixteen witness schedules to the joint search
+        run: |
+          .lake/build/bin/JLongWitnessStudy | cmp - Research/Data/JLongWitness.csv
+      - name: Cross every learned search variant on the full eight-point run pair
+        run: |
+          .lake/build/bin/JLongFrontStudy | cmp - Research/Data/JLongFront.csv
+      - name: Check rounded bucket widths across twenty lane regimes
+        run: |
+          .lake/build/bin/JColWidthStudy | cmp - Research/Data/JColWidth.csv
+      - name: Separate minimum bits from maximum issue savings without changing bytes
+        run: |
+          .lake/build/bin/JLongSharpStudy | cmp - Research/Data/JLongSharp.csv

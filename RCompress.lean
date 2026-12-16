@@ -1359,3 +1359,10 @@ import RCompress.Formats.Deflate.Learned.LearnedIssueGap
 import RCompress.Formats.Deflate.Learned.LearnedSeven
 import RCompress.Formats.Deflate.Learned.LearnedByteChoices
 import RCompress.Formats.Deflate.Learned.LearnedRunHeader
+import RCompress.Formats.Deflate.Learned.LearnedRunWeight
+import RCompress.Formats.Deflate.Learned.LearnedRunIssues
+import RCompress.Formats.Deflate.Learned.LearnedRunPosition
+import RCompress.Formats.Deflate.Learned.LearnedRunOptima
+import RCompress.Formats.Deflate.Learned.LearnedRunFront
+import RCompress.Formats.Deflate.Learned.LearnedRunBuckets
+import RCompress.Formats.Deflate.Learned.LearnedRunSharp
