@@ -1341,3 +1341,9 @@ Each study gives its own model, scope and reproducible checks.
 - [A witness for every accepting pair stream](ZstdPairInversion.md) proves canonical re-encoding even on arbitrary input.
 - [Full reader equality on malformed payloads](ZstdPairEquality.md) permits substituting the specialized reader at a verified dispatch point.
 - [One byte decides single-stream payload validity](ZstdPairAdmission.md) reduces admission at a known length to one terminal-byte probe.
+- [The four-stream byte premium by residue](ZstdPairFourSize.md) prices the jump table and all four stop markers before encoding.
+- [Writing all four lanes from predicted extents](ZstdPairFourWriter.md) removes data-dependent jump calculation for flat books.
+- [Decoding with three predicted cuts](ZstdPairFourReader.md) uses equality with the general reader to preserve every rejection.
+- [Early literal availability versus issue rounds](ZstdPairCritical.md) separates two benefits often ascribed to physical splitting.
+- [Expanding each physical byte without a bit cursor](ZstdPairIndependent.md) removes the serial Huffman traversal inside the flat-book specialization.
+- [An optimal width-parametric issue schedule](ZstdPairStriping.md) proves scalar equivalence and the capacity lower bound for regrouped bytes.

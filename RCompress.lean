@@ -1496,3 +1496,9 @@ import RCompress.Formats.Zstd.Huffman.Pairs.ForwardRead
 import RCompress.Formats.Zstd.Huffman.Pairs.PairValidity
 import RCompress.Formats.Zstd.Huffman.Pairs.StreamInversion
 import RCompress.Formats.Zstd.Huffman.Pairs.LengthMarker
+import RCompress.Formats.Zstd.Huffman.Pairs.StreamLayout
+import RCompress.Formats.Zstd.Huffman.Pairs.LaneEncoder
+import RCompress.Formats.Zstd.Huffman.Pairs.LaneDecoder
+import RCompress.Formats.Zstd.Huffman.Pairs.FourCosts
+import RCompress.Formats.Zstd.Huffman.Pairs.ParallelPairs
+import RCompress.Formats.Zstd.Huffman.Pairs.LaneTiming

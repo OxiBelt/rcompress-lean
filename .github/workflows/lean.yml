@@ -2237,3 +2237,11 @@ jobs:
           .lake/build/bin/KLSoundStudy | cmp - Research/Data/KLSound.csv
           .lake/build/bin/KLDecodeStudy | cmp - Research/Data/KLDecode.csv
           .lake/build/bin/KLMarkerStudy | cmp - Research/Data/KLMarker.csv
+      - name: Compare CSV outputs from KLSizesStudy through KLLaneStudy
+        run: |
+          .lake/build/bin/KLSizesStudy | cmp - Research/Data/KLSizes.csv
+          .lake/build/bin/KLSplitStudy | cmp - Research/Data/KLSplit.csv
+          .lake/build/bin/KLFourStudy | cmp - Research/Data/KLFour.csv
+          .lake/build/bin/KLScheduleStudy | cmp - Research/Data/KLSchedule.csv
+          .lake/build/bin/KLWaveStudy | cmp - Research/Data/KLWave.csv
+          .lake/build/bin/KLLaneStudy | cmp - Research/Data/KLLane.csv
