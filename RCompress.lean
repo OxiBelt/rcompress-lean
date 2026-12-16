@@ -1468,3 +1468,9 @@ import RCompress.Formats.Deflate.Coupled.NibbleScan
 import RCompress.Formats.Deflate.Coupled.NibbleSuccess
 import RCompress.Formats.Deflate.Coupled.NibbleInversion
 import RCompress.Formats.Deflate.Coupled.NibbleDecode
+import RCompress.Formats.Deflate.Coupled.NibbleStore
+import RCompress.Formats.Deflate.Coupled.WindowFeasibility
+import RCompress.Formats.Deflate.Coupled.WindowEndpoints
+import RCompress.Formats.Deflate.Coupled.WindowChoice
+import RCompress.Formats.Deflate.Coupled.WindowEncoder
+import RCompress.Formats.Deflate.Coupled.WindowFrontier

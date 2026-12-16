@@ -1304,3 +1304,12 @@ Each study gives its own model, scope and reproducible checks.
 - [Preserve all prior output and the exact byte suffix](DeflateNibbleSuccess.md) proves successful scanning for the byte grammar including nonzero padding.
 - [Prove a grammar witness for every successful scan](DeflateNibbleInversion.md) supplies the inverse required for rejection equivalence.
 - [Preserve the entire complete-profile stream decoder](DeflateNibbleDecode.md) proves equivalence on success and rejection for every input.
+
+## Window selection and end-to-end experiments
+
+- [Write the lead and pairs directly into an array](DeflateNibbleStore.md) proves a precise output allocation and round trip.
+- [Reduce a block to its interval of eligible starts](DeflateWindowFeasibility.md) proves the endpoint update and chunk merge rules.
+- [Two endpoint prices suffice](DeflateWindowEndpoints.md) proves the restricted minimum with two comparisons of the residuals.
+- [Choose an admissible window with minimum output size](DeflateWindowChoice.md) returns an explicit miss when the interval is empty.
+- [Compose automatic admission and direct emission](DeflateWindowEncoder.md) provides a checked option-valued compression candidate.
+- [Sharp thresholds against stored and fixed literals](DeflateWindowBreakEven.md) gives universal crossing points and their witnesses.

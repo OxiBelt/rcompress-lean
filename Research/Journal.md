@@ -12526,3 +12526,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateNibbleDecode.md).
 
 **Next.** Connect the array writer to the three reader policies.
+
+## 255.29.94 · Write the lead and pairs directly into an array
+
+**Proof.** An initial array followed by direct pushes equals appending the mathematical payload. Final logical size is the lead length plus floor(n / 2) + 1.
+
+**Evidence.** The three-tier test includes 65,535 and 65,536 source bytes, comparing exact and insufficient output limits.
+[Derivation and limits](DeflateNibbleStore.md).
+
+**Next.** Reduce the feasible window choices using source extrema.
+
+## 255.29.941 · Reduce a block to its interval of eligible starts
+
+**Proof.** Intersecting starts in the range x − 14 through x for every byte, clipped to 0 through 241, gives exactly all eligible origins. A nonempty input spans at most fifteen starts.
+
+**Evidence.** All 32,896 ordered extrema pairs pass the membership and split tests. 3,735 are feasible and 270 give a single possible start.
+[Derivation and limits](DeflateWindowFeasibility.md).
+
+**Next.** Find the minimum header without examining all feasible starts.
+
+## 255.29.942 · Two endpoint prices suffice
+
+**Proof.** For every feasible origin, one endpoint has a residual no greater. The header length is monotone in the residual.
+
+**Evidence.** The two-endpoint choice matches exhaustive enumeration for all 3,735 feasible extrema pairs. Always using either fixed endpoint loses 420 bytes in aggregate.
+[Derivation and limits](DeflateWindowEndpoints.md).
+
+**Next.** Lift the best endpoint to an option-valued encoder.
+
+## 255.29.943 · Choose an admissible window with minimum output size
+
+**Proof.** Success gives an eligible start and minimum array size against every eligible template. For singleton input it selects a compact lead exactly on the 80-value class.
+
+**Evidence.** On 256 one-byte sources the aligned choice attains the global minimum 120 times. The other 136 cost one extra byte.
+[Derivation and limits](DeflateWindowChoice.md).
+
+**Next.** Connect selection and emission without a partial interface to the writer.
+
+## 255.29.944 · Compose automatic admission and direct emission
+
+**Proof.** Every success yields a complete stream, the shortest eligible template and a bound of 14 + floor(n / 2) bytes. Failure is equivalent to absence of an eligible start.
+
+**Evidence.** Sixteen span workloads show the change from universal admission at spread 14 to rejection at 15.
+[Derivation and limits](DeflateWindowEncoder.md).
+
+**Next.** Compare this family to cheaper literal-only block types.
+
+## 255.29.945 · Sharp thresholds against stored and fixed literals
+
+**Proof.** On eligible windows the paired writer loses to fixed literals through 14 bytes, is no larger from 23 and wins from 25. It wins against stored output from 19.
+
+**Evidence.** The study checks 574 boundary examples. Theorems include ties at 15 and 24, a fixed win at 22 and a stored tie at 18.
+[Derivation and limits](DeflateWindowBreakEven.md).
+
+**Next.** Combine all signals needed by a one-pass selector.

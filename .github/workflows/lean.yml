@@ -3625,3 +3625,21 @@ jobs:
       - name: Compare all three fallback policies on admitted and rejected streams
         run: |
           .lake/build/bin/KNExecStudy | cmp - Research/Data/KNExec.csv
+      - name: Round-trip pair payloads through 65,536 literal bytes
+        run: |
+          .lake/build/bin/KNStoreStudy | cmp - Research/Data/KNStore.csv
+      - name: Check every ordered byte-extrema pair and its split reduction
+        run: |
+          .lake/build/bin/KNBoundsStudy | cmp - Research/Data/KNBounds.csv
+      - name: Compare both endpoints to all 242 origins on each feasible byte range
+        run: |
+          .lake/build/bin/KNOriginStudy | cmp - Research/Data/KNOrigin.csv
+      - name: Compare aligned single-byte output to the global dynamic optimum
+        run: |
+          .lake/build/bin/KNChooseStudy | cmp - Research/Data/KNChoose.csv
+      - name: Check the admission boundary on 16 input spans
+        run: |
+          .lake/build/bin/KNAutoStudy | cmp - Research/Data/KNAuto.csv
+      - name: Replay bit widths around every guaranteed comparison threshold
+        run: |
+          .lake/build/bin/KNFrontStudy | cmp - Research/Data/KNFront.csv
