@@ -1,0 +1,17 @@
+case,all,bytes,compositions,naive16bitMisses,collisions
+0,false,0,144,0,144
+0,true,0,144,0,144
+1,false,1,144,0,144
+1,true,1,144,0,144
+2,false,3,144,0,38
+2,true,3,144,0,38
+3,false,5,144,0,26
+3,true,5,144,0,12
+4,false,4,144,0,12
+4,true,4,144,0,12
+5,false,4,144,21,12
+5,true,4,144,21,12
+6,false,8,144,21,12
+6,true,8,144,21,12
+7,false,6,144,0,38
+7,true,6,144,21,12

@@ -14407,3 +14407,147 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdRobustVectors.md).
 
 **Next.** Keep workload-specific policies and test their data-access costs independently of the byte-optimization claims.
+
+## 261 · Finding Shared Brotli shift boundaries
+
+**Proof.** A disjoint prefix test agrees with the decoder's shift step for every byte and parameter. A step consumes between one and four positions before truncation.
+
+**Evidence.** Sixteen starting bytes give different requested widths for Shift and Ferment.
+[Derivation and limits](BrotliShiftLeader.md).
+
+**Next.** Separate preserved tags from the payload to avoid a UTF-8 validity assumption.
+
+## 261.01 · Factor a scalar into fixed tags and a residue
+
+**Proof.** Every payload is smaller than its associated modulus. The identity case uses modulus one and keeps the original group.
+
+**Evidence.** The 65,536 trials vary every leader, four available lengths and 64 follower patterns.
+[Derivation and limits](BrotliShiftFields.md).
+
+**Next.** Recover the raw bytes exactly from the proposed representation.
+
+## 261.02 · Recover the exact octets from a scalar image
+
+**Proof.** Reconstruction is a left inverse on every list. Identical images imply identical original bytes.
+
+**Evidence.** All 458,752 constructed groups of lengths zero through six round-tripped, including 47,104 active cases.
+[Derivation and limits](BrotliShiftReconstruct.md).
+
+**Next.** Prove legality and the other direction of the reconstruction contract.
+
+## 261.03 · Characterize the legal fixed fields
+
+**Proof.** Every parsed shape is legal. Assembling any natural value under a legal shape and reading it again returns the same shape and the value modulo its width.
+
+**Evidence.** All 9,984 tag and payload trials passed across twelve boundary leaders.
+[Derivation and limits](BrotliShiftLegal.md).
+
+**Next.** Specify the transformation by equations on the two images.
+
+## 261.04 · A modular action with an independent byte relation
+
+**Proof.** The executable move is equivalent to Changes. Zero is the identity, moduli are invariant and successive moves add.
+
+**Evidence.** Ten inputs each passed 65,536 displacement and composition checks. A one-byte ASCII group stayed unchanged for 512 of those displacements.
+[Derivation and limits](BrotliShiftAction.md).
+
+**Next.** Check the walker's next boundary after rewriting a group.
+
+## 261.05 · Stable boundaries despite changing follower classes
+
+**Proof.** A move preserves total extent and the requested width at the original start.
+
+**Evidence.** Among 65,536 four-byte trials there were 2,048 changed groups. In 960 the classification of at least one follower changed. No group changed its start width.
+[Derivation and limits](BrotliShiftExtent.md).
+
+**Next.** Embed signed parameters in a common ring.
+
+## 261.06 · A common signed displacement for all scalar widths
+
+**Proof.** The embedding is injective, agrees with the decoder's sign extension modulo every group width and recovers the input in the low 16 bits.
+
+**Evidence.** All 65,536 parameters agreed with signed integer arithmetic and the decoder at the four nontrivial moduli.
+[Derivation and limits](BrotliShiftSigned.md).
+
+**Next.** Connect the abstract move to the scalar decoder on complete and truncated inputs.
+
+## 261.07 · Match complete and truncated scalar operations
+
+**Proof.** A short group stays unchanged. At the required width the signed modular move agrees with shifted for every leading byte and legal parameter.
+
+**Evidence.** Nine displacements, 64 follower patterns, 256 leaders and every available prefix through the requested width matched the existing unit walker.
+[Derivation and limits](BrotliShiftLocal.md).
+
+**Next.** Lift local equality to sequences without assuming a valid character encoding.
+
+## 261.08 · An exact partition for arbitrary byte words
+
+**Proof.** The splitter terminates, flattens to its input and returns between ceiling(n/4) and n nonempty groups. Only the final one can be short.
+
+**Evidence.** All 330 combinations of repeated leaders and lengths zero through 32 met the independently computed group count and tail shape.
+[Derivation and limits](BrotliShiftPartition.md).
+
+**Next.** Show that rewriting a word preserves its partition.
+
+## 261.09 · Reusing a segmentation across candidate parameters
+
+**Proof.** Every legal partition is canonical. Both shift modes preserve that partition, including the exact location and length of a short final piece.
+
+**Evidence.** All 65,536 parameter, mode and word trials preserved every boundary.
+[Derivation and limits](BrotliShiftBoundary.md).
+
+**Next.** Replace repeated rediscovery of the partition by an independent relation on paired groups.
+
+## 261.1 · Specify ShiftFirst and ShiftAll by paired partitions
+
+**Proof.** The execution function satisfies Rewrites if and only if it produces the requested word. The first-only rule copies the entire remaining partition verbatim.
+
+**Evidence.** In 1,280 two-byte trials the two modes differed exactly when the first requested width was one and the second byte was below 128.
+[Derivation and limits](BrotliShiftRewrite.md).
+
+**Next.** Refine the existing dictionary execution to this specification.
+
+## 261.11 · From RFC byte equations to the existing dictionary walker
+
+**Proof.** For all byte strings, both modes and all 16-bit parameters, applyUnits returns a word exactly when the signed Rewrites relation holds.
+
+**Evidence.** The 114,688 comparisons over lengths zero through 31 included truncated endings and arbitrary follower classes.
+[Derivation and limits](BrotliShiftRefinement.md).
+
+**Next.** Test how successive displacements compose and when different values collide.
+
+## 261.12 · Compose shifts without losing the sign
+
+**Proof.** Two moves on one group agree exactly modulo that group's capacity. Successive whole-word moves in one mode add as unrestricted displacements.
+
+**Evidence.** Wrapping two parameter words at 16 bits before sign extension was wrong in 105 of 2,304 trials.
+[Derivation and limits](BrotliShiftComposition.md).
+
+**Next.** Find the exact modulus needed by the whole word.
+
+## 261.13 · One controlling group for a mixed-width word
+
+**Proof.** Every participating modulus divides the maximum. The pivot transforms equivariantly and its value rotates modulo that maximum.
+
+**Evidence.** The 32,768 trials checked phase, divisibility and selection for both modes, including empty and truncated groups.
+[Derivation and limits](BrotliShiftPivot.md).
+
+**Next.** Determine the exact period and a canonical representative.
+
+## 261.14 · Canonical representatives for unrestricted shifts
+
+**Proof.** Whole-word moves agree exactly modulo the pivot period. Removing its phase gives a zero-phase key. Applying the stored phase reconstructs the original bytes.
+
+**Evidence.** For 18 word and mode pairs, sampling the first 513 shifts gave exactly the smaller of 513 and the proved period as distinct words.
+[Derivation and limits](BrotliShiftOrbit.md).
+
+**Next.** Test target membership using equality of canonical representatives.
+
+## 261.15 · An exact normalized-key test for a proposed parameter
+
+**Proof.** A move gives the target exactly when the normalized keys agree and its residue equals the target phase minus the source phase.
+
+**Evidence.** All 43,008 queries agreed with direct execution. In the length-31 all-groups row, 390 of 903 equal-key candidates failed the proposed phase check.
+[Derivation and limits](BrotliShiftSignature.md).
+
+**Next.** Invert the residue equation over the finite set of legal wire parameters.

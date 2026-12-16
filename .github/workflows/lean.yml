@@ -2486,3 +2486,21 @@ jobs:
             zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
             .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
           done
+      - name: Compare CSV outputs from LSHeadStudy through LSEqualityStudy
+        run: |
+          .lake/build/bin/LSHeadStudy | cmp - Research/Data/LSHead.csv
+          .lake/build/bin/LSImageStudy | cmp - Research/Data/LSImage.csv
+          .lake/build/bin/LSJoinStudy | cmp - Research/Data/LSJoin.csv
+          .lake/build/bin/LSReadStudy | cmp - Research/Data/LSRead.csv
+          .lake/build/bin/LSActStudy | cmp - Research/Data/LSAct.csv
+          .lake/build/bin/LSKeepStudy | cmp - Research/Data/LSKeep.csv
+          .lake/build/bin/LSDeltaStudy | cmp - Research/Data/LSDelta.csv
+          .lake/build/bin/LSScalarStudy | cmp - Research/Data/LSScalar.csv
+          .lake/build/bin/LSSplitStudy | cmp - Research/Data/LSSplit.csv
+          .lake/build/bin/LSStableStudy | cmp - Research/Data/LSStable.csv
+          .lake/build/bin/LSPiecesStudy | cmp - Research/Data/LSPieces.csv
+          .lake/build/bin/LSRoundStudy | cmp - Research/Data/LSRound.csv
+          .lake/build/bin/LSGroupStudy | cmp - Research/Data/LSGroup.csv
+          .lake/build/bin/LSPivotStudy | cmp - Research/Data/LSPivot.csv
+          .lake/build/bin/LSOrbitStudy | cmp - Research/Data/LSOrbit.csv
+          .lake/build/bin/LSEqualityStudy | cmp - Research/Data/LSEquality.csv

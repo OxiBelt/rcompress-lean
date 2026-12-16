@@ -1546,3 +1546,22 @@ Each study gives its own model, scope and reproducible checks.
 - [A free table for every adverse tie batch](ZstdGuaranteedTies.md) protects the delayed opportunity across any number of spacer chunks.
 - [Removing the entire fourteen-byte-per-cut loss](ZstdEliminateTieLoss.md) recovers the global minimum at every horizon on the delayed-tie family.
 - [Replaying insured and ordinary choices with external decoders](ZstdRobustVectors.md) exports complete adverse, beneficial and mixed-policy vectors.
+
+## Shared Brotli scalar actions and exact inverse search
+
+- [Finding Shared Brotli shift boundaries](BrotliShiftLeader.md) classifies every leading byte and separates the two dictionary walkers.
+- [Factor a scalar into fixed tags and a residue](BrotliShiftFields.md) bounds each payload in one of five rings.
+- [Recover the exact octets from a scalar image](BrotliShiftReconstruct.md) proves that the image loses no information.
+- [Characterize the legal fixed fields](BrotliShiftLegal.md) proves exact payload reduction when assembling a scalar.
+- [A modular action with an independent byte relation](BrotliShiftAction.md) specifies the shift by unchanged tags and a residue equation.
+- [Stable boundaries despite changing follower classes](BrotliShiftExtent.md) identifies the positions at which a walk may safely resume.
+- [A common signed displacement for all scalar widths](BrotliShiftSigned.md) places every 16-bit parameter in the 21-bit ring.
+- [Match complete and truncated scalar operations](BrotliShiftLocal.md) connects the independent image equations to the decoder.
+- [An exact partition for arbitrary byte words](BrotliShiftPartition.md) isolates the only possible short group.
+- [Reusing a segmentation across candidate parameters](BrotliShiftBoundary.md) proves that shifting and then splitting recovers the shifted pieces.
+- [Specify ShiftFirst and ShiftAll by paired partitions](BrotliShiftRewrite.md) handles a first group that cannot change.
+- [From RFC byte equations to the existing dictionary walker](BrotliShiftRefinement.md) proves the decoder's shift actions correct under the independent specification.
+- [Compose shifts without losing the sign](BrotliShiftComposition.md) gives a counterexample to narrowing the combined displacement too early.
+- [One controlling group for a mixed-width word](BrotliShiftPivot.md) selects the first widest active group and tracks its phase.
+- [Canonical representatives for unrestricted shifts](BrotliShiftOrbit.md) reduces word equality to an orbit key and phase.
+- [An exact normalized-key test for a proposed parameter](BrotliShiftSignature.md) separates orbit membership from the required displacement.
