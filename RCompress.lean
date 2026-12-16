@@ -1535,3 +1535,10 @@ import RCompress.Formats.Zstd.Huffman.Reduction.PositiveMass
 import RCompress.Formats.Zstd.Huffman.Reduction.TailNormal
 import RCompress.Formats.Zstd.Huffman.Reduction.TailMinimum
 import RCompress.Formats.Zstd.Huffman.Reduction.PrefixCost
+import RCompress.Formats.Zstd.Huffman.Reduction.ObservedProjection
+import RCompress.Formats.Zstd.Huffman.Reduction.SpreadProjection
+import RCompress.Formats.Zstd.Huffman.Reduction.RetainedCells
+import RCompress.Formats.Zstd.Huffman.Reduction.VisibleIndex
+import RCompress.Formats.Zstd.Huffman.Reduction.QuoteInvariance
+import RCompress.Formats.Zstd.Huffman.Reduction.RewriteCost
+import RCompress.Formats.Zstd.Huffman.Reduction.TailChoice

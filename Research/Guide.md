@@ -1386,3 +1386,10 @@ Each study gives its own model, scope and reproducible checks.
 - [A compact family of unused-symbol suffixes](ZstdTailArrange.md) reduces the free layout to the position of at most one positive count.
 - [Merging unused positive counts without paying more](ZstdTailMerge.md) proves that some compact placement dominates every legal suffix on bits and slots.
 - [Putting the two visible counts back](ZstdTailPrefix.md) preserves nonincrease through the count prefix and byte rounding.
+- [Project the spread before constructing the table](ZstdSpreadProjection.md) retains exactly the symbol distinctions needed for binary weights.
+- [Why conserving only total mass fails](ZstdSpreadReservations.md) shows that the reserved-cell count must also be tracked in this reduction.
+- [Reusing inverse indices after suffix replacement](ZstdSpreadSource.md) preserves the entire ordered list of source states for each visible symbol.
+- [Transporting the full two-state trace](ZstdSpreadEdges.md) proves that the original update bits remain legal after the exchange.
+- [Reuse the same compressed payload after a count rewrite](ZstdSpreadReplay.md) preserves all binary decoding witnesses in both directions.
+- [A legal no-growth replacement of a compressed weight field](ZstdSpreadReplacement.md) combines the count reduction with payload transport and count validity.
+- [The minimum representative of a reservation class](ZstdSpreadRepresentative.md) selects the cheapest placement and proves a simultaneous fee and slot bound.

@@ -2288,3 +2288,12 @@ jobs:
           .lake/build/bin/KOFormStudy | cmp - Research/Data/KOForm.csv
           .lake/build/bin/KOMergeStudy | cmp - Research/Data/KOMerge.csv
           .lake/build/bin/KOPrefixStudy | cmp - Research/Data/KOPrefix.csv
+      - name: Compare CSV outputs from KOMapStudy through KOArrangeStudy
+        run: |
+          .lake/build/bin/KOMapStudy | cmp - Research/Data/KOMap.csv
+          .lake/build/bin/KOSpreadStudy | cmp - Research/Data/KOSpread.csv
+          .lake/build/bin/KOSourceStudy | cmp - Research/Data/KOSource.csv
+          .lake/build/bin/KOEdgeStudy | cmp - Research/Data/KOEdge.csv
+          .lake/build/bin/KOSaveStudy | cmp - Research/Data/KOSave.csv
+          .lake/build/bin/KOTableStudy | cmp - Research/Data/KOTable.csv
+          .lake/build/bin/KOArrangeStudy | cmp - Research/Data/KOArrange.csv

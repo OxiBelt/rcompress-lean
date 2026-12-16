@@ -13129,3 +13129,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdTailPrefix.md).
 
 **Next.** Prove that the actual entropy machine on observed symbols also survives the replacement.
+
+## 257.06 · Project the spread before constructing the table
+
+**Proof.** Two suffixes with the same mass and reservation count produce identical projected placement lists when the first two signed counts are fixed.
+
+**Evidence.** All 4,366 projected placements matched, although the full placements changed in 4,290 trials.
+[Derivation and limits](ZstdSpreadProjection.md).
+
+**Next.** Commute the projection through physical scatter.
+
+## 257.07 · Why conserving only total mass fails
+
+**Proof.** Projection commutes with array scatter. Matching reservation counts preserve the projected symbol table and the location lists for zero and one.
+
+**Evidence.** Of 110 changes to a positive reservation count at fixed tail mass, 91 changed the visible spread compared with zero reservations.
+[Derivation and limits](ZstdSpreadReservations.md).
+
+**Next.** Recover the ordered state lists and their inverse indices.
+
+## 257.08 · Reusing inverse indices after suffix replacement
+
+**Proof.** Under equal head counts, fitted mass and matching reservation count, both the source list and the inverse index agree for symbols zero and one.
+
+**Evidence.** The 128 groups checked 4,704 peer comparisons involving 99,216 source positions at both table sizes.
+[Derivation and limits](ZstdSpreadSource.md).
+
+**Next.** Prove equality of actual transition intervals, including the stopping cells.
+
+## 257.09 · Transporting the full two-state trace
+
+**Proof.** Equal ordered sources and layouts at equal accuracy give the same interval at the same state. Every transition and both terminal observations can be transported.
+
+**Evidence.** The checks compared 28,400 active cells and observed 5,436 changes elsewhere in the tables.
+[Derivation and limits](ZstdSpreadEdges.md).
+
+**Next.** Use the trace result to transfer arbitrary binary payloads between valid tables.
+
+## 257.1 · Reuse the same compressed payload after a count rewrite
+
+**Proof.** If both related tables satisfy the description grammar, a fixed byte string decodes to a particular binary word under one exactly when it does under the other.
+
+**Evidence.** The 420 configurations exercised 1,988 arrangement positions with the original payload bytes.
+[Derivation and limits](ZstdSpreadReplay.md).
+
+**Next.** Close the remaining validity and price obligations for the substituted description.
+
+## 257.11 · A legal no-growth replacement of a compressed weight field
+
+**Proof.** For binary observations and an active second count, a shorter fitted suffix of equal reservation count and no greater fee yields a valid complete form no larger than the rival.
+
+**Evidence.** Across 2,020 substitutions the emitted payloads matched in every case. The complete descriptions shortened 1,225 times and tied 795 times.
+[Derivation and limits](ZstdSpreadReplacement.md).
+
+**Next.** Make the canonical suffix selection executable and prove it globally optimal within its class.
+
+## 257.12 · The minimum representative of a reservation class
+
+**Proof.** At fixed residual mass and reservation count, the representative uses no more slots or bits than any legal count tail. The interior-position counterexample is kernel checked.
+
+**Evidence.** All 76 small classes compared successfully against full enumeration of their tested slot range.
+[Derivation and limits](ZstdSpreadRepresentative.md).
+
+**Next.** Enumerate only one representative per class at the two supported accuracies.
