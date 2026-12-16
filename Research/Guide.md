@@ -1164,3 +1164,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Exhibit a four-byte rounding loss](DeflateLearnedRounding.md) certifies an actual transmitted header, two streams and a complete product.
 - [Prove a sharp minimum of four combined bytes](DeflateLearnedMinimal.md) rules out any such displacement on shorter unseeded input.
 - [Reach the three-byte minimum with a preset](DeflateLearnedSeeded.md) exposes the interaction between history allowance and rounding.
+- [Bound the loss in direct issues](DeflateLearnedIssueGap.md) derives a count ceiling at fixed output length and width.
+- [Attain the full seven-bit difference](DeflateLearnedSeven.md) shows how header alignment can erase the maximum possible bit saving.
+- [Decide exactly when rounding displaces a winner](DeflateLearnedByteChoices.md) identifies strictly shorter schedules inside the same byte bucket.
+
+## Sharp equal-byte schedules for overlapping copies
+
+- [Construct an eight-price run family](DeflateLearnedRunHeader.md) fixes two legal headers to align the entire trade-off within one byte.

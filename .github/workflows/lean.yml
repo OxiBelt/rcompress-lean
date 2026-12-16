@@ -3246,3 +3246,15 @@ jobs:
       - name: Cross a seeded rounding witness with history and width changes
         run: |
           .lake/build/bin/JSeededStudy | cmp - Research/Data/JSeeded.csv
+      - name: Check width and issue ceilings across exhaustive seeded schedules
+        run: |
+          .lake/build/bin/JGapBoundStudy | cmp - Research/Data/JGapBound.csv
+      - name: Check rounding sensitivity across nineteen training histograms
+        run: |
+          .lake/build/bin/JSevenStudy | cmp - Research/Data/JSeven.csv
+      - name: Verify strict equal-byte witnesses against independent products
+        run: |
+          .lake/build/bin/JByteCaseStudy | cmp - Research/Data/JByteCase.csv
+      - name: Check the two run books and sixteen monotone issue witnesses
+        run: |
+          .lake/build/bin/JLongSeedStudy | cmp - Research/Data/JLongSeed.csv

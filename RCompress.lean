@@ -1355,3 +1355,7 @@ import RCompress.Formats.Deflate.Learned.LearnedBytes
 import RCompress.Formats.Deflate.Learned.LearnedRounding
 import RCompress.Formats.Deflate.Learned.LearnedMinimal
 import RCompress.Formats.Deflate.Learned.LearnedRoundedLoss
+import RCompress.Formats.Deflate.Learned.LearnedIssueGap
+import RCompress.Formats.Deflate.Learned.LearnedSeven
+import RCompress.Formats.Deflate.Learned.LearnedByteChoices
+import RCompress.Formats.Deflate.Learned.LearnedRunHeader

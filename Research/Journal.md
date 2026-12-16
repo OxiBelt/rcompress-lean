@@ -11509,3 +11509,39 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedSeeded.md).
 
 **Next.** Prove the largest possible issue gap at this output length.
+
+## 254.144.1 · Bound the loss in direct issues
+
+**Proof.** For N output bytes and positive direct width w, the difference between any two feasible issue counts is at most N−⌈N/w⌉. Three output bytes admit an equal-byte loss of two issues.
+
+**Evidence.** All 80 tested settings meet the issue-count bound across 7,096 scheduled pairs. The proof of equal-byte sharpness at length three uses the seeded witness.
+[Derivation and limits](DeflateLearnedIssueGap.md).
+
+**Next.** Find the largest bit difference that rounding can erase.
+
+## 254.144.2 · Attain the full seven-bit difference
+
+**Proof.** Two prices with equal rounded byte count differ by at most seven bits. A 134-bit header gives efficient pairs (145,2) and (152,1), both occupying nineteen bytes, and only the second survives rounding.
+
+**Evidence.** Nineteen training settings preserve the seven-bit difference. Moving the two extra literals from indices 11 and 12 to 12 and 13 changes the rounding outcome.
+[Derivation and limits](DeflateLearnedSeven.md).
+
+**Next.** Characterize the complete reason why a bit-efficient point can disappear.
+
+## 254.144.3 · Decide exactly when rounding displaces a winner
+
+**Proof.** A bit-efficient point loses byte efficiency exactly when a physically attainable competitor uses one to seven additional bits in the same byte count and strictly fewer issues.
+
+**Evidence.** Thirteen displaced points across 24 cases have such a witness. The comparison uses all physical pairs before either prune.
+[Derivation and limits](DeflateLearnedByteChoices.md).
+
+**Next.** Seek an input that saturates the bit difference and the issue gap simultaneously.
+
+## 254.144.3.1 · Construct an eight-price run family
+
+**Proof.** The two transmitted headers have lengths 151 and 150 bits. With the end code and block tag, each all-literal path costs 232 bits. A zero costs one bit and a distance-one length-ten copy costs nine.
+
+**Evidence.** Every constructed count from zero through seven produces 29 bytes and replays through the stream reader, in both the preset and ordinary families.
+[Derivation and limits](DeflateLearnedRunHeader.md).
+
+**Next.** Exclude other legal paths from improving these prices.
