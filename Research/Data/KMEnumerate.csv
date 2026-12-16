@@ -1,0 +1,6 @@
+slots,total,valid,dyadic,single_nonzero,negative_unit,with_hole
+0,1,0,0,0,0,0
+1,3,0,0,2,0,0
+2,103,98,2,4,4,0
+3,3001,2994,12,6,294,196
+4,65455,65446,62,8,11004,8590

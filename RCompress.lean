@@ -1522,3 +1522,10 @@ import RCompress.Formats.Zstd.Huffman.Alternating.QuoteCorrect
 import RCompress.Formats.Zstd.Huffman.Alternating.DirectBoundary
 import RCompress.Formats.Zstd.Huffman.Alternating.RivalPrices
 import RCompress.Formats.Zstd.Huffman.Alternating.MenuMinimum
+import RCompress.Formats.Zstd.Huffman.Alternating.CountSupport
+import RCompress.Formats.Zstd.Huffman.Alternating.HistogramSize
+import RCompress.Formats.Zstd.Huffman.Alternating.SearchCardinality
+import RCompress.Formats.Zstd.Huffman.Alternating.FrequencyOracle
+import RCompress.Formats.Zstd.Huffman.Alternating.WeightOptimum
+import RCompress.Formats.Zstd.Huffman.Alternating.BinaryTables
+import RCompress.Formats.Zstd.Huffman.Alternating.PriceWitnesses

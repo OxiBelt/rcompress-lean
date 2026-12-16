@@ -2271,3 +2271,12 @@ jobs:
           .lake/build/bin/KMDirectStudy | cmp - Research/Data/KMDirect.csv
           .lake/build/bin/KMChoiceStudy | cmp - Research/Data/KMChoice.csv
           .lake/build/bin/KMSearchStudy | cmp - Research/Data/KMSearch.csv
+      - name: Compare CSV outputs from KMShapeStudy through KMStatsStudy
+        run: |
+          .lake/build/bin/KMShapeStudy | cmp - Research/Data/KMShape.csv
+          .lake/build/bin/KMCensusStudy | cmp - Research/Data/KMCensus.csv
+          .lake/build/bin/KMBudgetStudy | cmp - Research/Data/KMBudget.csv
+          .lake/build/bin/KMEnumerateStudy | cmp - Research/Data/KMEnumerate.csv
+          .lake/build/bin/KMProofAllStudy | cmp - Research/Data/KMProofAll.csv
+          .lake/build/bin/KMBinaryStudy | cmp - Research/Data/KMBinary.csv
+          .lake/build/bin/KMStatsStudy | cmp - Research/Data/KMStats.csv

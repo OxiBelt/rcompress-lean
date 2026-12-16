@@ -1370,3 +1370,10 @@ Each study gives its own model, scope and reproducible checks.
 - [All direct-weight spellings at one price](ZstdDirectChoice.md) handles the unused half byte without restricting the competitor set.
 - [A common contract for direct and FSE methods](ZstdWeightMethods.md) covers every spelling admitted by the independent weight grammar.
 - [Select by price and emit the winning description](ZstdWeightMenu.md) proves optimality within an arbitrary finite method menu.
+- [Enumerating signed normalized counts without missing holes](ZstdWeightEnumeration.md) gives exact generation under a remaining-mass and slot bound.
+- [Counting the full distribution space with two rows](ZstdWeightCensus.md) avoids materializing the methods needed only for the census.
+- [Why exhaustive emission is a specification tool](ZstdWeightSearchBudget.md) gives a proved coarse upper bound and an exact experimental scale.
+- [A complete menu at a chosen slot limit](ZstdWeightExhaustive.md) interprets search depth as a precise restriction on the independent grammar.
+- [An exact oracle for any fixed complete Zstandard book](ZstdWeightUniversal.md) proves a minimum over every admitted direct and compressed weight description.
+- [The exact cost of a balanced binary fallback](ZstdWeightBalanced.md) derives a usable 36-byte upper bound for every movable alphabet.
+- [A two-slot writer for all 241 origins](ZstdWeightBinaryMenu.md) gives an unconditional small-menu optimum and exact readback with any suffix.

@@ -13012,3 +13012,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdWeightMenu.md).
 
 **Next.** Construct a complete finite method list and determine whether it can be searched directly.
+
+## 256.35 · Enumerating signed normalized counts without missing holes
+
+**Proof.** A distribution appears precisely when it obeys the independent mass grammar and fits the slot limit.
+
+**Evidence.** The small census checks soundness and distinctness at 36 settings. With mass 64 and three slots there are 2,340 lists, 195 containing a reserved unit.
+[Derivation and limits](ZstdWeightEnumeration.md).
+
+**Next.** Evaluate the size recurrence without building those lists.
+
+## 256.35.1 · Counting the full distribution space with two rows
+
+**Proof.** For each mass through the chosen capacity, the indexed count equals the length of the recursively enumerated list. Each row has capacity plus one entries.
+
+**Evidence.** At twelve slots the counts are 46,068,515,574 for mass 32 and 19,611,742,953,282 for mass 64.
+[Derivation and limits](ZstdWeightCensus.md).
+
+**Next.** Bound the growth and compare it to a search limited to two counts.
+
+## 256.35.2 · Why exhaustive emission is a specification tool
+
+**Proof.** The mass grammar has at most (m+2)^k count lists at mass m and slot bound k. The same bound holds for the count vector.
+
+**Evidence.** The two accuracies together grow from 102 candidates at two slots to 19,657,811,468,856 at twelve before multiplicity filtering.
+[Derivation and limits](ZstdWeightSearchBudget.md).
+
+**Next.** Distinguish the finite grammar cover from a feasible optimization procedure.
+
+## 256.36 · A complete menu at a chosen slot limit
+
+**Proof.** The finite menu covers exactly direct spellings and legal compressed forms having at most k normalized counts.
+
+**Evidence.** Through four slots the menu contains 65,455 entries. Of the normalized descriptions, 65,446 pass multiplicity and 8,590 contain a zero.
+[Derivation and limits](ZstdWeightExhaustive.md).
+
+**Next.** Eliminate the remaining freedom to change the weight list while retaining the same complete book.
+
+## 256.37 · An exact oracle for any fixed complete Zstandard book
+
+**Proof.** Completeness makes the explicit weights recoverable from widths and depth. The full twelve-slot oracle attains a legal least description of at most 108 bytes.
+
+**Evidence.** The executable experiment uses bounded menus only. On fifteen origins the two- and three-slot minima agreed, and the readback retained its suffix.
+[Derivation and limits](ZstdWeightUniversal.md).
+
+**Next.** Provide a cheap constructive bound on the flat sixteen-symbol family.
+
+## 256.38 · The exact cost of a balanced binary fallback
+
+**Proof.** With normalized masses [16,16] and accuracy five, each actual update costs one bit. The complete header price is floor((a+23)/8)+4.
+
+**Evidence.** All 241 origins achieved that expression. The two-slot minimum never exceeded it.
+[Derivation and limits](ZstdWeightBalanced.md).
+
+**Next.** Test the full two-slot catalogue as an inexpensive source of better witnesses.
+
+## 256.39 · A two-slot writer for all 241 origins
+
+**Proof.** The selected book is valid, costs at most 36 bytes and minimizes across every direct or at-most-two-count competitor. Any larger slot budget retains the fallback bound.
+
+**Evidence.** The prices of 241 separate headers sum to 2,867 bytes. In 227 cases more than one method attained the minimum.
+[Derivation and limits](ZstdWeightBinaryMenu.md).
+
+**Next.** Determine whether unobserved symbols can be removed from a competing normalized table.
