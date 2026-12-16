@@ -1738,3 +1738,11 @@ import RCompress.Formats.Brotli.Reference.ExactPrice
 import RCompress.Formats.Brotli.Reference.DistanceCover
 import RCompress.Formats.Brotli.Reference.ConfigurationOracle
 import RCompress.Formats.Brotli.Reference.AddressCeiling
+import RCompress.Formats.Brotli.Reference.SingleTree
+import RCompress.Formats.Brotli.Reference.UniformHeader
+import RCompress.Formats.Brotli.Reference.CommandTail
+import RCompress.Formats.Brotli.Reference.DictionaryBlock
+import RCompress.Formats.Brotli.Reference.SharedStream
+import RCompress.Formats.Brotli.Reference.ExactLength
+import RCompress.Formats.Brotli.Reference.ReferenceMinimum
+import RCompress.Formats.Brotli.Reference.WideVectors

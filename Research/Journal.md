@@ -14956,3 +14956,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliReferenceSource.md).
 
 **Next.** Build the complete singleton coding tables for these choices.
+
+## 263.15 · Compile singleton controls and prefix books
+
+**Proof.** The chosen singleton passes the decoder's active-symbol guard. Its controls and all three prefix books cost 43 bits plus the distance-symbol width.
+
+**Evidence.** All 128 configurations met the length formula. The extended p=3, b=15 case excluded 72 of its 1,128 nominal entries.
+[Derivation and limits](BrotliReferenceTables.md).
+
+**Next.** Prove exact decoding of the three books and their surrounding control bits.
+
+## 263.16 · Read the singleton preamble back through the grammar
+
+**Proof.** With a valid command and distance choice the coding grammar accepts the emitted bits with the proposed tables and initial categories.
+
+**Evidence.** The 448 boundary trials accepted 320 symbols and rejected 128. Accepted preambles left three trailing bits intact and a one-bit-short preamble failed.
+[Derivation and limits](BrotliReferenceReadback.md).
+
+**Next.** Verify that the remaining bits specify exactly one intended reference.
+
+## 263.17 · One command, no literals and a chosen distance
+
+**Proof.** After the singleton books, parsing yields an empty literal sequence and the selected tag, base length, address and initial context zero.
+
+**Evidence.** All 420 distance and base-length combinations parsed with four untouched trailing bits.
+[Derivation and limits](BrotliReferencePlan.md).
+
+**Next.** Relate the resulting command to the selected static source and the actual output length.
+
+## 263.18 · Execute the static copy with its transformed extent
+
+**Proof.** A nonempty source hit and a valid distance choice give a complete compressed body whose output is the transformed word. The remaining required output is exactly zero.
+
+**Evidence.** Forty-six nonempty custom references passed body readback, tail preservation and rejection at one byte below the required extent.
+[Derivation and limits](BrotliReferenceBody.md).
+
+**Next.** Add the final block and window and derive the exact output-budget decision.
+
+## 263.19 · A complete writer for a single nonempty static reference
+
+**Proof.** The generated stream is accepted by the independent grammar. Decompression succeeds exactly when the output budget covers the transformed bytes and returns those exact bytes.
+
+**Evidence.** Across 294 references the new payloads used 2,844 bytes against 2,948 for the previous encoder. Exactly 104 were shorter and none grew.
+[Derivation and limits](BrotliReferenceWriter.md).
+
+**Next.** Prove the complete bit and byte price, including padding.
+
+## 263.2 · An exact price for the packed payload
+
+**Proof.** For base n and nonempty transformed output through 541 bytes the raw charge is 63 + lengthFee(n) + chosen window and distance price. Rounding this up to bytes preserves address monotonicity.
+
+**Evidence.** The 504 price checks covered all 28 base lengths and 18 address cases, with a maximum of 148 raw bits.
+[Derivation and limits](BrotliReferenceSize.md).
+
+**Next.** Lift the price lower bound to all competing singleton spellings of the same output.
+
+## 263.21 · Price all aliases of a fixed base word length
+
+**Proof.** Every Spelling represents the output. Encoding a hit is no longer than any valid spelling at the same or a later ID for the same base length and output.
+
+**Evidence.** Packing 18,448 legal alternatives over 144 distance and length cases matched every predicted minimum. There were 7,708 minimizing choices including ties.
+[Derivation and limits](BrotliReferenceOptimum.md).
+
+**Next.** Check the streams independently on built-in dictionary words.
+
+## 263.22 · Ordinary Brotli interoperability for 420 exact references
+
+**Proof.** Every nonempty built-in hit at base lengths 4 through 24 produces a stream under the ordinary Brotli grammar. Its address cannot require the extension.
+
+**Evidence.** Brotli CLI 1.2.0 independently recovered all 420 expected outputs. The new streams used 3,929 bytes versus 4,143, shortening 214 with none larger.
+[Derivation and limits](BrotliReferenceCrosscheck.md).
+
+**Next.** Ask when real shared dictionaries need extended distances.

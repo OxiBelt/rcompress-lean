@@ -1616,3 +1616,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Five configuration keys are necessary and sufficient](BrotliReferenceMenu.md) proves minimal menu size for simultaneous bit optimality.
 - [An exact distance oracle by individual symbol inversion](BrotliReferenceOracle.md) avoids enumerating up to 62 extra bits per symbol.
 - [All real first static addresses fit the selector](BrotliReferenceSource.md) connects the abstract distance theorem to arbitrary valid Shared Brotli dictionaries.
+- [Compile singleton controls and prefix books](BrotliReferenceTables.md) separates a constant preamble charge from the variable distance field.
+- [Read the singleton preamble back through the grammar](BrotliReferenceReadback.md) proves the compressed block starts in the intended coding state.
+- [One command, no literals and a chosen distance](BrotliReferencePlan.md) ties length extra bits to the exact reference instruction.
+- [Execute the static copy with its transformed extent](BrotliReferenceBody.md) accounts for prefixes, suffixes and omitted bytes.
+- [A complete writer for a single nonempty static reference](BrotliReferenceWriter.md) proves round-trip correctness under every accepted dictionary spelling.
+- [An exact price for the packed payload](BrotliReferenceSize.md) bounds the output at 13 ordinary or 19 extended bytes.
+- [Price all aliases of a fixed base word length](BrotliReferenceOptimum.md) proves that selecting the earliest matching address attains the least singleton payload size.
+- [Ordinary Brotli interoperability for 420 exact references](BrotliReferenceCrosscheck.md) connects the empty shared file to the built-in dictionary.

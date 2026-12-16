@@ -2549,3 +2549,24 @@ jobs:
           .lake/build/bin/LUMinimalStudy | cmp - Research/Data/LUMinimal.csv
           .lake/build/bin/LUOracleStudy | cmp - Research/Data/LUOracle.csv
           .lake/build/bin/LUSizeStudy | cmp - Research/Data/LUSize.csv
+      - name: Compare CSV outputs from LUTableStudy through LUValueStudy
+        run: |
+          .lake/build/bin/LUTableStudy | cmp - Research/Data/LUTable.csv
+          .lake/build/bin/LUCodingStudy | cmp - Research/Data/LUCoding.csv
+          .lake/build/bin/LUPlanStudy | cmp - Research/Data/LUPlan.csv
+          .lake/build/bin/LUCopyStudy | cmp - Research/Data/LUCopy.csv
+          .lake/build/bin/LUEmitStudy | cmp - Research/Data/LUEmit.csv
+          .lake/build/bin/LUBitsStudy | cmp - Research/Data/LUBits.csv
+          .lake/build/bin/LUValueStudy | cmp - Research/Data/LUValue.csv
+      - name: Replay 420 static references and send boundary cases through the packet reader
+        run: |
+          .lake/build/bin/LUVectorsStudy .lake/static-refs | cmp - Research/Data/LUVectors.csv
+          test "$(find .lake/static-refs -maxdepth 1 -name '*.br' | wc -l)" = 420
+          for n in 4 10 14 22 24
+          do
+            for i in 0 3 15 16
+            do
+              f=".lake/static-refs/ref-$n-$i"
+              .lake/build/bin/Pipe br 3 37 < "$f.br" | cmp - "$f.bin"
+            done
+          done
