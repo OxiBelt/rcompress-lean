@@ -1196,3 +1196,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Disprove nearest-only matching beyond the width](DeflateLearnedPriceDip.md) isolates a strict byte penalty even with a saturated history.
 - [Bound every independent distance set by 27](DeflateLearnedOrder.md) uses the canonical alphabet restriction on real supported prices.
 - [Assign comparable matches to a width-sensitive key](DeflateLearnedAntichain.md) constructs a bounded representative array without assuming monotone learned prices.
+- [Count the active near-band starts](DeflateLearnedStarts.md) certifies each constant-width regime using exact table endpoints.
+- [Attain the exact width envelope](DeflateLearnedEnvelope.md) meets the short-key bound with a far match at distance 24,576.
+- [Find the first width needing 27 slots](DeflateLearnedTransitions.md) proves a sharp saturation threshold at 8,194.
+- [Force each selected fee in every valid cover](DeflateLearnedForced.md) allows arbitrary substitute distances inside the constructed match set.
+- [Realize the sharp set at one history position](DeflateLearnedGeometry.md) constructs a dictionary with a provable interval of legal references.
+- [Force the lower bound in the indexed parser](DeflateLearnedProfiles.md) quantifies over every valid selector for the restricted tariff.

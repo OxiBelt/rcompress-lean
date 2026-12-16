@@ -3337,3 +3337,21 @@ jobs:
       - name: Check each shared key against both replacement directions
         run: |
           .lake/build/bin/JAntichainStudy | cmp - Research/Data/JAntichain.csv
+      - name: Cross all 16385 admissible widths and their exact key transitions
+        run: |
+          .lake/build/bin/JStartsStudy | cmp - Research/Data/JStarts.csv
+      - name: Verify every selected distance and key at the cap boundaries
+        run: |
+          .lake/build/bin/JEnvelopeStudy | cmp - Research/Data/JEnvelope.csv
+      - name: Check all twenty-seven exact width regimes
+        run: |
+          .lake/build/bin/JTransitionStudy | cmp - Research/Data/JTransition.csv
+      - name: Compare independently chosen representatives across complete near sets
+        run: |
+          .lake/build/bin/JSharpStudy | cmp - Research/Data/JSharp.csv
+      - name: Check all history addresses including the two partial-match boundaries
+        run: |
+          .lake/build/bin/JGeometryStudy | cmp - Research/Data/JGeometry.csv
+      - name: Exercise actual graph enumeration at the first twenty-seven-slot width
+        run: |
+          .lake/build/bin/JOccurrenceStudy | cmp - Research/Data/JOccurrence.csv

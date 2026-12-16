@@ -1381,3 +1381,9 @@ import RCompress.Formats.Deflate.Learned.LearnedUnsupportedOrder
 import RCompress.Formats.Deflate.Learned.LearnedPriceDip
 import RCompress.Formats.Deflate.Learned.LearnedDistanceOrder
 import RCompress.Formats.Deflate.Learned.LearnedAntichain
+import RCompress.Formats.Deflate.Learned.LearnedStarts
+import RCompress.Formats.Deflate.Learned.LearnedEnvelope
+import RCompress.Formats.Deflate.Learned.LearnedTransitions
+import RCompress.Formats.Deflate.Learned.LearnedSharp
+import RCompress.Formats.Deflate.Learned.LearnedGeometry
+import RCompress.Formats.Deflate.Learned.LearnedProfiles

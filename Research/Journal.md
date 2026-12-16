@@ -11743,3 +11743,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedAntichain.md).
 
 **Next.** Determine whether this capacity can be reached at each width.
+
+## 254.16.1 · Count the active near-band starts
+
+**Proof.** For positive widths through 16,385, the number of extreme-book starts strictly below w is exactly the near slot count. It never exceeds 26.
+
+**Evidence.** The executable sweep checks all 16,385 widths and records the 27 transitions in total capacity.
+[Derivation and limits](DeflateLearnedStarts.md).
+
+**Next.** Add a far representative with the missing capacity.
+
+## 254.16.2 · Attain the exact width envelope
+
+**Proof.** An explicit incomparable set for one valid book has exactly the slot bound for every positive width through 16,385. All other books have no larger incomparable list.
+
+**Evidence.** Twenty-one boundary settings reach the ceiling. At width 8,194 an unrestricted sample of endpoints retains 26, while the constructed set needs 27.
+[Derivation and limits](DeflateLearnedEnvelope.md).
+
+**Next.** Locate the first width attaining the global 27-point maximum.
+
+## 254.16.3 · Find the first width needing 27 slots
+
+**Proof.** In the range 1 through 16,385, some learned book admits 27 mutually irreplaceable distances exactly when w ≥ 8,194. The capacity is nondecreasing in this range.
+
+**Evidence.** The sweep partitions the full width range into 27 intervals. Widths 4,098 through 8,193 need at most 26 slots.
+[Derivation and limits](DeflateLearnedTransitions.md).
+
+**Next.** Prove that a selector cannot cover the extremal set with cheaper outside representatives.
+
+## 254.17 · Force each selected fee in every valid cover
+
+**Proof.** For the extreme book, a legal replacement of any selected distance from the near interval or the isolated far distance must have the same charge. Every such cover has at least the stated slot count.
+
+**Evidence.** Reversing the offer order still recovers all required fees. At width 8,194 the abstract input has 6,146 supported distances and needs 27 representatives.
+[Derivation and limits](DeflateLearnedForced.md).
+
+**Next.** Realize the near interval and isolated far distance in actual bytes.
+
+## 254.18 · Realize the sharp set at one history position
+
+**Proof.** A three-zero copy after the constructed 24,576-byte prefix is valid exactly at distances 1 through w−1 and 24,576. The argument includes overlapping near matches.
+
+**Evidence.** Direct address tests check every distance on fifteen representative histories. At the threshold width 8,194 legal copies remain before checking the book.
+[Derivation and limits](DeflateLearnedGeometry.md).
+
+**Next.** Transfer the byte-level lower bound to the indexed graph and the actual selector contract.
+
+## 254.19 · Force the lower bound in the indexed parser
+
+**Proof.** At the constructed initial position, the indexed graph admits exactly the derived three-byte matches. Every selector satisfying the guarded replacement contract retains at least the width-sensitive slot count of three-byte edges.
+
+**Evidence.** The actual graph at width 8,194 emits 8,195 tokens including the literal. There are 6,146 enabled matches and 27 required classes.
+[Derivation and limits](DeflateLearnedProfiles.md).
+
+**Next.** Use the compact keys to prune without testing all pairs.
