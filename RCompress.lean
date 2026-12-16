@@ -1579,3 +1579,10 @@ import RCompress.Formats.Zstd.Templates.EightPrice
 import RCompress.Formats.Zstd.Templates.BypassPricing
 import RCompress.Formats.Zstd.Templates.OfferMinimum
 import RCompress.Formats.Zstd.Templates.ByteGate
+import RCompress.Formats.Zstd.Templates.BlockDecode
+import RCompress.Formats.Zstd.Templates.FrameDecode
+import RCompress.Formats.Zstd.Templates.StreamDecode
+import RCompress.Formats.Zstd.Templates.PhaseChanges
+import RCompress.Formats.Zstd.Templates.EmptySections
+import RCompress.Formats.Zstd.Templates.LiteralBlock
+import RCompress.Formats.Zstd.Templates.ReusedPair

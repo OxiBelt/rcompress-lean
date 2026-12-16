@@ -2346,3 +2346,12 @@ jobs:
           .lake/build/bin/KPAvoidStudy | cmp - Research/Data/KPAvoid.csv
           .lake/build/bin/KPWinnerStudy | cmp - Research/Data/KPWinner.csv
           .lake/build/bin/KPGuardStudy | cmp - Research/Data/KPGuard.csv
+      - name: Compare CSV outputs from KPBlockStudy through KPTwoStudy
+        run: |
+          .lake/build/bin/KPBlockStudy | cmp - Research/Data/KPBlock.csv
+          .lake/build/bin/KPValidStudy | cmp - Research/Data/KPValid.csv
+          .lake/build/bin/KPPassStudy | cmp - Research/Data/KPPass.csv
+          .lake/build/bin/KPPhaseStudy | cmp - Research/Data/KPPhase.csv
+          .lake/build/bin/KPPureStudy | cmp - Research/Data/KPPure.csv
+          .lake/build/bin/KPSingleBlockStudy | cmp - Research/Data/KPSingleBlock.csv
+          .lake/build/bin/KPTwoStudy | cmp - Research/Data/KPTwo.csv

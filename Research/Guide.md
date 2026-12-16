@@ -1433,3 +1433,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Substitute the range price through the full frame](ZstdTemplateBypass.md) preserves the entire wire while removing the per-offer tree forecast.
 - [A section-level guarantee against alternative stream layouts](ZstdTemplateRivals.md) compares complete fresh offers, including their length fields.
 - [Optional preflight on resident literal data](ZstdTemplateGuard.md) rejects invalid flat payloads before constructing decoded output.
+- [Substituting paired reads under sequence decoding](ZstdTemplateBlock.md) preserves the block transfer and the bounded-history recursion.
+- [Keeping the HTTP and dictionary policies intact](ZstdTemplateFrameRead.md) proves frame-output equivalence with the specialized block reader.
+- [Equality for all complete and malformed frame series](ZstdTemplateSeries.md) substitutes the reader across concatenated frames without changing the language.
+- [Exact entry thresholds for sections and blocks](ZstdTemplateCutoffs.md) locates where the tree and sequence-count charges stop dominating.
+- [Finishing a compressed block with no sequences](ZstdTemplateZeroSequences.md) accounts for the final control byte and the outer header.
+- [A complete no-match block transition](ZstdTemplateLiteralBlock.md) proves the exact output and new entropy state for either window policy.
+- [An installation that benefits the next block](ZstdTemplatePair.md) exposes the full price of carrying the first book into a second literal block.

@@ -13525,3 +13525,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdTemplateGuard.md).
 
 **Next.** Substitute the paired parser in compressed blocks while preserving the sequence machine.
+
+## 258.09 · Substituting paired reads under sequence decoding
+
+**Proof.** For arbitrary context, prior state, history, budget and block, the reader equals the established part function. Recursing gives the same bounded block decoder.
+
+**Evidence.** Sixteen parser and block-width combinations recovered 511 bytes and rejected an insufficient budget.
+[Derivation and limits](ZstdTemplateBlock.md).
+
+**Next.** Preserve dictionary, window, content-length and checksum policies at the frame layer.
+
+## 258.1 · Keeping the HTTP and dictionary policies intact
+
+**Proof.** For every frame and policy the reader equals the baseline, and successful output is equivalent to the frame-output relation and length bound. Oversized windows fail.
+
+**Evidence.** At the parsed-frame interface, twelve of 72 combinations passed. All failed with an output limit one byte too small.
+[Derivation and limits](ZstdTemplateFrameRead.md).
+
+**Next.** Lift the equality through standard and skippable frame series.
+
+## 258.11 · Equality for all complete and malformed frame series
+
+**Proof.** The specialized top-level decoder is equal as a function to the full decoder. It has the same exact grammar and budget contract, and independently built frames concatenate correctly.
+
+**Evidence.** All 256 paired-frame and skippable-tag trials returned exactly the joined output. Every one-byte truncation failed.
+[Derivation and limits](ZstdTemplateSeries.md).
+
+**Next.** Find the points at which compressed sections and complete blocks beat storage.
+
+## 258.12 · Exact entry thresholds for sections and blocks
+
+**Proof.** Fresh paired sections cannot beat raw through sixteen symbols and are strictly cheaper from 33. Reuse beats raw from seven. Complete compressed blocks beat raw from 39 fresh or eleven reused.
+
+**Evidence.** The 399 rows exercise all fee changes and witness equalities at the sharp cutoffs.
+[Derivation and limits](ZstdTemplateCutoffs.md).
+
+**Next.** Write the empty sequence section and verify both encoded and regenerated block sizes.
+
+## 258.12.1 · Finishing a compressed block with no sequences
+
+**Proof.** The payload of a paired block at most 128 KiB long is bounded by 65,566 bytes. The complete wire length is four plus the literal-section bill. The zero count preserves the sequence tables.
+
+**Evidence.** All eighty vectors include the required zero byte in the reported payload.
+[Derivation and limits](ZstdTemplateZeroSequences.md).
+
+**Next.** Prove the block transition and full frame grammar with an arbitrary prior history.
+
+## 258.12.2 · A complete no-match block transition
+
+**Proof.** Every eligible plan within the length bound has a valid block, decodes to the input and installs precisely the selected book. A legal nonempty block chain can be wrapped in the standard profile.
+
+**Evidence.** The 126 trials accepted fresh frames under both window rules and rejected reuse with no predecessor.
+[Derivation and limits](ZstdTemplateLiteralBlock.md).
+
+**Next.** Use the frame lemma for a two-block install-and-reuse schedule.
+
+## 258.12.3 · An installation that benefits the next block
+
+**Proof.** A fresh block followed by a covering reuse block is a legal frame. Its length is fourteen plus both literal-section prices, with the header, two block headers and both sequence counts included.
+
+**Evidence.** Seventy comparisons with retransmitting the book saved exactly the corresponding five through fourteen bytes.
+[Derivation and limits](ZstdTemplatePair.md).
+
+**Next.** Construct a counterexample to choosing plain storage on every size tie.
