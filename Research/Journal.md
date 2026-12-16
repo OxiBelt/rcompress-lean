@@ -9106,3 +9106,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdOrderedContext.md).
 
 **Next.** Carry this order to full parsings through an explicit terminal completion.
+
+## 252.10 · A sound price for stopping on any row
+
+**Proof.** The synthetic close charge plus the committed amount equals pricing the completed expansion. The result floors to the actual two-section length. At position zero it is exactly the ordinary terminal charge.
+
+**Evidence.** 3,583 live candidates over 94 rows replay after completion. Every rounded price matches serialization.
+[Derivation and limits](ZstdSuppliedPrefix.md).
+
+**Next.** Replace only the closing operation in the weighted machine and prove agreement on every full expansion.
+
+## 252.11 · A new suffix close with identical root prices
+
+**Proof.** Record equality is unconditional. Valid complete expansions have prior zero, hence identical costs. The new comparison bounds the auxiliary closing function at each common position.
+
+**Evidence.** All 1,250 full parses agree. Of 11,271 suffix prices, 9,615 change while every state and committed amount remains equal.
+[Derivation and limits](ZstdPrepaidMachine.md).
+
+**Next.** Reuse the filtered selector and prove whole-route price transfer.
+
+## 252.12 · Transport the selector and complete answer
+
+**Proof.** Changing the closing function preserves the edge simulation. Any complete answer under the auxiliary ledger maps to an answer for the original cost when its route domain implies source expansion.
+
+**Evidence.** 36 bounded controls agree on all 1,373 edges and 41 reported price pairs. Their chosen witnesses replay and match section sizes.
+[Derivation and limits](ZstdPrefixSelector.md).
+
+**Next.** Install the feasible-price preorder with a common-position check for arbitrary inputs.
+
+## 252.13 · A common order for four comparison algorithms
+
+**Proof.** Comparing only common-position labels is a preorder extending equality pruning. The restricted successors are aligned, the feasible predecessor proof applies and the auxiliary terminal charge respects the order.
+
+**Evidence.** Postprocessing 809 labels across six reference tables leaves 140. All four comparison implementations preserve the identical ordered lists.
+[Derivation and limits](ZstdPrefixRelaxation.md).
+
+**Next.** Run the new law while building the circular solver and compare all final prices.
+
+## 252.14 · Run the feasible order throughout the ring
+
+**Proof.** Every comparison method that implements the feasible order gives exactly the same root list. The original terminal tariff is restored through the answer adapter. Full-depth price sets equal the product oracle.
+
+**Evidence.** All four implementations match 315,771 full combinations across 2,295 requests, with 2,319 final labels.
+[Derivation and limits](ZstdPrefixSearch.md).
+
+**Next.** Use the restored answer contract directly for block and frame emission.
+
+## 252.15 · Direct wire output from the refined solver
+
+**Proof.** The correlated methods meet the frame writer's original-price contract. They agree on full output actions. Exact decoder credit behavior holds on every selected option.
+
+**Evidence.** 20 complete frames match the Zstandard CLI and both Lean profiles. On the threshold case, width four selects 47 bytes and ten issues, while width eight exposes two efficient choices.
+[Derivation and limits](ZstdPrefixFrontiers.md).
+
+**Next.** Measure the smaller order on longer workloads and compare dispatch strategies.
+
+## 252.16 · Choose how to check the prefix
+
+**Proof.** A common-state pair reduces to the committed price. Above that shortcut any horizon cutoff between projected and ordered methods preserves all frame options.
+
+**Evidence.** Across fourteen bounded searches, 1,414 labels become 1,307, and 9,005 proposals become 8,853. Under a unit proxy the ordered test wins twelve workloads and loses two.
+[Derivation and limits](ZstdPrefixPolicy.md).
+
+**Next.** Investigate distances carried across sequence boundaries instead of treating every copy as explicit.

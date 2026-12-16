@@ -1088,3 +1088,10 @@ import RCompress.Formats.Zstd.Joint.SampleBound
 import RCompress.Formats.Zstd.Joint.ContextLimits
 import RCompress.Formats.Zstd.Joint.TrailingSweep
 import RCompress.Formats.Zstd.Joint.OrderedContext
+import RCompress.Formats.Zstd.Joint.SuppliedPrefix
+import RCompress.Formats.Zstd.Joint.PrepaidMachine
+import RCompress.Formats.Zstd.Joint.PrefixSelector
+import RCompress.Formats.Zstd.Joint.PrefixRelaxation
+import RCompress.Formats.Zstd.Joint.PrefixSearch
+import RCompress.Formats.Zstd.Joint.PrefixFrontiers
+import RCompress.Formats.Zstd.Joint.PrefixPolicy

@@ -864,3 +864,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Collapse the copy projection](ZstdContextLimits.md) reduces each literal candidate to one signed amount with a strict trailing-length limit.
 - [A single pass over strict thresholds](ZstdTrailingSweep.md) checks every applicable pair with an ordered merge and one running maximum.
 - [Price a sorted sweep and retain the crossover](ZstdOrderedContext.md) bounds the component counts and records losses on short contexts.
+- [A sound price for stopping on any row](ZstdSuppliedPrefix.md) completes a suffix with its real source prefix as literal tokens.
+- [A new suffix close with identical root prices](ZstdPrepaidMachine.md) substitutes only the terminal operation and preserves every matched machine record.
+- [Transport the selector and complete answer](ZstdPrefixSelector.md) reuses filtered offsets and returns the original physical contract after the search.
+- [A common order for four comparison algorithms](ZstdPrefixRelaxation.md) tests decoder feasibility first and allows any certified implementation of the constrained rule.
+- [Run the feasible order throughout the ring](ZstdPrefixSearch.md) projects the correlated solver back to the direct price oracle and proves equality across methods.
+- [Direct wire output from the refined solver](ZstdPrefixFrontiers.md) uses the common provider to recover bounded frame decoding and physical Pareto equality.
+- [Choose how to check the prefix](ZstdPrefixPolicy.md) proves dispatch invariance and measures small savings from tighter feasibility on real solver calls.

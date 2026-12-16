@@ -2400,3 +2400,28 @@ jobs:
       - name: Compare early-exiting projections with a shared ordered pass
         run: |
           .lake/build/bin/ZSortedStudy | cmp - Research/Data/ZSorted.csv
+      - name: Decode every sampled row after literal completion and check stored size
+        run: |
+          .lake/build/bin/ZCompleteStudy | cmp - Research/Data/ZComplete.csv
+      - name: Check internal state identity and changed suffix prices
+        run: |
+          .lake/build/bin/ZPureStudy | cmp - Research/Data/ZPure.csv
+      - name: Test selector transfer across bounded graph depths
+        run: |
+          .lake/build/bin/ZBridgesStudy | cmp - Research/Data/ZBridges.csv
+      - name: Compare row survivors across all certified context checks
+        run: |
+          .lake/build/bin/ZAdaptStudy | cmp - Research/Data/ZAdapt.csv
+      - name: Test four exact comparisons on all short binary controls
+        run: |
+          .lake/build/bin/ZSolvedStudy | cmp - Research/Data/ZSolved.csv
+      - name: Replay correlated prefix frame vectors at bounded credit
+        run: |
+          .lake/build/bin/ZLinkFrameStudy .lake/zstd-prefix-shapes | cmp - Research/Data/ZLinkFrame.csv
+          for f in .lake/zstd-prefix-shapes/*.zst
+          do
+            .lake/build/bin/Pipe zstd 5 4096 < "$f" | cmp - "${f%.zst}.bin"
+          done
+      - name: Trace active fee checks and filtered parser proposals by workload
+        run: |
+          .lake/build/bin/ZSwitchContextStudy | cmp - Research/Data/ZSwitchContext.csv

@@ -1,0 +1,7 @@
+case,source,width,equality_labels,feasible_labels,fewer_rows,decisions
+0,9,4,75,14,6,85
+0,9,8,73,13,6,80
+1,12,4,214,27,9,382
+1,12,8,275,34,9,661
+2,13,4,86,26,10,145
+2,13,8,86,26,10,145

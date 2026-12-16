@@ -1,0 +1,5 @@
+case,n,paths,suffixes,unchanged_cost,changed_cost,max_increase
+0,0,1,1,1,0,0
+1,9,169,988,575,413,9
+2,15,461,4654,461,4193,120
+3,14,619,5628,619,5009,112
