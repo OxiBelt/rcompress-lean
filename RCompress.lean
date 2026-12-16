@@ -1606,3 +1606,11 @@ import RCompress.Formats.Zstd.Templates.Schedule.WorkBound
 import RCompress.Formats.Zstd.Templates.Schedule.ScheduleOracle
 import RCompress.Formats.Zstd.Templates.Schedule.ActiveOrigins
 import RCompress.Formats.Zstd.Templates.Schedule.FeasibleBlocks
+import RCompress.Formats.Zstd.Templates.Schedule.BlockRealization
+import RCompress.Formats.Zstd.Templates.Schedule.BlockGrammar
+import RCompress.Formats.Zstd.Templates.Schedule.RenderPath
+import RCompress.Formats.Zstd.Templates.Schedule.PlannedFrame
+import RCompress.Formats.Zstd.Templates.Schedule.FrameCost
+import RCompress.Formats.Zstd.Templates.Schedule.LookaheadWitness
+import RCompress.Formats.Zstd.Templates.Schedule.StreamBuilder
+import RCompress.Formats.Zstd.Templates.Schedule.ScheduleVectors

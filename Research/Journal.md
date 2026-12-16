@@ -13768,3 +13768,75 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdScheduleBytes.md).
 
 **Next.** Lift each physical action through the decoder's state transfer.
+
+## 259.16 · Realizing every scheduled action as a block transfer
+
+**Proof.** Each allowed pick realizes the required output and next tracks for any history. Every emitted block within the input cap has the requested terminal flag and is structurally valid.
+
+**Evidence.** The 270 transfers varied the prior state among absent, equal and different, checking plain and coded alternatives through the layout change.
+[Derivation and limits](ZstdScheduleTransfer.md).
+
+**Next.** Track the last flag and consume marks through the complete block sequence.
+
+## 259.17 · Counting down to the next coded block
+
+**Proof.** Rendering nonempty capped chunks yields a valid block sequence. Exactly one output block is produced per chunk.
+
+**Evidence.** Forty combinations of lengths and mark spacings were parsed back with a single terminal flag and no unread body bytes.
+[Derivation and limits](ZstdScheduleRender.md).
+
+**Next.** Prove semantic reconstruction for arbitrary legal logs.
+
+## 259.18 · Every route realizes its exact body cost
+
+**Proof.** For any legal mark list, starting state and history, the rendered body decodes to exactly the flattened chunks and has the route's predicted length.
+
+**Evidence.** The 32 generated cases varied period and block count. At 39 blocks and period thirteen the body cost 1,767 bytes against a 3,003-byte plain baseline.
+[Derivation and limits](ZstdScheduleReplay.md).
+
+**Next.** Wrap the chosen body and characterize the decoder at every output limit.
+
+## 259.19 · A minimum-price plan inside a legal frame
+
+**Proof.** For nonempty capped chunks the scheduled frame satisfies the stream grammar. Both window policies return exactly the flattened source when it fits and fail at every smaller budget.
+
+**Evidence.** The 49 cases tested just below, exactly at and just above the required output size. The largest had 23,552 input bytes, 23 marks and 99 edits.
+[Derivation and limits](ZstdScheduleFrame.md).
+
+**Next.** Compare against a physical competitor grammar independent of job costs.
+
+## 259.2 · Minimality against actual block spellings
+
+**Proof.** The emitted blocks are physical competitors. Every competing raw, RLE or valid paired-plan chain with the same chunks projects to a legal route no more expensive, so the emitted frame is shortest in this class.
+
+**Evidence.** Direct enumeration on 155 inputs produced 1,282 physical alternatives. The selected wire occurred in the list at minimum length every time.
+[Derivation and limits](ZstdSchedulePhysical.md).
+
+**Next.** Identify an exact witness on which the optimal path differs from the immediate policy.
+
+## 259.21 · The scheduler recovers the entire fourteen-byte gap
+
+**Proof.** The oracle has four costs, 82, 82, 82 and 68 before the frame header. The planned log installs origin 240 at remaining count one and reuses it at zero.
+
+**Evidence.** The 44 threshold cases range over all ten header prices and include the maximal origin. The 38-byte pair recovered all fourteen bytes.
+[Derivation and limits](ZstdScheduleTie.md).
+
+**Next.** Make a complete writer for arbitrary byte input and clipped chunk widths.
+
+## 259.22 · An end-to-end writer for fixed regular cuts
+
+**Proof.** Cuts partition the original bytes, remain within the block cap and produce exactly one more block than the turn count. The codec has an exact output limit and at most sixteen active edits per block.
+
+**Evidence.** All 84 width and length pairs passed clipping, cost, partition and concatenation checks.
+[Derivation and limits](ZstdScheduleInput.md).
+
+**Next.** Export frames that force retention across raw and run-length interruptions.
+
+## 259.23 · Retaining an installed book across plain blocks
+
+**Proof.** The general reader has the same exact bounded result as the specialized one. For every origin the constructed extreme pair admits precisely that origin.
+
+**Evidence.** The 241 retention cases and fourteen controls matched the expected plaintext with both Lean readers and the external Zstandard 1.5.7 decoder.
+[Derivation and limits](ZstdScheduleVectors.md).
+
+**Next.** Quantify the cost of committing a batch before seeing its suffix.

@@ -1,0 +1,4 @@
+chunks,cases,spelledFrames,optimalTies,rawBytes,optimalBytes,peakSaving
+1,5,10,2,163,162,1
+2,25,106,12,1480,1400,16
+3,125,1166,52,10725,9730,31

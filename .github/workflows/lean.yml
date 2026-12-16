@@ -2387,3 +2387,21 @@ jobs:
           .lake/build/bin/KQOracleStudy | cmp - Research/Data/KQOracle.csv
           .lake/build/bin/KQWindowStudy | cmp - Research/Data/KQWindow.csv
           .lake/build/bin/KQLiveStudy | cmp - Research/Data/KQLive.csv
+      - name: Compare CSV outputs from KQBlockStudy through KQStreamStudy
+        run: |
+          .lake/build/bin/KQBlockStudy | cmp - Research/Data/KQBlock.csv
+          .lake/build/bin/KQShapeStudy | cmp - Research/Data/KQShape.csv
+          .lake/build/bin/KQRenderStudy | cmp - Research/Data/KQRender.csv
+          .lake/build/bin/KQFrameStudy | cmp - Research/Data/KQFrame.csv
+          .lake/build/bin/KQMatchStudy | cmp - Research/Data/KQMatch.csv
+          .lake/build/bin/KQTieStudy | cmp - Research/Data/KQTie.csv
+          .lake/build/bin/KQStreamStudy | cmp - Research/Data/KQStream.csv
+      - name: Cross-check stored and repeated blocks between planned table uses
+        run: |
+          .lake/build/bin/KQWireStudy .lake/zstd-paths | cmp - Research/Data/KQWire.csv
+          test "$(find .lake/zstd-paths -maxdepth 1 -name '*.zst' | wc -l)" = 255
+          for f in .lake/zstd-paths/*.zst
+          do
+            zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
+            .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
+          done

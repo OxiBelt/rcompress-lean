@@ -1463,3 +1463,11 @@ Each study gives its own model, scope and reproducible checks.
 - [An exact enumerator independent of pruning](ZstdScheduleOracle.md) keeps every permitted action even when reuse is unprofitable.
 - [At most sixteen possible origins on a nonempty block](ZstdScheduleInterval.md) replaces 241 support checks by an exact closed interval.
 - [From abstract jobs to exact block charges](ZstdScheduleBytes.md) proves a sixteen-edit cap for every physical chunk, including empty input.
+- [Realizing every scheduled action as a block transfer](ZstdScheduleTransfer.md) links the absent or installed origin to the full decoder tracks.
+- [Counting down to the next coded block](ZstdScheduleRender.md) keeps one last flag and avoids repeated suffix-length traversals.
+- [Every route realizes its exact body cost](ZstdScheduleReplay.md) couples decoded bytes and serialized size in the same induction.
+- [A minimum-price plan inside a legal frame](ZstdScheduleFrame.md) adds the fixed six-byte header and proves exact budget behavior.
+- [Minimality against actual block spellings](ZstdSchedulePhysical.md) eliminates the price abstraction from the rival definition.
+- [The scheduler recovers the entire fourteen-byte gap](ZstdScheduleTie.md) proves the optimal marks and actual emitted bytes for the local tie example.
+- [An end-to-end writer for fixed regular cuts](ZstdScheduleInput.md) covers empty input, clipped requests and concatenated independent frames.
+- [Retaining an installed book across plain blocks](ZstdScheduleVectors.md) cross-checks 255 scheduled frames and series through independent readers.
