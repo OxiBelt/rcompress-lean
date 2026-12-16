@@ -1191,3 +1191,11 @@ import RCompress.Formats.Zstd.Reverse.DeferredOrder
 import RCompress.Formats.Zstd.Reverse.DeferredLedger
 import RCompress.Formats.Zstd.Reverse.DeferredBound
 import RCompress.Formats.Zstd.Reverse.DeferredSharp
+import RCompress.Formats.Zstd.Reverse.DeferredAccount
+import RCompress.Formats.Zstd.Reverse.DeferredTerminal
+import RCompress.Formats.Zstd.Reverse.DeferredEquation
+import RCompress.Formats.Zstd.Reverse.DeferredBaseline
+import RCompress.Formats.Zstd.Reverse.DeferredPosition
+import RCompress.Formats.Zstd.Reverse.DeferredState
+import RCompress.Formats.Zstd.Reverse.DeferredTariff
+import RCompress.Formats.Zstd.Reverse.DeferredMachine

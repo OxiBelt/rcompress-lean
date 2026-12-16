@@ -2733,3 +2733,27 @@ jobs:
       - name: Exhaust the small ledger cost model at every length through eight
         run: |
           .lake/build/bin/ULimitsStudy | cmp - Research/Data/ULimits.csv
+      - name: Exercise forward and reverse charge ledgers across terminal and literal modes
+        run: |
+          .lake/build/bin/UBillStudy | cmp - Research/Data/UBill.csv
+      - name: Check ordinary and last-command deductions at each reachable logarithm
+        run: |
+          .lake/build/bin/UOffsetStudy | cmp - Research/Data/UOffset.csv
+      - name: Check header thresholds with independent offset payment accounting
+        run: |
+          .lake/build/bin/UBalanceStudy | cmp - Research/Data/UBalance.csv
+      - name: Compare three scaled prices with every forward assignment on small requests
+        run: |
+          .lake/build/bin/UBaselineStudy | cmp - Research/Data/UBaseline.csv
+      - name: Check the base state and offset occupancy of the new tariff
+        run: |
+          .lake/build/bin/UPositionStudy | cmp - Research/Data/UPosition.csv
+      - name: Reprice one record under 108 entering triples in both literal modes
+        run: |
+          .lake/build/bin/UStateStudy | cmp - Research/Data/UState.csv
+      - name: Compare the deterministic tariff with all short binary parses
+        run: |
+          .lake/build/bin/UTariffStudy | cmp - Research/Data/UTariff.csv
+      - name: Compare both ring sizes and replay scaled frontier rows
+        run: |
+          .lake/build/bin/UResultStudy | cmp - Research/Data/UResult.csv

@@ -982,3 +982,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Collect settled charges in one reverse pass](ZstdDeferredLedger.md) fuses retained entries and the sum of all payments.
 - [Bound the complete reverse offset scan](ZstdDeferredBound.md) limits a pending offset ledger to three entries at every prefix of the computation.
 - [Prove the exact pending-entry work maximum](ZstdDeferredSharp.md) sharpens the linear bound and exhibits three individually observable charges.
+- [Close the reverse scan against the forward tariff](ZstdDeferredAccount.md) proves exact payment with arbitrary initial history and pending literal count.
+- [Subtract the original offset charge safely](ZstdDeferredTerminal.md) proves each compact transition can finance the offset substitution.
+- [Exchange the explicit and predicted charges](ZstdDeferredEquation.md) connects a forward quotient fold and the reverse settlement identity through byte projection.
+- [Check three complete price formulations](ZstdDeferredBaseline.md) bounds every valid tag list by a directly recomputed predicted price.
+- [Compose the offset ledger with the compact machine](ZstdDeferredPosition.md) preserves the length and header state while substituting a bounded pending list.
+- [Settle one pricing record under many entering histories](ZstdDeferredState.md) separates the history-independent reverse record from root settlement.
+- [Price a token incrementally without offset branching](ZstdDeferredTariff.md) links the deterministic machine to the predicted charge, emission and direct replay.
+- [Run the offset scan on the circular joint parser](ZstdDeferredMachine.md) obtains the entire internal price frontier with one encoding per token path.

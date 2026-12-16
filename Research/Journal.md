@@ -10033,3 +10033,75 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdDeferredSharp.md).
 
 **Next.** Connect the paid and pending totals to a separate forward tariff and the physical wire model.
+
+## 253.42 · Close the reverse scan against the forward tariff
+
+**Proof.** The sum of settled and outstanding fees at the initial anchor is the forward terminal-aware price for every token list. The empty ledger test detects the last copy.
+
+**Evidence.** 1,188 synthetic traces include three histories, three leading literal counts and lengths through 1,024 tokens.
+[Derivation and limits](ZstdDeferredAccount.md).
+
+**Next.** Separate the precharged explicit offset term from the length and header machine.
+
+## 253.421 · Subtract the original offset charge safely
+
+**Proof.** The known explicit fee obeys the same suffix-emptiness convention and never exceeds the old transition amount. Natural subtraction is therefore exact.
+
+**Evidence.** 512 syntactic probes check all explicit logarithms from two through seventeen with four suffix shapes.
+[Derivation and limits](ZstdDeferredTerminal.md).
+
+**Next.** Prove a cross-sum equation between the old explicit machine and the predicted total, including header and literal charges.
+
+## 253.422 · Exchange the explicit and predicted charges
+
+**Proof.** Cross-adding the explicit offset tariff to the predicted total exactly recovers the original charge plus all reverse payments and outstanding fees. Under valid expansion, division by eight yields the predicted physical quote.
+
+**Evidence.** 108 header-boundary probes produce 96 smaller scaled prices but only 42 smaller byte counts.
+[Derivation and limits](ZstdDeferredEquation.md).
+
+**Next.** Use an independent recomputation as a baseline for the incremental machine.
+
+## 253.423 · Check three complete price formulations
+
+**Proof.** Filling the token list with predicted values and pricing it through the original tagged fold agrees with the quotient and the substituted settlement. Every legal forward assignment costs at least as much.
+
+**Evidence.** 4,665 records produced 39,473 assignments. Exactly 2,749 records attained the predicted bit charge.
+[Derivation and limits](ZstdDeferredBaseline.md).
+
+**Next.** Make each reverse parser transition pay its own incremental part of the total.
+
+## 253.43 · Compose the offset ledger with the compact machine
+
+**Proof.** The composite machine always projects to the original compact state and the standalone pending list. Its terminal flag matches the emptiness of that list.
+
+**Evidence.** All 1,460 synthetic states agree on the base position, pending charges and last-command test.
+[Derivation and limits](ZstdDeferredPosition.md).
+
+**Next.** Prove the accumulated payment invariant and separate final history settlement.
+
+## 253.431 · Settle one pricing record under many entering histories
+
+**Proof.** The accumulated record advances independently of the entering repeat state. Its closed charge plus the explicit tariff equals the compact baseline plus the predicted offset cost.
+
+**Evidence.** Each of 24 records was settled and independently recomputed for 108 initial triples, for 2,592 comparisons.
+[Derivation and limits](ZstdDeferredState.md).
+
+**Next.** Show the resulting machine computes the exact predicted bill through physical byte rounding.
+
+## 253.432 · Price a token incrementally without offset branching
+
+**Proof.** On every legal path the machine computes the forward scaled prediction. On normal paths with distinct first two slots it projects to the exact regenerated payload length.
+
+**Evidence.** All 4,811 parses of short binary sources agree with recomputation. Fourteen predicted byte counts cannot be realized without changing the parse.
+[Derivation and limits](ZstdDeferredTariff.md).
+
+**Next.** Run the machine on the verified circular graph search and prove unrealizable predictions cannot win.
+
+## 253.433 · Run the offset scan on the circular joint parser
+
+**Proof.** The deterministic tariff gives the verified graph-search answer with at most source length plus one selected rows. The shorter measured ring computes the same list.
+
+**Evidence.** Both ring sizes agree on all 28 cases. Every one of the 39 selected rows replays and is normal in the sample.
+[Derivation and limits](ZstdDeferredMachine.md).
+
+**Next.** Prove exclusion of every nonnormal fine-price winner and derive exact physical membership.
