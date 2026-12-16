@@ -1011,3 +1011,6 @@ import RCompress.Formats.Zstd.Joint.PendingEffort
 import RCompress.Formats.Zstd.Joint.PendingSearch
 import RCompress.Formats.Zstd.Joint.PendingPolicy
 import RCompress.Formats.Zstd.Joint.PendingOptimum
+import RCompress.Algorithms.Waves.LiteralSupport
+import RCompress.Formats.Zstd.Joint.LiteralState
+import RCompress.Formats.Zstd.Joint.HeaderDistinction

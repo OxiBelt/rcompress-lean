@@ -2159,3 +2159,12 @@ jobs:
       - name: Cross-check the exact per-horizon optimum and replay witnesses
         run: |
           .lake/build/bin/ZFitStudy | cmp - Research/Data/ZFit.csv
+      - name: Check literal support with and without seeded history
+        run: |
+          .lake/build/bin/WSupportStudy | cmp - Research/Data/WSupport.csv
+      - name: Check exact raw and run-length prices through full block size
+        run: |
+          .lake/build/bin/ZLiteralStudy | cmp - Research/Data/ZLiteral.csv
+      - name: Check every adjacent state at the last header increase
+        run: |
+          .lake/build/bin/ZDistStudy | cmp - Research/Data/ZDist.csv

@@ -8413,3 +8413,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPendingOptimum.md).
 
 **Next.** Move from variable bit costs to the emitted predefined-table payload in stored bytes.
+
+## 250.5.9.1 · Which bytes must be literals
+
+**Proof.** The literal pool is a subsequence of the output. Adding the starting history to each gives equal support. Empty history implies exact agreement of the one-symbol predicate.
+
+**Evidence.** The finite grid has 815 closed decodes including 704 overlapping ones, plus 5,157 seeded decodes. The one-symbol shortcut fails on 1,383 seeded paths.
+[Derivation and limits](WaveLiteralSupport.md).
+
+**Next.** Replace dynamic literal-value state by one input predicate for the closed block search.
+
+## 250.6 · An exact literal fee without per-label byte values
+
+**Proof.** The capped count preserves the literal header. Empty-history token coverage transfers the raw or repeated-byte decision from the source to every candidate pool.
+
+**Evidence.** Twenty-two boundary controls, through 131,072 literals, agree with the real writer. The seeded shortcut would price a two-byte section at three.
+[Derivation and limits](ZstdStoredLiterals.md).
+
+**Next.** Determine when two counter values can share all future prices.
+
+## 250.6.1 · Why a fee band cannot replace its counter
+
+**Proof.** For any staircase having a strict last rise, two count residuals are equal exactly when their saturated counts and additive offsets agree. A finite suffix of probes through the last threshold suffices.
+
+**Evidence.** Checked 40,704 adjacent pairs, including 32,509 sequence neighbors with equal fees before continuation.
+[Derivation and limits](ZstdHeaderDistinction.md).
+
+**Next.** Exploit the actual horizon and transfer the currently owed amount out of the state.

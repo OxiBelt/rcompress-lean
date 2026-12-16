@@ -1,0 +1,4 @@
+stair,limit,tested_adjacent,currently_equal,late_changes,saturated
+0,4096,4096,4094,3071,513
+1,4096,4096,4093,3071,513
+2,32512,32512,32509,31487,513

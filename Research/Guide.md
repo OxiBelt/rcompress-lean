@@ -787,3 +787,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Test the decoder continuation before delayed prices](ZstdPendingSchedule.md) preserves exact witnesses and proves a row aggregate bound, with comparison traces at two widths.
 - [A cutoff frontier for each parser workload](ZstdPendingPolicy.md) prices merges separately and covers all cutoffs with 74 samples.
 - [How much does a single cutoff lose](ZstdPendingOptimum.md) solves the weighted per-horizon rule exactly on a fixed trace and preserves witnesses.
+- [Which bytes must be literals](WaveLiteralSupport.md) derives exact byte support under overlap, with an explicit preset-history failure.
+- [An exact literal fee without per-label byte values](ZstdStoredLiterals.md) separates raw payload from a saturating header counter using one source-wide predicate.
+- [Why a fee band cannot replace its counter](ZstdHeaderDistinction.md) proves an exact state lower bound even with early additive credits.
