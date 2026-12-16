@@ -1089,3 +1089,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Track relative suffix occupancy in a rolling bitmap](LZSuffixBitmap.md) stores a single bit per history position.
 - [Bound live suffix metadata by 258 bits](DeflateLearnedBitmap.md) uses the graph horizon to justify every one-based age.
 - [Stop at an absorbing empty suffix ring](DeflateLearnedEmpty.md) gives a failure certificate for early return.
+- [Decide possible token sizes from two alphabets](DeflateLearnedEnabled.md) uses the starts of the thirty distance bands to avoid a complete scan.
+- [Prove a least uniform radius for supported sizes](DeflateLearnedHorizon.md) bounds the suffix age before consulting source matches.
+- [Intersect length support with live suffixes](DeflateLearnedMask.md) avoids probing rows that cannot receive a proposal.
+- [Bypass expansion on a failed intersection](DeflateLearnedExpiry.md) moves the mask test before candidate enumeration.
+- [Relate a shortened ring to the complete suffix trace](DeflateLearnedTerminal.md) retains every relevant age while discarding inactive positions.
+- [Stop at the first empty learned horizon](DeflateLearnedBound.md) combines book-specific retention, row skipping and early failure.

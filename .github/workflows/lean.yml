@@ -3039,3 +3039,21 @@ jobs:
       - name: Test short circuits at and beyond the learned ring boundary
         run: |
           .lake/build/bin/JEmptyStudy | cmp - Research/Data/JEmpty.csv
+      - name: Compare band-start availability to every DEFLATE distance
+        run: |
+          .lake/build/bin/JReachStudy | cmp - Research/Data/JReach.csv
+      - name: Compare exact length support with concrete graph horizons
+        run: |
+          .lake/build/bin/JExtentStudy | cmp - Research/Data/JExtent.csv
+      - name: Cross-check length masks against enumeration
+        run: |
+          .lake/build/bin/JMaskingStudy | cmp - Research/Data/JMasking.csv
+      - name: Compare skipped rows and edge counts across alphabet masks
+        run: |
+          .lake/build/bin/JBreakStudy | cmp - Research/Data/JBreak.csv
+      - name: Verify bounded-ring row equality at every retained age
+        run: |
+          .lake/build/bin/JBriefStudy | cmp - Research/Data/JBrief.csv
+      - name: Test per-book cutoffs with and without supported tails
+        run: |
+          .lake/build/bin/JCutoffStudy | cmp - Research/Data/JCutoff.csv

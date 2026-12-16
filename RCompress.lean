@@ -1286,3 +1286,9 @@ import RCompress.Formats.Deflate.Learned.LearnedProbes
 import RCompress.Algorithms.Waves.SuffixBitmap
 import RCompress.Formats.Deflate.Learned.LearnedBitmap
 import RCompress.Formats.Deflate.Learned.LearnedEmpty
+import RCompress.Formats.Deflate.Learned.LearnedEnabled
+import RCompress.Formats.Deflate.Learned.LearnedHorizon
+import RCompress.Formats.Deflate.Learned.LearnedMask
+import RCompress.Formats.Deflate.Learned.LearnedExpiry
+import RCompress.Formats.Deflate.Learned.LearnedTerminal
+import RCompress.Formats.Deflate.Learned.LearnedBound

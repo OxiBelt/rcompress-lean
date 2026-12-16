@@ -10888,3 +10888,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedEmpty.md).
 
 **Next.** Use the alphabet itself to bound the maximum reachable age.
+
+## 254.119.3.1 · Decide possible token sizes from two alphabets
+
+**Proof.** The executable support test holds exactly when a token of that size can be spelled in the book within the distance cap. It does not assume the source actually contains a match.
+
+**Evidence.** The thirty starts agree with full distance scans on seven books and twelve caps. Training on distance 32,768 allows distance 24,577.
+[Derivation and limits](DeflateLearnedEnabled.md).
+
+**Next.** Find the smallest uniform ring radius consistent with this information.
+
+## 254.119.3.2 · Prove a least uniform radius for supported sizes
+
+**Proof.** The maximum of the enabled sizes, or zero for the empty set, is the least upper bound for every permitted token within the cap. A positive maximum has a witnessing token.
+
+**Evidence.** All observed graph sizes in 84 runs fall within the predicted radius. A sixteen-byte test can realize a smaller maximum than a book admitting length 258.
+[Derivation and limits](DeflateLearnedHorizon.md).
+
+**Next.** Encode all attainable ages into a mask and test for overlap.
+
+## 254.119.3.3 · Intersect length support with live suffixes
+
+**Proof.** Bit i describes the feasibility of size i+1. The mask fits the learned radius and its intersection with a suffix bitmap is nonzero exactly when some possible size reaches a marked age.
+
+**Evidence.** The intersection agrees with explicit size enumeration on 36,864 inputs. Of those, 5,571 have an overlap.
+[Derivation and limits](DeflateLearnedMask.md).
+
+**Next.** Use a failed overlap as a proof that all graph offers at this row are empty.
+
+## 254.119.3.4 · Bypass expansion on a failed intersection
+
+**Proof.** For a nonterminal position, disjoint masks imply an empty row. Every eligible graph edge fits the smaller book-specific ring.
+
+**Evidence.** Among 1,460 positions the mask excludes 879 of 922 empty rows. Those exclusions cover 12,386 candidate edges, with no exclusion for the dense model.
+[Derivation and limits](DeflateLearnedExpiry.md).
+
+**Next.** Show that deleting older physical slots preserves the entire row trace.
+
+## 254.119.3.5 · Relate a shortened ring to the complete suffix trace
+
+**Proof.** A short ring representing the same trace computes exactly the reference next row. Its update preserves that representation, including at zero slots.
+
+**Evidence.** Across 60 cases the sum of slot counts moves from 1,460 to 345. The stored bitmaps differ at 1,115 of 1,520 positions while all rows agree.
+[Derivation and limits](DeflateLearnedTerminal.md).
+
+**Next.** Use the smaller window for an executable failure cutoff.
+
+## 254.119.3.6 · Stop at the first empty learned horizon
+
+**Proof.** The shortened solver returns the original ordered list and expands at most N nonterminal rows. The failure proof covers zero-slot books separately from empty input.
+
+**Evidence.** The 105 cutoff calls require 8,216 expanded rows compared with 15,315 for the fixed horizon. The dense book uses 3,993 rows in either case.
+[Derivation and limits](DeflateLearnedBound.md).
+
+**Next.** Skip consecutive impossible positions with a bounded test on shifted masks.
