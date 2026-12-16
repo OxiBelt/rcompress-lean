@@ -808,3 +808,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Row alignment and coding space](ZstdResidualSpace.md) bounds a state-equality Pareto row using both horizon-dependent indices.
 - [The largest Cartesian row](ZstdResidualMaximum.md) derives a sharp 47-bit limit for the independent field space.
 - [A 47-bit position-specific layout](ZstdResidualRadix.md) joins both exact alphabets and the delayed state using two runtime radices.
+- [Correlations in a live coding state](ZstdLayoutFacts.md) links a pending count, sequence status and both header indices to one bounded expansion.
+- [Reverse the long distances](ZstdCountFold.md) folds a sequence index into at most 11,307 slots and relates the literal index to pool size.
+- [A family of bounded coding regions](ZstdLayoutRegion.md) chooses five special regions and equal-width groups of positive literal distances.

@@ -8602,3 +8602,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdResidualRadix.md).
 
 **Next.** Exploit how the same token stream determines the three coordinates.
+
+## 250.9.5.4 · Correlations in a live coding state
+
+**Proof.** The pending literal run is part of the literal pool. Raw, final and nonfinal states correspond to zero, one and at least two sequences. Every match consumes at least three bytes.
+
+**Evidence.** 5,683 suffixes of 637 short parses obey the derived shape and size constraints.
+[Derivation and limits](ZstdLayoutFacts.md).
+
+**Next.** Fold large sequence distances using the common source budget.
+
+## 250.9.5.5 · Reverse the long distances
+
+**Proof.** A sequence distance j ≥ 128 at positive count must satisfy j+C=32,512. Thus L plus three times the remaining horizon gap is at most 33,536. A literal distance above 32 determines the literal count exactly.
+
+**Evidence.** Checked 1,624,758 contexts with 484,550 long distances. The highest slot 11,306 is attained.
+[Derivation and limits](ZstdCountFold.md).
+
+**Next.** Partition literal distances so their implied lower and upper bounds shrink both the pending run and the folded sequence field.
+
+## 250.9.5.6 · A family of bounded coding regions
+
+**Proof.** Every possible position has an in-range group and fields, for any positive width. The literal group bounds the run from above and literal count from below.
+
+**Evidence.** 49,214 shape fixtures at each of nine widths reach every region, including the long-run case.
+[Derivation and limits](ZstdLayoutRegion.md).
+
+**Next.** Give the coordinates a reversible local rank and count their total space.

@@ -2222,3 +2222,12 @@ jobs:
       - name: Round-trip row-specific mixed-radix keys
         run: |
           .lake/build/bin/ZDigitsStudy | cmp - Research/Data/ZDigits.csv
+      - name: Check token suffix budgets and delayed-state shape
+        run: |
+          .lake/build/bin/ZLayoutStudy | cmp - Research/Data/ZLayout.csv
+      - name: Check folded sequence fields throughout the common block budget
+        run: |
+          .lake/build/bin/ZFoldKeyStudy | cmp - Research/Data/ZFoldKey.csv
+      - name: Exercise every region in nine candidate partitions
+        run: |
+          .lake/build/bin/ZRegionStudy | cmp - Research/Data/ZRegion.csv

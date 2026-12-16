@@ -1032,3 +1032,6 @@ import RCompress.Formats.Zstd.Joint.ResidualProfile
 import RCompress.Formats.Zstd.Joint.ResidualSpace
 import RCompress.Formats.Zstd.Joint.ResidualMaximum
 import RCompress.Formats.Zstd.Joint.ResidualRadix
+import RCompress.Formats.Zstd.Joint.LayoutFacts
+import RCompress.Formats.Zstd.Joint.CountFold
+import RCompress.Formats.Zstd.Joint.LayoutRegion
