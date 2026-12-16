@@ -1815,560 +1815,552 @@ jobs:
           .lake/build/bin/JTreeStudy | cmp - Research/Data/JTree.csv
           .lake/build/bin/JBlockStudy | cmp - Research/Data/JBlock.csv
           .lake/build/bin/JHistoryStudy | cmp - Research/Data/JHistory.csv
-      - name: Cross-check a dynamic header exhibiting all 27 price levels
+      - name: Check dynamic prices and exact frontiers in parallel
         run: |
-          .lake/build/bin/JWrapStudy .lake/learned-distance | cmp - Research/Data/JWrap.csv
-          for f in .lake/learned-distance/*.zz
+          # Each group has its own outputs. Preserve the first failure in every pipeline.
+          pids=()
+          (
+            set -eo pipefail
+            # Cross-check a dynamic header exhibiting all 27 price levels
+            .lake/build/bin/JWrapStudy .lake/learned-distance | cmp - Research/Data/JWrap.csv
+            for f in .lake/learned-distance/*.zz
+            do
+              base=${f%.zz}
+              if test -f "$base.dict"
+              then
+                .lake/build/bin/Pipe zlib 3 16594 "$base.dict" < "$f" | cmp - "$base.bin"
+              else
+                gzip -dc < "$base.gz" | cmp - "$base.bin"
+                .lake/build/bin/Pipe gzip 5 16594 < "$base.gz" | cmp - "$base.bin"
+                .lake/build/bin/Pipe zlib 2 16594 < "$f" | cmp - "$base.bin"
+                .lake/build/bin/Pipe deflate 1 2 16594 < "$base.raw" | cmp - "$base.bin"
+              fi
+            done
+            # Compare CSV outputs from JSearchStudy through JBridgeStudy
+            .lake/build/bin/JSearchStudy | cmp - Research/Data/JSearch.csv
+            .lake/build/bin/JLearnStudy | cmp - Research/Data/JLearn.csv
+            .lake/build/bin/JSupportStudy | cmp - Research/Data/JSupport.csv
+            .lake/build/bin/JGuardStudy | cmp - Research/Data/JGuard.csv
+            .lake/build/bin/JLocalStudy | cmp - Research/Data/JLocal.csv
+            .lake/build/bin/JEarlyStudy | cmp - Research/Data/JEarly.csv
+            .lake/build/bin/JDownStudy | cmp - Research/Data/JDown.csv
+            .lake/build/bin/JLessStudy | cmp - Research/Data/JLess.csv
+            .lake/build/bin/JGatedStudy | cmp - Research/Data/JGated.csv
+            .lake/build/bin/JFilteredStudy | cmp - Research/Data/JFiltered.csv
+            .lake/build/bin/JBoundedStudy | cmp - Research/Data/JBounded.csv
+            .lake/build/bin/JLawStudy | cmp - Research/Data/JLaw.csv
+            .lake/build/bin/JEdgeStudy | cmp - Research/Data/JEdge.csv
+            .lake/build/bin/JPickerStudy | cmp - Research/Data/JPicker.csv
+            .lake/build/bin/JFastGateStudy | cmp - Research/Data/JFastGate.csv
+            .lake/build/bin/JBridgeStudy | cmp - Research/Data/JBridge.csv
+            # Compare CSV outputs from JBillsStudy through JBreakStudy
+            .lake/build/bin/JBillsStudy | cmp - Research/Data/JBills.csv
+            .lake/build/bin/JQuoteStudy | cmp - Research/Data/JQuote.csv
+            .lake/build/bin/JSlabStudy | cmp - Research/Data/JSlab.csv
+            .lake/build/bin/JSymbolPriceStudy | cmp - Research/Data/JSymbolPrice.csv
+            .lake/build/bin/JNibbleStudy | cmp - Research/Data/JNibble.csv
+            .lake/build/bin/JTablesStudy | cmp - Research/Data/JTables.csv
+            .lake/build/bin/JFeesStudy | cmp - Research/Data/JFees.csv
+            .lake/build/bin/JHoistStudy | cmp - Research/Data/JHoist.csv
+            .lake/build/bin/JProbeStudy | cmp - Research/Data/JProbe.csv
+            .lake/build/bin/JMarkStudy | cmp - Research/Data/JMark.csv
+            .lake/build/bin/JPresenceStudy | cmp - Research/Data/JPresence.csv
+            .lake/build/bin/JEmptyStudy | cmp - Research/Data/JEmpty.csv
+            .lake/build/bin/JReachStudy | cmp - Research/Data/JReach.csv
+            .lake/build/bin/JExtentStudy | cmp - Research/Data/JExtent.csv
+            .lake/build/bin/JMaskingStudy | cmp - Research/Data/JMasking.csv
+            .lake/build/bin/JBreakStudy | cmp - Research/Data/JBreak.csv
+          ) &
+          pids+=("$!")
+          (
+            set -eo pipefail
+            # Compare CSV outputs from JBriefStudy through JFloorStudy
+            .lake/build/bin/JBriefStudy | cmp - Research/Data/JBrief.csv
+            .lake/build/bin/JCutoffStudy | cmp - Research/Data/JCutoff.csv
+            .lake/build/bin/JShiftStudy | cmp - Research/Data/JShift.csv
+            .lake/build/bin/JLevelsStudy | cmp - Research/Data/JLevels.csv
+            .lake/build/bin/JBestSkipStudy | cmp - Research/Data/JBestSkip.csv
+            .lake/build/bin/JBinaryStudy | cmp - Research/Data/JBinary.csv
+            .lake/build/bin/JClockStudy | cmp - Research/Data/JClock.csv
+            .lake/build/bin/JBlankStudy | cmp - Research/Data/JBlank.csv
+            .lake/build/bin/JTickStudy | cmp - Research/Data/JTick.csv
+            .lake/build/bin/JSparseWorkStudy | cmp - Research/Data/JSparseWork.csv
+            .lake/build/bin/JHybridStudy | cmp - Research/Data/JHybrid.csv
+            .lake/build/bin/JEndRunStudy | cmp - Research/Data/JEndRun.csv
+            .lake/build/bin/JSweepStudy | cmp - Research/Data/JSweep.csv
+            .lake/build/bin/JOrbitStudy | cmp - Research/Data/JOrbit.csv
+            .lake/build/bin/JExistStudy | cmp - Research/Data/JExist.csv
+            .lake/build/bin/JFloorStudy | cmp - Research/Data/JFloor.csv
+            # Compare CSV outputs from JRegretStudy through JOrdersStudy
+            .lake/build/bin/JRegretStudy | cmp - Research/Data/JRegret.csv
+            .lake/build/bin/JChoiceStudy | cmp - Research/Data/JChoice.csv
+            .lake/build/bin/JLookStudy | cmp - Research/Data/JLook.csv
+            .lake/build/bin/JMinimaxStudy | cmp - Research/Data/JMinimax.csv
+            .lake/build/bin/JStrategiesStudy | cmp - Research/Data/JStrategies.csv
+            .lake/build/bin/JCompareStudy | cmp - Research/Data/JCompare.csv
+            .lake/build/bin/JProbeTreeStudy | cmp - Research/Data/JProbeTree.csv
+            .lake/build/bin/JWorldStudy | cmp - Research/Data/JWorld.csv
+            .lake/build/bin/JCoverStudy | cmp - Research/Data/JCover.csv
+            .lake/build/bin/JCostsStudy | cmp - Research/Data/JCosts.csv
+            .lake/build/bin/JTradeStudy | cmp - Research/Data/JTrade.csv
+            .lake/build/bin/JAdaptiveStudy | cmp - Research/Data/JAdaptive.csv
+            .lake/build/bin/JFirstStudy | cmp - Research/Data/JFirst.csv
+            .lake/build/bin/JFamilyStudy | cmp - Research/Data/JFamily.csv
+            .lake/build/bin/JNormalStudy | cmp - Research/Data/JNormal.csv
+            .lake/build/bin/JOrdersStudy | cmp - Research/Data/JOrders.csv
+            # Compare CSV outputs from JVolumeStudy through JDirectStudy
+            .lake/build/bin/JVolumeStudy | cmp - Research/Data/JVolume.csv
+            .lake/build/bin/JCoverMenuStudy | cmp - Research/Data/JCoverMenu.csv
+            .lake/build/bin/JReducedStudy | cmp - Research/Data/JReduced.csv
+            .lake/build/bin/JHitStudy | cmp - Research/Data/JHit.csv
+            .lake/build/bin/JHitCostStudy | cmp - Research/Data/JHitCost.csv
+            .lake/build/bin/JPenaltyStudy | cmp - Research/Data/JPenalty.csv
+            .lake/build/bin/JWorkloadsStudy | cmp - Research/Data/JWorkloads.csv
+            .lake/build/bin/JTransferStudy | cmp - Research/Data/JTransfer.csv
+            .lake/build/bin/JStepStudy | cmp - Research/Data/JStep.csv
+            .lake/build/bin/JRecStudy | cmp - Research/Data/JRec.csv
+            .lake/build/bin/JFilterStudy | cmp - Research/Data/JFilter.csv
+            .lake/build/bin/JSubsetsStudy | cmp - Research/Data/JSubsets.csv
+            .lake/build/bin/JDPStudy | cmp - Research/Data/JDP.csv
+            .lake/build/bin/JStateCostStudy | cmp - Research/Data/JStateCost.csv
+            .lake/build/bin/JBinaryIndexStudy | cmp - Research/Data/JBinaryIndex.csv
+            .lake/build/bin/JDirectStudy | cmp - Research/Data/JDirect.csv
+            # Compare CSV outputs from JPopStudy through JMinimalStudy
+            .lake/build/bin/JPopStudy | cmp - Research/Data/JPop.csv
+            .lake/build/bin/JDirectCostStudy | cmp - Research/Data/JDirectCost.csv
+            .lake/build/bin/JGridStudy | cmp - Research/Data/JGrid.csv
+            .lake/build/bin/JDispatchStudy | cmp - Research/Data/JDispatch.csv
+            .lake/build/bin/JCensusStudy | cmp - Research/Data/JCensus.csv
+            .lake/build/bin/JDepthStudy | cmp - Research/Data/JDepth.csv
+            .lake/build/bin/JDeployStudy | cmp - Research/Data/JDeploy.csv
+            .lake/build/bin/JShareFeeStudy | cmp - Research/Data/JShareFee.csv
+            .lake/build/bin/JFeeIndexStudy | cmp - Research/Data/JFeeIndex.csv
+            .lake/build/bin/JBandPolicyStudy | cmp - Research/Data/JBandPolicy.csv
+            .lake/build/bin/JWireStudy | cmp - Research/Data/JWire.csv
+            .lake/build/bin/JProductStudy | cmp - Research/Data/JProduct.csv
+            .lake/build/bin/JPhysicalStudy | cmp - Research/Data/JPhysical.csv
+            .lake/build/bin/JByteFrontStudy | cmp - Research/Data/JByteFront.csv
+            .lake/build/bin/JStampStudy | cmp - Research/Data/JStamp.csv
+            .lake/build/bin/JMinimalStudy | cmp - Research/Data/JMinimal.csv
+          ) &
+          pids+=("$!")
+          (
+            set -eo pipefail
+            # Compare CSV outputs from JSeededStudy through JLongSequenceStudy
+            .lake/build/bin/JSeededStudy | cmp - Research/Data/JSeeded.csv
+            .lake/build/bin/JGapBoundStudy | cmp - Research/Data/JGapBound.csv
+            .lake/build/bin/JSevenStudy | cmp - Research/Data/JSeven.csv
+            .lake/build/bin/JByteCaseStudy | cmp - Research/Data/JByteCase.csv
+            .lake/build/bin/JLongSeedStudy | cmp - Research/Data/JLongSeed.csv
+            .lake/build/bin/JLongWeightStudy | cmp - Research/Data/JLongWeight.csv
+            .lake/build/bin/JLongLowerStudy | cmp - Research/Data/JLongLower.csv
+            .lake/build/bin/JLongRoleStudy | cmp - Research/Data/JLongRole.csv
+            .lake/build/bin/JLongWitnessStudy | cmp - Research/Data/JLongWitness.csv
+            .lake/build/bin/JLongFrontStudy | cmp - Research/Data/JLongFront.csv
+            .lake/build/bin/JColWidthStudy | cmp - Research/Data/JColWidth.csv
+            .lake/build/bin/JLongSharpStudy | cmp - Research/Data/JLongSharp.csv
+            .lake/build/bin/JLongLanesStudy | cmp - Research/Data/JLongLanes.csv
+            .lake/build/bin/JLongFloorStudy | cmp - Research/Data/JLongFloor.csv
+            .lake/build/bin/JLongSpreadStudy | cmp - Research/Data/JLongSpread.csv
+            .lake/build/bin/JLongSequenceStudy | cmp - Research/Data/JLongSequence.csv
+            # Compare CSV outputs from JLongMinimumStudy through JLongBudgetStudy
+            .lake/build/bin/JLongMinimumStudy | cmp - Research/Data/JLongMinimum.csv
+            .lake/build/bin/JLongGrowthStudy | cmp - Research/Data/JLongGrowth.csv
+            .lake/build/bin/JLongAllStudy | cmp - Research/Data/JLongAll.csv
+            .lake/build/bin/JLongGapsStudy | cmp - Research/Data/JLongGaps.csv
+            .lake/build/bin/JLongBudgetStudy | cmp - Research/Data/JLongBudget.csv
+            # Compare original and learned placement vectors with external gzip and Lean packet decoders
+            .lake/build/bin/JLongVectorStudy .lake/learned-rounding | cmp - Research/Data/JLongVector.csv
+            for f in .lake/learned-rounding/*.zz
+            do
+              base=${f%.zz}
+              if test -f "$base.dict"
+              then
+                .lake/build/bin/Pipe zlib 3 128 "$base.dict" < "$f" | cmp - "$base.bin"
+              else
+                gzip -dc < "$base.gz" | cmp - "$base.bin"
+                .lake/build/bin/Pipe gzip 5 128 < "$base.gz" | cmp - "$base.bin"
+                .lake/build/bin/Pipe zlib 2 128 < "$f" | cmp - "$base.bin"
+                .lake/build/bin/Pipe deflate 1 2 128 < "$base.raw" | cmp - "$base.bin"
+              fi
+            done
+            # Compare CSV outputs from JReplaceStudy through JBridgeScanStudy
+            .lake/build/bin/JReplaceStudy | cmp - Research/Data/JReplace.csv
+            .lake/build/bin/JMissStudy | cmp - Research/Data/JMiss.csv
+            .lake/build/bin/JUnequalStudy | cmp - Research/Data/JUnequal.csv
+            .lake/build/bin/JRankedStudy | cmp - Research/Data/JRanked.csv
+            .lake/build/bin/JAntichainStudy | cmp - Research/Data/JAntichain.csv
+            .lake/build/bin/JStartsStudy | cmp - Research/Data/JStarts.csv
+            .lake/build/bin/JEnvelopeStudy | cmp - Research/Data/JEnvelope.csv
+            .lake/build/bin/JTransitionStudy | cmp - Research/Data/JTransition.csv
+            .lake/build/bin/JSharpStudy | cmp - Research/Data/JSharp.csv
+            .lake/build/bin/JGeometryStudy | cmp - Research/Data/JGeometry.csv
+            .lake/build/bin/JOccurrenceStudy | cmp - Research/Data/JOccurrence.csv
+            .lake/build/bin/JBothWaysStudy | cmp - Research/Data/JBothWays.csv
+            .lake/build/bin/JBankedStudy | cmp - Research/Data/JBanked.csv
+            .lake/build/bin/JAscendingStudy | cmp - Research/Data/JAscending.csv
+            .lake/build/bin/JSkyStudy | cmp - Research/Data/JSky.csv
+            .lake/build/bin/JBridgeScanStudy | cmp - Research/Data/JBridgeScan.csv
+            # Compare CSV outputs from JInteriorStudy through JSkyFullStudy
+            .lake/build/bin/JInteriorStudy | cmp - Research/Data/JInterior.csv
+            .lake/build/bin/JExactFrontStudy | cmp - Research/Data/JExactFront.csv
+            .lake/build/bin/JJoinedStudy | cmp - Research/Data/JJoined.csv
+            .lake/build/bin/JVectorScanStudy | cmp - Research/Data/JVectorScan.csv
+            .lake/build/bin/JTotalStudy | cmp - Research/Data/JTotal.csv
+            .lake/build/bin/JCalendarStudy | cmp - Research/Data/JCalendar.csv
+            .lake/build/bin/JSkyGraphStudy | cmp - Research/Data/JSkyGraph.csv
+            .lake/build/bin/JSkyPickStudy | cmp - Research/Data/JSkyPick.csv
+            .lake/build/bin/JSkyPolicyStudy | cmp - Research/Data/JSkyPolicy.csv
+            .lake/build/bin/JSkyMaximumStudy | cmp - Research/Data/JSkyMaximum.csv
+            .lake/build/bin/JSkyUpdatesStudy | cmp - Research/Data/JSkyUpdates.csv
+            .lake/build/bin/JSkyCacheStudy | cmp - Research/Data/JSkyCache.csv
+            .lake/build/bin/JEpochStudy | cmp - Research/Data/JEpoch.csv
+            .lake/build/bin/JSkyBudgetStudy | cmp - Research/Data/JSkyBudget.csv
+            .lake/build/bin/JSkyCachedStudy | cmp - Research/Data/JSkyCached.csv
+            .lake/build/bin/JSkyFullStudy | cmp - Research/Data/JSkyFull.csv
+            # Compare CSV outputs from KCStepStudy through KCDecodeStudy
+            .lake/build/bin/KCStepStudy | cmp - Research/Data/KCStep.csv
+            .lake/build/bin/KCBarrierStudy | cmp - Research/Data/KCBarrier.csv
+            .lake/build/bin/KCTwoStudy | cmp - Research/Data/KCTwo.csv
+            .lake/build/bin/KCBodyStudy | cmp - Research/Data/KCBody.csv
+            .lake/build/bin/KCGapStudy | cmp - Research/Data/KCGap.csv
+            .lake/build/bin/KCIsolatedStudy | cmp - Research/Data/KCIsolated.csv
+            .lake/build/bin/KCPrefixStudy | cmp - Research/Data/KCPrefix.csv
+            .lake/build/bin/KCDirectStudy | cmp - Research/Data/KCDirect.csv
+            .lake/build/bin/KCMetaStudy | cmp - Research/Data/KCMeta.csv
+            .lake/build/bin/KCWitnessStudy | cmp - Research/Data/KCWitness.csv
+            .lake/build/bin/KCCatalogueStudy | cmp - Research/Data/KCCatalogue.csv
+            .lake/build/bin/KCPositionsStudy | cmp - Research/Data/KCPositions.csv
+            .lake/build/bin/KCLateStudy | cmp - Research/Data/KCLate.csv
+            .lake/build/bin/KCDecodeStudy | cmp - Research/Data/KCDecode.csv
+            # Replay 47 single-literal blocks, gzip members and zlib streams
+            .lake/build/bin/KCWiresStudy .lake/coupled-literals | cmp - Research/Data/KCWires.csv
+            for f in .lake/coupled-literals/*.zz
+            do
+              base=${f%.zz}
+              if test -f "$base.dict"
+              then
+                .lake/build/bin/Pipe zlib 3 1 "$base.dict" < "$f" | cmp - "$base.bin"
+              else
+                gzip -dc < "$base.gz" | cmp - "$base.bin"
+                .lake/build/bin/Pipe gzip 5 1 < "$base.gz" | cmp - "$base.bin"
+                .lake/build/bin/Pipe zlib 2 1 < "$f" | cmp - "$base.bin"
+                .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
+              fi
+            done
+            # Compare CSV outputs from KCDetailStudy through KCPriceStudy
+            .lake/build/bin/KCDetailStudy | cmp - Research/Data/KCDetail.csv
+            .lake/build/bin/KCRentStudy | cmp - Research/Data/KCRent.csv
+            .lake/build/bin/KCSizesStudy | cmp - Research/Data/KCSizes.csv
+            .lake/build/bin/KCGapsStudy | cmp - Research/Data/KCGaps.csv
+            .lake/build/bin/KCZoneStudy | cmp - Research/Data/KCZone.csv
+            .lake/build/bin/KCShapeStudy | cmp - Research/Data/KCShape.csv
+            .lake/build/bin/KCSolidStudy | cmp - Research/Data/KCSolid.csv
+            .lake/build/bin/KCCountStudy | cmp - Research/Data/KCCount.csv
+            .lake/build/bin/KCFitStudy | cmp - Research/Data/KCFit.csv
+            .lake/build/bin/KCBandStudy | cmp - Research/Data/KCBand.csv
+            .lake/build/bin/KCEarlyStudy | cmp - Research/Data/KCEarly.csv
+            .lake/build/bin/KCWideStudy | cmp - Research/Data/KCWide.csv
+            .lake/build/bin/KCEveryStudy | cmp - Research/Data/KCEvery.csv
+            .lake/build/bin/KCPriceStudy | cmp - Research/Data/KCPrice.csv
+          ) &
+          pids+=("$!")
+          failed=0
+          for pid in "${pids[@]}"
           do
-            base=${f%.zz}
-            if test -f "$base.dict"
-            then
-              .lake/build/bin/Pipe zlib 3 16594 "$base.dict" < "$f" | cmp - "$base.bin"
-            else
+            wait "$pid" || failed=1
+          done
+          exit "$failed"
+      - name: Replay coupled streams and nibble transforms in parallel
+        run: |
+          # Each group has its own outputs. Preserve the first failure in every pipeline.
+          pids=()
+          (
+            set -eo pipefail
+            # Replay 256 dynamic byte optima in raw, gzip and zlib streams
+            .lake/build/bin/KCAllStudy .lake/coupled-256 | cmp - Research/Data/KCAll.csv
+            test "$(find .lake/coupled-256 -maxdepth 1 -name '*.zz' | wc -l)" = 256
+            for f in .lake/coupled-256/*.zz
+            do
+              base=${f%.zz}
+              if test -f "$base.dict"
+              then
+                .lake/build/bin/Pipe zlib 3 1 "$base.dict" < "$f" | cmp - "$base.bin"
+              else
+                gzip -dc < "$base.gz" | cmp - "$base.bin"
+                .lake/build/bin/Pipe gzip 5 1 < "$base.gz" | cmp - "$base.bin"
+                .lake/build/bin/Pipe zlib 2 1 < "$f" | cmp - "$base.bin"
+                .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
+              fi
+            done
+          ) &
+          pids+=("$!")
+          (
+            set -eo pipefail
+            # Compare CSV outputs from KCMenuStudy through KCAssignStudy
+            .lake/build/bin/KCMenuStudy | cmp - Research/Data/KCMenu.csv
+            .lake/build/bin/KCMinimalStudy | cmp - Research/Data/KCMinimal.csv
+            .lake/build/bin/KCAssignStudy | cmp - Research/Data/KCAssign.csv
+            # Check all 242 contiguous alphabets and six selected origins
+            .lake/build/bin/KCCacheStudy | cmp - Research/Data/KCCache.csv
+            # Check all five price vectors against the width interpreter
+            .lake/build/bin/KNAlignStudy | cmp - Research/Data/KNAlign.csv
+            # Decode metadata with follower bits and test one-bit truncation
+            .lake/build/bin/KNCodeStudy | cmp - Research/Data/KNCode.csv
+            # Count all admitted and excluded literals at every origin
+            .lake/build/bin/KNHeadStudy | cmp - Research/Data/KNHead.csv
+            # Compare all 3872 codes and decode ordered payloads
+            .lake/build/bin/KNPairStudy | cmp - Research/Data/KNPair.csv
+            # Check all pair orientations and retain direct-order misses
+            .lake/build/bin/KNWriteStudy | cmp - Research/Data/KNWrite.csv
+            # Compare nine lane widths on every non-terminal pair
+            .lake/build/bin/KNLanesStudy | cmp - Research/Data/KNLanes.csv
+            # Compare the pair encoder to the full bit writer across parity changes
+            .lake/build/bin/KNBlockStudy | cmp - Research/Data/KNBlock.csv
+            # Vary suffix, output budget and literal count around the exact result
+            .lake/build/bin/KNFrameStudy | cmp - Research/Data/KNFrame.csv
+            # Compare table bytes under five metadata classes
+            .lake/build/bin/KNLookupStudy | cmp - Research/Data/KNLookup.csv
+            # Compare the affine rows and ten exceptions against packed headers
+            .lake/build/bin/KNDeltaStudy | cmp - Research/Data/KNDelta.csv
+            # Rebuild bit-exact header hex from seven formulas and ten exceptions
+            .lake/build/bin/KNSeedStudy | cmp - Research/Data/KNSeed.csv
+            # Export the packed seed image and reconstruct every header
+            .lake/build/bin/KNDeriveStudy | cmp - Research/Data/KNDerive.csv
+            # Enumerate fixed byte subsets over the common eleven-byte probe range
+            .lake/build/bin/KNInverseStudy | cmp - Research/Data/KNInverse.csv
+            # Locate all 242 origins and export the candidate probes
+            .lake/build/bin/KNClassStudy | cmp - Research/Data/KNClass.csv
+            # Retain five header pairs that differ at just one accessible offset
+            .lake/build/bin/KNIndexStudy | cmp - Research/Data/KNIndex.csv
+            # Replay the decision tree with four suffixes per header
+            .lake/build/bin/KNAdaptiveStudy | cmp - Research/Data/KNAdaptive.csv
+            # Enumerate the second-read feasibility of every root
+            .lake/build/bin/KNLowerStudy | cmp - Research/Data/KNLower.csv
+            # Check the per-origin depth and 221 mandatory second-read witnesses
+            .lake/build/bin/KNBestStudy | cmp - Research/Data/KNBest.csv
+            # Compare header byte counts and dependent rounds on seven distributions
+            .lake/build/bin/KNPriceStudy | cmp - Research/Data/KNPrice.csv
+            # Test three header probes on every truncation and single-bit neighbor
+            .lake/build/bin/KNGateStudy | cmp - Research/Data/KNGate.csv
+            # Vary all sixteen ignored final high nibbles at three even lengths
+            .lake/build/bin/KNMemoStudy | cmp - Research/Data/KNMemo.csv
+            # Check missing end markers, completions and exact output budgets
+            .lake/build/bin/KNSuffixStudy | cmp - Research/Data/KNSuffix.csv
+            # Check budget-limited pair scans with a pre-populated output buffer
+            .lake/build/bin/KNScanStudy | cmp - Research/Data/KNScan.csv
+            # Check byte-for-byte append semantics for all windows and both parities
+            .lake/build/bin/KNReadStudy | cmp - Research/Data/KNRead.csv
+            # Check all 65,536 two-byte payloads at five limits against a bit oracle
+            .lake/build/bin/KNParseStudy | cmp - Research/Data/KNParse.csv
+            # Compare all three fallback policies on admitted and rejected streams
+            .lake/build/bin/KNExecStudy | cmp - Research/Data/KNExec.csv
+            # Round-trip pair payloads through 65,536 literal bytes
+            .lake/build/bin/KNStoreStudy | cmp - Research/Data/KNStore.csv
+            # Check every ordered byte-extrema pair and its split reduction
+            .lake/build/bin/KNBoundsStudy | cmp - Research/Data/KNBounds.csv
+            # Compare both endpoints to all 242 origins on each feasible byte range
+            .lake/build/bin/KNOriginStudy | cmp - Research/Data/KNOrigin.csv
+            # Compare aligned single-byte output to the global dynamic optimum
+            .lake/build/bin/KNChooseStudy | cmp - Research/Data/KNChoose.csv
+            # Check the admission boundary on 16 input spans
+            .lake/build/bin/KNAutoStudy | cmp - Research/Data/KNAuto.csv
+            # Replay bit widths around every guaranteed comparison threshold
+            .lake/build/bin/KNFrontStudy | cmp - Research/Data/KNFront.csv
+            # Compare partitioned input summaries across eleven chunk sizes
+            .lake/build/bin/KNSummaryStudy | cmp - Research/Data/KNSummary.csv
+            # Compare predicted and observed bytes with both price tie rules
+            .lake/build/bin/KNPortStudy | cmp - Research/Data/KNPort.csv
+            # Materialize every admissible choice and compare both price tie rules
+            .lake/build/bin/KNTotalStudy | cmp - Research/Data/KNTotal.csv
+            # Compare stored and entropy-coded workload frontiers and retain overlap losses
+            .lake/build/bin/KNResultsStudy | cmp - Research/Data/KNResults.csv
+            # Check optional gzip metadata, concatenation, presets and cumulative credit
+            .lake/build/bin/KNGzipStudy | cmp - Research/Data/KNGzip.csv
+          ) &
+          pids+=("$!")
+          (
+            set -eo pipefail
+            # Replay all aligned origins, flags, preset checks, gzip metadata and raw blocks
+            .lake/build/bin/KNWireStudy .lake/nibble-wire | cmp - Research/Data/KNWire.csv
+            test "$(find .lake/nibble-wire -maxdepth 1 -name '*.zz' | wc -l)" = 308
+            for f in .lake/nibble-wire/*.zz
+            do
+              base=${f%.zz}
               gzip -dc < "$base.gz" | cmp - "$base.bin"
-              .lake/build/bin/Pipe gzip 5 16594 < "$base.gz" | cmp - "$base.bin"
-              .lake/build/bin/Pipe zlib 2 16594 < "$f" | cmp - "$base.bin"
-              .lake/build/bin/Pipe deflate 1 2 16594 < "$base.raw" | cmp - "$base.bin"
-            fi
-          done
-      - name: Compare CSV outputs from JSearchStudy through JBridgeStudy
-        run: |
-          .lake/build/bin/JSearchStudy | cmp - Research/Data/JSearch.csv
-          .lake/build/bin/JLearnStudy | cmp - Research/Data/JLearn.csv
-          .lake/build/bin/JSupportStudy | cmp - Research/Data/JSupport.csv
-          .lake/build/bin/JGuardStudy | cmp - Research/Data/JGuard.csv
-          .lake/build/bin/JLocalStudy | cmp - Research/Data/JLocal.csv
-          .lake/build/bin/JEarlyStudy | cmp - Research/Data/JEarly.csv
-          .lake/build/bin/JDownStudy | cmp - Research/Data/JDown.csv
-          .lake/build/bin/JLessStudy | cmp - Research/Data/JLess.csv
-          .lake/build/bin/JGatedStudy | cmp - Research/Data/JGated.csv
-          .lake/build/bin/JFilteredStudy | cmp - Research/Data/JFiltered.csv
-          .lake/build/bin/JBoundedStudy | cmp - Research/Data/JBounded.csv
-          .lake/build/bin/JLawStudy | cmp - Research/Data/JLaw.csv
-          .lake/build/bin/JEdgeStudy | cmp - Research/Data/JEdge.csv
-          .lake/build/bin/JPickerStudy | cmp - Research/Data/JPicker.csv
-          .lake/build/bin/JFastGateStudy | cmp - Research/Data/JFastGate.csv
-          .lake/build/bin/JBridgeStudy | cmp - Research/Data/JBridge.csv
-      - name: Compare CSV outputs from JBillsStudy through JBreakStudy
-        run: |
-          .lake/build/bin/JBillsStudy | cmp - Research/Data/JBills.csv
-          .lake/build/bin/JQuoteStudy | cmp - Research/Data/JQuote.csv
-          .lake/build/bin/JSlabStudy | cmp - Research/Data/JSlab.csv
-          .lake/build/bin/JSymbolPriceStudy | cmp - Research/Data/JSymbolPrice.csv
-          .lake/build/bin/JNibbleStudy | cmp - Research/Data/JNibble.csv
-          .lake/build/bin/JTablesStudy | cmp - Research/Data/JTables.csv
-          .lake/build/bin/JFeesStudy | cmp - Research/Data/JFees.csv
-          .lake/build/bin/JHoistStudy | cmp - Research/Data/JHoist.csv
-          .lake/build/bin/JProbeStudy | cmp - Research/Data/JProbe.csv
-          .lake/build/bin/JMarkStudy | cmp - Research/Data/JMark.csv
-          .lake/build/bin/JPresenceStudy | cmp - Research/Data/JPresence.csv
-          .lake/build/bin/JEmptyStudy | cmp - Research/Data/JEmpty.csv
-          .lake/build/bin/JReachStudy | cmp - Research/Data/JReach.csv
-          .lake/build/bin/JExtentStudy | cmp - Research/Data/JExtent.csv
-          .lake/build/bin/JMaskingStudy | cmp - Research/Data/JMasking.csv
-          .lake/build/bin/JBreakStudy | cmp - Research/Data/JBreak.csv
-      - name: Compare CSV outputs from JBriefStudy through JFloorStudy
-        run: |
-          .lake/build/bin/JBriefStudy | cmp - Research/Data/JBrief.csv
-          .lake/build/bin/JCutoffStudy | cmp - Research/Data/JCutoff.csv
-          .lake/build/bin/JShiftStudy | cmp - Research/Data/JShift.csv
-          .lake/build/bin/JLevelsStudy | cmp - Research/Data/JLevels.csv
-          .lake/build/bin/JBestSkipStudy | cmp - Research/Data/JBestSkip.csv
-          .lake/build/bin/JBinaryStudy | cmp - Research/Data/JBinary.csv
-          .lake/build/bin/JClockStudy | cmp - Research/Data/JClock.csv
-          .lake/build/bin/JBlankStudy | cmp - Research/Data/JBlank.csv
-          .lake/build/bin/JTickStudy | cmp - Research/Data/JTick.csv
-          .lake/build/bin/JSparseWorkStudy | cmp - Research/Data/JSparseWork.csv
-          .lake/build/bin/JHybridStudy | cmp - Research/Data/JHybrid.csv
-          .lake/build/bin/JEndRunStudy | cmp - Research/Data/JEndRun.csv
-          .lake/build/bin/JSweepStudy | cmp - Research/Data/JSweep.csv
-          .lake/build/bin/JOrbitStudy | cmp - Research/Data/JOrbit.csv
-          .lake/build/bin/JExistStudy | cmp - Research/Data/JExist.csv
-          .lake/build/bin/JFloorStudy | cmp - Research/Data/JFloor.csv
-      - name: Compare CSV outputs from JRegretStudy through JOrdersStudy
-        run: |
-          .lake/build/bin/JRegretStudy | cmp - Research/Data/JRegret.csv
-          .lake/build/bin/JChoiceStudy | cmp - Research/Data/JChoice.csv
-          .lake/build/bin/JLookStudy | cmp - Research/Data/JLook.csv
-          .lake/build/bin/JMinimaxStudy | cmp - Research/Data/JMinimax.csv
-          .lake/build/bin/JStrategiesStudy | cmp - Research/Data/JStrategies.csv
-          .lake/build/bin/JCompareStudy | cmp - Research/Data/JCompare.csv
-          .lake/build/bin/JProbeTreeStudy | cmp - Research/Data/JProbeTree.csv
-          .lake/build/bin/JWorldStudy | cmp - Research/Data/JWorld.csv
-          .lake/build/bin/JCoverStudy | cmp - Research/Data/JCover.csv
-          .lake/build/bin/JCostsStudy | cmp - Research/Data/JCosts.csv
-          .lake/build/bin/JTradeStudy | cmp - Research/Data/JTrade.csv
-          .lake/build/bin/JAdaptiveStudy | cmp - Research/Data/JAdaptive.csv
-          .lake/build/bin/JFirstStudy | cmp - Research/Data/JFirst.csv
-          .lake/build/bin/JFamilyStudy | cmp - Research/Data/JFamily.csv
-          .lake/build/bin/JNormalStudy | cmp - Research/Data/JNormal.csv
-          .lake/build/bin/JOrdersStudy | cmp - Research/Data/JOrders.csv
-      - name: Compare CSV outputs from JVolumeStudy through JDirectStudy
-        run: |
-          .lake/build/bin/JVolumeStudy | cmp - Research/Data/JVolume.csv
-          .lake/build/bin/JCoverMenuStudy | cmp - Research/Data/JCoverMenu.csv
-          .lake/build/bin/JReducedStudy | cmp - Research/Data/JReduced.csv
-          .lake/build/bin/JHitStudy | cmp - Research/Data/JHit.csv
-          .lake/build/bin/JHitCostStudy | cmp - Research/Data/JHitCost.csv
-          .lake/build/bin/JPenaltyStudy | cmp - Research/Data/JPenalty.csv
-          .lake/build/bin/JWorkloadsStudy | cmp - Research/Data/JWorkloads.csv
-          .lake/build/bin/JTransferStudy | cmp - Research/Data/JTransfer.csv
-          .lake/build/bin/JStepStudy | cmp - Research/Data/JStep.csv
-          .lake/build/bin/JRecStudy | cmp - Research/Data/JRec.csv
-          .lake/build/bin/JFilterStudy | cmp - Research/Data/JFilter.csv
-          .lake/build/bin/JSubsetsStudy | cmp - Research/Data/JSubsets.csv
-          .lake/build/bin/JDPStudy | cmp - Research/Data/JDP.csv
-          .lake/build/bin/JStateCostStudy | cmp - Research/Data/JStateCost.csv
-          .lake/build/bin/JBinaryIndexStudy | cmp - Research/Data/JBinaryIndex.csv
-          .lake/build/bin/JDirectStudy | cmp - Research/Data/JDirect.csv
-      - name: Compare CSV outputs from JPopStudy through JMinimalStudy
-        run: |
-          .lake/build/bin/JPopStudy | cmp - Research/Data/JPop.csv
-          .lake/build/bin/JDirectCostStudy | cmp - Research/Data/JDirectCost.csv
-          .lake/build/bin/JGridStudy | cmp - Research/Data/JGrid.csv
-          .lake/build/bin/JDispatchStudy | cmp - Research/Data/JDispatch.csv
-          .lake/build/bin/JCensusStudy | cmp - Research/Data/JCensus.csv
-          .lake/build/bin/JDepthStudy | cmp - Research/Data/JDepth.csv
-          .lake/build/bin/JDeployStudy | cmp - Research/Data/JDeploy.csv
-          .lake/build/bin/JShareFeeStudy | cmp - Research/Data/JShareFee.csv
-          .lake/build/bin/JFeeIndexStudy | cmp - Research/Data/JFeeIndex.csv
-          .lake/build/bin/JBandPolicyStudy | cmp - Research/Data/JBandPolicy.csv
-          .lake/build/bin/JWireStudy | cmp - Research/Data/JWire.csv
-          .lake/build/bin/JProductStudy | cmp - Research/Data/JProduct.csv
-          .lake/build/bin/JPhysicalStudy | cmp - Research/Data/JPhysical.csv
-          .lake/build/bin/JByteFrontStudy | cmp - Research/Data/JByteFront.csv
-          .lake/build/bin/JStampStudy | cmp - Research/Data/JStamp.csv
-          .lake/build/bin/JMinimalStudy | cmp - Research/Data/JMinimal.csv
-      - name: Compare CSV outputs from JSeededStudy through JLongSequenceStudy
-        run: |
-          .lake/build/bin/JSeededStudy | cmp - Research/Data/JSeeded.csv
-          .lake/build/bin/JGapBoundStudy | cmp - Research/Data/JGapBound.csv
-          .lake/build/bin/JSevenStudy | cmp - Research/Data/JSeven.csv
-          .lake/build/bin/JByteCaseStudy | cmp - Research/Data/JByteCase.csv
-          .lake/build/bin/JLongSeedStudy | cmp - Research/Data/JLongSeed.csv
-          .lake/build/bin/JLongWeightStudy | cmp - Research/Data/JLongWeight.csv
-          .lake/build/bin/JLongLowerStudy | cmp - Research/Data/JLongLower.csv
-          .lake/build/bin/JLongRoleStudy | cmp - Research/Data/JLongRole.csv
-          .lake/build/bin/JLongWitnessStudy | cmp - Research/Data/JLongWitness.csv
-          .lake/build/bin/JLongFrontStudy | cmp - Research/Data/JLongFront.csv
-          .lake/build/bin/JColWidthStudy | cmp - Research/Data/JColWidth.csv
-          .lake/build/bin/JLongSharpStudy | cmp - Research/Data/JLongSharp.csv
-          .lake/build/bin/JLongLanesStudy | cmp - Research/Data/JLongLanes.csv
-          .lake/build/bin/JLongFloorStudy | cmp - Research/Data/JLongFloor.csv
-          .lake/build/bin/JLongSpreadStudy | cmp - Research/Data/JLongSpread.csv
-          .lake/build/bin/JLongSequenceStudy | cmp - Research/Data/JLongSequence.csv
-      - name: Compare CSV outputs from JLongMinimumStudy through JLongBudgetStudy
-        run: |
-          .lake/build/bin/JLongMinimumStudy | cmp - Research/Data/JLongMinimum.csv
-          .lake/build/bin/JLongGrowthStudy | cmp - Research/Data/JLongGrowth.csv
-          .lake/build/bin/JLongAllStudy | cmp - Research/Data/JLongAll.csv
-          .lake/build/bin/JLongGapsStudy | cmp - Research/Data/JLongGaps.csv
-          .lake/build/bin/JLongBudgetStudy | cmp - Research/Data/JLongBudget.csv
-      - name: Compare original and learned placement vectors with external gzip and Lean packet decoders
-        run: |
-          .lake/build/bin/JLongVectorStudy .lake/learned-rounding | cmp - Research/Data/JLongVector.csv
-          for f in .lake/learned-rounding/*.zz
+              .lake/build/bin/Pipe gzip 5 40 < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe deflate 1 2 40 < "$base.raw" | cmp - "$base.bin"
+              if test -f "$base.dict"
+              then
+                .lake/build/bin/Pipe zlib 3 40 "$base.dict" < "$f" | cmp - "$base.bin"
+              else
+                .lake/build/bin/Pipe zlib 2 40 < "$f" | cmp - "$base.bin"
+              fi
+            done
+            # Compare CSV outputs from KCCountPairStudy through KCProfitStudy
+            .lake/build/bin/KCCountPairStudy | cmp - Research/Data/KCCountPair.csv
+            .lake/build/bin/KCTariffStudy | cmp - Research/Data/KCTariff.csv
+            .lake/build/bin/KCProofPairStudy | cmp - Research/Data/KCProofPair.csv
+            .lake/build/bin/KCPaidStudy | cmp - Research/Data/KCPaid.csv
+            .lake/build/bin/KCMinPairStudy | cmp - Research/Data/KCMinPair.csv
+            .lake/build/bin/KCOracleStudy | cmp - Research/Data/KCOracle.csv
+            .lake/build/bin/KCProfitStudy | cmp - Research/Data/KCProfit.csv
+            # Compare CSV outputs from KLWindowStudy through KLMarkerStudy
+            .lake/build/bin/KLWindowStudy | cmp - Research/Data/KLWindow.csv
+            .lake/build/bin/KLCodeStudy | cmp - Research/Data/KLCode.csv
+            .lake/build/bin/KLPackStudy | cmp - Research/Data/KLPack.csv
+            .lake/build/bin/KLReverseStudy | cmp - Research/Data/KLReverse.csv
+            .lake/build/bin/KLEncodeStudy | cmp - Research/Data/KLEncode.csv
+            .lake/build/bin/KLReadStudy | cmp - Research/Data/KLRead.csv
+            .lake/build/bin/KLSoundStudy | cmp - Research/Data/KLSound.csv
+            .lake/build/bin/KLDecodeStudy | cmp - Research/Data/KLDecode.csv
+            .lake/build/bin/KLMarkerStudy | cmp - Research/Data/KLMarker.csv
+            # Compare CSV outputs from KLSizesStudy through KLLaneStudy
+            .lake/build/bin/KLSizesStudy | cmp - Research/Data/KLSizes.csv
+            .lake/build/bin/KLSplitStudy | cmp - Research/Data/KLSplit.csv
+            .lake/build/bin/KLFourStudy | cmp - Research/Data/KLFour.csv
+            .lake/build/bin/KLScheduleStudy | cmp - Research/Data/KLSchedule.csv
+            .lake/build/bin/KLWaveStudy | cmp - Research/Data/KLWave.csv
+            .lake/build/bin/KLLaneStudy | cmp - Research/Data/KLLane.csv
+            # Compare CSV outputs from KLLayoutStudy through KLLiteralStudy
+            .lake/build/bin/KLLayoutStudy | cmp - Research/Data/KLLayout.csv
+            .lake/build/bin/KLPartsStudy | cmp - Research/Data/KLParts.csv
+            .lake/build/bin/KLMarkStudy | cmp - Research/Data/KLMark.csv
+            .lake/build/bin/KLCheckStudy | cmp - Research/Data/KLCheck.csv
+            .lake/build/bin/KLTouchStudy | cmp - Research/Data/KLTouch.csv
+            .lake/build/bin/KLCoverStudy | cmp - Research/Data/KLCover.csv
+            .lake/build/bin/KLRouteStudy | cmp - Research/Data/KLRoute.csv
+            .lake/build/bin/KLLiteralStudy | cmp - Research/Data/KLLiteral.csv
+            # Compare CSV outputs from KMFirstStudy through KMViewStudy
+            .lake/build/bin/KMFirstStudy | cmp - Research/Data/KMFirst.csv
+            .lake/build/bin/KMDuoStudy | cmp - Research/Data/KMDuo.csv
+            .lake/build/bin/KMMinStudy | cmp - Research/Data/KMMin.csv
+            .lake/build/bin/KMDescStudy | cmp - Research/Data/KMDesc.csv
+            .lake/build/bin/KMCountStudy | cmp - Research/Data/KMCount.csv
+            .lake/build/bin/KMPriceStudy | cmp - Research/Data/KMPrice.csv
+            .lake/build/bin/KMViewStudy | cmp - Research/Data/KMView.csv
+          ) &
+          pids+=("$!")
+          failed=0
+          for pid in "${pids[@]}"
           do
-            base=${f%.zz}
-            if test -f "$base.dict"
-            then
-              .lake/build/bin/Pipe zlib 3 128 "$base.dict" < "$f" | cmp - "$base.bin"
-            else
-              gzip -dc < "$base.gz" | cmp - "$base.bin"
-              .lake/build/bin/Pipe gzip 5 128 < "$base.gz" | cmp - "$base.bin"
-              .lake/build/bin/Pipe zlib 2 128 < "$f" | cmp - "$base.bin"
-              .lake/build/bin/Pipe deflate 1 2 128 < "$base.raw" | cmp - "$base.bin"
-            fi
+            wait "$pid" || failed=1
           done
-      - name: Compare CSV outputs from JReplaceStudy through JBridgeScanStudy
+          exit "$failed"
+      - name: Check model selection, Huffman plans and frame costs in parallel
         run: |
-          .lake/build/bin/JReplaceStudy | cmp - Research/Data/JReplace.csv
-          .lake/build/bin/JMissStudy | cmp - Research/Data/JMiss.csv
-          .lake/build/bin/JUnequalStudy | cmp - Research/Data/JUnequal.csv
-          .lake/build/bin/JRankedStudy | cmp - Research/Data/JRanked.csv
-          .lake/build/bin/JAntichainStudy | cmp - Research/Data/JAntichain.csv
-          .lake/build/bin/JStartsStudy | cmp - Research/Data/JStarts.csv
-          .lake/build/bin/JEnvelopeStudy | cmp - Research/Data/JEnvelope.csv
-          .lake/build/bin/JTransitionStudy | cmp - Research/Data/JTransition.csv
-          .lake/build/bin/JSharpStudy | cmp - Research/Data/JSharp.csv
-          .lake/build/bin/JGeometryStudy | cmp - Research/Data/JGeometry.csv
-          .lake/build/bin/JOccurrenceStudy | cmp - Research/Data/JOccurrence.csv
-          .lake/build/bin/JBothWaysStudy | cmp - Research/Data/JBothWays.csv
-          .lake/build/bin/JBankedStudy | cmp - Research/Data/JBanked.csv
-          .lake/build/bin/JAscendingStudy | cmp - Research/Data/JAscending.csv
-          .lake/build/bin/JSkyStudy | cmp - Research/Data/JSky.csv
-          .lake/build/bin/JBridgeScanStudy | cmp - Research/Data/JBridgeScan.csv
-      - name: Compare CSV outputs from JInteriorStudy through JSkyFullStudy
-        run: |
-          .lake/build/bin/JInteriorStudy | cmp - Research/Data/JInterior.csv
-          .lake/build/bin/JExactFrontStudy | cmp - Research/Data/JExactFront.csv
-          .lake/build/bin/JJoinedStudy | cmp - Research/Data/JJoined.csv
-          .lake/build/bin/JVectorScanStudy | cmp - Research/Data/JVectorScan.csv
-          .lake/build/bin/JTotalStudy | cmp - Research/Data/JTotal.csv
-          .lake/build/bin/JCalendarStudy | cmp - Research/Data/JCalendar.csv
-          .lake/build/bin/JSkyGraphStudy | cmp - Research/Data/JSkyGraph.csv
-          .lake/build/bin/JSkyPickStudy | cmp - Research/Data/JSkyPick.csv
-          .lake/build/bin/JSkyPolicyStudy | cmp - Research/Data/JSkyPolicy.csv
-          .lake/build/bin/JSkyMaximumStudy | cmp - Research/Data/JSkyMaximum.csv
-          .lake/build/bin/JSkyUpdatesStudy | cmp - Research/Data/JSkyUpdates.csv
-          .lake/build/bin/JSkyCacheStudy | cmp - Research/Data/JSkyCache.csv
-          .lake/build/bin/JEpochStudy | cmp - Research/Data/JEpoch.csv
-          .lake/build/bin/JSkyBudgetStudy | cmp - Research/Data/JSkyBudget.csv
-          .lake/build/bin/JSkyCachedStudy | cmp - Research/Data/JSkyCached.csv
-          .lake/build/bin/JSkyFullStudy | cmp - Research/Data/JSkyFull.csv
-      - name: Compare CSV outputs from KCStepStudy through KCDecodeStudy
-        run: |
-          .lake/build/bin/KCStepStudy | cmp - Research/Data/KCStep.csv
-          .lake/build/bin/KCBarrierStudy | cmp - Research/Data/KCBarrier.csv
-          .lake/build/bin/KCTwoStudy | cmp - Research/Data/KCTwo.csv
-          .lake/build/bin/KCBodyStudy | cmp - Research/Data/KCBody.csv
-          .lake/build/bin/KCGapStudy | cmp - Research/Data/KCGap.csv
-          .lake/build/bin/KCIsolatedStudy | cmp - Research/Data/KCIsolated.csv
-          .lake/build/bin/KCPrefixStudy | cmp - Research/Data/KCPrefix.csv
-          .lake/build/bin/KCDirectStudy | cmp - Research/Data/KCDirect.csv
-          .lake/build/bin/KCMetaStudy | cmp - Research/Data/KCMeta.csv
-          .lake/build/bin/KCWitnessStudy | cmp - Research/Data/KCWitness.csv
-          .lake/build/bin/KCCatalogueStudy | cmp - Research/Data/KCCatalogue.csv
-          .lake/build/bin/KCPositionsStudy | cmp - Research/Data/KCPositions.csv
-          .lake/build/bin/KCLateStudy | cmp - Research/Data/KCLate.csv
-          .lake/build/bin/KCDecodeStudy | cmp - Research/Data/KCDecode.csv
-      - name: Replay 47 single-literal blocks, gzip members and zlib streams
-        run: |
-          .lake/build/bin/KCWiresStudy .lake/coupled-literals | cmp - Research/Data/KCWires.csv
-          for f in .lake/coupled-literals/*.zz
+          # Each group has its own outputs. Preserve the first failure in every pipeline.
+          pids=()
+          (
+            set -eo pipefail
+            # Compare CSV outputs from KMSpecStudy through KMSearchStudy
+            .lake/build/bin/KMSpecStudy | cmp - Research/Data/KMSpec.csv
+            .lake/build/bin/KMOptStudy | cmp - Research/Data/KMOpt.csv
+            .lake/build/bin/KMDirectStudy | cmp - Research/Data/KMDirect.csv
+            .lake/build/bin/KMChoiceStudy | cmp - Research/Data/KMChoice.csv
+            .lake/build/bin/KMSearchStudy | cmp - Research/Data/KMSearch.csv
+            # Compare CSV outputs from KMShapeStudy through KMStatsStudy
+            .lake/build/bin/KMShapeStudy | cmp - Research/Data/KMShape.csv
+            .lake/build/bin/KMCensusStudy | cmp - Research/Data/KMCensus.csv
+            .lake/build/bin/KMBudgetStudy | cmp - Research/Data/KMBudget.csv
+            .lake/build/bin/KMEnumerateStudy | cmp - Research/Data/KMEnumerate.csv
+            .lake/build/bin/KMProofAllStudy | cmp - Research/Data/KMProofAll.csv
+            .lake/build/bin/KMBinaryStudy | cmp - Research/Data/KMBinary.csv
+            .lake/build/bin/KMStatsStudy | cmp - Research/Data/KMStats.csv
+            # Compare CSV outputs from KOChargesStudy through KOPrefixStudy
+            .lake/build/bin/KOChargesStudy | cmp - Research/Data/KOCharges.csv
+            .lake/build/bin/KOCountStudy | cmp - Research/Data/KOCount.csv
+            .lake/build/bin/KOMassStudy | cmp - Research/Data/KOMass.csv
+            .lake/build/bin/KOFormStudy | cmp - Research/Data/KOForm.csv
+            .lake/build/bin/KOMergeStudy | cmp - Research/Data/KOMerge.csv
+            .lake/build/bin/KOPrefixStudy | cmp - Research/Data/KOPrefix.csv
+            # Compare CSV outputs from KOMapStudy through KOArrangeStudy
+            .lake/build/bin/KOMapStudy | cmp - Research/Data/KOMap.csv
+            .lake/build/bin/KOSpreadStudy | cmp - Research/Data/KOSpread.csv
+            .lake/build/bin/KOSourceStudy | cmp - Research/Data/KOSource.csv
+            .lake/build/bin/KOEdgeStudy | cmp - Research/Data/KOEdge.csv
+            .lake/build/bin/KOSaveStudy | cmp - Research/Data/KOSave.csv
+            .lake/build/bin/KOTableStudy | cmp - Research/Data/KOTable.csv
+            .lake/build/bin/KOArrangeStudy | cmp - Research/Data/KOArrange.csv
+            # Compare CSV outputs from KOGenStudy through KOBidsStudy
+            .lake/build/bin/KOGenStudy | cmp - Research/Data/KOGen.csv
+            .lake/build/bin/KOMinStudy | cmp - Research/Data/KOMin.csv
+            .lake/build/bin/KOBudgetStudy | cmp - Research/Data/KOBudget.csv
+            .lake/build/bin/KOVerticalStudy | cmp - Research/Data/KOVertical.csv
+            .lake/build/bin/KOQuoteStudy | cmp - Research/Data/KOQuote.csv
+            .lake/build/bin/KORowStudy | cmp - Research/Data/KORow.csv
+            .lake/build/bin/KOBidsStudy | cmp - Research/Data/KOBids.csv
+          ) &
+          pids+=("$!")
+          (
+            set -eo pipefail
+            # Compare CSV outputs from KOAnswerStudy through KOOriginStudy
+            .lake/build/bin/KOAnswerStudy | cmp - Research/Data/KOAnswer.csv
+            .lake/build/bin/KOProgramStudy | cmp - Research/Data/KOProgram.csv
+            .lake/build/bin/KOCutStudy | cmp - Research/Data/KOCut.csv
+            .lake/build/bin/KOCurveStudy | cmp - Research/Data/KOCurve.csv
+            .lake/build/bin/KOUpperStudy | cmp - Research/Data/KOUpper.csv
+            .lake/build/bin/KOOriginStudy | cmp - Research/Data/KOOrigin.csv
+            # Compare CSV outputs from KOCheckStudy through KOScoreProofStudy
+            .lake/build/bin/KOCheckStudy | cmp - Research/Data/KOCheck.csv
+            .lake/build/bin/KOSkipStudy | cmp - Research/Data/KOSkip.csv
+            .lake/build/bin/KOEightStudy | cmp - Research/Data/KOEight.csv
+            .lake/build/bin/KOReduceStudy | cmp - Research/Data/KOReduce.csv
+            .lake/build/bin/KOLowerStudy | cmp - Research/Data/KOLower.csv
+            .lake/build/bin/KOScoreStudy | cmp - Research/Data/KOScore.csv
+            .lake/build/bin/KOScoreProofStudy | cmp - Research/Data/KOScoreProof.csv
+          ) &
+          pids+=("$!")
+          (
+            set -eo pipefail
+            # Compare CSV outputs from KODyadicStudy through KOResultStudy
+            .lake/build/bin/KODyadicStudy | cmp - Research/Data/KODyadic.csv
+            .lake/build/bin/KOAttainStudy | cmp - Research/Data/KOAttain.csv
+            .lake/build/bin/KOSeparationStudy | cmp - Research/Data/KOSeparation.csv
+            .lake/build/bin/KOResultStudy | cmp - Research/Data/KOResult.csv
+            # Compare CSV outputs from KPLayoutStudy through KPFrameStudy
+            .lake/build/bin/KPLayoutStudy | cmp - Research/Data/KPLayout.csv
+            .lake/build/bin/KPEncodeStudy | cmp - Research/Data/KPEncode.csv
+            .lake/build/bin/KPFeesStudy | cmp - Research/Data/KPFees.csv
+            .lake/build/bin/KPReuseStudy | cmp - Research/Data/KPReuse.csv
+            .lake/build/bin/KPPickStudy | cmp - Research/Data/KPPick.csv
+            .lake/build/bin/KPSchemeStudy | cmp - Research/Data/KPScheme.csv
+            .lake/build/bin/KPFrameStudy | cmp - Research/Data/KPFrame.csv
+            # Compare CSV outputs from KPLeftStudy through KPGuardStudy
+            .lake/build/bin/KPLeftStudy | cmp - Research/Data/KPLeft.csv
+            .lake/build/bin/KPCertStudy | cmp - Research/Data/KPCert.csv
+            .lake/build/bin/KPExactStudy | cmp - Research/Data/KPExact.csv
+            .lake/build/bin/KPAvoidStudy | cmp - Research/Data/KPAvoid.csv
+            .lake/build/bin/KPWinnerStudy | cmp - Research/Data/KPWinner.csv
+            .lake/build/bin/KPGuardStudy | cmp - Research/Data/KPGuard.csv
+            # Compare CSV outputs from KPBlockStudy through KPTwoStudy
+            .lake/build/bin/KPBlockStudy | cmp - Research/Data/KPBlock.csv
+            .lake/build/bin/KPValidStudy | cmp - Research/Data/KPValid.csv
+            .lake/build/bin/KPPassStudy | cmp - Research/Data/KPPass.csv
+            .lake/build/bin/KPPhaseStudy | cmp - Research/Data/KPPhase.csv
+            .lake/build/bin/KPPureStudy | cmp - Research/Data/KPPure.csv
+            .lake/build/bin/KPSingleBlockStudy | cmp - Research/Data/KPSingleBlock.csv
+            .lake/build/bin/KPTwoStudy | cmp - Research/Data/KPTwo.csv
+            # Compare CSV outputs from KPTieStudy through KPBenchStudy
+            .lake/build/bin/KPTieStudy | cmp - Research/Data/KPTie.csv
+            .lake/build/bin/KPWorkStudy | cmp - Research/Data/KPWork.csv
+            .lake/build/bin/KPBenchStudy | cmp - Research/Data/KPBench.csv
+            # Cross-decode the flat alphabet catalogue, empty lanes and installation witnesses
+            .lake/build/bin/KPWireStudy .lake/zstd-windows | cmp - Research/Data/KPWire.csv
+            test "$(find .lake/zstd-windows -maxdepth 1 -name '*.zst' | wc -l)" = 259
+            for f in .lake/zstd-windows/*.zst
+            do
+              zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
+              .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
+            done
+          ) &
+          pids+=("$!")
+          failed=0
+          for pid in "${pids[@]}"
           do
-            base=${f%.zz}
-            if test -f "$base.dict"
-            then
-              .lake/build/bin/Pipe zlib 3 1 "$base.dict" < "$f" | cmp - "$base.bin"
-            else
-              gzip -dc < "$base.gz" | cmp - "$base.bin"
-              .lake/build/bin/Pipe gzip 5 1 < "$base.gz" | cmp - "$base.bin"
-              .lake/build/bin/Pipe zlib 2 1 < "$f" | cmp - "$base.bin"
-              .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
-            fi
+            wait "$pid" || failed=1
           done
-      - name: Compare CSV outputs from KCDetailStudy through KCPriceStudy
-        run: |
-          .lake/build/bin/KCDetailStudy | cmp - Research/Data/KCDetail.csv
-          .lake/build/bin/KCRentStudy | cmp - Research/Data/KCRent.csv
-          .lake/build/bin/KCSizesStudy | cmp - Research/Data/KCSizes.csv
-          .lake/build/bin/KCGapsStudy | cmp - Research/Data/KCGaps.csv
-          .lake/build/bin/KCZoneStudy | cmp - Research/Data/KCZone.csv
-          .lake/build/bin/KCShapeStudy | cmp - Research/Data/KCShape.csv
-          .lake/build/bin/KCSolidStudy | cmp - Research/Data/KCSolid.csv
-          .lake/build/bin/KCCountStudy | cmp - Research/Data/KCCount.csv
-          .lake/build/bin/KCFitStudy | cmp - Research/Data/KCFit.csv
-          .lake/build/bin/KCBandStudy | cmp - Research/Data/KCBand.csv
-          .lake/build/bin/KCEarlyStudy | cmp - Research/Data/KCEarly.csv
-          .lake/build/bin/KCWideStudy | cmp - Research/Data/KCWide.csv
-          .lake/build/bin/KCEveryStudy | cmp - Research/Data/KCEvery.csv
-          .lake/build/bin/KCPriceStudy | cmp - Research/Data/KCPrice.csv
-      - name: Replay 256 dynamic byte optima in raw, gzip and zlib streams
-        run: |
-          .lake/build/bin/KCAllStudy .lake/coupled-256 | cmp - Research/Data/KCAll.csv
-          test "$(find .lake/coupled-256 -maxdepth 1 -name '*.zz' | wc -l)" = 256
-          for f in .lake/coupled-256/*.zz
-          do
-            base=${f%.zz}
-            if test -f "$base.dict"
-            then
-              .lake/build/bin/Pipe zlib 3 1 "$base.dict" < "$f" | cmp - "$base.bin"
-            else
-              gzip -dc < "$base.gz" | cmp - "$base.bin"
-              .lake/build/bin/Pipe gzip 5 1 < "$base.gz" | cmp - "$base.bin"
-              .lake/build/bin/Pipe zlib 2 1 < "$f" | cmp - "$base.bin"
-              .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
-            fi
-          done
-      - name: Compare CSV outputs from KCMenuStudy through KCAssignStudy
-        run: |
-          .lake/build/bin/KCMenuStudy | cmp - Research/Data/KCMenu.csv
-          .lake/build/bin/KCMinimalStudy | cmp - Research/Data/KCMinimal.csv
-          .lake/build/bin/KCAssignStudy | cmp - Research/Data/KCAssign.csv
-      - name: Check all 242 contiguous alphabets and six selected origins
-        run: |
-          .lake/build/bin/KCCacheStudy | cmp - Research/Data/KCCache.csv
-      - name: Check all five price vectors against the width interpreter
-        run: |
-          .lake/build/bin/KNAlignStudy | cmp - Research/Data/KNAlign.csv
-      - name: Decode metadata with follower bits and test one-bit truncation
-        run: |
-          .lake/build/bin/KNCodeStudy | cmp - Research/Data/KNCode.csv
-      - name: Count all admitted and excluded literals at every origin
-        run: |
-          .lake/build/bin/KNHeadStudy | cmp - Research/Data/KNHead.csv
-      - name: Compare all 3872 codes and decode ordered payloads
-        run: |
-          .lake/build/bin/KNPairStudy | cmp - Research/Data/KNPair.csv
-      - name: Check all pair orientations and retain direct-order misses
-        run: |
-          .lake/build/bin/KNWriteStudy | cmp - Research/Data/KNWrite.csv
-      - name: Compare nine lane widths on every non-terminal pair
-        run: |
-          .lake/build/bin/KNLanesStudy | cmp - Research/Data/KNLanes.csv
-      - name: Compare the pair encoder to the full bit writer across parity changes
-        run: |
-          .lake/build/bin/KNBlockStudy | cmp - Research/Data/KNBlock.csv
-      - name: Vary suffix, output budget and literal count around the exact result
-        run: |
-          .lake/build/bin/KNFrameStudy | cmp - Research/Data/KNFrame.csv
-      - name: Compare table bytes under five metadata classes
-        run: |
-          .lake/build/bin/KNLookupStudy | cmp - Research/Data/KNLookup.csv
-      - name: Compare the affine rows and ten exceptions against packed headers
-        run: |
-          .lake/build/bin/KNDeltaStudy | cmp - Research/Data/KNDelta.csv
-      - name: Rebuild bit-exact header hex from seven formulas and ten exceptions
-        run: |
-          .lake/build/bin/KNSeedStudy | cmp - Research/Data/KNSeed.csv
-      - name: Export the packed seed image and reconstruct every header
-        run: |
-          .lake/build/bin/KNDeriveStudy | cmp - Research/Data/KNDerive.csv
-      - name: Enumerate fixed byte subsets over the common eleven-byte probe range
-        run: |
-          .lake/build/bin/KNInverseStudy | cmp - Research/Data/KNInverse.csv
-      - name: Locate all 242 origins and export the candidate probes
-        run: |
-          .lake/build/bin/KNClassStudy | cmp - Research/Data/KNClass.csv
-      - name: Retain five header pairs that differ at just one accessible offset
-        run: |
-          .lake/build/bin/KNIndexStudy | cmp - Research/Data/KNIndex.csv
-      - name: Replay the decision tree with four suffixes per header
-        run: |
-          .lake/build/bin/KNAdaptiveStudy | cmp - Research/Data/KNAdaptive.csv
-      - name: Enumerate the second-read feasibility of every root
-        run: |
-          .lake/build/bin/KNLowerStudy | cmp - Research/Data/KNLower.csv
-      - name: Check the per-origin depth and 221 mandatory second-read witnesses
-        run: |
-          .lake/build/bin/KNBestStudy | cmp - Research/Data/KNBest.csv
-      - name: Compare header byte counts and dependent rounds on seven distributions
-        run: |
-          .lake/build/bin/KNPriceStudy | cmp - Research/Data/KNPrice.csv
-      - name: Test three header probes on every truncation and single-bit neighbor
-        run: |
-          .lake/build/bin/KNGateStudy | cmp - Research/Data/KNGate.csv
-      - name: Vary all sixteen ignored final high nibbles at three even lengths
-        run: |
-          .lake/build/bin/KNMemoStudy | cmp - Research/Data/KNMemo.csv
-      - name: Check missing end markers, completions and exact output budgets
-        run: |
-          .lake/build/bin/KNSuffixStudy | cmp - Research/Data/KNSuffix.csv
-      - name: Check budget-limited pair scans with a pre-populated output buffer
-        run: |
-          .lake/build/bin/KNScanStudy | cmp - Research/Data/KNScan.csv
-      - name: Check byte-for-byte append semantics for all windows and both parities
-        run: |
-          .lake/build/bin/KNReadStudy | cmp - Research/Data/KNRead.csv
-      - name: Check all 65,536 two-byte payloads at five limits against a bit oracle
-        run: |
-          .lake/build/bin/KNParseStudy | cmp - Research/Data/KNParse.csv
-      - name: Compare all three fallback policies on admitted and rejected streams
-        run: |
-          .lake/build/bin/KNExecStudy | cmp - Research/Data/KNExec.csv
-      - name: Round-trip pair payloads through 65,536 literal bytes
-        run: |
-          .lake/build/bin/KNStoreStudy | cmp - Research/Data/KNStore.csv
-      - name: Check every ordered byte-extrema pair and its split reduction
-        run: |
-          .lake/build/bin/KNBoundsStudy | cmp - Research/Data/KNBounds.csv
-      - name: Compare both endpoints to all 242 origins on each feasible byte range
-        run: |
-          .lake/build/bin/KNOriginStudy | cmp - Research/Data/KNOrigin.csv
-      - name: Compare aligned single-byte output to the global dynamic optimum
-        run: |
-          .lake/build/bin/KNChooseStudy | cmp - Research/Data/KNChoose.csv
-      - name: Check the admission boundary on 16 input spans
-        run: |
-          .lake/build/bin/KNAutoStudy | cmp - Research/Data/KNAuto.csv
-      - name: Replay bit widths around every guaranteed comparison threshold
-        run: |
-          .lake/build/bin/KNFrontStudy | cmp - Research/Data/KNFront.csv
-      - name: Compare partitioned input summaries across eleven chunk sizes
-        run: |
-          .lake/build/bin/KNSummaryStudy | cmp - Research/Data/KNSummary.csv
-      - name: Compare predicted and observed bytes with both price tie rules
-        run: |
-          .lake/build/bin/KNPortStudy | cmp - Research/Data/KNPort.csv
-      - name: Materialize every admissible choice and compare both price tie rules
-        run: |
-          .lake/build/bin/KNTotalStudy | cmp - Research/Data/KNTotal.csv
-      - name: Compare stored and entropy-coded workload frontiers and retain overlap losses
-        run: |
-          .lake/build/bin/KNResultsStudy | cmp - Research/Data/KNResults.csv
-      - name: Check optional gzip metadata, concatenation, presets and cumulative credit
-        run: |
-          .lake/build/bin/KNGzipStudy | cmp - Research/Data/KNGzip.csv
-      - name: Replay all aligned origins, flags, preset checks, gzip metadata and raw blocks
-        run: |
-          .lake/build/bin/KNWireStudy .lake/nibble-wire | cmp - Research/Data/KNWire.csv
-          test "$(find .lake/nibble-wire -maxdepth 1 -name '*.zz' | wc -l)" = 308
-          for f in .lake/nibble-wire/*.zz
-          do
-            base=${f%.zz}
-            gzip -dc < "$base.gz" | cmp - "$base.bin"
-            .lake/build/bin/Pipe gzip 5 40 < "$base.gz" | cmp - "$base.bin"
-            .lake/build/bin/Pipe deflate 1 2 40 < "$base.raw" | cmp - "$base.bin"
-            if test -f "$base.dict"
-            then
-              .lake/build/bin/Pipe zlib 3 40 "$base.dict" < "$f" | cmp - "$base.bin"
-            else
-              .lake/build/bin/Pipe zlib 2 40 < "$f" | cmp - "$base.bin"
-            fi
-          done
-      - name: Compare CSV outputs from KCCountPairStudy through KCProfitStudy
-        run: |
-          .lake/build/bin/KCCountPairStudy | cmp - Research/Data/KCCountPair.csv
-          .lake/build/bin/KCTariffStudy | cmp - Research/Data/KCTariff.csv
-          .lake/build/bin/KCProofPairStudy | cmp - Research/Data/KCProofPair.csv
-          .lake/build/bin/KCPaidStudy | cmp - Research/Data/KCPaid.csv
-          .lake/build/bin/KCMinPairStudy | cmp - Research/Data/KCMinPair.csv
-          .lake/build/bin/KCOracleStudy | cmp - Research/Data/KCOracle.csv
-          .lake/build/bin/KCProfitStudy | cmp - Research/Data/KCProfit.csv
-      - name: Compare CSV outputs from KLWindowStudy through KLMarkerStudy
-        run: |
-          .lake/build/bin/KLWindowStudy | cmp - Research/Data/KLWindow.csv
-          .lake/build/bin/KLCodeStudy | cmp - Research/Data/KLCode.csv
-          .lake/build/bin/KLPackStudy | cmp - Research/Data/KLPack.csv
-          .lake/build/bin/KLReverseStudy | cmp - Research/Data/KLReverse.csv
-          .lake/build/bin/KLEncodeStudy | cmp - Research/Data/KLEncode.csv
-          .lake/build/bin/KLReadStudy | cmp - Research/Data/KLRead.csv
-          .lake/build/bin/KLSoundStudy | cmp - Research/Data/KLSound.csv
-          .lake/build/bin/KLDecodeStudy | cmp - Research/Data/KLDecode.csv
-          .lake/build/bin/KLMarkerStudy | cmp - Research/Data/KLMarker.csv
-      - name: Compare CSV outputs from KLSizesStudy through KLLaneStudy
-        run: |
-          .lake/build/bin/KLSizesStudy | cmp - Research/Data/KLSizes.csv
-          .lake/build/bin/KLSplitStudy | cmp - Research/Data/KLSplit.csv
-          .lake/build/bin/KLFourStudy | cmp - Research/Data/KLFour.csv
-          .lake/build/bin/KLScheduleStudy | cmp - Research/Data/KLSchedule.csv
-          .lake/build/bin/KLWaveStudy | cmp - Research/Data/KLWave.csv
-          .lake/build/bin/KLLaneStudy | cmp - Research/Data/KLLane.csv
-      - name: Compare CSV outputs from KLLayoutStudy through KLLiteralStudy
-        run: |
-          .lake/build/bin/KLLayoutStudy | cmp - Research/Data/KLLayout.csv
-          .lake/build/bin/KLPartsStudy | cmp - Research/Data/KLParts.csv
-          .lake/build/bin/KLMarkStudy | cmp - Research/Data/KLMark.csv
-          .lake/build/bin/KLCheckStudy | cmp - Research/Data/KLCheck.csv
-          .lake/build/bin/KLTouchStudy | cmp - Research/Data/KLTouch.csv
-          .lake/build/bin/KLCoverStudy | cmp - Research/Data/KLCover.csv
-          .lake/build/bin/KLRouteStudy | cmp - Research/Data/KLRoute.csv
-          .lake/build/bin/KLLiteralStudy | cmp - Research/Data/KLLiteral.csv
-      - name: Compare CSV outputs from KMFirstStudy through KMViewStudy
-        run: |
-          .lake/build/bin/KMFirstStudy | cmp - Research/Data/KMFirst.csv
-          .lake/build/bin/KMDuoStudy | cmp - Research/Data/KMDuo.csv
-          .lake/build/bin/KMMinStudy | cmp - Research/Data/KMMin.csv
-          .lake/build/bin/KMDescStudy | cmp - Research/Data/KMDesc.csv
-          .lake/build/bin/KMCountStudy | cmp - Research/Data/KMCount.csv
-          .lake/build/bin/KMPriceStudy | cmp - Research/Data/KMPrice.csv
-          .lake/build/bin/KMViewStudy | cmp - Research/Data/KMView.csv
-      - name: Compare CSV outputs from KMSpecStudy through KMSearchStudy
-        run: |
-          .lake/build/bin/KMSpecStudy | cmp - Research/Data/KMSpec.csv
-          .lake/build/bin/KMOptStudy | cmp - Research/Data/KMOpt.csv
-          .lake/build/bin/KMDirectStudy | cmp - Research/Data/KMDirect.csv
-          .lake/build/bin/KMChoiceStudy | cmp - Research/Data/KMChoice.csv
-          .lake/build/bin/KMSearchStudy | cmp - Research/Data/KMSearch.csv
-      - name: Compare CSV outputs from KMShapeStudy through KMStatsStudy
-        run: |
-          .lake/build/bin/KMShapeStudy | cmp - Research/Data/KMShape.csv
-          .lake/build/bin/KMCensusStudy | cmp - Research/Data/KMCensus.csv
-          .lake/build/bin/KMBudgetStudy | cmp - Research/Data/KMBudget.csv
-          .lake/build/bin/KMEnumerateStudy | cmp - Research/Data/KMEnumerate.csv
-          .lake/build/bin/KMProofAllStudy | cmp - Research/Data/KMProofAll.csv
-          .lake/build/bin/KMBinaryStudy | cmp - Research/Data/KMBinary.csv
-          .lake/build/bin/KMStatsStudy | cmp - Research/Data/KMStats.csv
-      - name: Compare CSV outputs from KOChargesStudy through KOPrefixStudy
-        run: |
-          .lake/build/bin/KOChargesStudy | cmp - Research/Data/KOCharges.csv
-          .lake/build/bin/KOCountStudy | cmp - Research/Data/KOCount.csv
-          .lake/build/bin/KOMassStudy | cmp - Research/Data/KOMass.csv
-          .lake/build/bin/KOFormStudy | cmp - Research/Data/KOForm.csv
-          .lake/build/bin/KOMergeStudy | cmp - Research/Data/KOMerge.csv
-          .lake/build/bin/KOPrefixStudy | cmp - Research/Data/KOPrefix.csv
-      - name: Compare CSV outputs from KOMapStudy through KOArrangeStudy
-        run: |
-          .lake/build/bin/KOMapStudy | cmp - Research/Data/KOMap.csv
-          .lake/build/bin/KOSpreadStudy | cmp - Research/Data/KOSpread.csv
-          .lake/build/bin/KOSourceStudy | cmp - Research/Data/KOSource.csv
-          .lake/build/bin/KOEdgeStudy | cmp - Research/Data/KOEdge.csv
-          .lake/build/bin/KOSaveStudy | cmp - Research/Data/KOSave.csv
-          .lake/build/bin/KOTableStudy | cmp - Research/Data/KOTable.csv
-          .lake/build/bin/KOArrangeStudy | cmp - Research/Data/KOArrange.csv
-      - name: Compare CSV outputs from KOGenStudy through KOBidsStudy
-        run: |
-          .lake/build/bin/KOGenStudy | cmp - Research/Data/KOGen.csv
-          .lake/build/bin/KOMinStudy | cmp - Research/Data/KOMin.csv
-          .lake/build/bin/KOBudgetStudy | cmp - Research/Data/KOBudget.csv
-          .lake/build/bin/KOVerticalStudy | cmp - Research/Data/KOVertical.csv
-          .lake/build/bin/KOQuoteStudy | cmp - Research/Data/KOQuote.csv
-          .lake/build/bin/KORowStudy | cmp - Research/Data/KORow.csv
-          .lake/build/bin/KOBidsStudy | cmp - Research/Data/KOBids.csv
-      - name: Compare CSV outputs from KOAnswerStudy through KOOriginStudy
-        run: |
-          .lake/build/bin/KOAnswerStudy | cmp - Research/Data/KOAnswer.csv
-          .lake/build/bin/KOProgramStudy | cmp - Research/Data/KOProgram.csv
-          .lake/build/bin/KOCutStudy | cmp - Research/Data/KOCut.csv
-          .lake/build/bin/KOCurveStudy | cmp - Research/Data/KOCurve.csv
-          .lake/build/bin/KOUpperStudy | cmp - Research/Data/KOUpper.csv
-          .lake/build/bin/KOOriginStudy | cmp - Research/Data/KOOrigin.csv
-      - name: Compare CSV outputs from KOCheckStudy through KOScoreProofStudy
-        run: |
-          .lake/build/bin/KOCheckStudy | cmp - Research/Data/KOCheck.csv
-          .lake/build/bin/KOSkipStudy | cmp - Research/Data/KOSkip.csv
-          .lake/build/bin/KOEightStudy | cmp - Research/Data/KOEight.csv
-          .lake/build/bin/KOReduceStudy | cmp - Research/Data/KOReduce.csv
-          .lake/build/bin/KOLowerStudy | cmp - Research/Data/KOLower.csv
-          .lake/build/bin/KOScoreStudy | cmp - Research/Data/KOScore.csv
-          .lake/build/bin/KOScoreProofStudy | cmp - Research/Data/KOScoreProof.csv
-      - name: Compare CSV outputs from KODyadicStudy through KOResultStudy
-        run: |
-          .lake/build/bin/KODyadicStudy | cmp - Research/Data/KODyadic.csv
-          .lake/build/bin/KOAttainStudy | cmp - Research/Data/KOAttain.csv
-          .lake/build/bin/KOSeparationStudy | cmp - Research/Data/KOSeparation.csv
-          .lake/build/bin/KOResultStudy | cmp - Research/Data/KOResult.csv
-      - name: Compare CSV outputs from KPLayoutStudy through KPFrameStudy
-        run: |
-          .lake/build/bin/KPLayoutStudy | cmp - Research/Data/KPLayout.csv
-          .lake/build/bin/KPEncodeStudy | cmp - Research/Data/KPEncode.csv
-          .lake/build/bin/KPFeesStudy | cmp - Research/Data/KPFees.csv
-          .lake/build/bin/KPReuseStudy | cmp - Research/Data/KPReuse.csv
-          .lake/build/bin/KPPickStudy | cmp - Research/Data/KPPick.csv
-          .lake/build/bin/KPSchemeStudy | cmp - Research/Data/KPScheme.csv
-          .lake/build/bin/KPFrameStudy | cmp - Research/Data/KPFrame.csv
-      - name: Compare CSV outputs from KPLeftStudy through KPGuardStudy
-        run: |
-          .lake/build/bin/KPLeftStudy | cmp - Research/Data/KPLeft.csv
-          .lake/build/bin/KPCertStudy | cmp - Research/Data/KPCert.csv
-          .lake/build/bin/KPExactStudy | cmp - Research/Data/KPExact.csv
-          .lake/build/bin/KPAvoidStudy | cmp - Research/Data/KPAvoid.csv
-          .lake/build/bin/KPWinnerStudy | cmp - Research/Data/KPWinner.csv
-          .lake/build/bin/KPGuardStudy | cmp - Research/Data/KPGuard.csv
-      - name: Compare CSV outputs from KPBlockStudy through KPTwoStudy
-        run: |
-          .lake/build/bin/KPBlockStudy | cmp - Research/Data/KPBlock.csv
-          .lake/build/bin/KPValidStudy | cmp - Research/Data/KPValid.csv
-          .lake/build/bin/KPPassStudy | cmp - Research/Data/KPPass.csv
-          .lake/build/bin/KPPhaseStudy | cmp - Research/Data/KPPhase.csv
-          .lake/build/bin/KPPureStudy | cmp - Research/Data/KPPure.csv
-          .lake/build/bin/KPSingleBlockStudy | cmp - Research/Data/KPSingleBlock.csv
-          .lake/build/bin/KPTwoStudy | cmp - Research/Data/KPTwo.csv
-      - name: Compare CSV outputs from KPTieStudy through KPBenchStudy
-        run: |
-          .lake/build/bin/KPTieStudy | cmp - Research/Data/KPTie.csv
-          .lake/build/bin/KPWorkStudy | cmp - Research/Data/KPWork.csv
-          .lake/build/bin/KPBenchStudy | cmp - Research/Data/KPBench.csv
-      - name: Cross-decode the flat alphabet catalogue, empty lanes and installation witnesses
-        run: |
-          .lake/build/bin/KPWireStudy .lake/zstd-windows | cmp - Research/Data/KPWire.csv
-          test "$(find .lake/zstd-windows -maxdepth 1 -name '*.zst' | wc -l)" = 259
-          for f in .lake/zstd-windows/*.zst
-          do
-            zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
-            .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
-          done
+          exit "$failed"
       - name: Compare CSV outputs from KQModelStudy through KQLiveStudy
         run: |
           .lake/build/bin/KQModelStudy | cmp - Research/Data/KQModel.csv
