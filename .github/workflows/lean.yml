@@ -2516,3 +2516,15 @@ jobs:
           .lake/build/bin/LSTwoStudy | cmp - Research/Data/LSTwo.csv
           .lake/build/bin/LSReuseStudy | cmp - Research/Data/LSReuse.csv
           .lake/build/bin/LSGateStudy | cmp - Research/Data/LSGate.csv
+      - name: Compare CSV outputs from LTMassStudy through LTLinkStudy
+        run: |
+          .lake/build/bin/LTMassStudy | cmp - Research/Data/LTMass.csv
+          .lake/build/bin/LTRuleStudy | cmp - Research/Data/LTRule.csv
+          .lake/build/bin/LTMeetStudy | cmp - Research/Data/LTMeet.csv
+          .lake/build/bin/LTUniqueStudy | cmp - Research/Data/LTUnique.csv
+          .lake/build/bin/LTCombineStudy | cmp - Research/Data/LTCombine.csv
+          .lake/build/bin/LTUnitStudy | cmp - Research/Data/LTUnit.csv
+          .lake/build/bin/LTMergeStudy | cmp - Research/Data/LTMerge.csv
+          .lake/build/bin/LTOnlineStudy | cmp - Research/Data/LTOnline.csv
+          .lake/build/bin/LTWorkStudy | cmp - Research/Data/LTWork.csv
+          .lake/build/bin/LTLinkStudy | cmp - Research/Data/LTLink.csv

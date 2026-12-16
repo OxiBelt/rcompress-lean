@@ -1,0 +1,17 @@
+source,all,comparisons,accepted,aliases
+0,false,5,4,262144
+0,true,5,4,262144
+1,false,5,4,2048
+1,true,5,4,2048
+2,false,5,3,96
+2,true,5,3,96
+3,false,5,3,3
+3,true,5,3,3
+4,false,5,2,2
+4,true,5,2,2
+5,false,5,3,196608
+5,true,5,2,2
+6,false,5,4,2048
+6,true,5,4,128
+7,false,5,3,196608
+7,true,5,3,196608

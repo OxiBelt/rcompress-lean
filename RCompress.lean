@@ -1703,3 +1703,13 @@ import RCompress.Formats.Brotli.Scalars.InverseCriterion
 import RCompress.Formats.Brotli.Scalars.ShortestUndo
 import RCompress.Formats.Brotli.Scalars.SignatureIndex
 import RCompress.Formats.Brotli.Scalars.AbsoluteTarget
+import RCompress.Formats.Brotli.Scalars.ResidueFamily
+import RCompress.Formats.Brotli.Scalars.MaskCriterion
+import RCompress.Formats.Brotli.Scalars.CandidateMeet
+import RCompress.Formats.Brotli.Scalars.MaskIdentity
+import RCompress.Formats.Brotli.Scalars.MaskAlgebra
+import RCompress.Formats.Brotli.Scalars.FieldConstraint
+import RCompress.Formats.Brotli.Scalars.QueryComposition
+import RCompress.Formats.Brotli.Scalars.OnlineMatching
+import RCompress.Formats.Brotli.Scalars.ScanCost
+import RCompress.Formats.Brotli.Scalars.ProgressionBridge

@@ -14641,3 +14641,93 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliShiftReplay.md).
 
 **Next.** Derive an online method that can stop before reading a late pivot.
+
+## 262 · Five shapes suffice for online parameter search
+
+**Proof.** A nonempty mask has a least accepted field. Each key fits the step for its row and each step fits the parameter space.
+
+**Evidence.** Nine representative rows were checked against all 65,536 parameter fields, including empty and unrestricted families.
+[Derivation and limits](BrotliShiftMask.md).
+
+**Next.** Construct the mask for one scalar equation.
+
+## 262.01 · Compile a scalar delta to a mask
+
+**Proof.** For every supported modulus and reduced delta, mask membership is equivalent to the signed residue equation. Wider accepted rows refine a smaller row by testing one representative.
+
+**Evidence.** Exhaustive delta enumeration recovered exactly 65,536 total aliases at each modulus.
+[Derivation and limits](BrotliShiftRule.md).
+
+**Next.** Intersect constraints without expanding any row.
+
+## 262.02 · Intersect two candidate sets by checking one field
+
+**Proof.** The meet accepts precisely the common parameters. If both families are live and compatible, the more restrictive family suffices unchanged.
+
+**Evidence.** All 169 ordered representative pairs passed a pointwise membership comparison at every 16-bit field.
+[Derivation and limits](BrotliShiftMeet.md).
+
+**Next.** Show that extensional equality of the accepted sets implies literal equality of their encodings.
+
+## 262.03 · Distinguish masks even when minima coincide
+
+**Proof.** Masks accepting the same parameters are equal. If two live masks have the same key but different steps, the next member of the looser mask separates them.
+
+**Evidence.** All 55 distinct pairs from eleven sample rows admitted a distinguishing field.
+[Derivation and limits](BrotliShiftSeparation.md).
+
+**Next.** Derive literal associativity, commutativity and idempotence of the merge.
+
+## 262.04 · Reorder and combine complete group constraints
+
+**Proof.** Meet is associative, commutative and idempotent with any as identity and reject as absorber. Combining an append is a meet of the two results. Permutations preserve the aggregate.
+
+**Evidence.** All sequences up to length five over seven representative masks passed every cut, including 100,842 cuts at length five.
+[Derivation and limits](BrotliShiftAlgebra.md).
+
+**Next.** Connect the algebra to pairs of actual byte groups.
+
+## 262.05 · Derive a local constraint from exact byte images
+
+**Proof.** The checked row permits a parameter exactly when moving the first group under that parameter produces the second.
+
+**Evidence.** All 89,600 parameter comparisons for 8,960 constructed pairs agreed with direct moves.
+[Derivation and limits](BrotliShiftPair.md).
+
+**Next.** Enforce one common parameter across all paired groups.
+
+## 262.06 · Individual solvability does not imply a common shift
+
+**Proof.** Combining the paired constraints is equivalent to running one common field on the whole word. The two-byte and mixed-width counterexamples each have feasible local rows and no joint solution.
+
+**Evidence.** All 262,144 mixed-width pairs had two feasible groups. Only 2,048 admitted a common parameter.
+[Derivation and limits](BrotliShiftJoint.md).
+
+**Next.** Fuse segmentation, constraint construction and intersection in a scanner.
+
+## 262.07 · A synchronized scanner with early rejection
+
+**Proof.** For every initial row the final row represents that restriction and the entire remaining word relation. The recursion strictly consumes the first word.
+
+**Evidence.** Across 49,152 queries the scanner matched the materialized constraints and rejected exactly when normalized inference failed.
+[Derivation and limits](BrotliShiftOnline.md).
+
+**Next.** Bound paired operations, suffix comparisons and the active byte window.
+
+## 262.08 · Bound the scanner's work and current input bytes
+
+**Proof.** The paired count plus the shorter suffix charge is at most the shorter input length. Paired steps are bounded by the smaller group count and the current groups occupy at most eight bytes in total.
+
+**Evidence.** All 430 cases over lengths one to 64 followed the predicted mismatch positions. A first-byte all-groups rejection costs one pair.
+[Derivation and limits](BrotliShiftScanBounds.md).
+
+**Next.** Connect the scanner to the ordered decoder oracle.
+
+## 262.09 · Prove the scanner returns every alias in order
+
+**Proof.** Converting the final row to a span gives exactly the normalized query. Expanding it returns the same ordered list as exhaustive execution.
+
+**Evidence.** All 80 word, mode and target combinations matched the complete oracle, including large alias sets.
+[Derivation and limits](BrotliShiftOnlineOracle.md).
+
+**Next.** Determine how little state can be retained between well-aligned prefix and suffix queries.

@@ -1575,3 +1575,16 @@ Each study gives its own model, scope and reproducible checks.
 - [A shortest undo schedule with at most two operations](BrotliShiftUndo.md) proves exact recovery and a global operation-count minimum.
 - [Cache canonical source and target summaries](BrotliShiftReuse.md) amortizes normalization and quantifies equal-key collisions.
 - [Predict one field and verify it in the original walker](BrotliShiftReplay.md) eliminates the need to construct either normalized string for a one-off query.
+
+## Online matching, pause states and parallel reduction
+
+- [Five shapes suffice for online parameter search](BrotliShiftMask.md) replaces a set of 65,536 flags with nested congruences.
+- [Compile a scalar delta to a mask](BrotliShiftRule.md) performs signed range checking before reduction.
+- [Intersect two candidate sets by checking one field](BrotliShiftMeet.md) proves an exact constant-size merge.
+- [Distinguish masks even when minima coincide](BrotliShiftSeparation.md) establishes uniqueness of the representation.
+- [Reorder and combine complete group constraints](BrotliShiftAlgebra.md) provides a reduction law independent of evaluation order.
+- [Derive a local constraint from exact byte images](BrotliShiftPair.md) compares preserved tags before subtracting the two payloads.
+- [Individual solvability does not imply a common shift](BrotliShiftJoint.md) shows why independent per-group existence tests fail.
+- [A synchronized scanner with early rejection](BrotliShiftOnline.md) fuses the walks and keeps just the current intersection.
+- [Bound the scanner's work and current input bytes](BrotliShiftScanBounds.md) accounts separately for paired groups and first-only suffixes.
+- [Prove the scanner returns every alias in order](BrotliShiftOnlineOracle.md) matches both normalized inference and brute-force decoder enumeration.
