@@ -1,0 +1,11 @@
+budget,entries,original,selected,bound,region_covered
+0,0,0,0,0,false
+1,1,15,15,15,false
+2,2,30,30,30,false
+3,3,45,45,45,false
+4,4,60,60,60,false
+5,5,65,75,75,false
+6,6,80,80,80,true
+7,6,80,80,80,true
+8,6,80,80,80,true
+9,6,80,80,80,true

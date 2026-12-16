@@ -1438,3 +1438,6 @@ import RCompress.Formats.Deflate.Coupled.UniversalPairs
 import RCompress.Formats.Deflate.Coupled.PairCosts
 import RCompress.Formats.Deflate.Coupled.ByteOptimum
 import RCompress.Formats.Deflate.Coupled.ByteVectors
+import RCompress.Formats.Deflate.Coupled.MenuCapacity
+import RCompress.Formats.Deflate.Coupled.MinimumMenu
+import RCompress.Formats.Deflate.Coupled.MenuAssignment

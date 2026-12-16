@@ -1262,3 +1262,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Bound every payload-optimal fallback by 100 bits](DeflatePairCosts.md) tabulates the exact costs of the four-table construction.
 - [A byte-optimal dynamic encoder with at most three excess bits](DeflateByteOptimum.md) attains the exact stored length on every one-byte input.
 - [Export 256 byte optima with exact wrapper costs](DeflateByteVectors.md) checks suffix preservation and common-wrapper comparisons.
+
+## Header storage versus reach
+
+- [At most fifteen qualifying bytes per header](DeflateMenuCapacity.md) bounds the union of an arbitrary list of dynamic books.
+- [Six headers are necessary and sufficient](DeflateMinimumMenu.md) turns an exact position count into a dictionary-size lower bound.
+- [Optimal coverage at every header budget](DeflateMenuAssignment.md) attains min(80,15n) with prefixes of a single list.

@@ -3535,3 +3535,12 @@ jobs:
               .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
             fi
           done
+      - name: Delete each compact header and count lost positions
+        run: |
+          .lake/build/bin/KCMenuStudy | cmp - Research/Data/KCMenu.csv
+      - name: Enumerate all 64 submenus and compare to the support cap
+        run: |
+          .lake/build/bin/KCMinimalStudy | cmp - Research/Data/KCMinimal.csv
+      - name: Check an optimal ordering across all header-count budgets
+        run: |
+          .lake/build/bin/KCAssignStudy | cmp - Research/Data/KCAssign.csv

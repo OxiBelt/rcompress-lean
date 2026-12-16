@@ -12256,3 +12256,30 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateByteVectors.md).
 
 **Next.** Ask how many reusable headers suffice to attain the 12-byte target.
+
+## 255.26 · At most fifteen qualifying bytes per header
+
+**Proof.** The number of distinct one-byte sources priced at most 96 bits by a list is at most fifteen times its length, including overlaps and repeated entries.
+
+**Evidence.** Removing one of the six selected headers leaves 65 or 75 values. Neither number can cover the 80-value class.
+[Derivation and limits](DeflateMenuCapacity.md).
+
+**Next.** Prove that the current six headers are a minimum complete menu.
+
+## 255.27 · Six headers are necessary and sufficient
+
+**Proof.** Any complete menu covers exactly 80 positions. Five entries could cover at most 75. Six concrete entries cover them all.
+
+**Evidence.** The study checks all 64 subsets of those six entries and finds exactly one complete subset.
+[Derivation and limits](DeflateMinimumMenu.md).
+
+**Next.** Order the menu for smaller storage budgets.
+
+## 255.28 · Optimal coverage at every header budget
+
+**Proof.** The first n entries of a specific ordering attain maximal coverage among all menus of at most n complete headers for any natural n.
+
+**Evidence.** At five entries the original order covers 65 values and the new order covers 75. Other prefix sizes agree.
+[Derivation and limits](DeflateMenuAssignment.md).
+
+**Next.** Determine which contiguous 15-symbol windows can attain the floor.
