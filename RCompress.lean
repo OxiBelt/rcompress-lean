@@ -1336,3 +1336,9 @@ import RCompress.Algorithms.Waves.ProbeRemainder
 import RCompress.Algorithms.Waves.ProbeSubsets
 import RCompress.Algorithms.Waves.ProbeTabulation
 import RCompress.Algorithms.Waves.ProbeCellCount
+import RCompress.Algorithms.Waves.ProbeAddress
+import RCompress.Algorithms.Waves.ProbeArray
+import RCompress.Algorithms.Waves.ProbePopulations
+import RCompress.Algorithms.Waves.ProbeOperations
+import RCompress.Algorithms.Waves.ProbeExecution
+import RCompress.Algorithms.Waves.ProbeDispatch

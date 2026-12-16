@@ -11338,3 +11338,57 @@ the same workload and each directory placement.
 [Derivation and limits](LZProbeCellCount.md).
 
 **Next.** Replace list-key comparisons with a bitmask index and prove dependency order.
+
+## 254.119.6.7.9.7.1 · Order dependencies by clearing one bit
+
+**Proof.** Removing a present coordinate by XOR produces a strictly smaller address and exactly the corresponding erased list. Distinct in-range addresses give distinct subsets.
+
+**Evidence.** Through thirteen edges all child addresses agree with list erasure. At twelve the maximum backward distance is 2,048.
+[Derivation and limits](LZProbeAddress.md).
+
+**Next.** Use append-only tabulation to discharge every indexed read.
+
+## 254.119.6.7.9.7.2 · Build a direct array of rank frontiers
+
+**Proof.** At index m every loaded child is the correct already-built cell. The complete array has 2^n elements and each retained list has at most n+1 entries.
+
+**Evidence.** Through ten edges the complete ordered answers match list tabulation. At thirteen edges one workload stores 8,192 rank entries, the other 9,216.
+[Derivation and limits](LZProbeArray.md).
+
+**Next.** Relate the array's population to the original subset count and separate retained labels from candidate extensions.
+
+## 254.119.6.7.9.7.3 · Transfer transition counts to direct addresses
+
+**Proof.** Mapping every in-range integer to its subset is a permutation of the independent sublist enumeration. The sum of transition counts is preserved.
+
+**Evidence.** The twelve-edge grid holds 4,096 cells. The two largest adjacent rolling layers together use 1,716 in the same dimension.
+[Derivation and limits](LZProbePopulations.md).
+
+**Next.** Calculate separate proposal, comparison and retained-entry bounds.
+
+## 254.119.6.7.9.7.4 · Bound the work of direct subset merging
+
+**Proof.** Each k-key state admits at most k² candidates. Across the grid, proposals plus preference tests are at most 2^n n^4. Retained entries are at most 2^n + n2^n/2.
+
+**Evidence.** The twelve-edge trade-off case produces 26,880 candidates, 33,530 comparisons and 4,608 retained entries. The general ceilings are conservative.
+[Derivation and limits](LZProbeOperations.md).
+
+**Next.** Translate the efficient rank profiles into executable choices with workload costs.
+
+## 254.119.6.7.9.8 · Convert rank frontiers back into exact policies
+
+**Proof.** Any correct rank frontier yields an exact workload frontier after score reconstruction, adding the occupancy strategy and pruning. At most n+2 offers need this final scoring.
+
+**Evidence.** The grid checks 220 workload and price settings. Three cases retain two efficient outputs and 217 retain one.
+[Derivation and limits](LZProbeExecution.md).
+
+**Next.** Link the concrete indexed execution to full exhaustive strategy search.
+
+## 254.119.6.7.9.9 · Recover every efficient query price by subset search
+
+**Proof.** The indexed procedure and the complete tree library have identical efficient score membership on every workload. The universal peak is attained on the full cube.
+
+**Evidence.** All 54 dimension and price pairs include a minimax witness. Output bits are checked on all assignments through eight edges, with separate tree and order comparisons at smaller sizes.
+[Derivation and limits](LZProbeDispatch.md).
+
+**Next.** Instantiate the shared predicate with a real suffix lookup and observe valid DEFLATE groups.

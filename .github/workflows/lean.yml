@@ -3189,3 +3189,21 @@ jobs:
       - name: Separate transition counts from position lookup work
         run: |
           .lake/build/bin/JStateCostStudy | cmp - Research/Data/JStateCost.csv
+      - name: Cross-check direct child addresses through thirteen edges
+        run: |
+          .lake/build/bin/JBinaryIndexStudy | cmp - Research/Data/JBinaryIndex.csv
+      - name: Check direct tables, row bounds and all ordered roots
+        run: |
+          .lake/build/bin/JDirectStudy | cmp - Research/Data/JDirect.csv
+      - name: Compare peak rolling layers with full array sizes
+        run: |
+          .lake/build/bin/JPopStudy | cmp - Research/Data/JPop.csv
+      - name: Cross-check direct array operation counts and storage ceilings
+        run: |
+          .lake/build/bin/JDirectCostStudy | cmp - Research/Data/JDirectCost.csv
+      - name: Recompose weighted strategies and check against enumerated menus
+        run: |
+          .lake/build/bin/JGridStudy | cmp - Research/Data/JGrid.csv
+      - name: Cross decision trees, fee order permutations and subset dispatch
+        run: |
+          .lake/build/bin/JDispatchStudy | cmp - Research/Data/JDispatch.csv

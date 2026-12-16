@@ -1142,3 +1142,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Enumerate unique remaining sets](LZProbeSubsets.md) uses canonical subsequences to avoid permutations of subproblem keys.
 - [Tabulate by the number of remaining edges](LZProbeTabulation.md) reuses only the preceding layer of answer lists.
 - [Count subproblem transitions independently of lookup](LZProbeCellCount.md) proves n×2^(n−1) child lookups for positive n.
+- [Order dependencies by clearing one bit](LZProbeAddress.md) assigns a direct increasing table order to every subset.
+- [Build a direct array of rank frontiers](LZProbeArray.md) uses one array address per child lookup.
+- [Transfer transition counts to direct addresses](LZProbePopulations.md) matches numeric and list-based subset populations.
+- [Bound the work of direct subset merging](LZProbeOperations.md) separates computed rows, candidate generation and stored answers.
+- [Convert rank frontiers back into exact policies](LZProbeExecution.md) lifts retained scan orders and includes the shared-first alternative.
+- [Recover every efficient query price by subset search](LZProbeDispatch.md) links the executable direct table to arbitrary deterministic trees.
