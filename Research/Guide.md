@@ -1486,3 +1486,21 @@ Each study gives its own model, scope and reproducible checks.
 - [Uniform source cuts attain the byte bound](ZstdScheduleTight.md) lifts the adverse sequence to actual encoded frame lengths.
 - [How many bytes and edits must one batch accommodate](ZstdScheduleHorizon.md) bounds the logical input, winning marks and candidate writes without assuming native layout.
 - [Six workload frontiers for frame bytes, input retention and slot writes](ZstdScheduleFrontier.md) preserves the tradeoffs among 84 settings per workload without a common winner.
+
+## Minimax scheduling under unknown Zstandard continuations
+
+- [Doubling lookahead can cost fourteen extra bytes](ZstdNestedRegression.md) gives a counterexample even when the longer batches are unions of the shorter ones.
+- [Two continuations force opposite exit choices](ZstdExitFork.md) proves an adversarial lower bound independent of tie-breaking.
+- [The directed cost of changing a boundary table](ZstdExitToll.md) finds a reversible price after adding the incoming credit.
+- [Every directed toll has a real one-block witness](ZstdExitProbes.md) realizes terminal preferences without an artificial decoder operation.
+- [Reflecting sparse decisions through the block list](ZstdExitMirror.md) keeps every chosen origin while reversing the positions of its actions.
+- [A reversal identity for every legal route](ZstdExitDual.md) transports feasibility and exact cost without assuming an optimal path.
+- [Recovering a prefix witness after appending a job](ZstdExitUnpad.md) separates the artificial decision from the actual output.
+- [Charging a terminal table without constraining the path](ZstdExitPrice.md) reduces a priced exit preference to a normal schedule problem.
+- [One reverse problem serves every exit](ZstdExitSymmetry.md) reuses the existing sparse optimizer to compare all terminal values.
+- [Extracting a real path from the reflected optimizer](ZstdExitRecovery.md) eliminates the terminal probe and reverses only the surviving marks.
+- [One reverse credit per possible exit](ZstdExitBenefit.md) extracts a bounded measure of how much a future request can affect the choice.
+- [An infinite continuation test reduces to 242 real chunks](ZstdFutureRisk.md) proves a necessary and sufficient regret test for every deterministic commitment.
+- [The strongest rival must have a different origin](ZstdRivalPeak.md) reduces the cap test to the maximum remaining exit benefit.
+- [The exact lower bound from two rival values](ZstdMinimaxFloor.md) supplies an adversarial witness for every attempted smaller guarantee.
+- [A closed-form deterministic minimax decision](ZstdMinimaxRoute.md) attains the adversarial bound while recovering a real byte path.

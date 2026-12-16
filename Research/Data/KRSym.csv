@@ -1,0 +1,10 @@
+jobs,predecessors,targets,comparisons,unchargedMisses,correctedMisses
+0,8,8,64,50,0
+1,8,8,64,50,0
+2,8,8,64,50,0
+3,8,8,64,50,0
+6,8,8,64,50,0
+8,8,8,64,50,0
+12,8,8,64,50,0
+24,8,8,64,50,0
+48,8,8,64,50,0

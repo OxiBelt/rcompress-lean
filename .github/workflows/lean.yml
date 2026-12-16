@@ -2419,3 +2419,20 @@ jobs:
           .lake/build/bin/KQTightStudy | cmp - Research/Data/KQTight.csv
           .lake/build/bin/KQHorizonStudy | cmp - Research/Data/KQHorizon.csv
           .lake/build/bin/KQFrontierStudy | cmp - Research/Data/KQFrontier.csv
+      - name: Compare CSV outputs from KRNestStudy through KROptStudy
+        run: |
+          .lake/build/bin/KRNestStudy | cmp - Research/Data/KRNest.csv
+          .lake/build/bin/KRConflictStudy | cmp - Research/Data/KRConflict.csv
+          .lake/build/bin/KRFeeStudy | cmp - Research/Data/KRFee.csv
+          .lake/build/bin/KRProbeStudy | cmp - Research/Data/KRProbe.csv
+          .lake/build/bin/KRMarksStudy | cmp - Research/Data/KRMarks.csv
+          .lake/build/bin/KRDualStudy | cmp - Research/Data/KRDual.csv
+          .lake/build/bin/KRJoinStudy | cmp - Research/Data/KRJoin.csv
+          .lake/build/bin/KRMinStudy | cmp - Research/Data/KRMin.csv
+          .lake/build/bin/KRSymStudy | cmp - Research/Data/KRSym.csv
+          .lake/build/bin/KRReplayStudy | cmp - Research/Data/KRReplay.csv
+          .lake/build/bin/KRBenefitStudy | cmp - Research/Data/KRBenefit.csv
+          .lake/build/bin/KRRiskStudy | cmp - Research/Data/KRRisk.csv
+          .lake/build/bin/KRPeakStudy | cmp - Research/Data/KRPeak.csv
+          .lake/build/bin/KRPriceStudy | cmp - Research/Data/KRPrice.csv
+          .lake/build/bin/KROptStudy | cmp - Research/Data/KROpt.csv

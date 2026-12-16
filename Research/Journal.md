@@ -13948,3 +13948,138 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdScheduleFrontier.md).
 
 **Next.** Investigate initialization avoidance and counterexamples to monotone lookahead assumptions.
+
+## 260 · Doubling lookahead can cost fourteen extra bytes
+
+**Proof.** For a fixed six-chunk input, horizons one and two cost 152 and 166 frame bytes respectively. Full lookahead costs 152. These exact wire lengths are kernel checked.
+
+**Evidence.** Six paired origins and six horizons gave 36 round-tripped cases. The main witness also regressed at horizon four.
+[Derivation and limits](ZstdNestedRegression.md).
+
+**Next.** Determine whether the unfavorable tie can always be avoided by a deterministic policy.
+
+## 260.01 · Two continuations force opposite exit choices
+
+**Proof.** From incoming table 239 the middle prefix costs at least 68. Either of two one-block continuations gives an offline optimum of 95. Every legal commitment loses at least fourteen on one of them.
+
+**Evidence.** All 242 hypothetical exits, even those unreachable at price 68, were challenged with both real continuations. Each lost fourteen on at least one.
+[Derivation and limits](ZstdExitFork.md).
+
+**Next.** Derive a general regret oracle with a matching upper bound.
+
+## 260.02 · The directed cost of changing a boundary table
+
+**Proof.** For states s,t the directed toll from s to t plus the credit of s equals the reverse toll plus the credit of t. Any suffix optimum from s is at most its optimum from t plus the directed toll.
+
+**Evidence.** All 58,564 ordered state pairs satisfied both identities on the test schedule, including the absent state.
+[Derivation and limits](ZstdExitToll.md).
+
+**Next.** Represent this abstract preference by a legal continuation.
+
+## 260.03 · Every directed toll has a real one-block witness
+
+**Proof.** For each target t there is a chunk of at most 38 bytes whose exact minimum from s is a fixed offset plus D(s,t), simultaneously for all s.
+
+**Evidence.** All 242 targets were serialized in fresh frames. The 58,564 conditional prices agreed with the formula.
+[Derivation and limits](ZstdExitProbes.md).
+
+**Next.** Reverse paths while retaining the original physical decisions.
+
+## 260.04 · Reflecting sparse decisions through the block list
+
+**Proof.** For any valid path, reversing the order of marks and replacing each remaining count i with N−1−i is an involution. Prepending a job shifts prior mirrored counts by one.
+
+**Evidence.** All 4,095 subsets of the positions at lengths zero through eleven recovered their original logs.
+[Derivation and limits](ZstdExitMirror.md).
+
+**Next.** Prove that the reflected decisions form a legal reverse route with the right price.
+
+## 260.05 · A reversal identity for every legal route
+
+**Proof.** Reverse a path from s to exit e starting instead at t. If its reversed exit is f and the two path costs are n,m, then n+D(e,t)+H(s) equals m+D(f,s)+H(t).
+
+**Evidence.** Among 16,368 route and endpoint trials, unadjusted costs differed in 6,770 cases. The adjusted equations all held.
+[Derivation and limits](ZstdExitDual.md).
+
+**Next.** Recover the optimal prefix when the final toll is supplied by an extra job.
+
+## 260.06 · Recovering a prefix witness after appending a job
+
+**Proof.** Splitting an optimal route gives optimal suffix cost for its actual exit. Removing marks at zero and decrementing the remaining counts extracts the exact prefix of a one-job extension.
+
+**Evidence.** Across ten cut positions and 242 possible terminal preferences, every filtered log restored the original coordinates under retranslation.
+[Derivation and limits](ZstdExitUnpad.md).
+
+**Next.** Define terminal minimum as the price with the extra offset removed.
+
+## 260.07 · Charging a terminal table without constraining the path
+
+**Proof.** Appending the target's one-block probe and subtracting its fixed offset yields the least path cost plus the terminal toll. This lies between the ordinary optimum and that optimum plus the target credit.
+
+**Evidence.** The 252 prefix, predecessor and target combinations agreed with complete path enumeration after including the added probe.
+[Derivation and limits](ZstdExitPrice.md).
+
+**Next.** Relate the entire terminal value function to one reverse problem.
+
+## 260.08 · One reverse problem serves every exit
+
+**Proof.** The identity T(s,J,t)+H(s)=T(t,reverse J,s)+H(t) follows by reversing a minimizing path in each direction. In particular the ordinary empty-start minimum is reversal invariant.
+
+**Evidence.** All 576 comparisons matched after applying the two endpoint credits. The experiment records the mismatches without correction.
+[Derivation and limits](ZstdExitSymmetry.md).
+
+**Next.** Turn a minimizing reversed witness back into a usable forward path.
+
+## 260.09 · Extracting a real path from the reflected optimizer
+
+**Proof.** The recovered forward route attains the charged terminal optimum. A reverse query from the absent state recovers an ordinary minimum path.
+
+**Evidence.** The 70 prefix and preference combinations reproduced the forward charge after the terminal toll and decoded their real frame bytes.
+[Derivation and limits](ZstdExitRecovery.md).
+
+**Next.** Express the continuation advantage using only differences in the reverse profile.
+
+## 260.1 · One reverse credit per possible exit
+
+**Proof.** Define F(t) by the reverse cold price minus the reverse price starting at t. Then T(s,J,t)+F(t)=V(s,J)+H(t). Positive F forces the recovered path to exit at t.
+
+**Evidence.** Across 6,776 table queries all 38 positive advantages yielded the intended terminal state. Thirty needed no premium.
+[Derivation and limits](ZstdExitBenefit.md).
+
+**Next.** Use F to bound the loss after committing any fixed prefix.
+
+## 260.11 · An infinite continuation test reduces to 242 real chunks
+
+**Proof.** For a path of cost n ending at e, a cap r over all future job lists is equivalent to n ≤ V+r and n+F(t) ≤ V+r for every t different from e. The 242 physical probes suffice.
+
+**Evidence.** The 21 commitments were tested with 5,082 one-block probes and 693 varied suffixes. No varied suffix exceeded its probe bound.
+[Derivation and limits](ZstdFutureRisk.md).
+
+**Next.** Find the largest rival value after excluding the actual exit.
+
+## 260.12 · The strongest rival must have a different origin
+
+**Proof.** A committed route of cost n with exit e meets r exactly when n plus the maximum benefit at a different exit is at most V+r.
+
+**Evidence.** Sixty-five generated score lists included tied leaders and all-zero arrays. The masked maximum agreed with explicit exclusion.
+[Derivation and limits](ZstdRivalPeak.md).
+
+**Next.** Decide whether to pay a premium to remove the largest exposure.
+
+## 260.13 · The exact lower bound from two rival values
+
+**Proof.** Let D be the largest benefit, u an attaining key, S the largest other benefit and P = H(u)−D. No legal deterministic route can promise less than min(D,P+S). A violating future needs at most 38 source bytes.
+
+**Evidence.** All 115 one-origin settings matched the independent threshold expression, including gains beyond the installation price.
+[Derivation and limits](ZstdMinimaxFloor.md).
+
+**Next.** Prove that a constructive decision can always attain the lower bound.
+
+## 260.14 · A closed-form deterministic minimax decision
+
+**Proof.** For any finite batch and initial state, choose the strongest exit only if P+S is strictly less than D. Otherwise use the ordinary minimum witness from the reverse ledger. This attains min(D,P+S).
+
+**Evidence.** In all 24 initial-state and source settings the selected prefix had its predicted physical price and the worst short continuation exactly matched its guarantee.
+[Derivation and limits](ZstdMinimaxRoute.md).
+
+**Next.** Replace the repeated mathematical price calls with a single forward scan.
