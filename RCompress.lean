@@ -1312,3 +1312,9 @@ import RCompress.Algorithms.Waves.ProbeLast
 import RCompress.Algorithms.Waves.ProbeAdversary
 import RCompress.Algorithms.Waves.ProbeStrategies
 import RCompress.Algorithms.Waves.ProbeMinimax
+import RCompress.Algorithms.Waves.ProbeTrees
+import RCompress.Algorithms.Waves.ProbeCube
+import RCompress.Algorithms.Waves.ProbeCoverage
+import RCompress.Algorithms.Waves.ProbeSavings
+import RCompress.Algorithms.Waves.ProbeTrade
+import RCompress.Algorithms.Waves.ProbeOptimal

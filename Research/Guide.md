@@ -1118,3 +1118,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Force the cost of one wrong first decision](LZProbeAdversary.md) needs only a single true input bit to witness the lower bound.
 - [Realize both baseline orders as decision trees](LZProbeStrategies.md) certifies outputs and observation paths separately.
 - [Prove exact minimax regret for shared occupancy](LZProbeMinimax.md) balances one shared probe against n individual tests.
+- [Synthesize decisions from finite truth tables](LZProbeTrees.md) stops only when all remaining outputs agree.
+- [Enumerate every probe assignment once](LZProbeCube.md) prevents accidental frequency bias in aggregate scores.
+- [Remove arbitrary repeated and redundant observations](LZProbeCoverage.md) preserves or reduces the inspected set on every assignment at once.
+- [Bound every synthesized path and all its prices](LZProbeSavings.md) makes no-repeat coverage a cost guarantee.
+- [Optimize peak and aggregate probe regret together](LZProbeTrade.md) retains separate efficient trees for each empirical workload.
+- [Find the best aggregate price at the minimax peak](LZProbeOptimal.md) proves exact efficient membership for all deterministic competitors.

@@ -3117,3 +3117,21 @@ jobs:
       - name: Check the optimal selector and aggregate-cost reversals
         run: |
           .lake/build/bin/JCompareStudy | cmp - Research/Data/JCompare.csv
+      - name: Check stopping leaves and all outputs by input and query budget
+        run: |
+          .lake/build/bin/JProbeTreeStudy | cmp - Research/Data/JProbeTree.csv
+      - name: Check complete keyed truth tables and small strategy libraries
+        run: |
+          .lake/build/bin/JWorldStudy | cmp - Research/Data/JWorld.csv
+      - name: Eliminate repeated and redundant checks in tree witnesses
+        run: |
+          .lake/build/bin/JCoverStudy | cmp - Research/Data/JCover.csv
+      - name: Check no repeated probes across all generated paths
+        run: |
+          .lake/build/bin/JCostsStudy | cmp - Research/Data/JCosts.csv
+      - name: Compare adaptive probe frontiers on skewed workload cubes
+        run: |
+          .lake/build/bin/JTradeStudy | cmp - Research/Data/JTrade.csv
+      - name: Cross-check best aggregate cost with and without the minimax cap
+        run: |
+          .lake/build/bin/JAdaptiveStudy | cmp - Research/Data/JAdaptive.csv

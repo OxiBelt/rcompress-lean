@@ -11122,3 +11122,57 @@ the same workload and each directory placement.
 [Derivation and limits](LZProbeMinimax.md).
 
 **Next.** Look beyond the peak and synthesize strategies on the peak versus aggregate frontier.
+
+## 254.119.6.6 · Synthesize decisions from finite truth tables
+
+**Proof.** Every enumerated tree computes the specified vector on every input in its table. The recursion terminates by decreasing fuel.
+
+**Evidence.** The full three-edge table yields 312 trees at depth four. No shallower enumerated tree succeeds. All leaves and query limits are checked independently.
+[Derivation and limits](LZProbeTrees.md).
+
+**Next.** Certify that the universe of inputs is complete and duplicate-free.
+
+## 254.119.6.6.1 · Enumerate every probe assignment once
+
+**Proof.** Recording both answers to each distinct key produces 2^(n+1) inputs, covers every Boolean map and introduces no duplicate. Every tree in the resulting library is globally correct.
+
+**Evidence.** The generated assignments agree with consecutive binary integers through nine edges. Every tree through three edges passes the certificate test on every input.
+[Derivation and limits](LZProbeCube.md).
+
+**Next.** Establish completeness up to query inclusion.
+
+## 254.119.6.6.2 · Remove arbitrary repeated and redundant observations
+
+**Proof.** Every exact decision tree has a representative in the finite library whose path on each input queries a subset of the original keys.
+
+**Evidence.** All 36 tests with extra or repeated prefixes find representatives. At three edges even the unmodified complete fee-first baseline has 108 representatives with a strict subset somewhere.
+[Derivation and limits](LZProbeCoverage.md).
+
+**Next.** Use inclusion to control query work and regret for every price pair.
+
+## 254.119.6.6.3 · Bound every synthesized path and all its prices
+
+**Proof.** Every library path is duplicate-free and has length at most n+1. A single covering tree is no worse in regret for any input or pair of nonnegative key prices.
+
+**Evidence.** At three edges all 4,992 paths pass. Their 17,520 queries include 3,216 paths inspecting every key.
+[Derivation and limits](LZProbeSavings.md).
+
+**Next.** Prune synthesized trees by peak and aggregate regret on each workload.
+
+## 254.119.6.6.4 · Optimize peak and aggregate probe regret together
+
+**Proof.** Pruning the scored library yields valid and pairwise incomparable trees covering every exact deterministic tree on both coordinates. Every selected path retains the no-repeat bound.
+
+**Evidence.** Seven of 100 settings have two efficient cost pairs. All agree with a separate quadratic Pareto oracle.
+[Derivation and limits](LZProbeTrade.md).
+
+**Next.** Connect the efficient set to the exact minimum worst-case cost.
+
+## 254.119.6.6.5 · Find the best aggregate price at the minimax peak
+
+**Proof.** The returned pairs are precisely the non-dominated attainable scores. On the full cube an efficient pair meets the universal minimax peak.
+
+**Evidence.** On 24 of 160 settings another strategy improves the aggregate at the same optimum peak. Nine settings admit a lower sum only by relaxing the peak.
+[Derivation and limits](LZProbeOptimal.md).
+
+**Next.** Identify a structural simplification that avoids enumerating arbitrary branches.
