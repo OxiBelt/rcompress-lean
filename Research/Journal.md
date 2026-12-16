@@ -12121,3 +12121,84 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateShortVectors.md).
 
 **Next.** Prove which slightly larger bit counts still fit in twelve bytes.
+
+## 255.11 · Account for the short zero counter
+
+**Proof.** Every width program supplies a detailed cover and the earlier bill with an extra three bits per short repeat. The first positive-to-zero transition of length one requires a direct zero.
+
+**Evidence.** All 312 symbol, extra-field and previous-width cases satisfy the one-command bounds.
+[Derivation and limits](DeflateDetailedCensus.md).
+
+**Next.** Tighten the four-price inequality before projecting the possible positions.
+
+## 255.12 · Optimize the four relaxed prices exactly
+
+**Proof.** The minimum premium above unit prices equals the smaller of the all-depth-two sum and the best one-two-three-three arrangement for four positive counts. Both sides are proved.
+
+**Evidence.** Of 800 frequency tuples checked against 2,096 admissible price vectors, 652 improve the earlier lower bound, by up to six bits.
+[Derivation and limits](DeflateRefinedRent.md).
+
+**Next.** Combine sharp rent with the short-repeat charge.
+
+## 255.13 · Four budgets leave two long zero commands
+
+**Proof.** With the admitted support and price premises, exactly two long zero commands fit. Outside them at most 25 slots fit. At two or more positive seeds, exceeding 17 requires minimum support eight.
+
+**Evidence.** The executable relaxation retains 46 count tuples. Each meets the proved alternatives.
+[Derivation and limits](DeflateCapacityCases.md).
+
+**Next.** Allocate the two long runs around the marked positions.
+
+## 255.14 · Locate long zero runs without replaying every slot
+
+**Proof.** The two-cut inequality partitions long commands among three gaps. A single trailing zero after a positive entry forces a direct zero.
+
+**Evidence.** Across 300 quota and suffix combinations, no allocation with at most two long commands places one after the end marker.
+[Derivation and limits](DeflateGapGeometry.md).
+
+**Next.** Reserve distance capacity before projecting admissible indices.
+
+## 255.15 · Reserve the distance suffix before placing a literal
+
+**Proof.** With at least two positive seeds, Q is at most sixteen plus the suffix length. The two-gap projection therefore limits the literal to three intervals.
+
+**Evidence.** Exactly 80 values pass the projection. One more slot would admit 15, 102, 153 and 240.
+[Derivation and limits](DeflateMarkedZone.md).
+
+**Next.** Eliminate the one-seed exception with a shape proof.
+
+## 255.16 · One positive seed forces one contiguous segment
+
+**Proof.** In the absence of direct positive commands only repetitions of the prior value can precede a zero suffix. One positive seed from an empty state yields one constant positive segment.
+
+**Evidence.** All 9,261 eligible five-command scripts give contiguous support. Early seeding can reach 25 positive slots.
+[Derivation and limits](DeflateSingleSegment.md).
+
+**Next.** Use Kraft space to cap the literal part of this segment.
+
+## 255.17 · Bound a uniform literal segment by sixteen
+
+**Proof.** At most 25 active uniform widths in a complete literal tree allow at most 16. With index 256 active, a contiguous segment can begin no earlier than 241.
+
+**Evidence.** Width and support sweeps separate fitting, complete and quota-admissible trees.
+[Derivation and limits](DeflateUniformSupport.md).
+
+**Next.** Derive the four budget hypotheses from the physical header.
+
+## 255.18 · Map physical headers to four budgets
+
+**Proof.** A 96-bit total forces minimum-height key one through four. The two positive marks provide the two-leaf floor even when singleton distance trees are legal.
+
+**Evidence.** All sixteen transmitted field counts are listed with the first usable positive width and residual budget.
+[Derivation and limits](DeflateHeightBands.md).
+
+**Next.** Apply the geometry and support bounds to every complete spelling.
+
+## 255.19 · Exclude 176 literal values and cap every short book
+
+**Proof.** Any complete dynamic header supporting a single-byte block at most 96 bits places the literal inside the three intervals and uses at most 16 positive literal or length symbols.
+
+**Evidence.** The trainer spends 30,588 bits across the 256 cases. Its rounded block sizes range from 14 to 16 bytes.
+[Derivation and limits](DeflateBudgetBand.md).
+
+**Next.** Construct witnesses saturating the admissible interval union.

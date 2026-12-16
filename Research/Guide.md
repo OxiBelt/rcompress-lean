@@ -1244,3 +1244,15 @@ Each study gives its own model, scope and reproducible checks.
 - [An exact second price near the last literal](DeflateLateLiterals.md) locates six more bit optima and a 15-value byte optimum.
 - [Preserve the one-byte gap through wrappers](DeflateShortDecoding.md) tracks exact suffixes and member overhead.
 - [Replay 47 boundary blocks in three formats](DeflateShortVectors.md) exports the exact raw and wrapped spellings.
+
+## The twelve-byte boundary
+
+- [Account for the short zero counter](DeflateDetailedCensus.md) keeps the three extra bits of command 17 in the capacity proof.
+- [Optimize the four relaxed prices exactly](DeflateRefinedRent.md) compares a balanced tree with all four possible shallow leaves.
+- [Four budgets leave two long zero commands](DeflateCapacityCases.md) bounds non-long slots and distinguishes two exceptional cases.
+- [Locate long zero runs without replaying every slot](DeflateGapGeometry.md) charges disjoint gaps around two marked positive entries.
+- [Reserve the distance suffix before placing a literal](DeflateMarkedZone.md) reduces non-long capacity through index 256 to sixteen.
+- [One positive seed forces one contiguous segment](DeflateSingleSegment.md) derives shape from command semantics and previous width.
+- [Bound a uniform literal segment by sixteen](DeflateUniformSupport.md) combines the single-seed argument with full Kraft mass.
+- [Map physical headers to four budgets](DeflateHeightBands.md) derives the leaf lower bounds and price ceilings from the wire.
+- [Exclude 176 literal values and cap every short book](DeflateBudgetBand.md) establishes a lower bound independent of which headers an encoder tries.

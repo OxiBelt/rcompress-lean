@@ -1423,3 +1423,12 @@ import RCompress.Formats.Deflate.Coupled.ShortPositions
 import RCompress.Formats.Deflate.Coupled.LateLiteral
 import RCompress.Formats.Deflate.Coupled.ShortDecode
 import RCompress.Formats.Deflate.Coupled.TinyWires
+import RCompress.Formats.Deflate.Coupled.DetailedCensus
+import RCompress.Formats.Deflate.Coupled.RefinedRent
+import RCompress.Formats.Deflate.Coupled.CapacityCases
+import RCompress.Formats.Deflate.Coupled.GapGeometry
+import RCompress.Formats.Deflate.Coupled.MarkedZone
+import RCompress.Formats.Deflate.Coupled.SingleSegment
+import RCompress.Formats.Deflate.Coupled.UniformSupport
+import RCompress.Formats.Deflate.Coupled.HeightBands
+import RCompress.Formats.Deflate.Coupled.BudgetBand

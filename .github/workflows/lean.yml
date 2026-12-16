@@ -3476,3 +3476,30 @@ jobs:
               .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
             fi
           done
+      - name: Check every width command against the detailed expansion bounds
+        run: |
+          .lake/build/bin/KCDetailStudy | cmp - Research/Data/KCDetail.csv
+      - name: Compare four-price tax to all admissible depth-seven assignments
+        run: |
+          .lake/build/bin/KCRentStudy | cmp - Research/Data/KCRent.csv
+      - name: Replay count bounds under optimized relaxed prices
+        run: |
+          .lake/build/bin/KCSizesStudy | cmp - Research/Data/KCSizes.csv
+      - name: Vary the number and placement of long zero commands
+        run: |
+          .lake/build/bin/KCGapsStudy | cmp - Research/Data/KCGaps.csv
+      - name: Check the exact two-gap positions and one-slot sensitivity
+        run: |
+          .lake/build/bin/KCZoneStudy | cmp - Research/Data/KCZone.csv
+      - name: Check contiguous support across direct and repeated zeros
+        run: |
+          .lake/build/bin/KCShapeStudy | cmp - Research/Data/KCShape.csv
+      - name: Check the Kraft threshold on uniform final segments
+        run: |
+          .lake/build/bin/KCSolidStudy | cmp - Research/Data/KCSolid.csv
+      - name: Audit the metadata permutation and four possible height ranges
+        run: |
+          .lake/build/bin/KCCountStudy | cmp - Research/Data/KCCount.csv
+      - name: Compare universal single-byte lower bounds to training
+        run: |
+          .lake/build/bin/KCFitStudy | cmp - Research/Data/KCFit.csv

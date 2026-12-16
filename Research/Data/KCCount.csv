@@ -1,0 +1,17 @@
+field_count,height_bound,first_available,leaves,command_floor,ceiling,possible
+4,8,16,256,64,51,false
+5,8,8,256,64,48,false
+6,7,7,128,64,47,false
+7,7,7,128,64,44,false
+8,6,6,64,49,43,false
+9,6,6,64,49,40,false
+10,5,5,32,40,39,false
+11,5,5,32,40,36,false
+12,4,4,16,33,35,true
+13,4,4,16,33,32,false
+14,3,3,8,28,31,true
+15,3,3,8,28,28,true
+16,2,2,4,24,27,true
+17,2,2,4,24,24,true
+18,1,1,2,19,23,true
+19,1,1,2,19,20,true
