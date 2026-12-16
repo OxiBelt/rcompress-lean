@@ -777,3 +777,6 @@ Each study gives its own model, scope and reproducible checks.
 - [A parser interface for unequal coding states](JointContextDominance.md) admits a position-dependent preorder on viable continuations with explicit simulation obligations.
 - [Context simulation in a circular parser](JointContextRing.md) lifts coordinate-dependent coding simulation to exact circular storage and terminal frontiers.
 - [Fewer delayed coding states during search](ZstdPendingSearch.md) applies the certified pending comparison while building suffix rows on the restricted match graph.
+- [Constant segments of a delayed literal run](ZstdPendingBands.md) bounds a prefix partition by 36 shifted upper limits plus zero.
+- [Two sets of shifted endpoints suffice](ZstdPendingIndex.md) replaces a full prefix scan with at most 73 price comparisons.
+- [Sharp constant-time ledger decisions](ZstdPendingGuard.md) settles wide charge separations before constructing any index.

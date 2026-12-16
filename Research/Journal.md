@@ -8323,3 +8323,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPendingSearch.md).
 
 **Next.** Replace the linear scan of preceding counts with a certified short set of tests at literal-band boundaries.
+
+## 250.5.4 · Constant segments of a delayed literal run
+
+**Proof.** For each p there is a left endpoint q such that the class and fee are constant on [q,p]. The endpoint is zero or one of 36 shifted boundaries.
+
+**Evidence.** Scanned 1,048,592 prefix and delay pairs, including saturated shifts and out-of-table inputs.
+[Derivation and limits](ZstdPendingBands.md).
+
+**Next.** Intersect the two constant segments needed by a pairwise comparison.
+
+## 250.5.5 · Two sets of shifted endpoints suffice
+
+**Proof.** The greater of two covering endpoints preserves both resolutions and cancels the common literal charge. Every correct comparator gives the identical solution list.
+
+**Evidence.** At prefix 131,072 the nine pairs admit 585 index slots versus 1,179,657 exhaustive slots. At zero the counts reverse to 144 and nine.
+[Derivation and limits](ZstdPendingIndex.md).
+
+**Next.** Bound the largest possible price correction before reading either table.
+
+## 250.5.6 · Sharp constant-time ledger decisions
+
+**Proof.** Totalized literal lookups add at most 16 extra and six update bits. A future class disadvantage adds at most two. The 24 and 18 thresholds cannot be uniformly decreased on unrestricted ledger inputs.
+
+**Evidence.** 2,106 ordered charge fixtures at three horizons agree with the complete comparison, including the reject boundaries.
+[Derivation and limits](ZstdPendingGuard.md).
+
+**Next.** Choose a direct or bounded check when the constant-time guards cannot decide.

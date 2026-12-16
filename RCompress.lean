@@ -1001,3 +1001,6 @@ import RCompress.Formats.Zstd.Joint.PendingOrder
 import RCompress.Algorithms.Waves.ContextDominance
 import RCompress.Algorithms.Waves.ContextRing
 import RCompress.Formats.Zstd.Joint.PendingParser
+import RCompress.Formats.Zstd.Joint.PendingBands
+import RCompress.Formats.Zstd.Joint.PendingIndex
+import RCompress.Formats.Zstd.Joint.PendingBound

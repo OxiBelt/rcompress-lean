@@ -2129,3 +2129,12 @@ jobs:
       - name: Check relaxed rows, fewer successor proposals and exact optimal replay prices
         run: |
           .lake/build/bin/ZParserStudy | cmp - Research/Data/ZParser.csv
+      - name: Sweep delayed literal boundaries and sentinels
+        run: |
+          .lake/build/bin/ZBandsStudy | cmp - Research/Data/ZBands.csv
+      - name: Compare indexed and exhaustive prefix orders
+        run: |
+          .lake/build/bin/ZIndexStudy | cmp - Research/Data/ZIndex.csv
+      - name: Check sharp ledger thresholds with both charge directions
+        run: |
+          .lake/build/bin/ZGateStudy | cmp - Research/Data/ZGate.csv
