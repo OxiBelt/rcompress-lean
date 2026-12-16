@@ -938,3 +938,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Certify a globally optimal offset trace in one scan](ZstdAnchorAttainment.md) proves a local obstruction exactly characterizes simultaneous attainment.
 - [Count the request lists that certify](ZstdAnchorFrequency.md) derives an exact counting law for the prediction scan.
 - [Translate the offset obstruction into token adjacency](ZstdAnchorAdjacency.md) equates exact projected offset pricing with the absence of adjacent equal-distance copies.
+- [Separate hypothetical offsets from length pricing](ZstdAnchorWeights.md) proves the cost shift before serialization or history validation.
+- [Bound the actual stored payload](ZstdAnchorPayload.md) connects the history relaxation to the original Zstandard writer.
+- [Certify byte ties without solving the remaining histories](ZstdAnchorEvidence.md) recovers an exact encoding after some failures of the bit test.
+- [Construct a linear prediction deficit](ZstdAnchorRegret.md) shows how independent offset choices can be persistently incompatible.
+- [Realize two bytes of slack per request cycle](ZstdAnchorRelaxation.md) lifts the prediction deficit through a valid fixed parse to actual writer output.
+- [Complete the byte certificate with a five-state fallback](ZstdAnchorPlanning.md) chooses a size-minimal assignment with unconstrained terminal history.
+- [Screen parses by strictly better feasible prices](ZstdAnchorScreen.md) retains every jointly efficient parse even when its explicit price is dominated.
+- [Recover the exact frontier after screening](ZstdAnchorCensus.md) proves equivalence to complete joint search and the independent price domain.

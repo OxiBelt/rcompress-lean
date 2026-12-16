@@ -2603,3 +2603,31 @@ jobs:
       - name: Check every binary-input parse through ten bytes against the adjacency test
         run: |
           .lake/build/bin/YChainStudy | cmp - Research/Data/YChain.csv
+      - name: Check price shifts before and after section rounding
+        run: |
+          .lake/build/bin/YDeltaStudy | cmp - Research/Data/YDelta.csv
+      - name: Compare projected and realized prices for every short parse
+        run: |
+          .lake/build/bin/YPlateStudy | cmp - Research/Data/YPlate.csv
+      - name: Cross-check certified fixed-parse prices including rounded failures
+        run: |
+          .lake/build/bin/YGateStudy | cmp - Research/Data/YGate.csv
+      - name: Check unique realizations of repeated requests and exact bit deficits
+        run: |
+          .lake/build/bin/YCycleStudy | cmp - Research/Data/YCycle.csv
+      - name: Replay fixed-parse deficit vectors with a segmented stream decoder
+        run: |
+          .lake/build/bin/YBoundedStudy .lake/offset-deficit | cmp - Research/Data/YBounded.csv
+          for f in .lake/offset-deficit/*.zst
+          do
+            .lake/build/bin/Pipe zstd 17 8192 < "$f" | cmp - "${f%.zst}.bin"
+          done
+      - name: Check byte optimality and divergent terminal histories
+        run: |
+          .lake/build/bin/YFastStudy | cmp - Research/Data/YFast.csv
+      - name: Check retained ties and fallback counts against full assignment enumeration
+        run: |
+          .lake/build/bin/YScreenStudy | cmp - Research/Data/YScreen.csv
+      - name: Compare screened and joint algorithms on every short binary input
+        run: |
+          .lake/build/bin/YCensusStudy | cmp - Research/Data/YCensus.csv

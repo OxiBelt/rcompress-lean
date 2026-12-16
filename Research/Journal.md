@@ -9691,3 +9691,75 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdAnchorAdjacency.md).
 
 **Next.** Determine whether merging every obstructing pair improves size and preserves direct scheduling.
+
+## 253.292 · Separate hypothetical offsets from length pricing
+
+**Proof.** Equal length streams retain the same quotient state and sequence count after retagging. Their bit difference equals the exact difference of offset tariffs and section size is monotone.
+
+**Evidence.** In 5,120 synthetic price changes, byte rounding hid 67 bit-level improvements.
+[Derivation and limits](ZstdAnchorWeights.md).
+
+**Next.** Build a lower payload bound for every legal assignment of a fixed parse.
+
+## 253.293 · Bound the actual stored payload
+
+**Proof.** The projected price is a lower bound on every legal payload for a fixed parse, and explicit size is an upper bound. A normal parse with distinct entering first two slots attains the lower bound.
+
+**Evidence.** Of 416 failures at bit granularity on short parses, 350 still attain the lower bound in bytes.
+[Derivation and limits](ZstdAnchorPayload.md).
+
+**Next.** Certify more byte ties cheaply and examine cases with sustained prediction error.
+
+## 253.294 · Certify byte ties without solving the remaining histories
+
+**Proof.** A failed scan raises the bit floor by one before projection. If explicit bytes equal this strengthened floor they minimize actual size over all assignments.
+
+**Evidence.** In 46,590 parses the certificate handled 44,918 direct successes and another 1,574 explicit ties, leaving 98 undecided.
+[Derivation and limits](ZstdAnchorEvidence.md).
+
+**Next.** Exhibit a repeated request family with linear slack even after byte rounding.
+
+## 253.295 · Construct a linear prediction deficit
+
+**Proof.** Each eight-request cycle admits only its explicit value list. Its actual offset cost exceeds the independent prediction by sixteen bits per cycle.
+
+**Evidence.** A sweep through 64 cycles reaches a 1,024-bit discrepancy on 512 requests.
+[Derivation and limits](ZstdAnchorRegret.md).
+
+**Next.** Realize the requests by legal token streams and measure the stored byte discrepancy.
+
+## 253.296 · Realize two bytes of slack per request cycle
+
+**Proof.** At every cycle count n through 1,023 an input of length 128n+1 forces every assignment of the displayed parse to cost exactly 2n more payload bytes than predicted.
+
+**Evidence.** Zstandard 1.5.7 decoded all ten generated frames byte for byte, including the 64-byte gap at 4,097 source bytes.
+[Derivation and limits](ZstdAnchorRelaxation.md).
+
+**Next.** Use the lower bound with feasible incumbents to screen candidates without treating it as a guaranteed approximation.
+
+## 253.297 · Complete the byte certificate with a five-state fallback
+
+**Proof.** If certification is inconclusive, minimizing the terminal-aware weighted recurrence over all final labels attains the exact offset minimum. Either branch gives a legal minimum-size assignment.
+
+**Evidence.** The algorithm resolved all 46,590 short parses with 98 fallbacks. In 556 cases its ending history differs from the minimum-bit baseline.
+[Derivation and limits](ZstdAnchorPlanning.md).
+
+**Next.** Use strictly better feasible incumbents to reject parses before any fallback.
+
+## 253.298 · Screen parses by strictly better feasible prices
+
+**Proof.** A candidate may be discarded if an explicit incumbent strictly dominates its certified lower price. All explicit Pareto parses survive. Every rejection has a covering survivor.
+
+**Evidence.** On five workloads and four widths, 54 of 3,460 parse instances survive, including every one of the 42 joint optima counted with ties.
+[Derivation and limits](ZstdAnchorScreen.md).
+
+**Next.** Recover the final frontier from certificates and fallbacks and compare with the original joint solver.
+
+## 253.299 · Recover the exact frontier after screening
+
+**Proof.** Every removed candidate is covered by a retained feasible parse. Minimum-size assignment and periodic scheduling on survivors recover the full physical compressed frontier.
+
+**Evidence.** All binary strings through length eight at two widths agreed. Of 3,230 parses, 1,140 reached post-screen pricing and 1,060 final prices remained.
+[Derivation and limits](ZstdAnchorCensus.md).
+
+**Next.** Investigate structurally removing adjacent duplicate distances before optimization.

@@ -1153,3 +1153,11 @@ import RCompress.Formats.Zstd.Reverse.AnchorTight
 import RCompress.Formats.Zstd.Reverse.AnchorAttainment
 import RCompress.Formats.Zstd.Reverse.AnchorFrequency
 import RCompress.Formats.Zstd.Reverse.AnchorAdjacency
+import RCompress.Formats.Zstd.Reverse.AnchorWeights
+import RCompress.Formats.Zstd.Reverse.AnchorPayload
+import RCompress.Formats.Zstd.Reverse.AnchorEvidence
+import RCompress.Formats.Zstd.Reverse.AnchorRegret
+import RCompress.Formats.Zstd.Reverse.AnchorRelaxation
+import RCompress.Formats.Zstd.Reverse.AnchorPlanning
+import RCompress.Formats.Zstd.Reverse.AnchorScreen
+import RCompress.Formats.Zstd.Reverse.AnchorCensus
