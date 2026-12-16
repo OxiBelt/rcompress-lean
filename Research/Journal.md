@@ -9403,3 +9403,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdRepeatShift.md).
 
 **Next.** Project the assignments to real sequence fields, then price them with the reverse entropy state.
+
+## 253.10 · Run the actual retagged sequences
+
+**Proof.** The grouped fields are exactly the existing sequence emitter with its offsets replaced. The forward assignment is preserved by the group execution relation under both window rules.
+
+**Evidence.** All 7,207 assignments replay. Only 22 shorten the stored sequence section, while 2,220 change the terminal repeat triple.
+[Derivation and limits](ZstdChoiceGrammar.md).
+
+**Next.** Factor the variable entropy price of each tagged sequence using the delayed literal state.
+
+## 253.11 · Price the chosen offset value
+
+**Proof.** Every token transition has the same pending state as its explicit-offset counterpart. Closing at an arbitrary pending literal count recovers the independent quotient tally.
+
+**Evidence.** 43,242 tallies agree across six literal counts. The largest observed bit saving per tagged path is four in this short binary grid.
+[Derivation and limits](ZstdChoiceTally.md).
+
+**Next.** Compose these charges with the compact header updates and prove the actual payload formula.
+
+## 253.12 · The actual repeat-aware payload length
+
+**Proof.** The variable tagged tally, exact literal pool fee and sequence overhead floor to the emitted length. Assembly gives a semantically sound compressed offer for every old table and tree state.
+
+**Evidence.** All 7,207 short assignments decode as full compressed frames. Ten beat plain storage, all at nine bytes in this binary grid.
+[Derivation and limits](ZstdChoiceLedger.md).
+
+**Next.** Attach the reverse requirements and chosen tag charges to the shared compact machine.
+
+## 253.13 · One reverse step for repeat-aware pricing
+
+**Proof.** A tagged step advances the compact position exactly as before. Replacing the offset charge plus both header deposits restores the suffix invariant. The boundary requirement advances in parallel.
+
+**Evidence.** 5,103 transitions over 742 assignments reconstruct every intermediate state and match all final totals.
+[Derivation and limits](ZstdChoiceMachine.md).
+
+**Next.** Offer every admissible offset tag, discard only contradictory demands and handle the initial triple at closure.
+
+## 253.14 · Offer all viable offset tags in reverse
+
+**Proof.** Each copy has at most four offered tags. If an extension admits any concrete history it is offered. A finished ledger must also admit its actual starting triple at literal count zero.
+
+**Evidence.** For 11,194 local candidates, 3,129 have nonempty history domains. Only 126 admit the standard initial history in fresh mode.
+[Derivation and limits](ZstdChoiceOffers.md).
+
+**Next.** Recover the exact tagged stream and accumulated charges from every generated encoding.
+
+## 253.15 · Reconstruct every tagged solver witness
+
+**Proof.** Zipping tokens and the emitted tags recovers the token list, tag list and compiled domain. Valid suffixes also recover their exact position and accumulated amount. Successful closure supplies a forward execution and exact stored-price charge.
+
+**Evidence.** Out of 22,415 symbolic encodings of 4,811 short paths, 7,207 match the actual initial repeat history and 15,208 fail that final check.
+[Derivation and limits](ZstdChoiceCorrect.md).
+
+**Next.** Prove completeness for every admissible forward assignment.
+
+## 253.16 · Every valid spelling survives the reverse search
+
+**Proof.** A valid forward run supplies a model for each prepended requirement. Successful ledger reconstruction is exact in both directions for all valid complete token paths.
+
+**Evidence.** Three initial histories over 1,608 token paths give 2,985 successful forward assignments and the identical set of tags and charges from the reverse search.
+[Derivation and limits](ZstdChoiceComplete.md).
+
+**Next.** Lift per-stream exactness to joint physical optimization and real decoder plans.

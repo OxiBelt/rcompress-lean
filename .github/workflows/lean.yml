@@ -2503,3 +2503,24 @@ jobs:
       - name: Enumerate binary token paths with every offset alias
         run: |
           .lake/build/bin/YTokenStudy | cmp - Research/Data/YToken.csv
+      - name: Replay every offset assignment under both window interpretations
+        run: |
+          .lake/build/bin/YSeqStudy | cmp - Research/Data/YSeq.csv
+      - name: Compare delayed charges against explicit grouped sequence tallies
+        run: |
+          .lake/build/bin/YMoveStudy | cmp - Research/Data/YMove.csv
+      - name: Read every short tagged encoding as an actual compressed frame
+        run: |
+          .lake/build/bin/YCostStudy | cmp - Research/Data/YCost.csv
+      - name: Reconstruct every tagged state and settlement over suffixes
+        run: |
+          .lake/build/bin/YLedgerStudy | cmp - Research/Data/YLedger.csv
+      - name: Test repeat alternatives and terminal admission over full domains
+        run: |
+          .lake/build/bin/YOffersStudy | cmp - Research/Data/YOffers.csv
+      - name: Check every short symbolic encoding before and after final feasibility
+        run: |
+          .lake/build/bin/YResultStudy | cmp - Research/Data/YResult.csv
+      - name: Check exact per-path coverage under three incoming repeat triples
+        run: |
+          .lake/build/bin/YProofStudy | cmp - Research/Data/YProof.csv

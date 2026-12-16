@@ -900,3 +900,13 @@ Each study gives its own model, scope and reproducible checks.
 - [At most twenty requirements fit one history](ZstdFixedRepeatCover.md) bounds the compatible candidate set independently of distance alphabet size.
 - [Exact fixed-history domain counts](ZstdFixedRepeatMaximum.md) removes redundant swaps and proves a constant range of twelve through twenty matches.
 - [Separate token distances and offset values](ZstdRepeatShift.md) proves an exact bridge between tagged token runs and forward offset assignments.
+
+## Zstandard parse and offset assignment products
+
+- [Run the actual retagged sequences](ZstdChoiceGrammar.md) recovers decoded bytes and terminal repeats independently of the original explicit spelling.
+- [Price the chosen offset value](ZstdChoiceTally.md) preserves the deferred state while substituting the actual tag into the entropy charge.
+- [The actual repeat-aware payload length](ZstdChoiceLedger.md) proves a scaled tariff for legal assignments and validates the new outgoing repeat state.
+- [One reverse step for repeat-aware pricing](ZstdChoiceMachine.md) synchronizes the stored repeat constraint, entropy class, outstanding charges and remaining position.
+- [Offer all viable offset tags in reverse](ZstdChoiceOffers.md) bounds the choices per token and defers the actual entering history test to block start.
+- [Reconstruct every tagged solver witness](ZstdChoiceCorrect.md) separates generated suffix encodings from admissible complete wire paths.
+- [Every valid spelling survives the reverse search](ZstdChoiceComplete.md) proves the converse using actual intermediate repeat histories before committing to the block start.

@@ -1121,3 +1121,10 @@ import RCompress.Formats.Zstd.Reverse.OffsetRealization
 import RCompress.Formats.Zstd.Reverse.FixedRepeatCover
 import RCompress.Formats.Zstd.Reverse.FixedRepeatMaximum
 import RCompress.Formats.Zstd.Reverse.RepeatShift
+import RCompress.Formats.Zstd.Reverse.ChoiceGrammar
+import RCompress.Formats.Zstd.Reverse.ChoiceTally
+import RCompress.Formats.Zstd.Reverse.ChoiceLedger
+import RCompress.Formats.Zstd.Reverse.ChoiceMachine
+import RCompress.Formats.Zstd.Reverse.ChoiceOffers
+import RCompress.Formats.Zstd.Reverse.ChoiceCorrect
+import RCompress.Formats.Zstd.Reverse.ChoiceComplete
