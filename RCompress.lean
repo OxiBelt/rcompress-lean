@@ -1264,3 +1264,9 @@ import RCompress.Formats.Deflate.Learned.LearnedSupport
 import RCompress.Algorithms.Waves.RestrictedTariff
 import RCompress.Formats.Deflate.Learned.LearnedLocal
 import RCompress.Formats.Deflate.Learned.LearnedEarly
+import RCompress.Algorithms.Waves.DownwardSelection
+import RCompress.Algorithms.Waves.DownwardComparisons
+import RCompress.Algorithms.Waves.PriceGate
+import RCompress.Algorithms.Waves.GatedTable
+import RCompress.Formats.Deflate.Learned.LearnedThreshold
+import RCompress.Formats.Deflate.Learned.LearnedStability

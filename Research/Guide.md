@@ -1067,3 +1067,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Restrict offers before encoding a path](LZRestrictedTariff.md) preserves arbitrary coding states and tag witnesses.
 - [Decide support with one bounded charge](DeflateLearnedLocal.md) compares a local sentinel against direct symbol occupancy.
 - [Prove early and late support tests equivalent on prices](DeflateLearnedEarly.md) characterizes empty and realizable learned frontiers.
+- [Move a downward-closed test across pruning](LZDownwardSelection.md) keeps ordered witnesses even when several tied entries exist.
+- [Bound the cost of pruning a filtered list](LZDownwardComparisons.md) counts both directions of the short-circuit preference test.
+- [Commute token guards with proposal generation](LZPriceGate.md) preserves the enumeration order of edges, suffixes and coding options.
+- [Lift local filtering through a dependent table](LZGatedTable.md) states a certificate on reachable rows only.
+- [Certify the support cutoff at every suffix](DeflateLearnedThreshold.md) separates dictionary length from the bytes charged to a block.
+- [Preserve exact witness order at block closure](DeflateLearnedStability.md) proves ordered equality across the late and early solvers.

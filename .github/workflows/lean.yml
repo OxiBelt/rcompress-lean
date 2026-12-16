@@ -2973,3 +2973,21 @@ jobs:
       - name: Compare early and final support filtering with three histories
         run: |
           .lake/build/bin/JEarlyStudy | cmp - Research/Data/JEarly.csv
+      - name: Check downward filtering and retain wrong-direction counterexamples
+        run: |
+          .lake/build/bin/JDownStudy | cmp - Research/Data/JDown.csv
+      - name: Check ordered filtering costs over multiple group counts
+        run: |
+          .lake/build/bin/JLessStudy | cmp - Research/Data/JLess.csv
+      - name: Compare joint proposal lists at every position with a preset
+        run: |
+          .lake/build/bin/JGatedStudy | cmp - Research/Data/JGated.csv
+      - name: Compare full and filtered tables with nonzero starting positions
+        run: |
+          .lake/build/bin/JFilteredStudy | cmp - Research/Data/JFiltered.csv
+      - name: Check row-by-row proposal and preference savings on preset histories
+        run: |
+          .lake/build/bin/JBoundedStudy | cmp - Research/Data/JBounded.csv
+      - name: Check complete witness order and emitted bytes with varying graph depth
+        run: |
+          .lake/build/bin/JLawStudy | cmp - Research/Data/JLaw.csv

@@ -10690,3 +10690,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedEarly.md).
 
 **Next.** Investigate whether pruning preserves witness order and how many comparisons the guard saves.
+
+## 254.113.1 · Move a downward-closed test across pruning
+
+**Proof.** Testing after ordered pruning equals pruning the filtered list whenever each dominating witness inherits the predicate. The retained list is a subsequence of the original output.
+
+**Evidence.** All 21,845 lists through length seven agree. Reversing the cutoff breaks equality on 18,318 lists.
+[Derivation and limits](LZDownwardSelection.md).
+
+**Next.** Bound the actual preference comparisons with short-circuiting.
+
+## 254.113.2 · Bound the cost of pruning a filtered list
+
+**Proof.** For a downward-closed test, filtering cannot increase insertion comparisons or the length of the pruned result. Both row bits and final price thresholds satisfy closure.
+
+**Evidence.** The 80 generated sequences and thresholds take 96,768 comparisons before filtering and 24,892 after. All-pass thresholds keep the original cost.
+[Derivation and limits](LZDownwardComparisons.md).
+
+**Next.** Connect the filtering theorem to the order in which joint offers are emitted.
+
+## 254.113.3 · Commute token guards with proposal generation
+
+**Proof.** Restricting offers and filtering the input rows produces exactly the original proposal list filtered by whole-path eligibility.
+
+**Evidence.** For three books over eleven positions the test retains 0, 21 and 24 of 24 proposals respectively.
+[Derivation and limits](LZPriceGate.md).
+
+**Next.** Propagate this local identity through dependent rows.
+
+## 254.113.4 · Lift local filtering through a dependent table
+
+**Proof.** When whole-path eligibility equals a strict bit threshold on viable rows, the restricted recurrence returns each original row filtered in place. Incoming proposals and insertion comparisons never increase.
+
+**Evidence.** The full row arrays agree on all 768 tested positions. The filter retains 819 of 1,131 entries.
+[Derivation and limits](LZGatedTable.md).
+
+**Next.** Prove the certificate for dynamic DEFLATE prices, including seeded histories.
+
+## 254.113.5 · Certify the support cutoff at every suffix
+
+**Proof.** Every viable suffix after the dictionary has at most the source length in output bytes. The original source-wide penalty therefore separates support at every reached position.
+
+**Evidence.** Across 204 positions the model reduces proposal counts from 2,135 to 795 and dominance calls from 2,223 to 737. The dense book is unchanged.
+[Derivation and limits](DeflateLearnedThreshold.md).
+
+**Next.** Close the final row while retaining the ordered witnesses.
+
+## 254.113.6 · Preserve exact witness order at block closure
+
+**Proof.** Closing the additive tariff adds the same header and end cost to every candidate. The strict threshold moves through closure and final pruning. The two public lists coincide at positive width.
+
+**Evidence.** Among 1,536 varied requests, 1,152 have solutions. All 1,346 retained witnesses pass size and raw block replay checks.
+[Derivation and limits](DeflateLearnedStability.md).
+
+**Next.** Move the eligibility check outside the suffix loop to save reads as well as proposals.
