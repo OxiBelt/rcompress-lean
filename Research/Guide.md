@@ -1059,3 +1059,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Use every distance price in a legal dynamic block](DeflateDistanceHistory.md) supplies both byte history and the full transmitted codebooks.
 - [Cross-check the complete learned tree in both wrappers](DeflateDistanceVectors.md) lifts supported dynamic paths to gzip members and zlib streams with optional history.
 - [Reproduce the extreme distance tree search](DeflateDistanceSearch.md) keeps the finite synthesis procedure and records its restrictions.
+
+## Joint parsing under learned DEFLATE prices
+
+- [Price a dynamic block with a fixed learned book](DeflateLearnedTariff.md) gives a source-wide cutoff for unrepresentable parses.
+- [Recover the supported joint frontier](DeflateLearnedSupport.md) connects a final price cutoff with an independent parse oracle.
+- [Restrict offers before encoding a path](LZRestrictedTariff.md) preserves arbitrary coding states and tag witnesses.
+- [Decide support with one bounded charge](DeflateLearnedLocal.md) compares a local sentinel against direct symbol occupancy.
+- [Prove early and late support tests equivalent on prices](DeflateLearnedEarly.md) characterizes empty and realizable learned frontiers.

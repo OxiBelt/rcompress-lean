@@ -1259,3 +1259,8 @@ import RCompress.Formats.Deflate.Learned.LearnedBlock
 import RCompress.Formats.Deflate.Learned.DistanceHistory
 import RCompress.Formats.Deflate.Learned.DistanceVectors
 import RCompress.Formats.Deflate.Learned.DistanceSearch
+import RCompress.Formats.Deflate.Learned.LearnedTariff
+import RCompress.Formats.Deflate.Learned.LearnedSupport
+import RCompress.Algorithms.Waves.RestrictedTariff
+import RCompress.Formats.Deflate.Learned.LearnedLocal
+import RCompress.Formats.Deflate.Learned.LearnedEarly

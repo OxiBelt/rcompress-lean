@@ -10645,3 +10645,48 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateDistanceSearch.md).
 
 **Next.** Use learned prices and support tests to integrate the tree with the joint graph solver.
+
+## 254.1 · Price a dynamic block with a fixed learned book
+
+**Proof.** Every supported parse costs its exact unpadded length. Every rejected parse lies strictly above all supported parses for the same request and book.
+
+**Evidence.** Across six sources and five books, 219 of 955 parse and book pairs are representable. All pass the bit and byte checks.
+[Derivation and limits](DeflateLearnedTariff.md).
+
+**Next.** Move the cutoff through the non-dominated set calculation.
+
+## 254.11 · Recover the supported joint frontier
+
+**Proof.** After pruning, the strict cutoff preserves coverage of all feasible supported prices and removes every infeasible witness. Full graph depth lifts the result to all valid parses within the history allowance.
+
+**Evidence.** The exhaustive binary corpus gives 2,096 efficient entries across 3,840 queries. In 2,298 queries the frontier is empty.
+[Derivation and limits](DeflateLearnedSupport.md).
+
+**Next.** Replace the late test by restricting individual coding transitions.
+
+## 254.111 · Restrict offers before encoding a path
+
+**Proof.** A guarded encoding exists exactly when the original encoding exists and every token passes the predicate. Attainability and frontier coverage transfer to the restricted path domain.
+
+**Evidence.** A two-state tariff with two choices per token matches complete offer enumeration on 4,095 path and allowance pairs.
+[Derivation and limits](LZRestrictedTariff.md).
+
+**Next.** Find a local predicate for trained DEFLATE books.
+
+## 254.112 · Decide support with one bounded charge
+
+**Proof.** On legal fixed-alphabet tokens, direct occupancy and a charge below 49 coincide. Complete path occupancy agrees with the global price cutoff.
+
+**Evidence.** The five test books agree on 171,520 probes. The largest observed charge is 42 and the general upper bound is 48.
+[Derivation and limits](DeflateLearnedLocal.md).
+
+**Next.** Apply the predicate as a guard before the joint recurrence.
+
+## 254.113 · Prove early and late support tests equivalent on prices
+
+**Proof.** A token gate on the joint solver transfers to the supported route domain, preserving the efficient price set. An empty result exactly excludes all representable, in-budget candidate paths.
+
+**Evidence.** Across 3,840 requests with three preset lengths, 1,929 prices agree and all selected paths replay. Each also has a matching late witness in the sample.
+[Derivation and limits](DeflateLearnedEarly.md).
+
+**Next.** Investigate whether pruning preserves witness order and how many comparisons the guard saves.

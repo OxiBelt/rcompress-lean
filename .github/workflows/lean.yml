@@ -2958,3 +2958,18 @@ jobs:
       - name: Enumerate ordered support templates with three missing slots
         run: |
           .lake/build/bin/JSearchStudy | cmp - Research/Data/JSearch.csv
+      - name: Classify supported learned paths and verify actual emitted sizes
+        run: |
+          .lake/build/bin/JLearnStudy | cmp - Research/Data/JLearn.csv
+      - name: Compare post-search support filtering with independent supported paths
+        run: |
+          .lake/build/bin/JSupportStudy | cmp - Research/Data/JSupport.csv
+      - name: Compare early rejection with original nondeterministic assignments
+        run: |
+          .lake/build/bin/JGuardStudy | cmp - Research/Data/JGuard.csv
+      - name: Compare per-symbol and local-charge guards with five codebooks
+        run: |
+          .lake/build/bin/JLocalStudy | cmp - Research/Data/JLocal.csv
+      - name: Compare early and final support filtering with three histories
+        run: |
+          .lake/build/bin/JEarlyStudy | cmp - Research/Data/JEarly.csv
