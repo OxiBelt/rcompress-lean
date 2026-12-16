@@ -1256,3 +1256,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Bound a uniform literal segment by sixteen](DeflateUniformSupport.md) combines the single-seed argument with full Kraft mass.
 - [Map physical headers to four budgets](DeflateHeightBands.md) derives the leaf lower bounds and price ceilings from the wire.
 - [Exclude 176 literal values and cap every short book](DeflateBudgetBand.md) establishes a lower bound independent of which headers an encoder tries.
+- [Place fifteen equal-width literals and one end marker](DeflateSparseCatalogue.md) uses five sparse headers to realize 65 early and middle positions.
+- [Exactly eighty bytes admit a twelve-byte spelling](DeflateReachableBytes.md) proves both directions over arbitrary complete dynamic headers.
+- [Four code-length tables cover every pair of unit leaves](DeflateUniversalPairs.md) routes by gap length and active repeat code.
+- [Bound every payload-optimal fallback by 100 bits](DeflatePairCosts.md) tabulates the exact costs of the four-table construction.
+- [A byte-optimal dynamic encoder with at most three excess bits](DeflateByteOptimum.md) attains the exact stored length on every one-byte input.
+- [Export 256 byte optima with exact wrapper costs](DeflateByteVectors.md) checks suffix preservation and common-wrapper comparisons.

@@ -3503,3 +3503,35 @@ jobs:
       - name: Compare universal single-byte lower bounds to training
         run: |
           .lake/build/bin/KCFitStudy | cmp - Research/Data/KCFit.csv
+      - name: Verify the five sparse headers at each supported symbol
+        run: |
+          .lake/build/bin/KCBandStudy | cmp - Research/Data/KCBand.csv
+      - name: Replay the header selector and count alternatives
+        run: |
+          .lake/build/bin/KCEarlyStudy | cmp - Research/Data/KCEarly.csv
+      - name: Check dynamic headers for all payload-optimal literal positions
+        run: |
+          .lake/build/bin/KCWideStudy | cmp - Research/Data/KCWide.csv
+      - name: Classify all four-table literal programs by total bit cost
+        run: |
+          .lake/build/bin/KCEveryStudy | cmp - Research/Data/KCEvery.csv
+      - name: Compare the selected encoder with gap-only programs and training
+        run: |
+          .lake/build/bin/KCPriceStudy | cmp - Research/Data/KCPrice.csv
+      - name: Replay 256 dynamic byte optima in raw, gzip and zlib streams
+        run: |
+          .lake/build/bin/KCAllStudy .lake/coupled-256 | cmp - Research/Data/KCAll.csv
+          test "$(find .lake/coupled-256 -maxdepth 1 -name '*.zz' | wc -l)" = 256
+          for f in .lake/coupled-256/*.zz
+          do
+            base=${f%.zz}
+            if test -f "$base.dict"
+            then
+              .lake/build/bin/Pipe zlib 3 1 "$base.dict" < "$f" | cmp - "$base.bin"
+            else
+              gzip -dc < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe gzip 5 1 < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe zlib 2 1 < "$f" | cmp - "$base.bin"
+              .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
+            fi
+          done

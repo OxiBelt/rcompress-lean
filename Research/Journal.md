@@ -12202,3 +12202,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateBudgetBand.md).
 
 **Next.** Construct witnesses saturating the admissible interval union.
+
+## 255.2 · Place fifteen equal-width literals and one end marker
+
+**Proof.** Each newly constructed header is complete, costs 85 bits and admits all 15 values of its interval. Every resulting final block costs 96 bits.
+
+**Evidence.** All 75 positive header and literal pairs decode and the other positions have zero width.
+[Derivation and limits](DeflateSparseCatalogue.md).
+
+**Next.** Add the terminal window and prove the exact classification.
+
+## 255.21 · Exactly eighty bytes admit a twelve-byte spelling
+
+**Proof.** The three intervals characterize existence of a dynamic block of at most twelve bytes. A six-header selector supplies witnesses.
+
+**Evidence.** The selector and full menu agree on all 256 positions. Every selected block round-trips in twelve bytes.
+[Derivation and limits](DeflateReachableBytes.md).
+
+**Next.** Construct a bounded alternative with a two-bit body for every value.
+
+## 255.22 · Four code-length tables cover every pair of unit leaves
+
+**Proof.** Every byte gets an executable header whose grammar reproduces the intended vector with just two positive literal slots and one live distance slot.
+
+**Evidence.** The 256 decoded headers cover all four tables. Repetition of a previous zero is used on the long side only.
+[Derivation and limits](DeflateUniversalPairs.md).
+
+**Next.** Compute the resulting cost and classify all prices.
+
+## 255.23 · Bound every payload-optimal fallback by 100 bits
+
+**Proof.** The writer spends two payload bits for each byte and at most 100 bits in total. Its size is at most 13 bytes.
+
+**Evidence.** The 256 values fall into cost classes of 92, 96, 98, 99 and 100 bits with populations 24, 4, 12, 24 and 192.
+[Derivation and limits](DeflatePairCosts.md).
+
+**Next.** Combine the existence bounds with the byte exclusion theorem.
+
+## 255.24 · A byte-optimal dynamic encoder with at most three excess bits
+
+**Proof.** For all complete single-block spellings the chosen length is minimal and its bit count is at most three above theirs. Keeping a two-bit body costs at most one extra byte.
+
+**Evidence.** Across 256 separate inputs, selection used 3,248 bytes, the four gap programs 3,300 and training 4,004.
+[Derivation and limits](DeflateByteOptimum.md).
+
+**Next.** Check raw and wrapped boundaries for all 256 selected outputs.
+
+## 255.25 · Export 256 byte optima with exact wrapper costs
+
+**Proof.** For fixed valid gzip metadata or a fixed zlib level without a dictionary, using the chosen dynamic stream minimizes wrapped length among the same block competitors.
+
+**Evidence.** All 256 gzip members and 256 zlib streams matched independent reference decoders. Lean also checked strict raw decoding and an appended four-byte suffix.
+[Derivation and limits](DeflateByteVectors.md).
+
+**Next.** Ask how many reusable headers suffice to attain the 12-byte target.

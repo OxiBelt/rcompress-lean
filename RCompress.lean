@@ -1432,3 +1432,9 @@ import RCompress.Formats.Deflate.Coupled.SingleSegment
 import RCompress.Formats.Deflate.Coupled.UniformSupport
 import RCompress.Formats.Deflate.Coupled.HeightBands
 import RCompress.Formats.Deflate.Coupled.BudgetBand
+import RCompress.Formats.Deflate.Coupled.SparseCatalogue
+import RCompress.Formats.Deflate.Coupled.ReachableBytes
+import RCompress.Formats.Deflate.Coupled.UniversalPairs
+import RCompress.Formats.Deflate.Coupled.PairCosts
+import RCompress.Formats.Deflate.Coupled.ByteOptimum
+import RCompress.Formats.Deflate.Coupled.ByteVectors
