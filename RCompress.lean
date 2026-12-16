@@ -1055,3 +1055,6 @@ import RCompress.Formats.Zstd.Joint.KeyNormalize
 import RCompress.Formats.Zstd.Joint.KeyFrontier
 import RCompress.Formats.Zstd.Joint.KeyGreedy
 import RCompress.Formats.Zstd.Joint.PackingStudies
+import RCompress.Formats.Zstd.Joint.PriceContext
+import RCompress.Formats.Zstd.Joint.PriceFactors
+import RCompress.Formats.Zstd.Joint.PriceMaxima

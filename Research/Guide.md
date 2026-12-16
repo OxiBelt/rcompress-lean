@@ -831,3 +831,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Workload-specific plane frontiers](ZstdKeyFrontier.md) finds all efficient costs for two additive active-length tariffs, even over arbitrarily long complete orders.
 - [Most selective first can lose](ZstdKeyGreedy.md) refutes a greedy plane-choice heuristic and proves incomparable read and batch optima.
 - [Find actual parser states in byte columns](ZstdPackingStudies.md) proves state-identity lookup on live rows and compares all orders for sampled workloads.
+- [A box of incoming price contexts](ZstdPriceContext.md) compares unequal residual states over conservative budgets for literals, matches and the unfinished length.
+- [Three maxima in at most 81 samples](ZstdPriceFactors.md) finds independent worst-case literal, sequence and delayed-length differences.
+- [The worst independent triple is executable](ZstdPriceMaxima.md) reduces the universal three-parameter test to one signed sum and matching status.

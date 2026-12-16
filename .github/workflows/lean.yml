@@ -2291,3 +2291,12 @@ jobs:
       - name: Validate packed-key comparisons and workload order tradeoffs
         run: |
           .lake/build/bin/ZColumnRowsStudy | cmp - Research/Data/ZColumnRows.csv
+      - name: Check complete residual-price boxes on parser rows
+        run: |
+          .lake/build/bin/ZBoxStudy | cmp - Research/Data/ZBox.csv
+      - name: Compare price factor maxima with scalar scans through 4096
+        run: |
+          .lake/build/bin/ZFactorsStudy | cmp - Research/Data/ZFactors.csv
+      - name: Check price corners against a Cartesian oracle and restricted prefixes
+        run: |
+          .lake/build/bin/ZCornersStudy | cmp - Research/Data/ZCorners.csv

@@ -8809,3 +8809,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPackingStudies.md).
 
 **Next.** Prune across unequal compact coding states using simultaneous future price bounds.
+
+## 250.9.6 · A box of incoming price contexts
+
+**Proof.** The pointwise test is a preorder. It extends state equality and bounds both terminal charges. Each future header increment is recovered from its compact representative.
+
+**Evidence.** 1,876 ordered pairs yield 246 same-state successes and 851 pointwise successes. Terminal-only comparison accepts 169 further equal-status pairs outside the pointwise order.
+[Derivation and limits](ZstdPriceContext.md).
+
+**Next.** Replace the exhaustive three-dimensional scan with separately attained signed maxima.
+
+## 250.9.6.0.1 · Three maxima in at most 81 samples
+
+**Proof.** Subtracting the known initial fee difference normalizes the two header margins. Merged interval endpoints suffice for the delayed class and fee comparison. All three maxima are attained.
+
+**Evidence.** At horizon 4,096 the 36 diagnostic pairs have 344,160 independent scalar slots and use 1,044 endpoint samples. The largest individual total is 47.
+[Derivation and limits](ZstdPriceFactors.md).
+
+**Next.** Prove that adding these quantities implements the entire box comparison with a witness for any failed price bound.
+
+## 250.9.6.1 · The worst independent triple is executable
+
+**Proof.** The three individually maximizing positions form an admitted triple. Their combined value dominates every other triple, yielding both the decision and a concrete counterexample to any rejected same-status comparison.
+
+**Evidence.** The 1,876 sampled pairs agree. Of 781 price failures, 659 witnesses lie outside a stricter prefix model. Sixty-seven rejected pairs pass that model on every context.
+[Derivation and limits](ZstdPriceMaxima.md).
+
+**Next.** Prove that the price comparison survives prepending actual literals and copies.
