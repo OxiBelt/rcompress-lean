@@ -2210,3 +2210,15 @@ jobs:
       - name: Check the residual solver with filtered explicit offers
         run: |
           .lake/build/bin/ZOffersStudy | cmp - Research/Data/ZOffers.csv
+      - name: Exercise packed residual coding keys and class boundaries
+        run: |
+          .lake/build/bin/ZPackedStudy | cmp - Research/Data/ZPacked.csv
+      - name: Check profile bounds in each live residual row
+        run: |
+          .lake/build/bin/ZSpaceStudy | cmp - Research/Data/ZSpace.csv
+      - name: Sweep every source row across header size regimes
+        run: |
+          .lake/build/bin/ZVolumeStudy | cmp - Research/Data/ZVolume.csv
+      - name: Round-trip row-specific mixed-radix keys
+        run: |
+          .lake/build/bin/ZDigitsStudy | cmp - Research/Data/ZDigits.csv

@@ -8566,3 +8566,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdResidualFilter.md).
 
 **Next.** Bound the coding key representation and the number of labels in a row.
+
+## 250.9.5 · A 49-bit residual coding key
+
+**Proof.** A 21-bit delayed price code plus 13 literal-index bits and 15 sequence-index bits fit exactly. Unpacking recovers every such position from at most 131,072 tokens.
+
+**Evidence.** Exercised 210 layout controls across both source classes and seven horizons.
+[Derivation and limits](ZstdResidualProfile.md).
+
+**Next.** Quantify row occupancy, then use source-length correlations to shrink the key.
+
+## 250.9.5.1 · Row alignment and coding space
+
+**Proof.** Viability fixes the position and signature. The Cartesian bound combines both finite header class sets with the delayed entropy state and the earlier decoder-profile bound.
+
+**Evidence.** Fifty actual rows fit the bounds and the fixed 49-bit layout. The largest observed row has 107 labels.
+[Derivation and limits](ZstdResidualSpace.md).
+
+**Next.** Find the maximum over all positions without assuming that independent field maxima coincide.
+
+## 250.9.5.2 · The largest Cartesian row
+
+**Proof.** With q equal to the remaining match horizon, the delayed state bound t satisfies t+45q ≤ 1,966,096. Bounding t(q+2) on the two sides of q=21,845 gives the exact maximum.
+
+**Evidence.** A 934,290-position sweep confirms 87,991,892,305,289 possible triples at the block limit under the independent field product.
+[Derivation and limits](ZstdResidualMaximum.md).
+
+**Next.** Pack by mixed radices and compare with a layout that removes impossible joint states.
+
+## 250.9.5.3 · A 47-bit position-specific layout
+
+**Proof.** The two distance digits are below their corresponding class counts. Mixed-radix reconstruction in 47 bits follows from the sharp product envelope.
+
+**Evidence.** 432 layouts round-trip under twelve positions and both source classes, with the same distinct counts as fixed fields.
+[Derivation and limits](ZstdResidualRadix.md).
+
+**Next.** Exploit how the same token stream determines the three coordinates.

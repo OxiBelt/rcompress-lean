@@ -804,3 +804,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Two counters with different horizons](ZstdResidualLedger.md) reduces the available sequence horizon by the minimum match length and charges both headers during each backward step.
 - [Search with two minimal header indices](ZstdResidualSolver.md) feeds exact incremental header charges to the joint optimizer and preserves its byte optimum.
 - [Transfer explicit-offset filtering](ZstdResidualFilter.md) uses the original span selector while preserving both header indices and all efficient physical prices.
+- [A 49-bit residual coding key](ZstdResidualProfile.md) gives a reversible fixed-field baseline with the current position supplied by the row.
+- [Row alignment and coding space](ZstdResidualSpace.md) bounds a state-equality Pareto row using both horizon-dependent indices.
+- [The largest Cartesian row](ZstdResidualMaximum.md) derives a sharp 47-bit limit for the independent field space.
+- [A 47-bit position-specific layout](ZstdResidualRadix.md) joins both exact alphabets and the delayed state using two runtime radices.

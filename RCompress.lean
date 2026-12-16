@@ -1028,3 +1028,7 @@ import RCompress.Formats.Zstd.Joint.PhysicalOracle
 import RCompress.Formats.Zstd.Joint.ResidualLedger
 import RCompress.Formats.Zstd.Joint.ResidualSolver
 import RCompress.Formats.Zstd.Joint.ResidualFilter
+import RCompress.Formats.Zstd.Joint.ResidualProfile
+import RCompress.Formats.Zstd.Joint.ResidualSpace
+import RCompress.Formats.Zstd.Joint.ResidualMaximum
+import RCompress.Formats.Zstd.Joint.ResidualRadix
