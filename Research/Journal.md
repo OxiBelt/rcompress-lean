@@ -8539,3 +8539,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdStoredOracle.md).
 
 **Next.** Substitute the minimal header states in the joint search and quantify intermediate labels.
+
+## 250.9.2 · Two counters with different horizons
+
+**Proof.** For a legal prepended token the two horizon budgets always admit the required updates. Advancing the pair returns the correct next indices and both exact header increments.
+
+**Evidence.** 4,480 transitions exercise literal and copy moves across both header families. At position eight nine literal and four sequence indices suffice.
+[Derivation and limits](ZstdResidualLedger.md).
+
+**Next.** Prove the complete parser pays every bit once and compare physical answers with the reference.
+
+## 250.9.3 · Search with two minimal header indices
+
+**Proof.** Induction on every valid suffix gives the current position, entropy state, both indices and total collected amount up to a constant sixteen bits. The complete search agrees with the physical product oracle.
+
+**Evidence.** Across 2,232 path prices, the bounded-count and residual machines agree. Summed table retention changes from 2,971 to 1,424 labels with 58 strict rows.
+[Derivation and limits](ZstdResidualSolver.md).
+
+**Next.** Transfer fixed-offset candidate filtering to the new tariff and compare more workloads.
+
+## 250.9.4 · Transfer explicit-offset filtering
+
+**Proof.** Equal-length offset substitution leaves the counter transition unchanged. The delayed state and entropy charge follow the earlier offset order. The decoder simulation carries over.
+
+**Evidence.** Across 16 requests, 1,716 offered edges become 1,193 and every physical, fine and replay check agrees.
+[Derivation and limits](ZstdResidualFilter.md).
+
+**Next.** Bound the coding key representation and the number of labels in a row.

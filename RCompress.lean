@@ -1025,3 +1025,6 @@ import RCompress.Formats.Zstd.Joint.StoredTariff
 import RCompress.Formats.Zstd.Joint.StoredPrice
 import RCompress.Formats.Zstd.Joint.StoredSearch
 import RCompress.Formats.Zstd.Joint.PhysicalOracle
+import RCompress.Formats.Zstd.Joint.ResidualLedger
+import RCompress.Formats.Zstd.Joint.ResidualSolver
+import RCompress.Formats.Zstd.Joint.ResidualFilter

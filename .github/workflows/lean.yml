@@ -2201,3 +2201,12 @@ jobs:
       - name: Compare stored bytes against exhaustive parsings and packet cuts
         run: |
           .lake/build/bin/ZOracleStudy | cmp - Research/Data/ZOracle.csv
+      - name: Check horizon changes and header deposits across token kinds
+        run: |
+          .lake/build/bin/ZCountersStudy | cmp - Research/Data/ZCounters.csv
+      - name: Compare every short parse and measure compact row labels
+        run: |
+          .lake/build/bin/ZTinyStudy | cmp - Research/Data/ZTiny.csv
+      - name: Check the residual solver with filtered explicit offers
+        run: |
+          .lake/build/bin/ZOffersStudy | cmp - Research/Data/ZOffers.csv

@@ -801,3 +801,6 @@ Each study gives its own model, scope and reproducible checks.
 - [From scaled charges to actual section bytes](ZstdStoredPrice.md) proves flooring the fine price recovers exactly the two emitted sections.
 - [Exact payload and direct-issue tradeoffs](ZstdStoredSearch.md) projects the fine optimum to bytes for arbitrary complete solvers and supplies a capped-counter baseline.
 - [An independent physical product oracle](ZstdStoredOracle.md) enumerates complete token, history and issue choices and measures emitted bytes.
+- [Two counters with different horizons](ZstdResidualLedger.md) reduces the available sequence horizon by the minimum match length and charges both headers during each backward step.
+- [Search with two minimal header indices](ZstdResidualSolver.md) feeds exact incremental header charges to the joint optimizer and preserves its byte optimum.
+- [Transfer explicit-offset filtering](ZstdResidualFilter.md) uses the original span selector while preserving both header indices and all efficient physical prices.
