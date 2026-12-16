@@ -1329,3 +1329,15 @@ Each study gives its own model, scope and reproducible checks.
 - [Prove the exact gap-program lower bound](DeflateGapPrice.md) prices arbitrary complete headers with a two-bit payload.
 - [Certify the minimum against a second exact optimizer](DeflatePairMinimum.md) proves equality in length even when the programs disagree on bits.
 - [Locate all 52 compulsory byte losses](DeflatePairPenalty.md) distinguishes an unavoidable payload sacrifice from a different bit tie.
+
+## Zstandard literal pairs and exact payload admission
+
+- [A movable sixteen-symbol Zstandard alphabet](ZstdPairAlphabet.md) derives 241 complete books and the exact direct-description cutoff.
+- [Recovering the code by subtracting the origin](ZstdPairOrdinals.md) eliminates the symbol lookup on a validated interval.
+- [Why the physical byte is x plus sixteen times y](ZstdPairBitOrder.md) resolves pair order and both end-marker forms.
+- [A single-stream writer with an exact byte formula](ZstdPairFinish.md) equates the pair recursion to the independent Huffman stream.
+- [Writing from forward input into descending output addresses](ZstdPairSource.md) avoids a reversed copy of the literal source.
+- [A forward physical scan with a descending destination](ZstdPairRead.md) decodes two literal bytes per interior byte.
+- [A witness for every accepting pair stream](ZstdPairInversion.md) proves canonical re-encoding even on arbitrary input.
+- [Full reader equality on malformed payloads](ZstdPairEquality.md) permits substituting the specialized reader at a verified dispatch point.
+- [One byte decides single-stream payload validity](ZstdPairAdmission.md) reduces admission at a known length to one terminal-byte probe.

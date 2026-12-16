@@ -1487,3 +1487,12 @@ import RCompress.Formats.Deflate.Coupled.MissingSeed
 import RCompress.Formats.Deflate.Coupled.GapPrice
 import RCompress.Formats.Deflate.Coupled.PairMinimum
 import RCompress.Formats.Deflate.Coupled.PairPenalty
+import RCompress.Formats.Zstd.Huffman.Pairs.FlatWindow
+import RCompress.Formats.Zstd.Huffman.Pairs.RelativeCodes
+import RCompress.Formats.Zstd.Huffman.Pairs.PairPacking
+import RCompress.Formats.Zstd.Huffman.Pairs.BackwardPayload
+import RCompress.Formats.Zstd.Huffman.Pairs.LiteralStream
+import RCompress.Formats.Zstd.Huffman.Pairs.ForwardRead
+import RCompress.Formats.Zstd.Huffman.Pairs.PairValidity
+import RCompress.Formats.Zstd.Huffman.Pairs.StreamInversion
+import RCompress.Formats.Zstd.Huffman.Pairs.LengthMarker

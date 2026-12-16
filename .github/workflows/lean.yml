@@ -2226,3 +2226,14 @@ jobs:
           .lake/build/bin/KCMinPairStudy | cmp - Research/Data/KCMinPair.csv
           .lake/build/bin/KCOracleStudy | cmp - Research/Data/KCOracle.csv
           .lake/build/bin/KCProfitStudy | cmp - Research/Data/KCProfit.csv
+      - name: Compare CSV outputs from KLWindowStudy through KLMarkerStudy
+        run: |
+          .lake/build/bin/KLWindowStudy | cmp - Research/Data/KLWindow.csv
+          .lake/build/bin/KLCodeStudy | cmp - Research/Data/KLCode.csv
+          .lake/build/bin/KLPackStudy | cmp - Research/Data/KLPack.csv
+          .lake/build/bin/KLReverseStudy | cmp - Research/Data/KLReverse.csv
+          .lake/build/bin/KLEncodeStudy | cmp - Research/Data/KLEncode.csv
+          .lake/build/bin/KLReadStudy | cmp - Research/Data/KLRead.csv
+          .lake/build/bin/KLSoundStudy | cmp - Research/Data/KLSound.csv
+          .lake/build/bin/KLDecodeStudy | cmp - Research/Data/KLDecode.csv
+          .lake/build/bin/KLMarkerStudy | cmp - Research/Data/KLMarker.csv
