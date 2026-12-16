@@ -2933,3 +2933,28 @@ jobs:
       - name: Parse the sharp distance-price witness and preserve untouched tail bits
         run: |
           .lake/build/bin/JTreeStudy | cmp - Research/Data/JTree.csv
+      - name: Round-trip supported paths under three independent codebooks
+        run: |
+          .lake/build/bin/JBlockStudy | cmp - Research/Data/JBlock.csv
+      - name: Decode the complete sharp-price block and check output credit
+        run: |
+          .lake/build/bin/JHistoryStudy | cmp - Research/Data/JHistory.csv
+      - name: Cross-check a dynamic header exhibiting all 27 price levels
+        run: |
+          .lake/build/bin/JWrapStudy .lake/learned-distance | cmp - Research/Data/JWrap.csv
+          for f in .lake/learned-distance/*.zz
+          do
+            base=${f%.zz}
+            if test -f "$base.dict"
+            then
+              .lake/build/bin/Pipe zlib 3 16594 "$base.dict" < "$f" | cmp - "$base.bin"
+            else
+              gzip -dc < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe gzip 5 16594 < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe zlib 2 16594 < "$f" | cmp - "$base.bin"
+              .lake/build/bin/Pipe deflate 1 2 16594 < "$base.raw" | cmp - "$base.bin"
+            fi
+          done
+      - name: Enumerate ordered support templates with three missing slots
+        run: |
+          .lake/build/bin/JSearchStudy | cmp - Research/Data/JSearch.csv

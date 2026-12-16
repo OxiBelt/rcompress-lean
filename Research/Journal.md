@@ -10609,3 +10609,39 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateDistanceWitness.md).
 
 **Next.** Exercise every price in one legal LZ expansion and its zlib and gzip streams.
+
+## 254.051 · Emit a supplied dynamic book and supported path
+
+**Proof.** A model carries its actual header and both data books. Any supported valid expansion gives a stream with exact length and reader suffix preservation. The 64-bit writer preserves its size invariant.
+
+**Evidence.** Twelve combinations of empty, literal and overlapping paths with trained, dense and extreme books all replay.
+[Derivation and limits](DeflateLearnedBlock.md).
+
+**Next.** Establish byte legality for a single path using every active price of the extreme tree.
+
+## 254.052 · Use every distance price in a legal dynamic block
+
+**Proof.** One 92-token legal expansion contains representatives of all 27 price slots. The writer produces a complete dynamic block and inflation recovers the exact source.
+
+**Evidence.** The 220-byte stream produces 16,594 zero bytes and refuses a limit of 16,593. Each active price appears at its expected index.
+[Derivation and limits](DeflateDistanceHistory.md).
+
+**Next.** Cross-check the same stream under gzip and zlib.
+
+## 254.053 · Cross-check the complete learned tree in both wrappers
+
+**Proof.** Any validated gzip header with empty initial history and any zlib level with matching optional preset satisfy the wrapper relations. The length additions are proved separately.
+
+**Evidence.** The 220-byte raw witness yields 253 gzip bytes with optional fields and 226 zlib bytes. Gzip 1.14, pigz 2.8 and the packetized Lean readers agree.
+[Derivation and limits](DeflateDistanceVectors.md).
+
+**Next.** Preserve the synthesis search and connect price diversity to joint issue planning.
+
+## 254.06 · Reproduce the extreme distance tree search
+
+**Proof.** The ordered price template is strictly increasing. Its selected solution generates the published width vector with one trailing zero. A successful exact Kraft test builds a legal pair of complete books.
+
+**Evidence.** The experiment considers 113,680 template pairs. Twenty-four fill the tree exactly after restricting the two farthest bands to at most one active symbol.
+[Derivation and limits](DeflateDistanceSearch.md).
+
+**Next.** Use learned prices and support tests to integrate the tree with the joint graph solver.

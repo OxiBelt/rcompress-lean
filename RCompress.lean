@@ -1255,3 +1255,7 @@ import RCompress.Formats.Deflate.Learned.DistanceHole
 import RCompress.Formats.Deflate.Learned.DistanceOrdinal
 import RCompress.Formats.Deflate.Learned.DistanceMaximum
 import RCompress.Formats.Deflate.Learned.DistanceWitness
+import RCompress.Formats.Deflate.Learned.LearnedBlock
+import RCompress.Formats.Deflate.Learned.DistanceHistory
+import RCompress.Formats.Deflate.Learned.DistanceVectors
+import RCompress.Formats.Deflate.Learned.DistanceSearch

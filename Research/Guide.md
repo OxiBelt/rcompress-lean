@@ -1055,3 +1055,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Index every supported learned distance cost](DeflateDistanceOrdinal.md) uses a guaranteed gap to reduce the address range to 27 ordered slots.
 - [Bound the learned price alphabet by 27](DeflateDistanceMaximum.md) establishes a ceiling for distinct distance charges in arbitrary fitting books.
 - [Fill every learned price slot in a complete tree](DeflateDistanceWitness.md) turns the 27-price bound into a sharp theorem with a transmitted header.
+- [Emit a supplied dynamic book and supported path](DeflateLearnedBlock.md) separates transmission, training and path selection.
+- [Use every distance price in a legal dynamic block](DeflateDistanceHistory.md) supplies both byte history and the full transmitted codebooks.
+- [Cross-check the complete learned tree in both wrappers](DeflateDistanceVectors.md) lifts supported dynamic paths to gzip members and zlib streams with optional history.
+- [Reproduce the extreme distance tree search](DeflateDistanceSearch.md) keeps the finite synthesis procedure and records its restrictions.
