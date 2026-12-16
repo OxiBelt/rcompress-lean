@@ -2524,3 +2524,18 @@ jobs:
       - name: Check exact per-path coverage under three incoming repeat triples
         run: |
           .lake/build/bin/YProofStudy | cmp - Research/Data/YProof.csv
+      - name: Check repeat-aware solver outputs against independent replay
+        run: |
+          .lake/build/bin/YStrategyStudy | cmp - Research/Data/YStrategy.csv
+      - name: Compare reverse solver prices with every forward assignment and direct plan
+        run: |
+          .lake/build/bin/YPriceStudy | cmp - Research/Data/YPrice.csv
+      - name: Compare short binary requests across full alias and issue products
+        run: |
+          .lake/build/bin/YOracleStudy | cmp - Research/Data/YOracle.csv
+      - name: Audit intermediate history growth before stronger pruning
+        run: |
+          .lake/build/bin/YSearchStudy | cmp - Research/Data/YSearch.csv
+      - name: Check the row profile under three decoder history caps
+        run: |
+          .lake/build/bin/YTableStudy | cmp - Research/Data/YTable.csv

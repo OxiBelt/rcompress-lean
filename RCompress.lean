@@ -1128,3 +1128,8 @@ import RCompress.Formats.Zstd.Reverse.ChoiceMachine
 import RCompress.Formats.Zstd.Reverse.ChoiceOffers
 import RCompress.Formats.Zstd.Reverse.ChoiceCorrect
 import RCompress.Formats.Zstd.Reverse.ChoiceComplete
+import RCompress.Formats.Zstd.Reverse.ChoiceExecution
+import RCompress.Formats.Zstd.Reverse.ChoiceSize
+import RCompress.Formats.Zstd.Reverse.ChoiceOracle
+import RCompress.Formats.Zstd.Reverse.ChoiceSearch
+import RCompress.Formats.Zstd.Reverse.ChoiceFrontier

@@ -910,3 +910,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Offer all viable offset tags in reverse](ZstdChoiceOffers.md) bounds the choices per token and defers the actual entering history test to block start.
 - [Reconstruct every tagged solver witness](ZstdChoiceCorrect.md) separates generated suffix encodings from admissible complete wire paths.
 - [Every valid spelling survives the reverse search](ZstdChoiceComplete.md) proves the converse using actual intermediate repeat histories before committing to the block start.
+- [Deliver a selected repeat-aware path](ZstdChoiceExecution.md) exposes true section bytes, final repeat history and a direct execution witness.
+- [Joint optimality over forward assignments](ZstdChoiceSize.md) rephrases physical search independently of the reverse history representation.
+- [An oracle with all four independent choices](ZstdChoiceOracle.md) enumerates legal paths, forward assignments, readdressed byte programs and issue partitions.
+- [Search parses and repeat values together](ZstdChoiceSearch.md) uses the weighted joint parser for nondeterministic repeat choices.
+- [Bound live rows by the active distance alphabet](ZstdChoiceFrontier.md) combines repeat constraints with sequence states and decoder room.

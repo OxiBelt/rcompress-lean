@@ -9466,3 +9466,48 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdChoiceComplete.md).
 
 **Next.** Lift per-stream exactness to joint physical optimization and real decoder plans.
+
+## 253.17 · Deliver a selected repeat-aware path
+
+**Proof.** For any sound route domain, a real solution has a valid tagged expansion. The offer is semantically correct from the supplied starting repeats and the chosen execution reproduces the source.
+
+**Evidence.** Thirty bounded workloads give 36 price witnesses. They agree with the original sequence executor including terminal repeats. Four repeat tags occur among these answers.
+[Derivation and limits](ZstdChoiceExecution.md).
+
+**Next.** Form an independent objective using forward offset assignments and actual serialization.
+
+## 253.18 · Joint optimality over forward assignments
+
+**Proof.** Every paid witness has a forward assignment with the same actual payload length. Conversely every admissible assignment and issue plan gives a scaled attained price. Projection and a second pruning recover exactly the efficient physical set.
+
+**Evidence.** 54 workload settings check 1,830 forward spellings with the optimal direct planner and preserve all 57 resulting price pairs.
+[Derivation and limits](ZstdChoiceSize.md).
+
+**Next.** Enumerate even the noncanonical issue partitions and history programs in the reference oracle.
+
+## 253.19 · An oracle with all four independent choices
+
+**Proof.** Raw product membership is equivalent to physical attainability. Pairwise filtering returns exactly minimal price pairs. For each parse the product count equals assignment count times schedule count.
+
+**Evidence.** All 2,295 binary requests match reverse search across 1,299,985 labeled products. There are 17,253 distinct prices and 2,331 efficient pairs summed over requests.
+[Derivation and limits](ZstdChoiceOracle.md).
+
+**Next.** Prove exact equivalence for the executable bounded solver and analyze the cost of carrying many requirements.
+
+## 253.20 · Search parses and repeat values together
+
+**Proof.** Any solver satisfying the complete-path answer contract yields exact prices on its restricted graph. Full search depth agrees with the full product oracle. At most source length plus one physical prices survive.
+
+**Evidence.** Thirty bounded requests retain 20,887 labels across their rows and return 39 prices. One 15-byte case keeps 5,094 labels but only two final prices.
+[Derivation and limits](ZstdChoiceSearch.md).
+
+**Next.** Bound intermediate labels by the permitted distance alphabet, then compare stronger history pruning.
+
+## 253.21 · Bound live rows by the active distance alphabet
+
+**Proof.** Every viable row under a sound route graph has a state inside the finite product of compact headers and a demand catalog restricted to the search allowance. The frontier bound further accounts for decoder room and price residues.
+
+**Evidence.** 69 positions cover a run and a periodic source with three distinct history allowances.
+[Derivation and limits](ZstdChoiceFrontier.md).
+
+**Next.** Integrate direct block escapes before comparing wire prices.
