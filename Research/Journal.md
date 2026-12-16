@@ -13255,3 +13255,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdWeightBest.md).
 
 **Next.** Lift the selector invariant pointwise through the vector of origins.
+
+## 257.16.4 · A vector of 241 independent minimum witnesses
+
+**Proof.** Every intermediate ledger has length 241. Looking up a completed origin gives the same method and numeric price as the scalar right fold for that origin.
+
+**Evidence.** The direct and one-slot lists covered 114 origins. The two- and three-slot lists covered all 241, each totaling 2,867 bytes.
+[Derivation and limits](ZstdWeightLedger.md).
+
+**Next.** Evaluate the reduced catalogue once and export each winning byte sequence.
+
+## 257.17 · All 241 shortest flat-book headers
+
+**Proof.** The vector entry at every origin decodes to the requested book with any suffix left untouched. Its length is no greater than any legal competing description of that book.
+
+**Evidence.** No unrestricted winner improved the two-slot price in this sweep. Yet the chosen normalized table used three or four slots at 52 origins.
+[Derivation and limits](ZstdWeightWinners.md).
+
+**Next.** Derive order information between the optima of different books.
+
+## 257.17.1 · Deleting the leading weight without increasing bytes
+
+**Proof.** When at least two entries remain there is a no-longer description of the tail. A dual payload can reuse the post-transition state pair.
+
+**Evidence.** In 2,400 adjacent-origin comparisons at fixed tables, 257 shortened and 2,143 tied after removing a leading zero.
+[Derivation and limits](ZstdWeightTrim.md).
+
+**Next.** Apply repeated deletion to the optimum itself.
+
+## 257.17.2 · The optimum is nondecreasing with the alphabet origin
+
+**Proof.** An arbitrary prefix can be deleted at no greater price when two weights survive. Every later flat book has the earlier explicit weights as a suffix.
+
+**Evidence.** The oracle produced ten contiguous price bands spanning five through fourteen bytes, from origins 0–1 to 188–240.
+[Derivation and limits](ZstdWeightMonotone.md).
+
+**Next.** Use a single verified high-origin fixture to bound every optimum.
+
+## 257.17.3 · A fourteen-byte upper certificate for the whole family
+
+**Proof.** The kernel verifies a concrete description at origin 240. Monotonicity and minimum price bound every smaller origin by fourteen as well.
+
+**Evidence.** All 32 suffix trials retained their exact tail. Dropping the fixture's last byte caused rejection.
+[Derivation and limits](ZstdWeightCeiling.md).
+
+**Next.** Use the monotone price for selecting among overlapping intervals.
+
+## 257.17.4 · Selecting the cheapest feasible fresh origin by extrema
+
+**Proof.** The lower endpoint is the maximum of saturated x−15 over the literals. If any book works, that endpoint works and its optimal fresh description is no dearer than any feasible rival.
+
+**Evidence.** Of 32,896 ordered minimum and maximum pairs, 3,976 fit. The earliest endpoint tied the highest on 3,053 and saved 1,080 header bytes across separate trials.
+[Derivation and limits](ZstdWeightOrigin.md).
+
+**Next.** Replace the full winner ledger by a small certified implementation menu.

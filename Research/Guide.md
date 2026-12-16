@@ -1400,3 +1400,9 @@ Each study gives its own model, scope and reproducible checks.
 - [One admission test and a zero-support bit](ZstdWeightEligibility.md) removes repeated scans for weight support across the sweep.
 - [A complete price row with exact failures](ZstdWeightRow.md) converts two-state cursor forecasts into comparable tagged byte lengths.
 - [A streaming minimum with a method witness](ZstdWeightBest.md) retains an admissible minimum without storing a list of bids.
+- [A vector of 241 independent minimum witnesses](ZstdWeightLedger.md) transposes the method search without changing any pointwise decision.
+- [All 241 shortest flat-book headers](ZstdWeightWinners.md) makes the exact witness and its byte price available by origin.
+- [Deleting the leading weight without increasing bytes](ZstdWeightTrim.md) transforms an arbitrary legal rival, even with noncanonical terminal states.
+- [The optimum is nondecreasing with the alphabet origin](ZstdWeightMonotone.md) orders every pair of flat-book minima without comparing their winning tables.
+- [A fourteen-byte upper certificate for the whole family](ZstdWeightCeiling.md) derives a uniform bound independent of the table chosen by the search.
+- [Selecting the cheapest feasible fresh origin by extrema](ZstdWeightOrigin.md) removes a search over overlapping literal alphabets.

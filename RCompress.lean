@@ -1549,3 +1549,9 @@ import RCompress.Formats.Zstd.Huffman.Reduction.IncrementalCost
 import RCompress.Formats.Zstd.Huffman.Reduction.StaticAdmission
 import RCompress.Formats.Zstd.Huffman.Reduction.PhysicalQuotes
 import RCompress.Formats.Zstd.Huffman.Reduction.SweepMinimum
+import RCompress.Formats.Zstd.Huffman.Reduction.GlobalMinima
+import RCompress.Formats.Zstd.Huffman.Reduction.PriceSweep
+import RCompress.Formats.Zstd.Huffman.Reduction.DropSymbol
+import RCompress.Formats.Zstd.Huffman.Reduction.OriginOrder
+import RCompress.Formats.Zstd.Huffman.Reduction.MaximumHeader
+import RCompress.Formats.Zstd.Huffman.Reduction.EarliestOrigin
