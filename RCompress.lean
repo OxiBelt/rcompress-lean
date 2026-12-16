@@ -1021,3 +1021,7 @@ import RCompress.Formats.Zstd.Joint.PairedRises
 import RCompress.Formats.Zstd.Joint.ExactKeys
 import RCompress.Formats.Zstd.Joint.ExactClasses
 import RCompress.Formats.Zstd.Joint.ResidualTransition
+import RCompress.Formats.Zstd.Joint.StoredTariff
+import RCompress.Formats.Zstd.Joint.StoredPrice
+import RCompress.Formats.Zstd.Joint.StoredSearch
+import RCompress.Formats.Zstd.Joint.PhysicalOracle

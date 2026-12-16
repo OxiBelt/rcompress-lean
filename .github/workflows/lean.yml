@@ -2189,3 +2189,15 @@ jobs:
       - name: Check multiple residual transitions after count replacement
         run: |
           .lake/build/bin/ZAdvanceStudy | cmp - Research/Data/ZAdvance.csv
+      - name: Check the bounded joint ledger around all header thresholds
+        run: |
+          .lake/build/bin/ZRecordStudy | cmp - Research/Data/ZRecord.csv
+      - name: Compare rounded prices against both real section writers
+        run: |
+          .lake/build/bin/ZPaymentStudy | cmp - Research/Data/ZPayment.csv
+      - name: Match stored search with independently serialized path prices
+        run: |
+          .lake/build/bin/ZStoredStudy | cmp - Research/Data/ZStored.csv
+      - name: Compare stored bytes against exhaustive parsings and packet cuts
+        run: |
+          .lake/build/bin/ZOracleStudy | cmp - Research/Data/ZOracle.csv

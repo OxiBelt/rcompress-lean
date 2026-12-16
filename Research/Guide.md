@@ -797,3 +797,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Direct indices for all three header meters](ZstdExactKeys.md) uses one optional distance per count and classifies equivalence in both directions.
 - [Exact finite-horizon header counts](ZstdExactClasses.md) enumerates all reachable indices and proves state separation under arbitrary early credits.
 - [Replace the count after every advance](ZstdResidualTransition.md) updates normalized charges from a canonical representative with no original count.
+- [A joint ledger for physical Zstandard sections](ZstdStoredTariff.md) combines deferred sequence pricing with exact closed-pool fees before rounding.
+- [From scaled charges to actual section bytes](ZstdStoredPrice.md) proves flooring the fine price recovers exactly the two emitted sections.
+- [Exact payload and direct-issue tradeoffs](ZstdStoredSearch.md) projects the fine optimum to bytes for arbitrary complete solvers and supplies a capped-counter baseline.
+- [An independent physical product oracle](ZstdStoredOracle.md) enumerates complete token, history and issue choices and measures emitted bytes.

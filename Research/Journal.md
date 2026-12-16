@@ -8503,3 +8503,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdResidualTransition.md).
 
 **Next.** Compose the two counters with delayed entropy pricing, then project to stored bytes.
+
+## 250.7 · A joint ledger for physical Zstandard sections
+
+**Proof.** The summed machine price equals the variable sequence payment, eight times the literal-section length formula and the sequence opening fee. Both count fields saturate.
+
+**Evidence.** Twenty-two synthetic streams cover the header boundaries including 32,513 sequences, cross-checked by a separate sequence construction and the literal writer.
+[Derivation and limits](ZstdStoredTariff.md).
+
+**Next.** Prove the exact floor projection for valid emitted payloads.
+
+## 250.8 · From scaled charges to actual section bytes
+
+**Proof.** Empty and nonempty sequence lists have different close rules. Gathering an arbitrary valid closed stream and proving the predefined packing premise lets the arithmetic theorem transfer to the actual writer.
+
+**Evidence.** 121 closed streams exercise all eight residues and match scalar decoding, independent sizing and section serialization.
+[Derivation and limits](ZstdStoredPrice.md).
+
+**Next.** Prove physical-byte Pareto coverage, including every admitted execution rewrite.
+
+## 250.9 · Exact payload and direct-issue tradeoffs
+
+**Proof.** Every selected pair is realizable. Every physical price is covered because flooring is monotone. A second pruning returns exactly the minimal physical pairs.
+
+**Evidence.** 24 workloads span 2,991 path evaluations. Seven cases improve from seven to three bytes over the best payload among bit-frontier witnesses.
+[Derivation and limits](ZstdStoredSearch.md).
+
+**Next.** Compare against explicit enumeration of all allowed rewrites and schedules, then accelerate the physical solver.
+
+## 250.9.1 · An independent physical product oracle
+
+**Proof.** Membership in the unpruned product is exactly physical attainability. The pairwise oracle and full solver return equal price sets.
+
+**Evidence.** All 255 binary inputs through seven bytes at three widths produce 188,607 labelled combinations and 777 efficient pairs. The variable-bit survivors miss a physical point in 162 cases.
+[Derivation and limits](ZstdStoredOracle.md).
+
+**Next.** Substitute the minimal header states in the joint search and quantify intermediate labels.
