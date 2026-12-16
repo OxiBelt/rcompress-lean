@@ -1441,3 +1441,12 @@ import RCompress.Formats.Deflate.Coupled.ByteVectors
 import RCompress.Formats.Deflate.Coupled.MenuCapacity
 import RCompress.Formats.Deflate.Coupled.MinimumMenu
 import RCompress.Formats.Deflate.Coupled.MenuAssignment
+import RCompress.Formats.Deflate.Coupled.CachedPortfolio
+import RCompress.Formats.Deflate.Coupled.NibblePalette
+import RCompress.Formats.Deflate.Coupled.NibbleHeader
+import RCompress.Formats.Deflate.Coupled.NibbleBooks
+import RCompress.Formats.Deflate.Coupled.NibbleWord
+import RCompress.Formats.Deflate.Coupled.NibblePack
+import RCompress.Formats.Deflate.Coupled.NibbleLanes
+import RCompress.Formats.Deflate.Coupled.NibbleBody
+import RCompress.Formats.Deflate.Coupled.NibbleBlock

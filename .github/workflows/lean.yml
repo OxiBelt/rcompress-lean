@@ -3544,3 +3544,30 @@ jobs:
       - name: Check an optimal ordering across all header-count budgets
         run: |
           .lake/build/bin/KCAssignStudy | cmp - Research/Data/KCAssign.csv
+      - name: Check all 242 contiguous alphabets and six selected origins
+        run: |
+          .lake/build/bin/KCCacheStudy | cmp - Research/Data/KCCache.csv
+      - name: Check all five price vectors against the width interpreter
+        run: |
+          .lake/build/bin/KNAlignStudy | cmp - Research/Data/KNAlign.csv
+      - name: Decode metadata with follower bits and test one-bit truncation
+        run: |
+          .lake/build/bin/KNCodeStudy | cmp - Research/Data/KNCode.csv
+      - name: Count all admitted and excluded literals at every origin
+        run: |
+          .lake/build/bin/KNHeadStudy | cmp - Research/Data/KNHead.csv
+      - name: Compare all 3872 codes and decode ordered payloads
+        run: |
+          .lake/build/bin/KNPairStudy | cmp - Research/Data/KNPair.csv
+      - name: Check all pair orientations and retain direct-order misses
+        run: |
+          .lake/build/bin/KNWriteStudy | cmp - Research/Data/KNWrite.csv
+      - name: Compare nine lane widths on every non-terminal pair
+        run: |
+          .lake/build/bin/KNLanesStudy | cmp - Research/Data/KNLanes.csv
+      - name: Compare the pair encoder to the full bit writer across parity changes
+        run: |
+          .lake/build/bin/KNBlockStudy | cmp - Research/Data/KNBlock.csv
+      - name: Vary suffix, output budget and literal count around the exact result
+        run: |
+          .lake/build/bin/KNFrameStudy | cmp - Research/Data/KNFrame.csv

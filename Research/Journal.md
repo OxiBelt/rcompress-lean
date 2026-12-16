@@ -12283,3 +12283,84 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateMenuAssignment.md).
 
 **Next.** Determine which contiguous 15-symbol windows can attain the floor.
+
+## 255.29 · Fifteen-symbol alphabets with a compact spelling
+
+**Proof.** All 15 literal positions are in the 12-byte region exactly at origins 0, 103 through 138, and 241. Six of the windows suffice to cover the region.
+
+**Evidence.** The 242 possible origins include 38 compact ones.
+[Derivation and limits](DeflateCompactWindows.md).
+
+**Next.** Generalize the uniform-width encoding to arbitrary-length sources and byte-align the header.
+
+## 255.29.1 · Byte-align the payload with five code-length tables
+
+**Proof.** Each palette satisfies the complete tree rule. The declared field length and target script charge give a byte-aligned lead of 11 to 13 bytes.
+
+**Evidence.** All 242 width scripts apply to the specified widths in the executable check.
+[Derivation and limits](DeflateNibblePalette.md).
+
+**Next.** Prove the charge and decoded vector for each alphabet.
+
+## 255.29.2 · Certify all 242 aligned headers
+
+**Proof.** The code-length interpreter reconstructs every intended 258-slot vector. Each measured price equals its tier charge, so the lead ends at phase zero.
+
+**Evidence.** The metadata and width reader preserves four following bits and rejects every tested one-bit-short last command.
+[Derivation and limits](DeflateNibbleHeader.md).
+
+**Next.** Prove the full data trees and exact byte membership.
+
+## 255.29.3 · Verify the complete width-four data books
+
+**Proof.** All 16 width-four leaves fill the tree. End-of-block is always present. Any list of eligible literals satisfies the body writer precondition.
+
+**Evidence.** The 61,952 membership tests return exactly 15 live bytes per origin. Each transmitted distance tree is empty.
+[Derivation and limits](DeflateNibbleBooks.md).
+
+**Next.** Eliminate the general canonical lookup for these books.
+
+## 255.29.4 · Canonical codes by subtraction
+
+**Proof.** The word of an admitted byte x is the four high-first bits of x − a. End-of-block is 15. The arbitrary literal payload uses 4n + 4 bits.
+
+**Evidence.** Every origin agrees with all sixteen general canonical codes, including the end marker.
+[Derivation and limits](DeflateNibbleWord.md).
+
+**Next.** Pack two high-first codes in each low-first DEFLATE byte.
+
+## 255.29.5 · Reverse each four-bit code before combining a pair
+
+**Proof.** Packing any two four-bit high-first values and an arbitrary following bit string equals prepending one fused byte to the packed suffix.
+
+**Evidence.** The direct low-index then high-index layout gives the wrong octet on 240 of 256 ordered pairs.
+[Derivation and limits](DeflateNibblePack.md).
+
+**Next.** Map this primitive over independent lanes.
+
+## 255.29.6 · Group arbitrary independent symbol pairs
+
+**Proof.** Mapping a batch of pairs into independent byte lanes commutes with the scalar encoder. The inverse recovers each admitted pair. Payload size is floor(n / 2) + 1.
+
+**Evidence.** Nine origins and nine batch widths exercise all 225 nonterminal pairs with an empty or single-byte tail.
+[Derivation and limits](DeflateNibbleLanes.md).
+
+**Next.** Prove equality with the existing bit writer, including both possible final byte shapes.
+
+## 255.29.7 · Emit aligned pairs without a general bit writer
+
+**Proof.** The independent pair payload equals packing the canonical bit sequence. Appending it to the packed lead gives exactly the learned writer output.
+
+**Evidence.** 153 parity and boundary cases agree with the full writer and inflate to the source.
+[Derivation and limits](DeflateNibbleBody.md).
+
+**Next.** Qualify limit and suffix handling on the wire reader.
+
+## 255.29.8 · Prove exact stream behavior around the output limit
+
+**Proof.** At sufficient credit the stream reader returns the original input and suffix. The strict reader also needs the suffix empty. A compact window attains the global single-literal byte floor.
+
+**Evidence.** Across 378 combinations the stream and strict results follow these separate predicates.
+[Derivation and limits](DeflateNibbleBlock.md).
+
+**Next.** Factor shared metadata before searching for arithmetic alternatives.

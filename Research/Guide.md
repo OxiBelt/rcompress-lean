@@ -1268,3 +1268,15 @@ Each study gives its own model, scope and reproducible checks.
 - [At most fifteen qualifying bytes per header](DeflateMenuCapacity.md) bounds the union of an arbitrary list of dynamic books.
 - [Six headers are necessary and sufficient](DeflateMinimumMenu.md) turns an exact position count into a dictionary-size lower bound.
 - [Optimal coverage at every header budget](DeflateMenuAssignment.md) attains min(80,15n) with prefixes of a single list.
+
+## Aligned four-bit DEFLATE
+
+- [Fifteen-symbol alphabets with a compact spelling](DeflateCompactWindows.md) connects the coverage frontier to reusable windows over consecutive values.
+- [Byte-align the payload with five code-length tables](DeflateNibblePalette.md) chooses legal metadata lengths to control the bit phase.
+- [Certify all 242 aligned headers](DeflateNibbleHeader.md) checks the width vectors separately from the header length.
+- [Verify the complete width-four data books](DeflateNibbleBooks.md) proves precisely which literal indices are live.
+- [Canonical codes by subtraction](DeflateNibbleWord.md) replaces the codebook lookup with an exact relative index.
+- [Reverse each four-bit code before combining a pair](DeflateNibblePack.md) proves a bijection for all sixteen codes in each position.
+- [Group arbitrary independent symbol pairs](DeflateNibbleLanes.md) proves scalar and abstract lane equivalence with an explicit terminal path.
+- [Emit aligned pairs without a general bit writer](DeflateNibbleBody.md) proves byte-for-byte equality on every admitted source.
+- [Prove exact stream behavior around the output limit](DeflateNibbleBlock.md) handles extra input and one-byte optimality.
