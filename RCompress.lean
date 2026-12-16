@@ -1213,3 +1213,7 @@ import RCompress.Algorithms.Waves.PreferenceSlice
 import RCompress.Algorithms.Waves.PreferenceTable
 import RCompress.Algorithms.Waves.PreferenceRestore
 import RCompress.Algorithms.Waves.PreferenceSelect
+import RCompress.Algorithms.Waves.PreferenceGrouping
+import RCompress.Algorithms.Waves.PreferenceGroups
+import RCompress.Algorithms.Waves.GroupedStep
+import RCompress.Algorithms.Waves.GroupedRing

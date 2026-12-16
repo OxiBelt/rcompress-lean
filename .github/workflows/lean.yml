@@ -2803,3 +2803,15 @@ jobs:
       - name: Compare two selection strategies under three key moduli and thresholds
         run: |
           .lake/build/bin/HSelectStudy | cmp - Research/Data/HSelect.csv
+      - name: Compare exact insertion calls with the original list scan
+        run: |
+          .lake/build/bin/HWorkStudy | cmp - Research/Data/HWork.csv
+      - name: Check bucket collision pairs and ordinal visit bounds
+        run: |
+          .lake/build/bin/HCapacityStudy | cmp - Research/Data/HCapacity.csv
+      - name: Check full row identity across skewed state buckets and cutoffs
+        run: |
+          .lake/build/bin/HRowStudy | cmp - Research/Data/HRow.csv
+      - name: Check circular root and plan equality at restricted horizons
+        run: |
+          .lake/build/bin/HRingStudy | cmp - Research/Data/HRing.csv

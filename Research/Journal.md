@@ -10231,3 +10231,39 @@ the same workload and each directory placement.
 [Derivation and limits](WavePreferenceSelect.md).
 
 **Next.** Bound the number of preference calls and account separately for reconstruction.
+
+## 253.4591 · Bound preference calls under sparse routing
+
+**Proof.** The coupled meter computes the same buckets as the executable selector. For every compatible key its preference call count is no larger than that of the original list algorithm, even with source ordinals.
+
+**Evidence.** 80 configurations include a constant key and complete separation of 128 incomparable items. A 37-group sample drops from 5,042 to 114 calls.
+[Derivation and limits](WavePreferenceGrouping.md).
+
+**Next.** Relate comparison and restoration counts to bucket occupancy.
+
+## 253.4592 · Bound calls and reconstruction by bucket occupancy
+
+**Proof.** For n inputs with at most m per address, the selector makes at most n(m−1) preference calls and the full survivor-list inspection budget is at most nm. Ordered same-key pairs give a tighter first bound.
+
+**Evidence.** At 256 inputs, maximum occupancy two permits 256 preference tests. The observed count is 170 and the inspection budget is 256.
+[Derivation and limits](WavePreferenceGroups.md).
+
+**Next.** Substitute the selection engine inside the circular joint parser and verify full row equality.
+
+## 253.4593 · Group every row of the joint parser
+
+**Proof.** The label order requires equal encoding states. Hashing any function of that state is compatible, so the grouped recurrence computes the same entire table.
+
+**Evidence.** 63 configurations match exactly, including 1,166 retained labels on the longest input.
+[Derivation and limits](WaveGroupedStep.md).
+
+**Next.** Lift the grouped step to the circular solver with its original live horizon.
+
+## 253.4594 · Preserve the circular solver with sparse selection
+
+**Proof.** All indexed circular stores, root labels and selected plans agree after replacing local pruning. At the measured horizon this recovers the original complete answer contract.
+
+**Evidence.** 42 workloads at three cutoffs each agree, including empty tables and seven-slot wraparound.
+[Derivation and limits](WaveGroupedRing.md).
+
+**Next.** Choose comparison keys for deferred Zstandard states and measure the reduction against explicit collision budgets.

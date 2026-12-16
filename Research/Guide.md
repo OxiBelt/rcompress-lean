@@ -1007,3 +1007,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Build sparse local frontiers](WavePreferenceTable.md) constructs only occupied buckets and proves each lookup returns its specified survivors.
 - [Reconstruct the exact global order](WavePreferenceRestore.md) identifies survivors by ordinal without comparing token payloads.
 - [Make sparse selection interchangeable with the list scan](WavePreferenceSelect.md) permits arbitrary compatible codes, moduli and length cutoffs.
+- [Bound preference calls under sparse routing](WavePreferenceGrouping.md) counts full comparisons independently of table and restoration costs.
+- [Bound calls and reconstruction by bucket occupancy](WavePreferenceGroups.md) exhibits the effect of collisions on two different operations.
+- [Group every row of the joint parser](WaveGroupedStep.md) preserves the full table under state-dependent hashing.
+- [Preserve the circular solver with sparse selection](WaveGroupedRing.md) keeps the original slot allocation, row order and final answer.
