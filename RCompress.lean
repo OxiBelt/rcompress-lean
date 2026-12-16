@@ -1542,3 +1542,10 @@ import RCompress.Formats.Zstd.Huffman.Reduction.VisibleIndex
 import RCompress.Formats.Zstd.Huffman.Reduction.QuoteInvariance
 import RCompress.Formats.Zstd.Huffman.Reduction.RewriteCost
 import RCompress.Formats.Zstd.Huffman.Reduction.TailChoice
+import RCompress.Formats.Zstd.Huffman.Reduction.BinaryMenu
+import RCompress.Formats.Zstd.Huffman.Reduction.BinaryMinimum
+import RCompress.Formats.Zstd.Huffman.Reduction.CandidateCount
+import RCompress.Formats.Zstd.Huffman.Reduction.IncrementalCost
+import RCompress.Formats.Zstd.Huffman.Reduction.StaticAdmission
+import RCompress.Formats.Zstd.Huffman.Reduction.PhysicalQuotes
+import RCompress.Formats.Zstd.Huffman.Reduction.SweepMinimum

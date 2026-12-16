@@ -2297,3 +2297,12 @@ jobs:
           .lake/build/bin/KOSaveStudy | cmp - Research/Data/KOSave.csv
           .lake/build/bin/KOTableStudy | cmp - Research/Data/KOTable.csv
           .lake/build/bin/KOArrangeStudy | cmp - Research/Data/KOArrange.csv
+      - name: Compare CSV outputs from KOGenStudy through KOBidsStudy
+        run: |
+          .lake/build/bin/KOGenStudy | cmp - Research/Data/KOGen.csv
+          .lake/build/bin/KOMinStudy | cmp - Research/Data/KOMin.csv
+          .lake/build/bin/KOBudgetStudy | cmp - Research/Data/KOBudget.csv
+          .lake/build/bin/KOVerticalStudy | cmp - Research/Data/KOVertical.csv
+          .lake/build/bin/KOQuoteStudy | cmp - Research/Data/KOQuote.csv
+          .lake/build/bin/KORowStudy | cmp - Research/Data/KORow.csv
+          .lake/build/bin/KOBidsStudy | cmp - Research/Data/KOBids.csv

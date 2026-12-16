@@ -13192,3 +13192,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdSpreadRepresentative.md).
 
 **Next.** Enumerate only one representative per class at the two supported accuracies.
+
+## 257.13 · One tail per signed head and reservation count
+
+**Proof.** Any valid description with a live second count retains its chosen tail representative inside the generated list.
+
+**Evidence.** The catalogue has 23,820 normalized entries, of which 23,818 have multiple active symbols and 22,928 include both observed indices.
+[Derivation and limits](ZstdSpreadMenu.md).
+
+**Next.** Connect the representative menu to arbitrary full-book descriptions.
+
+## 257.14 · An unrestricted description minimum for binary weights
+
+**Proof.** For any binary weight sequence containing one, every legal field has a no-longer winner in the reduced menu. For each movable book the minimum is attained over all descriptions of that same complete book.
+
+**Evidence.** Six independent searches, including both sides of the direct cutoff, wrote legal optimal headers. Their sizes tied the smaller two-slot search in this sample.
+[Derivation and limits](ZstdSpreadMinimum.md).
+
+**Next.** Certify the reduced search size and share work across all 241 origins.
+
+## 257.15 · A kernel-checked catalogue of 23,821 methods
+
+**Proof.** The tail count is n+1 for n ≤ 10 and ten otherwise. The pair sum and the direct method give exactly 23,821 entries.
+
+**Evidence.** A separate census gives 4,534 log-five and 19,286 log-six normalized candidates. The ratio of raw list counts including direct is at least 825,230,320.
+[Derivation and limits](ZstdSpreadSize.md).
+
+**Next.** Avoid replaying the common suffix of all 241 target words.
+
+## 257.16 · One FSE update per additional origin
+
+**Proof.** Prepending one zero to an explicit weight sequence advances its two-state price cursor exactly once. The sweep's indexed entries are the scalar forecasts.
+
+**Evidence.** For each of twenty settings the independent recurrence visits 32,053 update sites. The shared recurrence visits 253 with full support.
+[Derivation and limits](ZstdWeightSweep.md).
+
+**Next.** Factor admission and direct eligibility out of the per-origin recurrence.
+
+## 257.16.1 · One admission test and a zero-support bit
+
+**Proof.** A table admits origin a exactly when it structurally admits origin zero and either a is zero or symbol zero has positive mass.
+
+**Evidence.** Across eight table choices and 241 origins, the cached tests matched per-word eligibility. Direct eligibility ended after origin 113.
+[Derivation and limits](ZstdWeightEligibility.md).
+
+**Next.** Turn the cursor vector into an exact row of optional prices.
+
+## 257.16.2 · A complete price row with exact failures
+
+**Proof.** At every origin the corresponding row entry equals the independent scalar method price, including the absence of an encoding.
+
+**Evidence.** Nine methods gave 2,169 matching entries. The rows include zero admissible positions, a single position and values at the full 128-byte tagged limit.
+[Derivation and limits](ZstdWeightRow.md).
+
+**Next.** Merge price rows into a bounded vector of winning methods.
+
+## 257.16.3 · A streaming minimum with a method witness
+
+**Proof.** Folding the candidate menu from the right leaves either a witness at a price no greater than every admitted bid or proof that there is no bid.
+
+**Evidence.** The comparison matched the independent materializing selector on all seventy menu and target cases, including ties and empty menus.
+[Derivation and limits](ZstdWeightBest.md).
+
+**Next.** Lift the selector invariant pointwise through the vector of origins.

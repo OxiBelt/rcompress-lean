@@ -1393,3 +1393,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Reuse the same compressed payload after a count rewrite](ZstdSpreadReplay.md) preserves all binary decoding witnesses in both directions.
 - [A legal no-growth replacement of a compressed weight field](ZstdSpreadReplacement.md) combines the count reduction with payload transport and count validity.
 - [The minimum representative of a reservation class](ZstdSpreadRepresentative.md) selects the cheapest placement and proves a simultaneous fee and slot bound.
+- [One tail per signed head and reservation count](ZstdSpreadMenu.md) constructs a complete replacement menu for binary weights containing one.
+- [An unrestricted description minimum for binary weights](ZstdSpreadMinimum.md) eliminates the trillions-entry enumeration without narrowing the rival grammar.
+- [A kernel-checked catalogue of 23,821 methods](ZstdSpreadSize.md) counts the reduced search including direct transmission.
+- [One FSE update per additional origin](ZstdWeightSweep.md) shares the common fifteen-one suffix across the entire target family.
+- [One admission test and a zero-support bit](ZstdWeightEligibility.md) removes repeated scans for weight support across the sweep.
+- [A complete price row with exact failures](ZstdWeightRow.md) converts two-state cursor forecasts into comparable tagged byte lengths.
+- [A streaming minimum with a method witness](ZstdWeightBest.md) retains an admissible minimum without storing a list of bids.
