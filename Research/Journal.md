@@ -13075,3 +13075,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdWeightBinaryMenu.md).
 
 **Next.** Determine whether unobserved symbols can be removed from a competing normalized table.
+
+## 257 · The bit price of a reserved FSE unit
+
+**Proof.** At a fixed remaining mass the charges differ by at most one bit. The reserved value −1 costs floor(log₂(m+2)), monotone in m.
+
+**Evidence.** All mass values from 1 to 64 were compared with positive counts through the full remaining mass.
+[Derivation and limits](ZstdTailCharge.md).
+
+**Next.** Sum the unavoidable charge for a specified number of reserved entries.
+
+## 257.01 · Counting the cost of reserved cells
+
+**Proof.** Counting negative units gives the exact number of reserved cells. A run of r negative units at remaining mass r costs the sum of their successive fees.
+
+**Evidence.** The 320 trials covered all reservation counts from 1 through 64 with zero through four leading holes.
+[Derivation and limits](ZstdTailDebt.md).
+
+**Next.** Prove a necessary fee for arbitrary count witnesses, including noncanonical zero runs.
+
+## 257.02 · An unavoidable fee for any legal count tail
+
+**Proof.** For r reservations at mass m, at least r slots and D(r) bits are required. Both inequalities are strict when m exceeds r.
+
+**Evidence.** Of 47,644 tails of up to five counts at masses 1 to 16, 47,613 used positive mass and paid a strict excess.
+[Derivation and limits](ZstdTailFloor.md).
+
+**Next.** Enumerate a family attaining the slot lower bound while preserving mass and reservation count.
+
+## 257.03 · A compact family of unused-symbol suffixes
+
+**Proof.** For any r ≤ m and insertion position no greater than r, the arrangement fits mass m, reserves exactly r cells and uses r plus one slots when m exceeds r.
+
+**Evidence.** For m = 4 and r = 3, both endpoint insertions cost eight bits. An interior insertion costs seven.
+[Derivation and limits](ZstdTailArrange.md).
+
+**Next.** Prove that at least one insertion is no dearer than every given tail.
+
+## 257.04 · Merging unused positive counts without paying more
+
+**Proof.** A grammar witness can be replaced with the same mass and reservation count using no more slots or count bits.
+
+**Evidence.** Among 47,644 small tails, 47,558 became strictly shorter in bits. Across separate trials the changes removed 143,703 slots and saved 513,391 bits.
+[Derivation and limits](ZstdTailMerge.md).
+
+**Next.** Prove that the charge remains favorable when the two active counts precede the tail.
+
+## 257.05 · Putting the two visible counts back
+
+**Proof.** When the second count is nonzero, the count price is a fixed two-count prefix plus the tail price at the residual mass. A cheaper tail cannot enlarge the packed description.
+
+**Evidence.** The 48 prefix settings supplied 49,909 tails. Strict bit savings occurred in 49,762 trials, saving 57,477 bytes in aggregate across separate descriptions.
+[Derivation and limits](ZstdTailPrefix.md).
+
+**Next.** Prove that the actual entropy machine on observed symbols also survives the replacement.

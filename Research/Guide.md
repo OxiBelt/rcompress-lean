@@ -1377,3 +1377,12 @@ Each study gives its own model, scope and reproducible checks.
 - [An exact oracle for any fixed complete Zstandard book](ZstdWeightUniversal.md) proves a minimum over every admitted direct and compressed weight description.
 - [The exact cost of a balanced binary fallback](ZstdWeightBalanced.md) derives a usable 36-byte upper bound for every movable alphabet.
 - [A two-slot writer for all 241 origins](ZstdWeightBinaryMenu.md) gives an unconditional small-menu optimum and exact readback with any suffix.
+
+## An exact reduction of the signed weight-table search
+
+- [The bit price of a reserved FSE unit](ZstdTailCharge.md) extracts a monotone lower bound from the truncated count code.
+- [Counting the cost of reserved cells](ZstdTailDebt.md) isolates the part of an unused suffix that affects the spread.
+- [An unavoidable fee for any legal count tail](ZstdTailFloor.md) establishes the extra bit and slot needed by positive residual mass.
+- [A compact family of unused-symbol suffixes](ZstdTailArrange.md) reduces the free layout to the position of at most one positive count.
+- [Merging unused positive counts without paying more](ZstdTailMerge.md) proves that some compact placement dominates every legal suffix on bits and slots.
+- [Putting the two visible counts back](ZstdTailPrefix.md) preserves nonincrease through the count prefix and byte rounding.

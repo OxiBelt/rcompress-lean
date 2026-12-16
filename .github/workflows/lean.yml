@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     defaults:
       run:
         shell: bash
@@ -2280,3 +2280,11 @@ jobs:
           .lake/build/bin/KMProofAllStudy | cmp - Research/Data/KMProofAll.csv
           .lake/build/bin/KMBinaryStudy | cmp - Research/Data/KMBinary.csv
           .lake/build/bin/KMStatsStudy | cmp - Research/Data/KMStats.csv
+      - name: Compare CSV outputs from KOChargesStudy through KOPrefixStudy
+        run: |
+          .lake/build/bin/KOChargesStudy | cmp - Research/Data/KOCharges.csv
+          .lake/build/bin/KOCountStudy | cmp - Research/Data/KOCount.csv
+          .lake/build/bin/KOMassStudy | cmp - Research/Data/KOMass.csv
+          .lake/build/bin/KOFormStudy | cmp - Research/Data/KOForm.csv
+          .lake/build/bin/KOMergeStudy | cmp - Research/Data/KOMerge.csv
+          .lake/build/bin/KOPrefixStudy | cmp - Research/Data/KOPrefix.csv

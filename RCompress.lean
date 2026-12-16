@@ -1529,3 +1529,9 @@ import RCompress.Formats.Zstd.Huffman.Alternating.FrequencyOracle
 import RCompress.Formats.Zstd.Huffman.Alternating.WeightOptimum
 import RCompress.Formats.Zstd.Huffman.Alternating.BinaryTables
 import RCompress.Formats.Zstd.Huffman.Alternating.PriceWitnesses
+import RCompress.Formats.Zstd.Huffman.Reduction.CountCharges
+import RCompress.Formats.Zstd.Huffman.Reduction.ReservedCounts
+import RCompress.Formats.Zstd.Huffman.Reduction.PositiveMass
+import RCompress.Formats.Zstd.Huffman.Reduction.TailNormal
+import RCompress.Formats.Zstd.Huffman.Reduction.TailMinimum
+import RCompress.Formats.Zstd.Huffman.Reduction.PrefixCost
