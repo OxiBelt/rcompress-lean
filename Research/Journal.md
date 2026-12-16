@@ -10105,3 +10105,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdDeferredMachine.md).
 
 **Next.** Prove exclusion of every nonnormal fine-price winner and derive exact physical membership.
+
+## 253.44 · Rule out every unrealizable fine-price winner
+
+**Proof.** Folding an admitted path preserves a legal schedule and strictly decreases even the projected prediction on nonnormal inputs. Every internal frontier row must therefore be normal.
+
+**Evidence.** All fourteen unrealizable predictions in the binary census are eliminated. Of 934 selected rows, none contain the forbidden adjacency.
+[Derivation and limits](ZstdDeferredPrices.md).
+
+**Next.** Prove that byte projection preserves every efficient physical price under the original assignment grammar.
+
+## 253.441 · Recover every normal-parse byte price
+
+**Proof.** Every chosen row already supports its own predicted byte price with a legal direct schedule. Every price in the normal domain is covered after rounding.
+
+**Evidence.** The comparison checks 34 efficient prices against 1,150 admitted normal paths with 3,238 assignment choices.
+[Derivation and limits](ZstdDeferredReduction.md).
+
+**Next.** Transfer the result to arbitrary repeat assignments and the independent all-products oracle.
+
+## 253.442 · Match the complete assignment and schedule product
+
+**Proof.** Under the stated query conditions, the deterministic solver covers every feasible physical price in its graph. Full match depth gives exact equality with the exhaustive product. Every returned row has a sound offer and direct replay.
+
+**Evidence.** All 777 efficient prices agree across 328,235 product witnesses from 765 requests.
+[Derivation and limits](ZstdDeferredAdmission.md).
+
+**Next.** Provide token-only plans, compare stored frame bytes and test whether different entering histories can share a reverse table.
+
+## 253.443 · Emit complete frames from the deterministic ring search
+
+**Proof.** The deterministic search satisfies the physical planner contract. Its selected frames meet the complete-domain price condition at full depth and decode exactly at sufficient output credit at any bounded depth.
+
+**Evidence.** 31 frame alternatives across 20 requests pass 248 output-credit checks under the two window profiles.
+[Derivation and limits](ZstdDeferredRecovery.md).
+
+**Next.** Reuse the same reverse candidates for multiple starting histories and quantify the cost of retaining them.

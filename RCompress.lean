@@ -1199,3 +1199,7 @@ import RCompress.Formats.Zstd.Reverse.DeferredPosition
 import RCompress.Formats.Zstd.Reverse.DeferredState
 import RCompress.Formats.Zstd.Reverse.DeferredTariff
 import RCompress.Formats.Zstd.Reverse.DeferredMachine
+import RCompress.Formats.Zstd.Reverse.DeferredPrices
+import RCompress.Formats.Zstd.Reverse.DeferredReduction
+import RCompress.Formats.Zstd.Reverse.DeferredAdmission
+import RCompress.Formats.Zstd.Reverse.DeferredRecovery

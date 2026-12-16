@@ -990,3 +990,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Settle one pricing record under many entering histories](ZstdDeferredState.md) separates the history-independent reverse record from root settlement.
 - [Price a token incrementally without offset branching](ZstdDeferredTariff.md) links the deterministic machine to the predicted charge, emission and direct replay.
 - [Run the offset scan on the circular joint parser](ZstdDeferredMachine.md) obtains the entire internal price frontier with one encoding per token path.
+- [Rule out every unrealizable fine-price winner](ZstdDeferredPrices.md) proves the optimistic search cannot select an obstructed token path.
+- [Recover every normal-parse byte price](ZstdDeferredReduction.md) carries the finer internal comparison through division and final Pareto selection.
+- [Match the complete assignment and schedule product](ZstdDeferredAdmission.md) proves Pareto equality with the independent physical grammar at each permitted search depth.
+- [Emit complete frames from the deterministic ring search](ZstdDeferredRecovery.md) constructs a certified token-only planner with exact credit behavior.

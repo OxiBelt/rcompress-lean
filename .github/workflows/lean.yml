@@ -2757,3 +2757,15 @@ jobs:
       - name: Compare both ring sizes and replay scaled frontier rows
         run: |
           .lake/build/bin/UResultStudy | cmp - Research/Data/UResult.csv
+      - name: Check the optimistic counterexamples cannot reach the frontier
+        run: |
+          .lake/build/bin/UNormalStudy | cmp - Research/Data/UNormal.csv
+      - name: Compare deferred results with exhaustive normal route minima
+        run: |
+          .lake/build/bin/UReductionStudy | cmp - Research/Data/UReduction.csv
+      - name: Compare both solvers with exhaustive path, assignment and schedule products
+        run: |
+          .lake/build/bin/UAdmissionStudy | cmp - Research/Data/UAdmission.csv
+      - name: Replay deterministic block choices at four credit levels
+        run: |
+          .lake/build/bin/USmallSweepStudy | cmp - Research/Data/USmallSweep.csv
