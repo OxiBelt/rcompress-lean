@@ -2491,3 +2491,15 @@ jobs:
       - name: Check the repeat-state reachability curve across alphabet sizes
         run: |
           .lake/build/bin/YCountStudy | cmp - Research/Data/YCount.csv
+      - name: Replay all shortest demand witnesses under concrete histories
+        run: |
+          .lake/build/bin/YRealizeStudy | cmp - Research/Data/YRealize.csv
+      - name: Check fixed incoming repeats against the full domain catalog
+        run: |
+          .lake/build/bin/YRootStudy | cmp - Research/Data/YRoot.csv
+      - name: Compare fixed projections with full catalogs over concrete repeats
+        run: |
+          .lake/build/bin/YFixedStudy | cmp - Research/Data/YFixed.csv
+      - name: Enumerate binary token paths with every offset alias
+        run: |
+          .lake/build/bin/YTokenStudy | cmp - Research/Data/YToken.csv

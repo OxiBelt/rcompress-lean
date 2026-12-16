@@ -896,3 +896,7 @@ Each study gives its own model, scope and reproducible checks.
 - [A shortest generator for each repeat requirement](ZstdDemandSynthesis.md) chooses the last operation to meet all three lower bounds at once.
 - [Exact simultaneous repeat-demand budgets](ZstdShortestDemand.md) turns the attained minima into a capacity criterion for arbitrary budgets.
 - [Exactly which records need the fourth token](ZstdDemandCurve.md) counts the deficit at three tokens by choosing the middle slot first.
+- [A forward grammar for reverse domains](ZstdOffsetRealization.md) connects the compiled requirement to the original offset semantics over whole paths.
+- [At most twenty requirements fit one history](ZstdFixedRepeatCover.md) bounds the compatible candidate set independently of distance alphabet size.
+- [Exact fixed-history domain counts](ZstdFixedRepeatMaximum.md) removes redundant swaps and proves a constant range of twelve through twenty matches.
+- [Separate token distances and offset values](ZstdRepeatShift.md) proves an exact bridge between tagged token runs and forward offset assignments.

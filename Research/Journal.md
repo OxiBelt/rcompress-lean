@@ -9367,3 +9367,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdDemandCurve.md).
 
 **Next.** Connect the tag compiler to the forward relation, including a concrete starting history for each witness.
+
+## 253.8 · A forward grammar for reverse domains
+
+**Proof.** A forward run selects one transition per copy and resets the literal count at that point. Its existence and the executable resolver's success are equivalent to membership in the compiled domain. Positivity propagates.
+
+**Evidence.** All 3,879 shortest witnesses decode from sufficient zero history. Forward and backward checks agree in 46,548 contexts. Only sixteen of the 2,529 eight-distance witnesses admit the initial repeats with no literals.
+[Derivation and limits](ZstdOffsetRealization.md).
+
+**Next.** Separate the actual distance stream from serialized offset values and connect both to sequence execution.
+
+## 253.8.1 · At most twenty requirements fit one history
+
+**Proof.** Each coordinate may be fixed to its given value or free. A surviving nonidentity tag forces a slot. At a fresh boundary with first repeat at most one, predecessor insertion is impossible.
+
+**Evidence.** Across eighteen settings the 2,529-key catalog collapses to at most twenty matches, with exactly sixteen at the standard incoming repeats and zero literals.
+[Derivation and limits](ZstdFixedRepeatCover.md).
+
+**Next.** Quantify the additional reductions from duplicate repeat slots and prove attainability.
+
+## 253.8.2 · Exact fixed-history domain counts
+
+**Proof.** The compatible list is duplicate-free and exact for a fixed entering triple and literal count. Each equal adjacent pair removes two options. The predecessor restriction removes four more in the zero-literal case.
+
+**Evidence.** Full enumeration over six alphabets, two literal statuses and 1,474 histories agrees. The eight-distance case reaches both extrema.
+[Derivation and limits](ZstdFixedRepeatMaximum.md).
+
+**Next.** Prove that tagged requirements admit real positive starting histories and separate the two token coordinates.
+
+## 253.9 · Separate token distances and offset values
+
+**Proof.** Erasing literal tags from an accepted path retains the ordered distance requests and realized offset values. Filling tags from any realized assignment recovers the tokens and values. Every valid path is recovered from its two coordinates.
+
+**Evidence.** All binary sources through nine bytes give 4,811 token paths and 7,207 assignments. Of those paths 2,008 admit multiple spellings.
+[Derivation and limits](ZstdRepeatShift.md).
+
+**Next.** Project the assignments to real sequence fields, then price them with the reverse entropy state.

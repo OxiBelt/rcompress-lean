@@ -1117,3 +1117,7 @@ import RCompress.Formats.Zstd.Reverse.LastSubstitution
 import RCompress.Formats.Zstd.Reverse.DemandSynthesis
 import RCompress.Formats.Zstd.Reverse.ShortestDemand
 import RCompress.Formats.Zstd.Reverse.DemandCurve
+import RCompress.Formats.Zstd.Reverse.OffsetRealization
+import RCompress.Formats.Zstd.Reverse.FixedRepeatCover
+import RCompress.Formats.Zstd.Reverse.FixedRepeatMaximum
+import RCompress.Formats.Zstd.Reverse.RepeatShift
