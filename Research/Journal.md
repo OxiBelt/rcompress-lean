@@ -12580,3 +12580,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateWindowBreakEven.md).
 
 **Next.** Combine all signals needed by a one-pass selector.
+
+## 255.29.946 · One reduction for exact literal writer prices
+
+**Proof.** Joining summaries equals scanning the concatenation, including empty chunks. The result is exact for any partition.
+
+**Evidence.** Across 330 cases, eleven chunk sizes agree on the summary of each 1,025-byte workload.
+[Derivation and limits](DeflateWindowSummary.md).
+
+**Next.** Use only this summary to decide which wire to materialize.
+
+## 255.29.947 · Route literal blocks before materialization
+
+**Proof.** Every quoted program length equals its actual byte length. The selected writer is admissible and decodes through any of the three probe policies.
+
+**Evidence.** All 780 runs agree with their estimates. Reversing the local tie preference changes the selected method on 37 inputs.
+[Derivation and limits](DeflateWindowPortfolio.md).
+
+**Next.** Prove minimality against the entire template family.
+
+## 255.29.948 · Prove exact byte selection in the literal portfolio
+
+**Proof.** For each input the selected output is no longer than any admitted candidate. Both tie policies give the same length and retain the usual stored-size bound.
+
+**Evidence.** 810 cases enumerate 18,239 materialized candidates, with 205 tied minima. Tie policy changes the actual byte string on 83 inputs.
+[Derivation and limits](DeflateWindowMinimum.md).
+
+**Next.** Contrast resource frontiers with a case where the entire literal restriction loses badly.
+
+## 255.29.949 · A literal-only minimum can miss a four-byte match
+
+**Proof.** For 259 zero bytes, a literal and a length-258 match at distance one give a legal four-byte fixed stream. Every output of the literal portfolio costs at least 141 bytes.
+
+**Evidence.** On 64 digit bytes, stored, fixed and paired lengths are 69, 66 and 46. The repeating case instead gives the match an overwhelming size advantage.
+[Derivation and limits](DeflateWindowWorkloads.md).
+
+**Next.** Apply guarded decoding inside gzip and zlib and check all declared header combinations.
+
+## 255.29.95 · Preserve full wrapper decoding on arbitrary input
+
+**Proof.** For each classifier, the zlib reader and strict decoder, gzip member reader, member sequence reader and file decoder agree with their original definitions.
+
+**Evidence.** All 300 wrapper scenarios agree under optional metadata, output credit and presets. Missing checksums and absent required dictionaries are rejected.
+[Derivation and limits](DeflateNibbleWrap.md).
+
+**Next.** Export all 242 origins and every valid zlib flag combination.
+
+## 255.29.96 · Replay all origins and all zlib flag combinations
+
+**Proof.** Every admitted window yields a valid raw block, a member for any valid gzip header and a stream for any matching valid zlib header and supplied dictionary flag.
+
+**Evidence.** All 308 gzip files and 274 bare zlib files pass GNU gzip and pigz. Lean checks the 34 preset streams, all raw payloads and both zlib FCHECK aliases.
+[Derivation and limits](DeflateNibbleVectors.md).
+
+**Next.** Return to two-bit-body optimality and determine which additional byte wins require changing the data trees.

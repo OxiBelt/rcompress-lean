@@ -2185,3 +2185,35 @@ jobs:
       - name: Replay bit widths around every guaranteed comparison threshold
         run: |
           .lake/build/bin/KNFrontStudy | cmp - Research/Data/KNFront.csv
+      - name: Compare partitioned input summaries across eleven chunk sizes
+        run: |
+          .lake/build/bin/KNSummaryStudy | cmp - Research/Data/KNSummary.csv
+      - name: Compare predicted and observed bytes with both price tie rules
+        run: |
+          .lake/build/bin/KNPortStudy | cmp - Research/Data/KNPort.csv
+      - name: Materialize every admissible choice and compare both price tie rules
+        run: |
+          .lake/build/bin/KNTotalStudy | cmp - Research/Data/KNTotal.csv
+      - name: Compare stored and entropy-coded workload frontiers and retain overlap losses
+        run: |
+          .lake/build/bin/KNResultsStudy | cmp - Research/Data/KNResults.csv
+      - name: Check optional gzip metadata, concatenation, presets and cumulative credit
+        run: |
+          .lake/build/bin/KNGzipStudy | cmp - Research/Data/KNGzip.csv
+      - name: Replay all aligned origins, flags, preset checks, gzip metadata and raw blocks
+        run: |
+          .lake/build/bin/KNWireStudy .lake/nibble-wire | cmp - Research/Data/KNWire.csv
+          test "$(find .lake/nibble-wire -maxdepth 1 -name '*.zz' | wc -l)" = 308
+          for f in .lake/nibble-wire/*.zz
+          do
+            base=${f%.zz}
+            gzip -dc < "$base.gz" | cmp - "$base.bin"
+            .lake/build/bin/Pipe gzip 5 40 < "$base.gz" | cmp - "$base.bin"
+            .lake/build/bin/Pipe deflate 1 2 40 < "$base.raw" | cmp - "$base.bin"
+            if test -f "$base.dict"
+            then
+              .lake/build/bin/Pipe zlib 3 40 "$base.dict" < "$f" | cmp - "$base.bin"
+            else
+              .lake/build/bin/Pipe zlib 2 40 < "$f" | cmp - "$base.bin"
+            fi
+          done

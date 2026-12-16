@@ -1474,3 +1474,9 @@ import RCompress.Formats.Deflate.Coupled.WindowEndpoints
 import RCompress.Formats.Deflate.Coupled.WindowChoice
 import RCompress.Formats.Deflate.Coupled.WindowEncoder
 import RCompress.Formats.Deflate.Coupled.WindowFrontier
+import RCompress.Formats.Deflate.Coupled.WindowSummary
+import RCompress.Formats.Deflate.Coupled.WindowPortfolio
+import RCompress.Formats.Deflate.Coupled.WindowMinimum
+import RCompress.Formats.Deflate.Coupled.WindowStudy
+import RCompress.Formats.Deflate.Coupled.NibbleWrap
+import RCompress.Formats.Deflate.Coupled.NibbleVectors

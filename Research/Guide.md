@@ -1313,3 +1313,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Choose an admissible window with minimum output size](DeflateWindowChoice.md) returns an explicit miss when the interval is empty.
 - [Compose automatic admission and direct emission](DeflateWindowEncoder.md) provides a checked option-valued compression candidate.
 - [Sharp thresholds against stored and fixed literals](DeflateWindowBreakEven.md) gives universal crossing points and their witnesses.
+- [One reduction for exact literal writer prices](DeflateWindowSummary.md) combines length, high-literal count and feasible start interval.
+- [Route literal blocks before materialization](DeflateWindowPortfolio.md) prices stored, fixed and paired writes from a single source summary.
+- [Prove exact byte selection in the literal portfolio](DeflateWindowMinimum.md) compares the chosen wire with all admitted alternatives.
+- [A literal-only minimum can miss a four-byte match](DeflateWindowWorkloads.md) keeps workload-specific costs and a strict counterexample.
+- [Preserve full wrapper decoding on arbitrary input](DeflateNibbleWrap.md) substitutes the paired reader inside gzip and zlib.
+- [Replay all origins and all zlib flag combinations](DeflateNibbleVectors.md) ties exact header synthesis to independent wrapper checks.
