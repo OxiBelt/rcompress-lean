@@ -2314,3 +2314,12 @@ jobs:
           .lake/build/bin/KOCurveStudy | cmp - Research/Data/KOCurve.csv
           .lake/build/bin/KOUpperStudy | cmp - Research/Data/KOUpper.csv
           .lake/build/bin/KOOriginStudy | cmp - Research/Data/KOOrigin.csv
+      - name: Compare CSV outputs from KOCheckStudy through KOScoreProofStudy
+        run: |
+          .lake/build/bin/KOCheckStudy | cmp - Research/Data/KOCheck.csv
+          .lake/build/bin/KOSkipStudy | cmp - Research/Data/KOSkip.csv
+          .lake/build/bin/KOEightStudy | cmp - Research/Data/KOEight.csv
+          .lake/build/bin/KOReduceStudy | cmp - Research/Data/KOReduce.csv
+          .lake/build/bin/KOLowerStudy | cmp - Research/Data/KOLower.csv
+          .lake/build/bin/KOScoreStudy | cmp - Research/Data/KOScore.csv
+          .lake/build/bin/KOScoreProofStudy | cmp - Research/Data/KOScoreProof.csv

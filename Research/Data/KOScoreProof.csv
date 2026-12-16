@@ -1,0 +1,11 @@
+band,first,last,minimum,advertised,all_equal
+0,0,1,5,5,true
+1,2,4,6,6,true
+2,5,9,7,7,true
+3,10,18,8,8,true
+4,19,31,9,9,true
+5,32,49,10,10,true
+6,50,78,11,11,true
+7,79,121,12,12,true
+8,122,187,13,13,true
+9,188,240,14,14,true

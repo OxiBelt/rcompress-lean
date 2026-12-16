@@ -13309,3 +13309,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdWeightOrigin.md).
 
 **Next.** Replace the full winner ledger by a small certified implementation menu.
+
+## 257.17.5 · Ten endpoint witnesses using only eight distributions
+
+**Proof.** The selected log-five table attains the specified quote at each right endpoint. Every origin lies beneath the endpoint for its selected group. These finite facts are kernel checked.
+
+**Evidence.** All ten emitted endpoint fields decoded to the intended weights with their predicted sizes.
+[Derivation and limits](ZstdEightBands.md).
+
+**Next.** Propagate each endpoint witness to all earlier positions under the same table.
+
+## 257.17.6 · Shortening the word while fixing the distribution
+
+**Proof.** For a successful quote at b and any a ≤ b there exists a successful quote for the same distribution at a at no greater cost.
+
+**Evidence.** All 748 covered origin and endpoint pairs passed the fixed-table monotonicity check.
+[Derivation and limits](ZstdEightInherit.md).
+
+**Next.** Derive a complete compact writer and a uniform fourteen-byte cap.
+
+## 257.17.7 · A compact writer with unconditional readback and upper bounds
+
+**Proof.** The eight-table writer produces a legal book at every origin, preserves any suffix and uses at most the nondecreasing band price, never exceeding fourteen bytes.
+
+**Evidence.** At all 241 origins the emitted size equaled the cap and the reader returned the correct book and suffix.
+[Derivation and limits](ZstdEightWriter.md).
+
+**Next.** Investigate the number of methods necessary to attain the ten targets.
+
+## 257.17.8 · Replace a method uniformly over all origins
+
+**Proof.** Projection preserves every attainable endpoint price upper bound of a method with a single representative independent of the target.
+
+**Evidence.** Of 838 admissible method and origin pairs, 483 strictly improved and 355 tied under projection.
+[Derivation and limits](ZstdEightProjection.md).
+
+**Next.** Use disjoint endpoint requirements to lower-bound a covering menu.
+
+## 257.17.81 · An eight-method cover and a conditional lower bound
+
+**Proof.** The eight methods cover the ten endpoint targets. If no reduced method covers two distinct anchor targets, every covering menu has at least eight entries.
+
+**Evidence.** The eight selected methods each hit exactly one of bands 0, 2, 3, 4, 5, 6, 7 and 8 among the anchors.
+[Derivation and limits](ZstdEightCover.md).
+
+**Next.** Implement an exact finite test for the separation premise.
+
+## 257.17.82 · A finite checker for the eight-anchor premise
+
+**Proof.** The Boolean all-method test is equivalent to the quantified separation premise, using exact row prices and independent spelling witnesses.
+
+**Evidence.** The executable run inspected 23,821 methods. Exactly 30 reached one anchor, 23,791 none, and zero reached two.
+[Derivation and limits](ZstdEightSeparation.md).
+
+**Next.** Ask whether the compact writer also achieves the unrestricted minimum at every origin.
+
+## 257.17.83 · Ten lower tests suffice for all 241 price equalities
+
+**Proof.** If the unrestricted optimum is at least the target at each left endpoint, monotonicity and the compact upper witnesses force equality throughout every band.
+
+**Evidence.** The compiled search matched all ten left endpoints and every individual origin. The lower tests remain explicit hypotheses of the conditional theorem.
+[Derivation and limits](ZstdEightEndpoints.md).
+
+**Next.** Seek a strict comparison that needs no unrestricted price hypothesis.

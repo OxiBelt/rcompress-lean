@@ -1555,3 +1555,10 @@ import RCompress.Formats.Zstd.Huffman.Reduction.DropSymbol
 import RCompress.Formats.Zstd.Huffman.Reduction.OriginOrder
 import RCompress.Formats.Zstd.Huffman.Reduction.MaximumHeader
 import RCompress.Formats.Zstd.Huffman.Reduction.EarliestOrigin
+import RCompress.Formats.Zstd.Huffman.Reduction.ThresholdWitnesses
+import RCompress.Formats.Zstd.Huffman.Reduction.FixedTableTrimming
+import RCompress.Formats.Zstd.Huffman.Reduction.EightTables
+import RCompress.Formats.Zstd.Huffman.Reduction.MenuCertificate
+import RCompress.Formats.Zstd.Huffman.Reduction.TableLowerBound
+import RCompress.Formats.Zstd.Huffman.Reduction.CoverageCheck
+import RCompress.Formats.Zstd.Huffman.Reduction.EndpointOracle

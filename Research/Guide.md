@@ -1406,3 +1406,10 @@ Each study gives its own model, scope and reproducible checks.
 - [The optimum is nondecreasing with the alphabet origin](ZstdWeightMonotone.md) orders every pair of flat-book minima without comparing their winning tables.
 - [A fourteen-byte upper certificate for the whole family](ZstdWeightCeiling.md) derives a uniform bound independent of the table chosen by the search.
 - [Selecting the cheapest feasible fresh origin by extrema](ZstdWeightOrigin.md) removes a search over overlapping literal alphabets.
+- [Ten endpoint witnesses using only eight distributions](ZstdEightBands.md) certifies a compact fallback with one table selection by interval.
+- [Shortening the word while fixing the distribution](ZstdEightInherit.md) extends a table-specific quote to earlier origins.
+- [A compact writer with unconditional readback and upper bounds](ZstdEightWriter.md) requires no distribution search in the block loop.
+- [Replace a method uniformly over all origins](ZstdEightProjection.md) keeps simultaneous coverage when moving from an arbitrary menu to the reduced one.
+- [An eight-method cover and a conditional lower bound](ZstdEightCover.md) distinguishes achieving the targets from proving minimal menu size.
+- [A finite checker for the eight-anchor premise](ZstdEightSeparation.md) tests the remaining cardinality hypothesis against the reduced menu.
+- [Ten lower tests suffice for all 241 price equalities](ZstdEightEndpoints.md) reduces a global optimality claim to checks at left endpoints.
