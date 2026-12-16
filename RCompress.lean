@@ -1517,3 +1517,8 @@ import RCompress.Formats.Zstd.Huffman.Alternating.DescriptionMinimum
 import RCompress.Formats.Zstd.Huffman.Alternating.CompleteCost
 import RCompress.Formats.Zstd.Huffman.Alternating.PriceCursor
 import RCompress.Formats.Zstd.Huffman.Alternating.PriceScan
+import RCompress.Formats.Zstd.Huffman.Alternating.TableMenu
+import RCompress.Formats.Zstd.Huffman.Alternating.QuoteCorrect
+import RCompress.Formats.Zstd.Huffman.Alternating.DirectBoundary
+import RCompress.Formats.Zstd.Huffman.Alternating.RivalPrices
+import RCompress.Formats.Zstd.Huffman.Alternating.MenuMinimum

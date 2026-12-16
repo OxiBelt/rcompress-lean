@@ -2264,3 +2264,10 @@ jobs:
           .lake/build/bin/KMCountStudy | cmp - Research/Data/KMCount.csv
           .lake/build/bin/KMPriceStudy | cmp - Research/Data/KMPrice.csv
           .lake/build/bin/KMViewStudy | cmp - Research/Data/KMView.csv
+      - name: Compare CSV outputs from KMSpecStudy through KMSearchStudy
+        run: |
+          .lake/build/bin/KMSpecStudy | cmp - Research/Data/KMSpec.csv
+          .lake/build/bin/KMOptStudy | cmp - Research/Data/KMOpt.csv
+          .lake/build/bin/KMDirectStudy | cmp - Research/Data/KMDirect.csv
+          .lake/build/bin/KMChoiceStudy | cmp - Research/Data/KMChoice.csv
+          .lake/build/bin/KMSearchStudy | cmp - Research/Data/KMSearch.csv

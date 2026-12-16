@@ -12967,3 +12967,48 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdDuoCursor.md).
 
 **Next.** Prove the converse so a failed forecast is meaningful to a selector.
+
+## 256.3 · Separating symbol support from the size cap
+
+**Proof.** Every legal compressed form has accuracy five or six, a valid table with at most twelve signed counts, two through 255 observed weights and positive mass for every observed symbol. This suffices for payload construction.
+
+**Evidence.** Exactly twenty of 130 configurations passed structural admission. Only nineteen complete fields fit.
+[Derivation and limits](ZstdDuoEligible.md).
+
+**Next.** Connect price failure to nonexistence of a legal field.
+
+## 256.31 · Exact price or a proof of no spelling
+
+**Proof.** For every description and weight list the quote is the optional serialized length. A value has a shortest witness and failure excludes every legal form for that distribution.
+
+**Evidence.** Fourteen signed and sparse tables across all 64 words in their chosen binary subalphabets produced 896 supported and decoded trials.
+[Derivation and limits](ZstdDuoQuote.md).
+
+**Next.** Add the direct nibble grammar as a competing method.
+
+## 256.32 · All direct-weight spellings at one price
+
+**Proof.** Direct transmission exists exactly for one through 128 nibbles, at price 1+ceil(n/2). All admissible direct spellings have that length.
+
+**Evidence.** All 128 sizes were checked. Odd counts allowed sixteen last-nibble variants, even counts one.
+[Derivation and limits](ZstdDirectChoice.md).
+
+**Next.** Unify compressed and direct descriptions without assuming canonical padding.
+
+## 256.33 · A common contract for direct and FSE methods
+
+**Proof.** Each method's numeric price equals its serialized size on success. Every grammar witness belongs to the direct method or to the compressed form of some distribution.
+
+**Evidence.** A sweep across 241 origins compared direct, balanced, biased, reserved-unit and accuracy-six prices with actual writes.
+[Derivation and limits](ZstdWeightMethods.md).
+
+**Next.** Minimize over a finite candidate list while preserving general competing spellings.
+
+## 256.34 · Select by price and emit the winning description
+
+**Proof.** If any candidate has an admissible spelling, emission succeeds and is no longer than every such rival. The result satisfies the independent grammar.
+
+**Evidence.** Among 98 menu and source pairs, nineteen had no spelling and twenty-three had more than one minimum entry.
+[Derivation and limits](ZstdWeightMenu.md).
+
+**Next.** Construct a complete finite method list and determine whether it can be searched directly.

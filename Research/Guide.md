@@ -1365,3 +1365,8 @@ Each study gives its own model, scope and reproducible checks.
 - [A sharp terminal counterexample in an eight-byte book](ZstdDuoSharp.md) proves that a legal alternative costs nine bytes for the same table and literals.
 - [Pricing one inverse transition by rank](ZstdDuoRank.md) replaces bit construction with a state and a width lookup.
 - [Forecasting two-state payloads without storing their bits](ZstdDuoCursor.md) preserves both final state numbers as well as the bit count.
+- [Separating symbol support from the size cap](ZstdDuoEligible.md) rejects invalid distributions before inverse-state pricing.
+- [Exact price or a proof of no spelling](ZstdDuoQuote.md) gives a total contract for the compressed-header oracle.
+- [All direct-weight spellings at one price](ZstdDirectChoice.md) handles the unused half byte without restricting the competitor set.
+- [A common contract for direct and FSE methods](ZstdWeightMethods.md) covers every spelling admitted by the independent weight grammar.
+- [Select by price and emit the winning description](ZstdWeightMenu.md) proves optimality within an arbitrary finite method menu.
