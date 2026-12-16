@@ -11797,3 +11797,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedProfiles.md).
 
 **Next.** Use the compact keys to prune without testing all pairs.
+
+## 254.2 · Test dominance from a single direction
+
+**Proof.** For ordered distinct keys, an earlier candidate dominates precisely by reaching at least the later lane capacity. A later candidate dominates precisely by costing no more than the earlier fee.
+
+**Evidence.** Among 15,768 ordered pairs, 1,462 favor the earlier one and 92 favor the later. The other 14,214 remain incomparable.
+[Derivation and limits](DeflateSkylineOrder.md).
+
+**Next.** Build a bounded table of representatives before computing the two directional summaries.
+
+## 254.21 · Keep one covering representative per compact key
+
+**Proof.** Every occupied cell contains an enabled distance from the input with its assigned key. Every eligible distance has a weakly better representative in that cell. The array always has exactly the prescribed width-dependent size.
+
+**Evidence.** The 189 cases contain 8,622 eligible inputs and 776 occupied slots in total. The test checks repeated, reversed, inactive and out-of-range offers.
+[Derivation and limits](DeflateSkylineBank.md).
+
+**Next.** Read occupied cells in increasing order and retain coverage.
+
+## 254.22 · Compact occupied slots in increasing key order
+
+**Proof.** Dropping empty slots preserves the candidate cover and yields strictly increasing keys. The number of occupied slots is bounded by the array size.
+
+**Evidence.** Thirty book and width settings yield 237 occupied cells. Of these, 53 can still be dominated by other cells.
+[Derivation and limits](DeflateSkylineSorted.md).
+
+**Next.** Combine the two directional extrema into a composable summary.
+
+## 254.23 · Combine fee minima and lane maxima
+
+**Proof.** The summary of a concatenation combines the two summaries by maximum lane and minimum price. Composition is associative, commutative and idempotent. Each coordinate characterizes a universal comparison over its range.
+
+**Evidence.** The experiment checks 265 splits of compacted tables from ten widths and three books.
+[Derivation and limits](DeflateSkylineAlgebra.md).
+
+**Next.** Carry the extrema from both sides through a scalar scan.
+
+## 254.24 · Carry lane and price extrema in opposite directions
+
+**Proof.** The returned fee minimum is the segment minimum clipped by its incoming boundary. Splitting at any position and passing the neighboring summaries gives the exact same output list.
+
+**Evidence.** The test exercises 4,248 split and boundary combinations and checks list agreement.
+[Derivation and limits](DeflateSkylineScan.md).
+
+**Next.** Identify which physical points survive both comparisons.
+
+## 254.25 · Prove the directional tests keep exactly the winners
+
+**Proof.** With sorted distinct keys and positive width, a distance survives if and only if it is present and no different occupied representative replaces it.
+
+**Evidence.** The 864 input sets leave 4,332 of 5,138 occupied points, matching the ordered all-pairs oracle exactly.
+[Derivation and limits](DeflateSkylineFilter.md).
+
+**Next.** Transfer coverage and separation to the full original candidate set.

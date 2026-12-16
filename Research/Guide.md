@@ -1202,3 +1202,12 @@ Each study gives its own model, scope and reproducible checks.
 - [Force each selected fee in every valid cover](DeflateLearnedForced.md) allows arbitrary substitute distances inside the constructed match set.
 - [Realize the sharp set at one history position](DeflateLearnedGeometry.md) constructs a dictionary with a provable interval of legal references.
 - [Force the lower bound in the indexed parser](DeflateLearnedProfiles.md) quantifies over every valid selector for the restricted tariff.
+
+## Learned distance tables and bidirectional scans
+
+- [Test dominance from a single direction](DeflateSkylineOrder.md) replaces pairwise two-coordinate checks with directional exclusions.
+- [Keep one covering representative per compact key](DeflateSkylineBank.md) gives a bounded incremental table for a fixed length.
+- [Compact occupied slots in increasing key order](DeflateSkylineSorted.md) prepares an ordered intermediate list for exact pruning.
+- [Combine fee minima and lane maxima](DeflateSkylineAlgebra.md) builds an associative summary for directional elimination.
+- [Carry lane and price extrema in opposite directions](DeflateSkylineScan.md) filters the occupied list with one forward and one backward dependency.
+- [Prove the directional tests keep exactly the winners](DeflateSkylineFilter.md) gives an independent specification for the compacted list.

@@ -3355,3 +3355,21 @@ jobs:
       - name: Exercise actual graph enumeration at the first twenty-seven-slot width
         run: |
           .lake/build/bin/JOccurrenceStudy | cmp - Research/Data/JOccurrence.csv
+      - name: Validate one-coordinate elimination in either key direction
+        run: |
+          .lake/build/bin/JBothWaysStudy | cmp - Research/Data/JBothWays.csv
+      - name: Check direct insertions for learned distance cover
+        run: |
+          .lake/build/bin/JBankedStudy | cmp - Research/Data/JBanked.csv
+      - name: Check key order after compacting mixed bands
+        run: |
+          .lake/build/bin/JAscendingStudy | cmp - Research/Data/JAscending.csv
+      - name: Check every cut of the compact distance lists
+        run: |
+          .lake/build/bin/JSkyStudy | cmp - Research/Data/JSky.csv
+      - name: Compare all cuts at eighteen boundary conditions
+        run: |
+          .lake/build/bin/JBridgeScanStudy | cmp - Research/Data/JBridgeScan.csv
+      - name: Compare each retained position against every rival
+        run: |
+          .lake/build/bin/JInteriorStudy | cmp - Research/Data/JInterior.csv
