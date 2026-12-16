@@ -1641,3 +1641,17 @@ import RCompress.Formats.Zstd.Templates.Schedule.Robust.RegretFormula
 import RCompress.Formats.Zstd.Templates.Schedule.Robust.TwoThreats
 import RCompress.Formats.Zstd.Templates.Schedule.Robust.MinimaxCost
 import RCompress.Formats.Zstd.Templates.Schedule.Robust.MinimaxPath
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.DualLedger
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.VirtualProbe
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.ActiveExits
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.DistinctMaximum
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.TiedExit
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.SparseDecision
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.CommitmentPrice
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.RobustSolve
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.RobustFrame
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.CommittedPaths
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.PhysicalRegret
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.RealizedMaximum
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.RiskOracle
+import RCompress.Formats.Zstd.Templates.Schedule.Robust.RegretCases

@@ -2436,3 +2436,19 @@ jobs:
           .lake/build/bin/KRPeakStudy | cmp - Research/Data/KRPeak.csv
           .lake/build/bin/KRPriceStudy | cmp - Research/Data/KRPrice.csv
           .lake/build/bin/KROptStudy | cmp - Research/Data/KROpt.csv
+      - name: Compare CSV outputs from KRScanStudy through KRCasesStudy
+        run: |
+          .lake/build/bin/KRScanStudy | cmp - Research/Data/KRScan.csv
+          .lake/build/bin/KRSeedStudy | cmp - Research/Data/KRSeed.csv
+          .lake/build/bin/KRLiveStudy | cmp - Research/Data/KRLive.csv
+          .lake/build/bin/KRTopStudy | cmp - Research/Data/KRTop.csv
+          .lake/build/bin/KRChoiceStudy | cmp - Research/Data/KRChoice.csv
+          .lake/build/bin/KRCutStudy | cmp - Research/Data/KRCut.csv
+          .lake/build/bin/KREstimateStudy | cmp - Research/Data/KREstimate.csv
+          .lake/build/bin/KRSolveStudy | cmp - Research/Data/KRSolve.csv
+          .lake/build/bin/KRFrameStudy | cmp - Research/Data/KRFrame.csv
+          .lake/build/bin/KRSealStudy | cmp - Research/Data/KRSeal.csv
+          .lake/build/bin/KRPhysicalStudy | cmp - Research/Data/KRPhysical.csv
+          .lake/build/bin/KRMatchStudy | cmp - Research/Data/KRMatch.csv
+          .lake/build/bin/KROracleStudy | cmp - Research/Data/KROracle.csv
+          .lake/build/bin/KRCasesStudy | cmp - Research/Data/KRCases.csv

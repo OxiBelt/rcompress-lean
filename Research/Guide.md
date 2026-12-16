@@ -1504,3 +1504,17 @@ Each study gives its own model, scope and reproducible checks.
 - [The strongest rival must have a different origin](ZstdRivalPeak.md) reduces the cap test to the maximum remaining exit benefit.
 - [The exact lower bound from two rival values](ZstdMinimaxFloor.md) supplies an adversarial witness for every attempted smaller guarantee.
 - [A closed-form deterministic minimax decision](ZstdMinimaxRoute.md) attains the adversarial bound while recovering a real byte path.
+- [All exit prices from one forward pass](ZstdSourceOrder.md) turns a reversed optimization into a streaming-compatible source scan.
+- [A one-row initialization replaces the extra literal block](ZstdVirtualProbe.md) removes construction of the 242 proof probes from the implementation.
+- [A short list of all potentially valuable exits](ZstdExitSupport.md) removes untouched origins from the minimax selection.
+- [A one-pass top two over repeated keys](ZstdDistinctRunner.md) eliminates the false runner-up created by repeated leader occurrences.
+- [Tied leaders cannot change the chosen policy](ZstdTiedExit.md) keeps the same target, premium and guarantee regardless of key order.
+- [Bound the final scan by the smaller representation](ZstdShorterExitScan.md) switches between touched keys and a 242-state scan without changing the answer.
+- [Six immediate bytes suffice and are sometimes necessary](ZstdCommitmentPremium.md) bounds the premium needed by the cheapest deterministic minimax decision.
+- [An executable single-ledger minimax encoder](ZstdMinimaxSolver.md) returns a legal log, immediate charge and exact future-risk guarantee.
+- [One committed prefix followed by exact continuation](ZstdRegretFrame.md) turns the abstract risk bound into a wire-length inequality.
+- [A prefix grammar with a visible exit table](ZstdPhysicalExits.md) retains the competitor's future advantage during cost projection.
+- [Fix the bytes before revealing the suffix](ZstdPhysicalCommitment.md) allows a rival to choose its best legal continuation after any commitment.
+- [An attained minimax guarantee for physical block strings](ZstdPhysicalMinimax.md) exhibits a short real future defeating every smaller price promise.
+- [An independent quadratic oracle on prefix outcomes](ZstdPairwiseRegret.md) tests the fast policy without a reversed solve or a short-probe enumeration.
+- [A seven-byte bound when only one table can matter](ZstdSingleOriginRisk.md) halves the uniform loss bound for a cold batch with one active origin.

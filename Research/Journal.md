@@ -14083,3 +14083,129 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdMinimaxRoute.md).
 
 **Next.** Replace the repeated mathematical price calls with a single forward scan.
+
+## 260.15 · All exit prices from one forward pass
+
+**Proof.** Folding the original jobs in source order after the preference probe is the exact reversed ledger. Subtracting the common saving yields every exit benefit and the counter equals N+1.
+
+**Evidence.** The 36 runs compared 8,712 starting tickets and their actual logs with the reverse reference.
+[Derivation and limits](ZstdSourceOrder.md).
+
+**Next.** Seed the previous table directly without creating or pricing probe bytes.
+
+## 260.15.1 · A one-row initialization replaces the extra literal block
+
+**Proof.** A virtual job with plain charge H(s), free charge zero and only the incoming origin when present makes exactly the same ledger update as the real probe.
+
+**Evidence.** All 242 targets agreed on empty and populated ledgers. The test compares every private row, the common ticket and the counter.
+[Derivation and limits](ZstdVirtualProbe.md).
+
+**Next.** Bound the set of terminal states whose scores need inspection.
+
+## 260.15.2 · A short list of all potentially valuable exits
+
+**Proof.** Every nonzero exit benefit occurs in the prior state or the active origin list of a job. The concatenated scan length is one plus the active edit count, at most 1+16N.
+
+**Evidence.** Forty cases checked for missed positive scores. At 99 blocks the candidate list reached 726 entries, including repetitions.
+[Derivation and limits](ZstdExitSupport.md).
+
+**Next.** Maintain the strongest other key correctly despite duplicate occurrences.
+
+## 260.15.3 · A one-pass top two over repeated keys
+
+**Proof.** The accumulator carries a real leading key, its height and the maximum of every seen key distinct from the leader. The fold accepts any order and any number of duplicates.
+
+**Evidence.** The corrected accumulator passed 21,844 short-list trials. Sorting all occurrences and taking the second element failed 10,457 times.
+[Derivation and limits](ZstdDistinctRunner.md).
+
+**Next.** Prove that the selected policy is independent of which tied key appears first.
+
+## 260.15.4 · Tied leaders cannot change the chosen policy
+
+**Proof.** A ranked scan containing all positive keys yields the same decision as the full domain. If a different leader is chosen, the largest and next values must coincide and both selectors decline the premium.
+
+**Evidence.** Reversing 128 score lists changed the reported leader in 63 cases, without changing any decision, premium or risk.
+[Derivation and limits](ZstdTiedExit.md).
+
+**Next.** Select the shorter scan at the commitment boundary.
+
+## 260.15.5 · Bound the final scan by the smaller representation
+
+**Proof.** For E active edits the visit count is exactly min(E+1,242). Policy, extra price and certified risk agree with the exhaustive state selection.
+
+**Evidence.** Of 66 synthetic settings the full scan was strictly shorter in thirteen. At 513 jobs of width sixteen the observed alternative had 8,209 entries.
+[Derivation and limits](ZstdShorterExitScan.md).
+
+**Next.** Recover the ordinary prefix minimum without running another optimizer.
+
+## 260.15.6 · Six immediate bytes suffice and are sometimes necessary
+
+**Proof.** Ordinary price equals the baseline minus the common saving after the forward scan. A strict improvement can require at most six extra bytes. The kernel checks a 26-byte example attaining six.
+
+**Evidence.** Of 10,363 one-origin settings, 2,500 paid a positive premium. Six was attained at 119 origins.
+[Derivation and limits](ZstdCommitmentPremium.md).
+
+**Next.** Expose the selected price and risk separately with a decoded log.
+
+## 260.16 · An executable single-ledger minimax encoder
+
+**Proof.** The optimized solver refines the minimax specification. Every reported worst case is attained by a real additional chunk no longer than 38 bytes, including the case of zero risk.
+
+**Evidence.** All 480 physical-cost checks agreed. Four used a positive immediate premium and no log exceeded the source block count.
+[Derivation and limits](ZstdMinimaxSolver.md).
+
+**Next.** Lift the guarantee through complete serialized frame competition.
+
+## 260.17 · One committed prefix followed by exact continuation
+
+**Proof.** With nonempty capped combined chunks the response satisfies the complete profile and costs at most the fully informed frame plus the reported risk.
+
+**Evidence.** The 53 prefix and suffix combinations included empty sides, ties, conflicting exits and a positive-premium case.
+[Derivation and limits](ZstdRegretFrame.md).
+
+**Next.** Remove job prices from the statement of competition.
+
+## 260.17.1 · A prefix grammar with a visible exit table
+
+**Proof.** Every locked physical encoding has a route at no greater cost with exactly its exit. The renderer of any route realizes that exit and exact price in final or non-final mode.
+
+**Evidence.** Ninety trials checked the actual decoded bytes, tree state, body price and last flags under five entering states.
+[Derivation and limits](ZstdPhysicalExits.md).
+
+**Next.** Compare a fixed physical prefix with allowed responses to every suffix.
+
+## 260.17.2 · Fix the bytes before revealing the suffix
+
+**Proof.** The selected prefix and its outgoing state are independent of future chunk values. For every nonempty eligible suffix the actual best response fits the reported bound, and no suffix can cost less than the conditional optimum.
+
+**Evidence.** All 36 pairs of prefixes and continuations preserved the same committed bytes for each prefix.
+[Derivation and limits](ZstdPhysicalCommitment.md).
+
+**Next.** Prove a matching lower bound against this wider physical competition class.
+
+## 260.17.3 · An attained minimax guarantee for physical block strings
+
+**Proof.** The reported risk is minimal among fixed physical commitments. Some legal chunk of at most 38 bytes attains that risk against the full-lookahead frame.
+
+**Evidence.** All ten prefixes attained their predicted worst loss when tested with 242 physical one-block futures each.
+[Derivation and limits](ZstdPhysicalMinimax.md).
+
+**Next.** Build an independent, small exact oracle by enumerating prefix outcomes directly.
+
+## 260.18 · An independent quadratic oracle on prefix outcomes
+
+**Proof.** The outcome list covers exactly the legal exit and byte pairs. A path's maximum pairwise excess equals its worst-case future regret. Minimizing that quantity yields the fast solver's reported risk.
+
+**Evidence.** All 4,095 inputs and start states matched over 112,347 outcomes and 6,002,157 ordered pairs. Risk improved in 159 settings, with an immediate premium in 129.
+[Derivation and limits](ZstdPairwiseRegret.md).
+
+**Next.** Identify source classes with a sharper worst-case guarantee.
+
+## 260.19 · A seven-byte bound when only one table can matter
+
+**Proof.** Where at most one nonzero exit benefit is possible, the minimax risk is at most floor(H/2). A 24-byte source attains seven. The 38-byte tied source admits a zero-risk installation.
+
+**Evidence.** The 748 single-origin scenarios compared the bound and the direct pairwise oracle over repeated jobs.
+[Derivation and limits](ZstdSingleOriginRisk.md).
+
+**Next.** Restrict immediate price increases without giving up the exact objective.
