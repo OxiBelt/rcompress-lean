@@ -2827,3 +2827,30 @@ jobs:
       - name: Check the large frontier counts and full-search cost ledger
         run: |
           .lake/build/bin/HStressStudy | cmp - Research/Data/HStress.csv
+      - name: Recover ordered pending entries from five logical flags
+        run: |
+          .lake/build/bin/UPatternStudy | cmp - Research/Data/UPattern.csv
+      - name: Compare every compact transition over six distance alphabets
+        run: |
+          .lake/build/bin/UAdvanceStudy | cmp - Research/Data/UAdvance.csv
+      - name: Recover complete records for every five-token alphabet path through length six
+        run: |
+          .lake/build/bin/UFormStudy | cmp - Research/Data/UForm.csv
+      - name: Check all constructed token lists on alphabets through seven
+        run: |
+          .lake/build/bin/UReachableStudy | cmp - Research/Data/UReachable.csv
+      - name: Replay compact witness suffixes with seeded and explicit histories
+        run: |
+          .lake/build/bin/UReadyStudy | cmp - Research/Data/UReady.csv
+      - name: Check active and unused distance fields on within-cap parses
+        run: |
+          .lake/build/bin/UFieldsStudy | cmp - Research/Data/UFields.csv
+      - name: Check every pattern for zero through seven distances
+        run: |
+          .lake/build/bin/UPackStudy | cmp - Research/Data/UPack.csv
+      - name: Exhaust short distance code spaces and test invalid byte lengths
+        run: |
+          .lake/build/bin/UWidthStudy | cmp - Research/Data/UWidth.csv
+      - name: Cross-check packed offsets at every retained position
+        run: |
+          .lake/build/bin/UKeyedStudy | cmp - Research/Data/UKeyed.csv

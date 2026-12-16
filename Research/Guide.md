@@ -1015,3 +1015,15 @@ Each study gives its own model, scope and reproducible checks.
 - [Use sparse selection in the deterministic frame planner](ZstdGroupedPlanner.md) transfers the ring proof to actual Zstandard frames and exact replay.
 - [Certify a per-proposal overhead threshold](ZstdGroupedStudy.md) gives an integer break-even condition under two independent comparison weights.
 - [Measure sparse comparisons across the complete search](ZstdGroupedStress.md) retains the large rows as a stress case with per-workload overhead certificates.
+
+## Lossless and price-preserving state representations
+
+- [Describe the pending ledger with three targets and five flags](ZstdDeferredBank.md) removes repeated prior fields while retaining the order of known distances.
+- [Update the compact pattern directly](ZstdDeferredTransition.md) matches every carried record of the full pending-list update.
+- [Recover every reached ledger from its pattern](ZstdDeferredFold.md) lifts compact updates through the entire reverse fold.
+- [Synthesize a short witness for every pattern](ZstdDeferredWitness.md) realizes all flag combinations and orientations in the reverse fold.
+- [Embed compact witnesses in legal byte histories](ZstdDeferredAlphabet.md) bounds the suffix at nineteen output bytes and separates the single-block condition.
+- [Reserve zero for unused distance slots](ZstdDeferredKey.md) bounds the packed fields by the active search allowance.
+- [Pack the offset ledger into one bounded integer](ZstdDeferredPack.md) uses three distance digits and five independent flags.
+- [Verify a canonical seven-byte offset record](ZstdDeferredWidth.md) checks every reachable internal cache entry at the full block window.
+- [Recover every viable pending state from 56 bits](ZstdDeferredProjection.md) proves an equality test for live states under a common search allowance.

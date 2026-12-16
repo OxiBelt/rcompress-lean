@@ -10303,3 +10303,84 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdGroupedStress.md).
 
 **Next.** Bound the number and representation of distinct deferred states. Grouping changes comparison work without reducing retained labels.
+
+## 253.46 · Describe the pending ledger with three targets and five flags
+
+**Proof.** Distinct targets determine valid ordered records once literal flags, the terminal flag and the orientation of the last two predecessors are specified. Reading the constructed records recovers the pattern.
+
+**Evidence.** All 11,233 patterns over eight distances round-trip, including both orientations and missing terminal flags.
+[Derivation and limits](ZstdDeferredBank.md).
+
+**Next.** Show that the actual reverse update preserves exactly these patterns.
+
+## 253.4601 · Update the compact pattern directly
+
+**Proof.** Every token maps a valid pattern to a valid pattern and expanding the result commutes with the list transition. A counterexample protects propagation of the terminal flag.
+
+**Evidence.** The sweep checks 54,215 token and pattern combinations, including a new distance outside each prior alphabet.
+[Derivation and limits](ZstdDeferredTransition.md).
+
+**Next.** Lift the representation to arbitrary token streams and construct witnesses for all patterns.
+
+## 253.4602 · Recover every reached ledger from its pattern
+
+**Proof.** The compact state expands to exactly the pending list of the reference fold. Equality of the two patterns is equivalent to list equality, and the closed offset payments agree.
+
+**Evidence.** All 19,531 strings through length six recover their complete records. At length six the sample reaches 737 distinct patterns.
+[Derivation and limits](ZstdDeferredFold.md).
+
+**Next.** Invert the fold constructively for each valid pattern.
+
+## 253.4603 · Synthesize a short witness for every pattern
+
+**Proof.** Each valid pattern has a token witness with at most nine tokens, and scanning that witness reconstructs the exact pattern.
+
+**Evidence.** Every one of the 7,085 patterns over seven distances is recovered, including 3,542 nonempty cases without a terminal flag.
+[Derivation and limits](ZstdDeferredWitness.md).
+
+**Next.** Make the constructed suffixes legal by supplying sufficient history.
+
+## 253.4604 · Embed compact witnesses in legal byte histories
+
+**Proof.** For positive distances through D ≤ 131,071 each pattern has a normal suffix over a zero history of D bytes. When D+19 ≤ 131,072 a literal prefix embeds it within one block.
+
+**Evidence.** Every witness through six distances passes both seeded and empty-history replay, with the prefix supplied as literals for the latter.
+[Derivation and limits](ZstdDeferredAlphabet.md).
+
+**Next.** Encode the pending pattern as an integer with explicit nonzero distance fields.
+
+## 253.461 · Reserve zero for unused distance slots
+
+**Proof.** Any legal expansion fitting the selected rebasing allowance produces only positive listed targets no larger than that allowance. Zero-filled fields restore the original pattern.
+
+**Evidence.** The cap sweep tests 315 parses per allowance. At zero history only the four literal-only paths survive.
+[Derivation and limits](ZstdDeferredKey.md).
+
+**Next.** Encode the three bounded distances and five flags in one integer and prove the width bound.
+
+## 253.4611 · Pack the offset ledger into one bounded integer
+
+**Proof.** With cap D the code lies below 32(D+1)³. Reading the low digits and the remaining five bits reconstructs every in-range pattern.
+
+**Evidence.** No two tested patterns collide. The seven-distance case has 7,085 patterns occupying part of a 16,384-code space.
+[Derivation and limits](ZstdDeferredPack.md).
+
+**Next.** Prove seven-byte capacity at the full distance limit and validate unused patterns.
+
+## 253.4612 · Verify a canonical seven-byte offset record
+
+**Proof.** The distance limit gives a 56-bit upper bound. The decoder accepts exactly valid in-range patterns in canonical seven-byte form, and every admitted scan recovers its pending list.
+
+**Evidence.** Tested 41,480 seven-byte combinations and 82,960 length errors. At cap seven exactly 7,085 encodings are accepted.
+[Derivation and limits](ZstdDeferredWidth.md).
+
+**Next.** Relate the packed value to actual viable parser labels and count the necessary domain.
+
+## 253.4613 · Recover every viable pending state from 56 bits
+
+**Proof.** The graph's admitted suffixes yield in-range patterns. Packing into a 64-bit host word never truncates the low 56-bit code. Base-state and key equality are necessary and sufficient for full state equality.
+
+**Evidence.** 4,168 retained labels were reconstructed. At the largest binary case 199 distinct keys were seen in aggregate and 141 within one row.
+[Derivation and limits](ZstdDeferredProjection.md).
+
+**Next.** Compute the exact cardinality and prove a lower bound on any lossless fixed-width serialization of the full pattern.

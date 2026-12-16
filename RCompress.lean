@@ -1221,3 +1221,12 @@ import RCompress.Formats.Zstd.Reverse.GroupedCode
 import RCompress.Formats.Zstd.Reverse.GroupedPlanner
 import RCompress.Formats.Zstd.Reverse.GroupedStudy
 import RCompress.Formats.Zstd.Reverse.GroupedStress
+import RCompress.Formats.Zstd.Reverse.DeferredBank
+import RCompress.Formats.Zstd.Reverse.DeferredTransition
+import RCompress.Formats.Zstd.Reverse.DeferredFold
+import RCompress.Formats.Zstd.Reverse.DeferredWitness
+import RCompress.Formats.Zstd.Reverse.DeferredAlphabet
+import RCompress.Formats.Zstd.Reverse.DeferredKey
+import RCompress.Formats.Zstd.Reverse.DeferredPack
+import RCompress.Formats.Zstd.Reverse.DeferredWidth
+import RCompress.Formats.Zstd.Reverse.DeferredProjection
