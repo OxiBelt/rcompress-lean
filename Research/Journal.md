@@ -9610,3 +9610,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdSmallestGain.md).
 
 **Next.** Test a stronger alternative that saves every tie on the explicit compressed frontier before exploring repeat aliases.
+
+## 253.28 · Retain every efficient explicit parse
+
+**Proof.** The executable filter selects exactly the legal parses with some admissible schedule at a Pareto-minimal explicit compressed price.
+
+**Evidence.** Of 4,845 parse instances across 1,533 requests, 1,779 survive at 1,607 distinct per-request prices.
+[Derivation and limits](ZstdAfterSelection.md).
+
+**Next.** Enumerate every offset assignment after this selection.
+
+## 253.281 · Reprice every surviving parse and alias
+
+**Proof.** The second-stage solver returns exactly the Pareto prices of all reassigned survivors, including freedom to choose a new allowed execution schedule.
+
+**Evidence.** Across 68 requests the sequential method found 126 prices. One joint frontier had an extra, strictly shorter price.
+[Derivation and limits](ZstdRepricedSet.md).
+
+**Next.** Establish the separation against all survivor choices and recover it with a safe filter.
+
+## 253.282 · A strict loss even after preserving all ties
+
+**Proof.** On a 15-byte source at width eight, joint search admits (22 bytes, 4 issues). Every repriced survivor costs at least 23 frame bytes and every plain block at least 24.
+
+**Evidence.** A kernel-checked weighted census covers 84 parses. The executable replay checks 290 assignments including two discarded winners.
+[Derivation and limits](ZstdOffsetTradeWitness.md).
+
+**Next.** Retain candidates according to a lower bound on their best repeat price.

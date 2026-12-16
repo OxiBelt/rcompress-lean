@@ -929,3 +929,6 @@ Each study gives its own model, scope and reproducible checks.
 - [No frame frontier change through nine bytes](ZstdEarlyParity.md) proves that repeat aliases cannot change efficient prices on short inputs.
 - [Certify the ten-byte repeat witness](ZstdTenBytes.md) identifies the unique optimal parse and reduces its best direct execution to a width parameter.
 - [Ten bytes is the first possible repeat frontier change](ZstdSmallestGain.md) gives an exact threshold for every positive width in the modeled grammar.
+- [Retain every efficient explicit parse](ZstdAfterSelection.md) preserves all token witnesses sharing any minimum explicit-offset price.
+- [Reprice every surviving parse and alias](ZstdRepricedSet.md) compares joint search against an exhaustive second stage with no tie loss.
+- [A strict loss even after preserving all ties](ZstdOffsetTradeWitness.md) exhibits a frame point excluded by every efficient explicit parse.

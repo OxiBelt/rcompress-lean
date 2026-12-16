@@ -2576,3 +2576,12 @@ jobs:
       - name: Compare all predicted price sets at widths one through thirty-two
         run: |
           .lake/build/bin/YPointStudy | cmp - Research/Data/YPoint.csv
+      - name: Compare tie-preserving selection with direct wire and execution prices
+        run: |
+          .lake/build/bin/YAfterStudy | cmp - Research/Data/YAfter.csv
+      - name: Compare post-selection repricing with joint search
+        run: |
+          .lake/build/bin/YSavedStudy | cmp - Research/Data/YSaved.csv
+      - name: Check all 290 aliases in the strict tie-preserving separation
+        run: |
+          .lake/build/bin/YPostGapStudy | cmp - Research/Data/YPostGap.csv

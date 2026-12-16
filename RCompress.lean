@@ -1144,3 +1144,6 @@ import RCompress.Formats.Zstd.Reverse.SingleChoice
 import RCompress.Formats.Zstd.Reverse.EarlyParity
 import RCompress.Formats.Zstd.Reverse.TenBytes
 import RCompress.Formats.Zstd.Reverse.SmallestGain
+import RCompress.Formats.Zstd.Reverse.AfterSelection
+import RCompress.Formats.Zstd.Reverse.RepricedSet
+import RCompress.Formats.Zstd.Reverse.OffsetTradeWitness
