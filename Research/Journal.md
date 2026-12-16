@@ -8629,3 +8629,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdLayoutRegion.md).
 
 **Next.** Give the coordinates a reversible local rank and count their total space.
+
+## 250.9.5.7 · A reversible rank in each coding region
+
+**Proof.** Nested mixed-radix operations yield an exact bijection for every rectangle. The inverse has in-range digits for every local index below its volume.
+
+**Evidence.** The small exhaustive grid and five layout boundary sweeps independently check arithmetic and volume.
+[Derivation and limits](ZstdGroupRank.md).
+
+**Next.** Separate local indices by prefix volumes and bound the full code space.
+
+## 250.9.5.8 · Thirty-seven regions inside forty bits
+
+**Proof.** Prefix volumes separate all local rectangles. At width 128 the total is 1,096,896,573,456 and the gap to the 40-bit limit is 2,615,054,320.
+
+**Evidence.** Checked both endpoints and continuity of every region and saved the field dimensions for independent reproduction.
+[Derivation and limits](ZstdGroupSpace.md).
+
+**Next.** Characterize which widths fit, then invert the region boundaries.
+
+## 250.9.5.9 · Which uniform partitions fit five bytes
+
+**Proof.** The kernel checks widths one through 4096. Above that range the first positive-distance group alone overflows. Exactly widths one through 134 fit the 40-bit space.
+
+**Evidence.** 89 measured width settings survive the joint region-count and volume test. Width 133 needs 36 groups. Width 128 uses 37 but has a power-of-two divisor.
+[Derivation and limits](ZstdLayoutCatalog.md).
+
+**Next.** Recover omitted fields, then select the containing group using proved search bounds.

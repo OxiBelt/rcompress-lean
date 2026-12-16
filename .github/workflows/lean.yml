@@ -2231,3 +2231,12 @@ jobs:
       - name: Exercise every region in nine candidate partitions
         run: |
           .lake/build/bin/ZRegionStudy | cmp - Research/Data/ZRegion.csv
+      - name: Check mixed-radix bijections and large layout boundaries
+        run: |
+          .lake/build/bin/ZOrdinalStudy | cmp - Research/Data/ZOrdinal.csv
+      - name: Check continuous addresses across all 37 coding regions
+        run: |
+          .lake/build/bin/ZReserveStudy | cmp - Research/Data/ZReserve.csv
+      - name: Compare total space and table size across uniform layouts
+        run: |
+          .lake/build/bin/ZCatalogStudy | cmp - Research/Data/ZCatalog.csv

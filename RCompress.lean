@@ -1035,3 +1035,6 @@ import RCompress.Formats.Zstd.Joint.ResidualRadix
 import RCompress.Formats.Zstd.Joint.LayoutFacts
 import RCompress.Formats.Zstd.Joint.CountFold
 import RCompress.Formats.Zstd.Joint.LayoutRegion
+import RCompress.Formats.Zstd.Joint.GroupRank
+import RCompress.Formats.Zstd.Joint.GroupSpace
+import RCompress.Formats.Zstd.Joint.LayoutCatalog

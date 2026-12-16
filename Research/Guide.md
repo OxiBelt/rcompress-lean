@@ -811,3 +811,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Correlations in a live coding state](ZstdLayoutFacts.md) links a pending count, sequence status and both header indices to one bounded expansion.
 - [Reverse the long distances](ZstdCountFold.md) folds a sequence index into at most 11,307 slots and relates the literal index to pool size.
 - [A family of bounded coding regions](ZstdLayoutRegion.md) chooses five special regions and equal-width groups of positive literal distances.
+- [A reversible rank in each coding region](ZstdGroupRank.md) assigns consecutive integers to every four-field rectangle, including its slack.
+- [Thirty-seven regions inside forty bits](ZstdGroupSpace.md) proves the total volume, arithmetic headroom and disjoint global address ranges.
+- [Which uniform partitions fit five bytes](ZstdLayoutCatalog.md) certifies the entire positive width range and a minimum of 36 groups.
