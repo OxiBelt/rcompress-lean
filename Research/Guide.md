@@ -964,3 +964,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Exclude every obstructed optimum](ZstdMergeFrontier.md) proves equal frontiers using one deterministic trace per normal parse.
 - [Coalescing stays inside the bounded match graph](ZstdMergeGrammar.md) carries the price reduction into every search depth and clipped history graph.
 - [Enumerate the bounded frontier with deterministic tags](ZstdMergeOracle.md) recovers both schedule and group-offer witnesses without offset branching.
+- [Recover selected prices from tokens alone](ZstdMergePlanner.md) separates the planner contract from the deterministic wire writer.
+- [Recover the selected terminal repeat state](ZstdMergeEndpoint.md) uses the stronger bit-level objective to identify the actual endpoint.
+- [Optimal tags can change bytes while preserving history](ZstdMergeAmbiguity.md) separates equal price, endpoint and byte identity using a short wire witness.
+- [Select physical blocks from token-only plans](ZstdMergeBlocks.md) pairs deterministic offsets and direct plans with the least plain block.
+- [Emit and verify complete token-only frames](ZstdMergeFrames.md) closes the selected token plans under the standard frame relation and output credit.
+- [Verify deterministic frame sequences](ZstdMergeVectors.md) checks repeated history resets and exact output credit across the concatenation.

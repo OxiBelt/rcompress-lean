@@ -2680,3 +2680,29 @@ jobs:
       - name: Compare deterministic and branching prices and replay the selected plans
         run: |
           .lake/build/bin/UOracleStudy | cmp - Research/Data/UOracle.csv
+      - name: Compare replayed prices and repeat histories after discarding tags
+        run: |
+          .lake/build/bin/UAnswerStudy | cmp - Research/Data/UAnswer.csv
+      - name: Check terminal states of every bit-price tie on bounded binary inputs
+        run: |
+          .lake/build/bin/UEndStudy | cmp - Research/Data/UEnd.csv
+      - name: Check distinct equal-cost offset encodings of the same short input
+        run: |
+          .lake/build/bin/UTiesStudy .lake/zstd-price-tie | cmp - Research/Data/UTies.csv
+          for f in .lake/zstd-price-tie/*.zst
+          do
+            .lake/build/bin/Pipe zstd 1 32 < "$f" | cmp - "${f%.zst}.bin"
+          done
+      - name: Compare normalized block prices including plain competition
+        run: |
+          .lake/build/bin/UMenuStudy | cmp - Research/Data/UMenu.csv
+      - name: Verify both window conventions on every binary input of lengths nine and ten
+        run: |
+          .lake/build/bin/UFrameStudy | cmp - Research/Data/UFrame.csv
+      - name: Replay deterministic frame families and their concatenation
+        run: |
+          .lake/build/bin/UWireStudy .lake/zstd-normal-vectors | cmp - Research/Data/UWire.csv
+          for f in .lake/zstd-normal-vectors/*.zst
+          do
+            .lake/build/bin/Pipe zstd 3 512 < "$f" | cmp - "${f%.zst}.bin"
+          done

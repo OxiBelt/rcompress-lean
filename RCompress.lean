@@ -1176,3 +1176,9 @@ import RCompress.Formats.Zstd.Reverse.MergeMeasure
 import RCompress.Formats.Zstd.Reverse.MergeFrontier
 import RCompress.Formats.Zstd.Reverse.MergeGrammar
 import RCompress.Formats.Zstd.Reverse.MergeOracle
+import RCompress.Formats.Zstd.Reverse.MergePlanner
+import RCompress.Formats.Zstd.Reverse.MergeEndpoint
+import RCompress.Formats.Zstd.Reverse.MergeAmbiguity
+import RCompress.Formats.Zstd.Reverse.MergeBlocks
+import RCompress.Formats.Zstd.Reverse.MergeFrames
+import RCompress.Formats.Zstd.Reverse.MergeVectors

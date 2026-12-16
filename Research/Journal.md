@@ -9898,3 +9898,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdMergeOracle.md).
 
 **Next.** Expose the proof obligations for any alternative planner and lift its witnesses to the frame boundary.
+
+## 253.3321 · Recover selected prices from tokens alone
+
+**Proof.** Every result of a certified joint solver already has normal tokens. Regenerating its offset values and using the direct minimum schedule gives the same two price coordinates.
+
+**Evidence.** All 42 selected rows across 30 requests kept the same prices, tags and terminal histories in the sample.
+[Derivation and limits](ZstdMergePlanner.md).
+
+**Next.** Prove the stronger history property or isolate instances where equal-cost traces differ.
+
+## 253.33211 · Recover the selected terminal repeat state
+
+**Proof.** For every selected row of the joint solver, the final repeat state equals the deterministic move-to-front anchor computed from its tokens.
+
+**Evidence.** Of 4,184 selected rows, 46 admit multiple offset traces at the same price. All 4,230 traces agree on their per-row terminal state.
+[Derivation and limits](ZstdMergeEndpoint.md).
+
+**Next.** Distinguish terminal history preservation from byte identity.
+
+## 253.33212 · Optimal tags can change bytes while preserving history
+
+**Proof.** Two assignments on a 14-byte source attain the complete fine and physical Pareto minimum and end at (4,5,1). Their serialized payloads differ.
+
+**Evidence.** Zstandard 1.5.7 and both Lean window profiles decode all three aliases to the same source.
+[Derivation and limits](ZstdMergeAmbiguity.md).
+
+**Next.** Reconstruct blocks from token-only plans and verify plain competition and frame replay.
+
+## 253.3322 · Select physical blocks from token-only plans
+
+**Proof.** The physical price frontier includes plain competition and agrees with the branching block solver for each bounded graph satisfying the query conditions.
+
+**Evidence.** 56 requests yield 36 plain and 35 compressed selections with equal prices and correct direct output.
+[Derivation and limits](ZstdMergeBlocks.md).
+
+**Next.** Connect every plan to the framing and output-credit specification.
+
+## 253.333 · Emit and verify complete token-only frames
+
+**Proof.** Every selected frame has the charged size, decodes under both window rules, and refuses insufficient credit. At full depth prices coincide with the original independent frame domain.
+
+**Evidence.** 4,644 frame witnesses give 9,288 successful and 9,288 refused decodes.
+[Derivation and limits](ZstdMergeFrames.md).
+
+**Next.** Exercise frame boundaries with concatenation and external decoding.
+
+## 253.334 · Verify deterministic frame sequences
+
+**Proof.** Nonempty batches of certified token-only frames decode exactly with sufficient aggregate credit. Every shorter credit fails and size increases by at most nine bytes per frame.
+
+**Evidence.** Zstandard 1.5.7 agreed on 32 individual frame cases and one 559-byte concatenation decoding to 332 bytes.
+[Derivation and limits](ZstdMergeVectors.md).
+
+**Next.** Use the deterministic anchor law to eliminate offset alternatives inside a search recurrence.
