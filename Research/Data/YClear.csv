@@ -1,0 +1,5 @@
+literals,last,events,rejected,optimal_choices,same_price_other_value
+0,false,750,100,666,16
+0,true,750,100,666,16
+1,false,750,0,770,20
+1,true,750,0,770,20

@@ -1147,3 +1147,9 @@ import RCompress.Formats.Zstd.Reverse.SmallestGain
 import RCompress.Formats.Zstd.Reverse.AfterSelection
 import RCompress.Formats.Zstd.Reverse.RepricedSet
 import RCompress.Formats.Zstd.Reverse.OffsetTradeWitness
+import RCompress.Formats.Zstd.Reverse.AnchorAlias
+import RCompress.Formats.Zstd.Reverse.AnchorPrice
+import RCompress.Formats.Zstd.Reverse.AnchorTight
+import RCompress.Formats.Zstd.Reverse.AnchorAttainment
+import RCompress.Formats.Zstd.Reverse.AnchorFrequency
+import RCompress.Formats.Zstd.Reverse.AnchorAdjacency

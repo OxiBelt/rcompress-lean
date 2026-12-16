@@ -9637,3 +9637,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdOffsetTradeWitness.md).
 
 **Next.** Retain candidates according to a lower bound on their best repeat price.
+
+## 253.29 · Find the cheapest alias across an entire history envelope
+
+**Proof.** The closed form is positive and no larger than any legal offset value over the envelope. With positive requested distance it is attained by an envelope member.
+
+**Evidence.** 4,536 cases agree with complete local alias enumeration, including 180 strict reductions over taking the anchor itself.
+[Derivation and limits](ZstdAnchorAlias.md).
+
+**Next.** Transfer the minimum through the terminal-aware price and quantify discrepancies from actual histories.
+
+## 253.291 · Bound a complete offset trace
+
+**Proof.** The local predictions bound every legal offset list pointwise. Both the regular and terminal tariffs are monotone despite the discontinuity in state-update width.
+
+**Evidence.** Of 10,000 four-request words, exactly 6,561 reached the predicted bit count. The maximum gap was eight bits.
+[Derivation and limits](ZstdAnchorPrice.md).
+
+**Next.** Characterize tightness without materializing all possible offset assignments.
+
+## 253.2911 · Recognize exactly when an anchor step is tight
+
+**Proof.** At the actual anchor the predicted minimum is attained for a positive request unless its literal count is zero, its distance is the first slot and the first two slots differ. Every attaining transition follows the anchor update.
+
+**Evidence.** A 3,000-event census includes 72 additional equal-cost encodings. Every tight transition has the required successor.
+[Derivation and limits](ZstdAnchorTight.md).
+
+**Next.** Lift the obstruction to complete requests, including the last-command exception.
+
+## 253.2912 · Certify a globally optimal offset trace in one scan
+
+**Proof.** For positive requested distances, all local predictions are jointly attainable iff the scan sees no obstruction. Every attaining assignment reaches the final anchor. On failure one extra bit is unavoidable.
+
+**Evidence.** Out of 23,405 cases, 15,113 certify immediately. The deficit equals exactly one bit for 858 inputs.
+[Derivation and limits](ZstdAnchorAttainment.md).
+
+**Next.** Translate the scan to token structure and determine whether optimal parses can exclude all obstructions.
+
+## 253.2913 · Count the request lists that certify
+
+**Proof.** For a duplicate-free distance alphabet containing the first anchor slot and distinct first two slots, exactly (2D−1)^n words of length n pass with literal counts zero or one.
+
+**Evidence.** Six alphabet sizes through word length four agree with direct enumeration. At D = 5 and n = 4 this explains the 6,561 successes.
+[Derivation and limits](ZstdAnchorFrequency.md).
+
+**Next.** Characterize certification by adjacency in actual token paths.
+
+## 253.2914 · Translate the offset obstruction into token adjacency
+
+**Proof.** Under empty byte history and distinct first two repeat slots, a legal parse attains the anchor bit floor iff it has no adjacent copies of the same distance. The predicted values realize every such parse.
+
+**Evidence.** Of 14,801 binary-input parses through length ten, 416 contained an obstruction. Full enumeration of 23,507 assignments agreed.
+[Derivation and limits](ZstdAnchorAdjacency.md).
+
+**Next.** Determine whether merging every obstructing pair improves size and preserves direct scheduling.

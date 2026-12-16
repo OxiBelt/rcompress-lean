@@ -2585,3 +2585,21 @@ jobs:
       - name: Check all 290 aliases in the strict tie-preserving separation
         run: |
           .lake/build/bin/YPostGapStudy | cmp - Research/Data/YPostGap.csv
+      - name: Check local offset minima including duplicate histories
+        run: |
+          .lake/build/bin/YLocalStudy | cmp - Research/Data/YLocal.csv
+      - name: Enumerate all short request strings and record anchor slack
+        run: |
+          .lake/build/bin/YRateStudy | cmp - Research/Data/YRate.csv
+      - name: Check all cost ties and next anchors with and without final updates
+        run: |
+          .lake/build/bin/YClearStudy | cmp - Research/Data/YClear.csv
+      - name: Check optimum traces and terminal histories under duplicate starts
+        run: |
+          .lake/build/bin/YCleanStudy | cmp - Research/Data/YClean.csv
+      - name: Check exact counts against independent request enumeration
+        run: |
+          .lake/build/bin/YFreqStudy | cmp - Research/Data/YFreq.csv
+      - name: Check every binary-input parse through ten bytes against the adjacency test
+        run: |
+          .lake/build/bin/YChainStudy | cmp - Research/Data/YChain.csv

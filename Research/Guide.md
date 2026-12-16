@@ -932,3 +932,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Retain every efficient explicit parse](ZstdAfterSelection.md) preserves all token witnesses sharing any minimum explicit-offset price.
 - [Reprice every surviving parse and alias](ZstdRepricedSet.md) compares joint search against an exhaustive second stage with no tie loss.
 - [A strict loss even after preserving all ties](ZstdOffsetTradeWitness.md) exhibits a frame point excluded by every efficient explicit parse.
+- [Find the cheapest alias across an entire history envelope](ZstdAnchorAlias.md) reduces a local five-history minimum to comparisons on three distances.
+- [Bound a complete offset trace](ZstdAnchorPrice.md) passes the local comparison through the varying offset tariff.
+- [Recognize exactly when an anchor step is tight](ZstdAnchorTight.md) handles cost ties without assuming the chosen offset value is unique.
+- [Certify a globally optimal offset trace in one scan](ZstdAnchorAttainment.md) proves a local obstruction exactly characterizes simultaneous attainment.
+- [Count the request lists that certify](ZstdAnchorFrequency.md) derives an exact counting law for the prediction scan.
+- [Translate the offset obstruction into token adjacency](ZstdAnchorAdjacency.md) equates exact projected offset pricing with the absence of adjacent equal-distance copies.
