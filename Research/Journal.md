@@ -8683,3 +8683,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdParallelAddress.md).
 
 **Next.** Bound adaptive comparison trees and find exact low-work round schedules.
+
+## 250.9.5.9.2.1 · How much a complete mask can tell the next round
+
+**Proof.** A comparison at threshold k is true exactly when the success count at k is no larger than the observed count. Full masks therefore have at most one possible response per count.
+
+**Evidence.** Eight query sets over 37 possible targets confirm mask reconstruction, including 36 repeated probes that produce just eleven different masks.
+[Derivation and limits](ZstdAdaptiveCapacity.md).
+
+**Next.** Synthesize the maximum region capacity under simultaneous round, lane and total comparison limits.
+
+## 250.9.5.9.2.2 · Synthesize lane schedules under three budgets
+
+**Proof.** Choosing w lanes leaves the previous layer with m−w work and multiplies its maximum by w+1. The executable result fits all limits and dominates every schedule obeying them.
+
+**Evidence.** Compared 468 budget triples against independently enumerated lists, including zero work and zero lanes.
+[Derivation and limits](ZstdProbeSynthesis.md).
+
+**Next.** Use the recurrence to cap all adaptive threshold trees under worst-case budgets.
+
+## 250.9.5.9.2.3 · An upper bound even for adaptive threshold trees
+
+**Proof.** A trimming lemma preserves each in-budget execution. The finite leaf cover is then bounded recursively by the best fixed width product. No uniform-cost premise on unreachable branches is needed.
+
+**Evidence.** A six-region witness has an impossible 80-lane branch. It respects two lanes, two rounds and three total probes on every reachable input.
+[Derivation and limits](ZstdAdaptiveLower.md).
+
+**Next.** Compile the optimal lane schedule back into a tree and prove a two-way resource criterion.
+
+## 250.9.5.9.2.2 · Exact threshold-query budgets
+
+**Proof.** Adaptive search is possible exactly when the dynamic program reaches the target capacity. Any two-round tree needs ten probes for 36 regions and eleven for 37. Both values are achieved.
+
+**Evidence.** Verified every target on 85 feasible region, lane and depth settings, across ten lane caps per layout.
+[Derivation and limits](ZstdAddressOptimum.md).
+
+**Next.** Recover five-byte state keys and compare direct lookup costs with smaller catalogs.

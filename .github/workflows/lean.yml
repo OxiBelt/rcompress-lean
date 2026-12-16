@@ -2249,3 +2249,15 @@ jobs:
       - name: Exercise mixed lane counts and undersized address schedules
         run: |
           .lake/build/bin/ZLanesStudy | cmp - Research/Data/ZLanes.csv
+      - name: Check mask reconstruction with unsorted and repeated comparisons
+        run: |
+          .lake/build/bin/ZFanStudy | cmp - Research/Data/ZFan.csv
+      - name: Check every capacity optimum against short enumeration
+        run: |
+          .lake/build/bin/ZRoundStudy | cmp - Research/Data/ZRound.csv
+      - name: Check decision trees against path-specific resource limits
+        run: |
+          .lake/build/bin/ZTreeStudy | cmp - Research/Data/ZTree.csv
+      - name: Check synthesized comparison trees at all region indices
+        run: |
+          .lake/build/bin/ZAddressStudy | cmp - Research/Data/ZAddress.csv

@@ -817,3 +817,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Recover the omitted coding fields](ZstdDenseEncoding.md) proves that comparing packed addresses suffices for state equality within a row.
 - [Read the region by binary lifting](ZstdDenseRead.md) uses a row-independent start table and exactly one predicate test per search bit.
 - [Mixed-radix parallel region probes](ZstdParallelAddress.md) proves equivalence with scalar binary lifting and records the exact lane count in each round.
+- [How much a complete mask can tell the next round](ZstdAdaptiveCapacity.md) bounds the branch count even with repeated or unordered lane probes.
+- [Synthesize lane schedules under three budgets](ZstdProbeSynthesis.md) optimizes capacity for given rounds, lane cap and total comparison work.
+- [An upper bound even for adaptive threshold trees](ZstdAdaptiveLower.md) charges only executed probes and lets the complete mask determine the next batch.
+- [Exact threshold-query budgets](ZstdAddressOptimum.md) matches the adaptive lower bound by compiling synthesized schedules to decision trees.

@@ -1041,3 +1041,7 @@ import RCompress.Formats.Zstd.Joint.LayoutCatalog
 import RCompress.Formats.Zstd.Joint.DenseCode
 import RCompress.Formats.Zstd.Joint.DenseRead
 import RCompress.Formats.Zstd.Joint.ParallelAddress
+import RCompress.Formats.Zstd.Joint.AdaptiveCapacity
+import RCompress.Formats.Zstd.Joint.ProbeSynthesis
+import RCompress.Formats.Zstd.Joint.AdaptiveLower
+import RCompress.Formats.Zstd.Joint.AddressOptimum
