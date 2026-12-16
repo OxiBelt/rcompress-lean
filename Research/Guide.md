@@ -919,3 +919,13 @@ Each study gives its own model, scope and reproducible checks.
 - [Lift repeat assignments to standard frames](ZstdChoiceFrames.md) adds the fixed six-byte envelope, transport profile and output credit.
 - [Replay concatenated repeat frames](ZstdChoiceVectors.md) checks offset tags and exact bytes against an independent decoder.
 - [Embed the explicit-offset frame frontier](ZstdChoiceTradeoffs.md) preserves an explicit parse and its issue schedule inside the larger assignment grammar.
+
+## Sharp bounds and counterexamples for offset pricing
+
+- [A sharp floor for predefined sequence updates](ZstdCommandFloor.md) derives thirteen bits for every additional command and an attaining table cycle.
+- [Attain the minimum on real histories](ZstdCommandWitness.md) turns the cost cycle into executable forward commands and a sharp section bound.
+- [Invert the sequence lower bound](ZstdCommandBudget.md) uses three constant-time arithmetic tests to reject unattainable command counts.
+- [One command cannot save a byte on short blocks](ZstdSingleChoice.md) separates changes to the offset bits from changes to the payload length.
+- [No frame frontier change through nine bytes](ZstdEarlyParity.md) proves that repeat aliases cannot change efficient prices on short inputs.
+- [Certify the ten-byte repeat witness](ZstdTenBytes.md) identifies the unique optimal parse and reduces its best direct execution to a width parameter.
+- [Ten bytes is the first possible repeat frontier change](ZstdSmallestGain.md) gives an exact threshold for every positive width in the modeled grammar.

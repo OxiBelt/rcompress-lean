@@ -2555,3 +2555,24 @@ jobs:
       - name: Check issue budgets on two-run workloads with full match depth
         run: |
           .lake/build/bin/YTradeStudy | cmp - Research/Data/YTrade.csv
+      - name: Enumerate the cost floor over all 12 successor classes
+        run: |
+          .lake/build/bin/YFloorStudy | cmp - Research/Data/YFloor.csv
+      - name: Round-trip command floor witnesses across the amount boundary
+        run: |
+          .lake/build/bin/YMatchStudy | cmp - Research/Data/YMatch.csv
+      - name: Check command capacity for every block-size budget
+        run: |
+          .lake/build/bin/YQuotaStudy | cmp - Research/Data/YQuota.csv
+      - name: Check all single-copy shapes through fifteen bytes
+        run: |
+          .lake/build/bin/YSmallStudy | cmp - Research/Data/YSmall.csv
+      - name: Compare both complete frame solvers on all short binary strings
+        run: |
+          .lake/build/bin/YNoLossStudy | cmp - Research/Data/YNoLoss.csv
+      - name: Check every assignment of the two-run witness against the writer
+        run: |
+          .lake/build/bin/YTenStudy | cmp - Research/Data/YTen.csv
+      - name: Compare all predicted price sets at widths one through thirty-two
+        run: |
+          .lake/build/bin/YPointStudy | cmp - Research/Data/YPoint.csv

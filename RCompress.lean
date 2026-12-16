@@ -1137,3 +1137,10 @@ import RCompress.Formats.Zstd.Reverse.ChoiceBlocks
 import RCompress.Formats.Zstd.Reverse.ChoiceFrames
 import RCompress.Formats.Zstd.Reverse.ChoiceVectors
 import RCompress.Formats.Zstd.Reverse.ChoiceTradeoffs
+import RCompress.Formats.Zstd.Reverse.CommandFloor
+import RCompress.Formats.Zstd.Reverse.CommandWitness
+import RCompress.Formats.Zstd.Reverse.CommandBudget
+import RCompress.Formats.Zstd.Reverse.SingleChoice
+import RCompress.Formats.Zstd.Reverse.EarlyParity
+import RCompress.Formats.Zstd.Reverse.TenBytes
+import RCompress.Formats.Zstd.Reverse.SmallestGain

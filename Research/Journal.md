@@ -9547,3 +9547,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdChoiceTradeoffs.md).
 
 **Next.** Find the first length admitting a strict frontier change and examine pruning before repricing.
+
+## 253.26 · A sharp floor for predefined sequence updates
+
+**Proof.** For any sized command list, the predefined quotient charges at least 13 times the number of nonfinal commands in update and extra bits. For every positive count an explicit command list attains equality.
+
+**Evidence.** All 412,128 class and symbol probes meet the floor and each successor class attains it.
+[Derivation and limits](ZstdCommandFloor.md).
+
+**Next.** Construct actual forward runs with that bit cost and include the enclosing sequence bytes.
+
+## 253.261 · Attain the minimum on real histories
+
+**Proof.** For positive sequence count k the predefined section costs at least amount(k) + 2 + floor((17+13(k−1))/8) bytes. A valid two-symbol source attains the bound at each count through 32,767.
+
+**Evidence.** Both window rules reconstruct every witness in the 21-case study. The minimum section grows from 209 to 212 bytes at 128 commands.
+[Derivation and limits](ZstdCommandWitness.md).
+
+**Next.** Invert the bound into a pruning test and characterize short-block parity.
+
+## 253.262 · Invert the sequence lower bound
+
+**Proof.** The positive-count test is equivalent to satisfying the section lower bound for any natural budget. Every compressed payload improving on the selected plain block passes the test after literal bytes and a strict margin are reserved.
+
+**Evidence.** Lean checked all 131,073 budgets from zero through 131,072, including both command-count field changes.
+[Derivation and limits](ZstdCommandBudget.md).
+
+**Next.** Use the bound to isolate the only possible very short improvements.
+
+## 253.27 · One command cannot save a byte on short blocks
+
+**Proof.** For dictionary-free expansion of at most fifteen bytes and at most one sequence, any valid offset assignment has the explicit payload length.
+
+**Evidence.** Across 1,365 one-copy shapes, all 1,929 assignments gave identical section sizes, including 564 repeat aliases.
+[Derivation and limits](ZstdSingleChoice.md).
+
+**Next.** Combine the single-command invariant with the capacity bound on multi-command streams.
+
+## 253.271 · No frame frontier change through nine bytes
+
+**Proof.** The two complete searches give identical frame price membership for all sources through length nine and all positive issue widths.
+
+**Evidence.** Two widths over every short binary string produced 2,052 efficient prices, including twelve compressed choices.
+[Derivation and limits](ZstdEarlyParity.md).
+
+**Next.** Identify a strictly improving ten-byte source and its complete issue tradeoff.
+
+## 253.272 · Certify the ten-byte repeat witness
+
+**Proof.** A kernel-checked finite certificate over independent parse and assignment enumeration gives a ten-byte explicit minimum and a nine-byte tagged minimum. Every tagged minimum has the displayed parse.
+
+**Evidence.** All 22 parses and 57 assignments agree with the writer. One of the five assignments on the winning parse attains the minimum.
+[Derivation and limits](ZstdTenBytes.md).
+
+**Next.** Derive the complete frame price formula and the first source length where the frontiers can separate.
+
+## 253.273 · Ten bytes is the first possible repeat frontier change
+
+**Proof.** For each width, some input of length at most n separates the price sets iff n is at least ten. The six-plus-four witness has a closed two-case formula for its entire frame frontier.
+
+**Evidence.** At widths one and three the shorter frame attains the direct issue floor. The other 30 sampled widths retain both priorities.
+[Derivation and limits](ZstdSmallestGain.md).
+
+**Next.** Test a stronger alternative that saves every tie on the explicit compressed frontier before exploring repeat aliases.
