@@ -10267,3 +10267,39 @@ the same workload and each directory placement.
 [Derivation and limits](WaveGroupedRing.md).
 
 **Next.** Choose comparison keys for deferred Zstandard states and measure the reduction against explicit collision budgets.
+
+## 253.4595 · Route Zstandard candidates by state projections
+
+**Proof.** All five code functions preserve table identity. Their measured insertion calls are bounded by the original ungrouped scan.
+
+**Evidence.** Across five workloads, the constant key needs 547,288 full comparisons. The combined key needs 1,508 plus a restoration budget of 4,891 ordinal tests.
+[Derivation and limits](ZstdGroupedCode.md).
+
+**Next.** Lift the keyed recurrence to the token planner and cross-check the earlier stress workload.
+
+## 253.4596 · Use sparse selection in the deterministic frame planner
+
+**Proof.** Any state code and cutoff yield identical prepared roots, ordered plans and selected block actions. The exact decoder credit contract transfers unchanged.
+
+**Evidence.** The grouped implementation reproduced the original stress ledger at 20 requests through length 28, including 32 frames and 256 credit probes.
+[Derivation and limits](ZstdGroupedPlanner.md).
+
+**Next.** Quantify how much additional map work is affordable under explicit comparison weights.
+
+## 253.4597 · Certify a per-proposal overhead threshold
+
+**Proof.** Below the calculated exclusive limit the model pays fewer units for grouped tests, full-list ordinal inspections and per-proposal overhead than the list baseline pays for preference calls alone.
+
+**Evidence.** Four keys on ten roots check the exact threshold and its predecessor for unit weights and an eight-to-one ratio.
+[Derivation and limits](ZstdGroupedStudy.md).
+
+**Next.** Apply the comparison ledger across an entire large search and retain the stress counterexample.
+
+## 253.4598 · Measure sparse comparisons across the complete search
+
+**Proof.** Adding the comparison ledgers preserves the list lower bound and gives a sufficient overhead threshold across all measured rows.
+
+**Evidence.** The earlier row counts and list bounds through length 24 agree exactly. On the 28-byte binary case the new procedure makes 655,281 full tests against a list floor of 8,273,695,342.
+[Derivation and limits](ZstdGroupedStress.md).
+
+**Next.** Bound the number and representation of distinct deferred states. Grouping changes comparison work without reducing retained labels.

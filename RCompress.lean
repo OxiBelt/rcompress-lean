@@ -1217,3 +1217,7 @@ import RCompress.Algorithms.Waves.PreferenceGrouping
 import RCompress.Algorithms.Waves.PreferenceGroups
 import RCompress.Algorithms.Waves.GroupedStep
 import RCompress.Algorithms.Waves.GroupedRing
+import RCompress.Formats.Zstd.Reverse.GroupedCode
+import RCompress.Formats.Zstd.Reverse.GroupedPlanner
+import RCompress.Formats.Zstd.Reverse.GroupedStudy
+import RCompress.Formats.Zstd.Reverse.GroupedStress

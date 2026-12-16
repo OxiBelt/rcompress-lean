@@ -1011,3 +1011,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Bound calls and reconstruction by bucket occupancy](WavePreferenceGroups.md) exhibits the effect of collisions on two different operations.
 - [Group every row of the joint parser](WaveGroupedStep.md) preserves the full table under state-dependent hashing.
 - [Preserve the circular solver with sparse selection](WaveGroupedRing.md) keeps the original slot allocation, row order and final answer.
+- [Route Zstandard candidates by state projections](ZstdGroupedCode.md) contrasts header, offset and combined keys under the same parser recurrence.
+- [Use sparse selection in the deterministic frame planner](ZstdGroupedPlanner.md) transfers the ring proof to actual Zstandard frames and exact replay.
+- [Certify a per-proposal overhead threshold](ZstdGroupedStudy.md) gives an integer break-even condition under two independent comparison weights.
+- [Measure sparse comparisons across the complete search](ZstdGroupedStress.md) retains the large rows as a stress case with per-workload overhead certificates.

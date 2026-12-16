@@ -2815,3 +2815,15 @@ jobs:
       - name: Check circular root and plan equality at restricted horizons
         run: |
           .lake/build/bin/HRingStudy | cmp - Research/Data/HRing.csv
+      - name: Test hashed state projections against every row of the reference machine
+        run: |
+          .lake/build/bin/HCodeStudy | cmp - Research/Data/HCode.csv
+      - name: Replay grouped search through 28-byte stress inputs and compare decoder credit
+        run: |
+          .lake/build/bin/HFastStudy | cmp - Research/Data/HFast.csv
+      - name: Check weighted break-even limits for four projection keys
+        run: |
+          .lake/build/bin/HCompareStudy | cmp - Research/Data/HCompare.csv
+      - name: Check the large frontier counts and full-search cost ledger
+        run: |
+          .lake/build/bin/HStressStudy | cmp - Research/Data/HStress.csv
