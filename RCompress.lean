@@ -1235,3 +1235,9 @@ import RCompress.Formats.Zstd.Reverse.DeferredCount
 import RCompress.Formats.Zstd.Reverse.DeferredUnique
 import RCompress.Formats.Zstd.Reverse.DeferredMinimum
 import RCompress.Formats.Zstd.Reverse.DeferredRows
+import RCompress.Formats.Zstd.Reverse.PriceOrientation
+import RCompress.Formats.Zstd.Reverse.PriceQuotient
+import RCompress.Formats.Zstd.Reverse.PriceTerminal
+import RCompress.Formats.Zstd.Reverse.PriceNormal
+import RCompress.Formats.Zstd.Reverse.PricePattern
+import RCompress.Formats.Zstd.Reverse.PricePacked

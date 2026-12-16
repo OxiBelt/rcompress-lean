@@ -10429,3 +10429,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdDeferredRows.md).
 
 **Next.** Avoid dense materialization. Investigate a smaller key when the only observable effect is remaining price.
+
+## 253.47 · Isolate the price-sensitive orientation case
+
+**Proof.** For distinct preceding distances the third anchor slot is independent of their order. A third target's equal-cost alias test depends on that slot plus one explicit shifted-distance exception.
+
+**Evidence.** At eight distances 732 of 6,720 probes detect an orientation-dependent charge. The conditional formula agrees throughout.
+[Derivation and limits](ZstdPriceOrientation.md).
+
+**Next.** Settle the exceptional charge immediately and normalize the other third records.
+
+## 253.471 · Normalize the third price and pay forced shifts
+
+**Proof.** Replacing the third charge by its unshifted positive-literal representative or settling it at once gives the same total under all earlier histories and literal counts.
+
+**Evidence.** 7,085 detailed patterns over seven distances reduce to 2,045 residual patterns. Exactly 480 force an immediate payment.
+[Derivation and limits](ZstdPriceQuotient.md).
+
+**Next.** Check when the terminal update can similarly be accounted outside the residual.
+
+## 253.472 · Isolate the terminal exception interval
+
+**Proof.** For distances outside 61 through 508, all possible predicted values have the same five-bit regular update fee. At 61 no constant adjustment can cover every incoming history.
+
+**Evidence.** All 131,071 positive distances in the modeled window were checked. The 448 exceptional distances each showed both update amounts.
+[Derivation and limits](ZstdPriceTerminal.md).
+
+**Next.** Combine terminal extraction with the third-entry simplification and verify idempotence.
+
+## 253.473 · Combine two charge-preserving reductions
+
+**Proof.** The combined transformation is idempotent. It preserves total price, validity and emptiness, and it introduces no new distance targets.
+
+**Evidence.** On eight small distances, 11,233 records reduce to 1,585 residual states. Eight distances inside the exception interval instead yield 3,169.
+[Derivation and limits](ZstdPriceNormal.md).
+
+**Next.** Encode the reduced state in 54 bits and preserve its meaning through the complete parser.
+
+## 253.474 · Recover reduced patterns from three flags
+
+**Proof.** Every canonical in-range pattern is recovered exactly from the compact observation. Equality at a common cap agrees with canonical pattern equality.
+
+**Evidence.** At eight distances, 11,233 detailed patterns map into 1,585 reduced forms. Up to eight detailed patterns share one residual.
+[Derivation and limits](ZstdPricePattern.md).
+
+**Next.** Prove a 54-bit representation and include the payment in every cost identity.
+
+## 253.475 · Pack the price observation in 54 bits
+
+**Proof.** The reduced pattern is recovered from a mixed-radix code below 2^54 at every supported distance cap. Its recorded payment and remaining charge sum to the original amount at every boundary.
+
+**Evidence.** The sampled full-cap alphabet exercises codes up to 18,014,398,509,350,909 and compares 67,398 boundary prices.
+[Derivation and limits](ZstdPricePacked.md).
+
+**Next.** Integrate the reduction into the actual parser transition and prove equality of the objective.

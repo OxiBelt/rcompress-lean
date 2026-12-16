@@ -1032,3 +1032,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Certify distinct compact entries](ZstdDeferredUnique.md) proves disjointness of ordered distance and flag combinations.
 - [Prove 56 bits necessary and sufficient](ZstdDeferredMinimum.md) establishes a lossless fixed-width threshold for recoverable pending lists.
 - [Bound a live frontier by the exact pattern catalog](ZstdDeferredRows.md) separates the complete state count from the sparsity of individual search positions.
+- [Isolate the price-sensitive orientation case](ZstdPriceOrientation.md) permits a smaller state when only future charges are observed.
+- [Normalize the third price and pay forced shifts](ZstdPriceQuotient.md) drops the third literal and orientation flags from the remaining cost problem.
+- [Isolate the terminal exception interval](ZstdPriceTerminal.md) moves a five-bit update outside ordinary pending charges whenever possible.
+- [Combine two charge-preserving reductions](ZstdPriceNormal.md) canonicalizes the remaining price observation, including paid terms.
+- [Recover reduced patterns from three flags](ZstdPricePattern.md) proves the remaining three distances and three flags suffice after price settlement.
+- [Pack the price observation in 54 bits](ZstdPricePacked.md) reconstructs the reduced price state, with already paid cost accounted separately.

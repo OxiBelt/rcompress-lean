@@ -2869,3 +2869,21 @@ jobs:
       - name: Compare every measured row with the active-domain storage bound
         run: |
           .lake/build/bin/UTableBoundStudy | cmp - Research/Data/UTableBound.csv
+      - name: Check both orientations and shifted-repeat charges under five histories
+        run: |
+          .lake/build/bin/IThirdStudy | cmp - Research/Data/IThird.csv
+      - name: Compare normalized pending charges over ten boundary conditions
+        run: |
+          .lake/build/bin/IPayStudy | cmp - Research/Data/IPay.csv
+      - name: Sweep every reachable distance and preserve the two-rate counterexample
+        run: |
+          .lake/build/bin/IMarkStudy | cmp - Research/Data/IMark.csv
+      - name: Compare deferred charges before and after normalization
+        run: |
+          .lake/build/bin/INormStudy | cmp - Research/Data/INorm.csv
+      - name: Check normalized pattern equality and projection multiplicities
+        run: |
+          .lake/build/bin/IFormStudy | cmp - Research/Data/IForm.csv
+      - name: Check bounded normalized keys against multiple boundary histories
+        run: |
+          .lake/build/bin/IPackStudy | cmp - Research/Data/IPack.csv
