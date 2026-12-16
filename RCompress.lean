@@ -1566,3 +1566,10 @@ import RCompress.Formats.Zstd.Huffman.Reduction.DyadicFloor
 import RCompress.Formats.Zstd.Huffman.Reduction.DyadicOptimum
 import RCompress.Formats.Zstd.Huffman.Reduction.DyadicSeparation
 import RCompress.Formats.Zstd.Huffman.Reduction.FullCompare
+import RCompress.Formats.Zstd.Templates.PayloadExtent
+import RCompress.Formats.Zstd.Templates.PairedSection
+import RCompress.Formats.Zstd.Templates.DeferredOffer
+import RCompress.Formats.Zstd.Templates.ReuseFirst
+import RCompress.Formats.Zstd.Templates.BookPolicy
+import RCompress.Formats.Zstd.Templates.LiteralScheme
+import RCompress.Formats.Zstd.Templates.FrameWriter

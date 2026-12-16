@@ -1417,3 +1417,13 @@ Each study gives its own model, scope and reproducible checks.
 - [An attained baseline across the entire power family](ZstdPowerOptimal.md) includes direct nibbles, reserved values, holes and arbitrary terminal choices.
 - [Saving at least 2,299 bytes over 241 book descriptions](ZstdPowerSeparation.md) establishes a strict advantage independent of the large search.
 - [What is established for the compact header](ZstdPowerLimits.md) compares three distinct claims about the same writer.
+
+## Integrating paired books with Zstandard blocks and frames
+
+- [A closed size formula for the complete literal region](ZstdTemplateSize.md) shows that the compact tree cannot force a larger literal length field.
+- [Fresh and inherited paired sections](ZstdTemplateWrite.md) proves the complete literal-section grammar for both tree transitions.
+- [Price the whole literal section before building it](ZstdTemplateOffer.md) moves the candidate's output construction behind a strict improvement test.
+- [Prioritize exact tree reuse when compatible](ZstdTemplateReuse.md) bounds the book charge avoided by an inherited literal section.
+- [Try the installed tree and then the earliest fresh origin](ZstdTemplatePolicy.md) gives a complete selector for the paired plan family.
+- [Adding paired literals to an arbitrary base scheme](ZstdTemplateScheme.md) preserves the existing scheme contract and never raises its local price.
+- [Lifting pair selection through arbitrary sequence sources](ZstdTemplateFrames.md) places the policy in a complete Zstandard frame with an HTTP-compatible window.

@@ -13408,3 +13408,66 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPowerLimits.md).
 
 **Next.** Use the certified compact price and the paired streams in complete literal sections.
+
+## 258 · A closed size formula for the complete literal region
+
+**Proof.** The paired writer equals the general stream packer. Through 128 KiB the stream plus any tree of at most fourteen bytes fits the selected layout, with the ordinary literal header fee.
+
+**Evidence.** Nineteen boundary sizes include 1,023, 1,024 and 131,072. The maximum tested region plus header costs 65,565 bytes.
+[Derivation and limits](ZstdTemplateSize.md).
+
+**Next.** Construct fresh and reused sections with a common representation.
+
+## 258.01 · Fresh and inherited paired sections
+
+**Proof.** When the source fits the selected book and reuse has that exact predecessor, the writer installs the expected book and emits exactly the stated bill.
+
+**Evidence.** The 156 pairs of sections recovered identical literals and books. Fresh minus reuse exactly equaled the weight description.
+[Derivation and limits](ZstdTemplateWrite.md).
+
+**Next.** Separate exact numeric offers from deferred output construction.
+
+## 258.02 · Price the whole literal section before building it
+
+**Proof.** The numeric offer equals the size of the deferred write. Adding a valid candidate to a valid base selects the smaller size without losing validity.
+
+**Evidence.** Every origin matched its own writer at tested boundaries. Crossing 1,023 to 1,024 symbols also exercised the layout change.
+[Derivation and limits](ZstdTemplateOffer.md).
+
+**Next.** Prioritize a compatible stored tree without pricing competing fresh trees.
+
+## 258.03 · Prioritize exact tree reuse when compatible
+
+**Proof.** The prior lookup succeeds exactly for an installed flat tree covering every literal. At fixed n any reuse bill is five to fourteen bytes cheaper than any fresh one.
+
+**Evidence.** The 241 hit, miss and out-of-range controls gave a 20-byte reuse price at n = 32. The fresh surcharge covered the full five-to-fourteen range.
+[Derivation and limits](ZstdTemplateReuse.md).
+
+**Next.** Handle the remaining fresh or ineligible cases.
+
+## 258.04 · Try the installed tree and then the earliest fresh origin
+
+**Proof.** The selector returns only valid plans and fails exactly when no paired plan covers the input. A valid reuse plan is always the selected one.
+
+**Evidence.** Out of 539 prior-tree and range settings, 469 admitted a plan and 45 chose reuse.
+[Derivation and limits](ZstdTemplatePolicy.md).
+
+**Next.** Compose the policy with arbitrary existing literal offers.
+
+## 258.05 · Adding paired literals to an arbitrary base scheme
+
+**Proof.** For a fixed incoming tree and literal sequence the composite offer is valid and no larger than the incumbent. On a paired hit it is the minimum of those two prices.
+
+**Evidence.** Among eighteen cases, 128 digit literals cost 130 bytes in the storage scheme, 78 fresh or 68 with a compatible predecessor. Constant and outlier controls kept the fallback.
+[Derivation and limits](ZstdTemplateScheme.md).
+
+**Next.** Lift the section contract to multiple blocks and nontrivial sequence parsers.
+
+## 258.06 · Lifting pair selection through arbitrary sequence sources
+
+**Proof.** For each modeled sequence source, base scheme, block request and window rule, the frame is valid and round-trips. The size stays within the explicit reference engine and the raw-block ceiling.
+
+**Evidence.** Seventy frames passed both window rules. Twenty were shorter than the explicit comparator. The totals were 7,050 and 7,725 bytes over separate frames.
+[Derivation and limits](ZstdTemplateFrames.md).
+
+**Next.** Eliminate even the per-block numeric tree forecast.

@@ -2329,3 +2329,12 @@ jobs:
           .lake/build/bin/KOAttainStudy | cmp - Research/Data/KOAttain.csv
           .lake/build/bin/KOSeparationStudy | cmp - Research/Data/KOSeparation.csv
           .lake/build/bin/KOResultStudy | cmp - Research/Data/KOResult.csv
+      - name: Compare CSV outputs from KPLayoutStudy through KPFrameStudy
+        run: |
+          .lake/build/bin/KPLayoutStudy | cmp - Research/Data/KPLayout.csv
+          .lake/build/bin/KPEncodeStudy | cmp - Research/Data/KPEncode.csv
+          .lake/build/bin/KPFeesStudy | cmp - Research/Data/KPFees.csv
+          .lake/build/bin/KPReuseStudy | cmp - Research/Data/KPReuse.csv
+          .lake/build/bin/KPPickStudy | cmp - Research/Data/KPPick.csv
+          .lake/build/bin/KPSchemeStudy | cmp - Research/Data/KPScheme.csv
+          .lake/build/bin/KPFrameStudy | cmp - Research/Data/KPFrame.csv
