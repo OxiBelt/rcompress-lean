@@ -1182,3 +1182,12 @@ import RCompress.Formats.Zstd.Reverse.MergeAmbiguity
 import RCompress.Formats.Zstd.Reverse.MergeBlocks
 import RCompress.Formats.Zstd.Reverse.MergeFrames
 import RCompress.Formats.Zstd.Reverse.MergeVectors
+import RCompress.Formats.Zstd.Reverse.DeferredPrior
+import RCompress.Formats.Zstd.Reverse.DeferredEntry
+import RCompress.Formats.Zstd.Reverse.DeferredLiteral
+import RCompress.Formats.Zstd.Reverse.DeferredCopy
+import RCompress.Formats.Zstd.Reverse.DeferredRelease
+import RCompress.Formats.Zstd.Reverse.DeferredOrder
+import RCompress.Formats.Zstd.Reverse.DeferredLedger
+import RCompress.Formats.Zstd.Reverse.DeferredBound
+import RCompress.Formats.Zstd.Reverse.DeferredSharp

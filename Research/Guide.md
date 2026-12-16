@@ -970,3 +970,15 @@ Each study gives its own model, scope and reproducible checks.
 - [Select physical blocks from token-only plans](ZstdMergeBlocks.md) pairs deterministic offsets and direct plans with the least plain block.
 - [Emit and verify complete token-only frames](ZstdMergeFrames.md) closes the selected token plans under the standard frame relation and output credit.
 - [Verify deterministic frame sequences](ZstdMergeVectors.md) checks repeated history resets and exact output credit across the concatenation.
+
+## A bounded reverse tariff for predefined Zstandard tables
+
+- [Forget older distances in the predicted tariff](ZstdDeferredPrior.md) isolates the anchor effect of zero, one or two distinct earlier distances.
+- [Model one unpaid offset charge](ZstdDeferredEntry.md) separates the effects of history, leading literals and command position.
+- [Apply the offset effect of a literal run once](ZstdDeferredLiteral.md) proves idempotence of the leading-literal update.
+- [Settle or extend one offset on a reverse copy](ZstdDeferredCopy.md) updates one entry without branching on candidate offset assignments.
+- [Characterize exactly which offset entries survive](ZstdDeferredRelease.md) proves that unresolved histories only gain known predecessors.
+- [Order the unresolved introductions](ZstdDeferredOrder.md) proves the pending list fits in three entries once its order is established.
+- [Collect settled charges in one reverse pass](ZstdDeferredLedger.md) fuses retained entries and the sum of all payments.
+- [Bound the complete reverse offset scan](ZstdDeferredBound.md) limits a pending offset ledger to three entries at every prefix of the computation.
+- [Prove the exact pending-entry work maximum](ZstdDeferredSharp.md) sharpens the linear bound and exhibits three individually observable charges.

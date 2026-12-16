@@ -2706,3 +2706,30 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 3 512 < "$f" | cmp - "${f%.zst}.bin"
           done
+      - name: Check move-to-front history resets and duplicate absorption
+        run: |
+          .lake/build/bin/UPriorStudy | cmp - Research/Data/UPrior.csv
+      - name: Check delayed price ranges and the literal-sensitive cases
+        run: |
+          .lake/build/bin/UAtomStudy | cmp - Research/Data/UAtom.csv
+      - name: Check idempotent offset effects through long literal stretches
+        run: |
+          .lake/build/bin/ULiteralStudy | cmp - Research/Data/ULiteral.csv
+      - name: Check reverse charge transfer across all three entry levels
+        run: |
+          .lake/build/bin/UAbsorbStudy | cmp - Research/Data/UAbsorb.csv
+      - name: Check the release predicate across twelve distance alphabets
+        run: |
+          .lake/build/bin/UReleaseStudy | cmp - Research/Data/URelease.csv
+      - name: Check pairwise order under all short-alphabet distance updates
+        run: |
+          .lake/build/bin/UOrderStudy | cmp - Research/Data/UOrder.csv
+      - name: Cross-check one-pass collection against separate filtering and charging
+        run: |
+          .lake/build/bin/ULedgerStudy | cmp - Research/Data/ULedger.csv
+      - name: Check offset occupancy and ledger work through 4096 tokens
+        run: |
+          .lake/build/bin/UBoundStudy | cmp - Research/Data/UBound.csv
+      - name: Exhaust the small ledger cost model at every length through eight
+        run: |
+          .lake/build/bin/ULimitsStudy | cmp - Research/Data/ULimits.csv

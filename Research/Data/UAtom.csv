@@ -1,0 +1,13 @@
+prior,positive,last,probes,literal_changes,min_fee,max_fee
+0,false,false,1125,164,5,22
+0,false,true,1125,164,0,17
+0,true,false,1125,0,5,22
+0,true,true,1125,0,0,17
+1,false,false,1000,0,5,22
+1,false,true,1000,0,0,17
+1,true,false,1000,0,6,22
+1,true,true,1000,0,1,17
+2,false,false,875,0,6,22
+2,false,true,875,0,1,17
+2,true,false,875,0,6,22
+2,true,true,875,0,1,17

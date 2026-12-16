@@ -9952,3 +9952,84 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdMergeVectors.md).
 
 **Next.** Use the deterministic anchor law to eliminate offset alternatives inside a search recurrence.
+
+## 253.4 · Forget older distances in the predicted tariff
+
+**Proof.** Moving an already recorded predecessor again has no effect when inserting before that history. With three distinct known distances the final anchor is independent of all earlier slots.
+
+**Evidence.** The finite sweep covers 107,148 resets and 53,340 duplicate absorptions including duplicate starting histories.
+[Derivation and limits](ZstdDeferredPrior.md).
+
+**Next.** Price one unfinished offset and specify how inserting a literal or copy changes it.
+
+## 253.401 · Model one unpaid offset charge
+
+**Proof.** The new entry agrees with the anchor tariff. Only the positivity of inherited literal count can affect it, and any known preceding copy removes that dependence.
+
+**Evidence.** 12,000 combinations expose 328 changes between zero and one inherited literal, confined to entries with neither a prior distance nor an internal literal.
+[Derivation and limits](ZstdDeferredEntry.md).
+
+**Next.** Update the record in reverse without carrying the exact pending literal count.
+
+## 253.402 · Apply the offset effect of a literal run once
+
+**Proof.** Prepending a literal sets the leading flag only for entries with no known preceding copy. Repeating this operation changes no further fields. One application covers every positive run length.
+
+**Evidence.** Across 729 initial triples each positive run changes 136 predicted fees at zero prior credit and none at positive credit.
+[Derivation and limits](ZstdDeferredLiteral.md).
+
+**Next.** Handle reverse insertion of a copy by settling or carrying each pending charge.
+
+## 253.403 · Settle or extend one offset on a reverse copy
+
+**Proof.** The updated charge for every valid entry equals its original fee evaluated after the corresponding forward anchor update with zero inherited literals.
+
+**Evidence.** 270,000 price comparisons cover 1,080 update cases. Of these, 332 settle the entry, 100 preserve it and 648 add a known prior distance.
+[Derivation and limits](ZstdDeferredCopy.md).
+
+**Next.** Identify exactly when entries disappear and maintain the list invariant.
+
+## 253.404 · Characterize exactly which offset entries survive
+
+**Proof.** A valid record survives iff the new distance differs from its target and either its previous level is below two or the distance is already present. Its prior set becomes the old set union the new distance.
+
+**Evidence.** 49,842 updates partition into 4,940 target hits, 30,888 independent third-distance releases and 14,014 survivors.
+[Derivation and limits](ZstdDeferredRelease.md).
+
+**Next.** Give a strict order on remembered prior sets and prove that reverse insertion preserves it.
+
+## 253.41 · Order the unresolved introductions
+
+**Proof.** A later entry remembers the earlier target and every preceding distance already remembered by that entry. Validity forces levels to increase strictly and targets to be distinct.
+
+**Evidence.** All 882 ordered pairs over seven distances have increasing levels. In 1,050 of 6,174 updates both survive, always in order.
+[Derivation and limits](ZstdDeferredOrder.md).
+
+**Next.** Lift the pairwise preservation argument to the executable ledger.
+
+## 253.411 · Collect settled charges in one reverse pass
+
+**Proof.** The single scan equals separate filtering and summation. For any valid entries, the collected bits plus the remaining fees equal the original prediction after the forward move. Both reverse updates preserve order.
+
+**Evidence.** 16,464 price comparisons cover empty through three-entry ledgers and two inherited literal counts.
+[Derivation and limits](ZstdDeferredLedger.md).
+
+**Next.** Prove the three-entry bound and a linear inspection count on arbitrary streams.
+
+## 253.412 · Bound the complete reverse offset scan
+
+**Proof.** Order follows by induction from the empty state. Including final settlement, a run visits at most three entries per token. An empty pending list is equivalent to a suffix without copies.
+
+**Evidence.** Five families reach 4,096 tokens. The three-distance cycle uses 12,285 total entry visits, three below the simple limit.
+[Derivation and limits](ZstdDeferredBound.md).
+
+**Next.** Determine the exact maximum visit count and whether every entry can matter.
+
+## 253.413 · Prove the exact pending-entry work maximum
+
+**Proof.** The maximum including closure is n plus the nonnegative parts of n−1 and n−2. A legal three-request stream distinguishes all three contributions.
+
+**Evidence.** On 65,536 eight-token words the maximum was 21 and 6,144 words attained it.
+[Derivation and limits](ZstdDeferredSharp.md).
+
+**Next.** Connect the paid and pending totals to a separate forward tariff and the physical wire model.
