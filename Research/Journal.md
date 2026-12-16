@@ -10141,3 +10141,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdDeferredRecovery.md).
 
 **Next.** Reuse the same reverse candidates for multiple starting histories and quantify the cost of retaining them.
+
+## 253.45 · Reuse the reverse table across entering histories
+
+**Proof.** With source, depth, slot count, width and history allowance fixed, reusing the prepared root list reproduces the full ordered internal answers of separate runs, including their representatives.
+
+**Evidence.** Ten workloads settled at six different starting triples produce the same 90 results as sixty separate calls.
+[Derivation and limits](ZstdDeferredPlanner.md).
+
+**Next.** Verify actual frame batches with the deterministic planner and examine the cost of large candidate lists.
+
+## 253.451 · Emit frames after shared table preparation
+
+**Proof.** Replaying stored root candidates at the requested history reproduces the token planner exactly. Block selection is unchanged.
+
+**Evidence.** 31 selected frame cases and their concatenation replay under both window profiles and Zstandard 1.5.7.
+[Derivation and limits](ZstdDeferredWire.md).
+
+**Next.** Compare the local offer count and the potentially much larger number of stored states.
+
+## 253.452 · Separate local tag tests from whole-search work
+
+**Proof.** For a fixed token path with M copies and T tokens, the branching code lists contain T+3M entries before rejection. The deterministic machine makes one offer per step.
+
+**Evidence.** Across twelve requests the generated proposal counts were 56,466 for branching and 7,042 for deferred pricing. Retained label totals were 38,046 and 6,010.
+[Derivation and limits](ZstdDeferredCost.md).
+
+**Next.** Bound the comparison cost from below by the final row size and stress larger histories.
+
+## 253.453 · A quadratic lower bound from surviving labels
+
+**Proof.** Any insertion increasing the frontier length tests both directions against every prior survivor. A list with n final survivors has incurred at least n(n−1) preference tests.
+
+**Evidence.** A 24-byte input retains 11,702 root labels. The sum of lower bounds across positions reaches 772,137,040 tests.
+[Derivation and limits](WaveFrontierOutputCost.md).
+
+**Next.** Partition compatible candidates by a key while reproducing the same ordered frontier.

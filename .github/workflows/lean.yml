@@ -2769,3 +2769,19 @@ jobs:
       - name: Replay deterministic block choices at four credit levels
         run: |
           .lake/build/bin/USmallSweepStudy | cmp - Research/Data/USmallSweep.csv
+      - name: Compare shared root settlement with independent full searches
+        run: |
+          .lake/build/bin/UBankStudy | cmp - Research/Data/UBank.csv
+      - name: Stream both single and concatenated frames from shared deterministic search
+        run: |
+          .lake/build/bin/UDispatchStudy .lake/zstd-deferred-vectors | cmp - Research/Data/UDispatch.csv
+          for f in .lake/zstd-deferred-vectors/*.zst
+          do
+            .lake/build/bin/Pipe zstd 7 512 < "$f" | cmp - "${f%.zst}.bin"
+          done
+      - name: Compare generated and retained labels under both exact tariffs
+        run: |
+          .lake/build/bin/UEffortStudy | cmp - Research/Data/UEffort.csv
+      - name: Track candidate growth and output-sensitive comparison lower bounds
+        run: |
+          .lake/build/bin/HCostStudy | cmp - Research/Data/HCost.csv

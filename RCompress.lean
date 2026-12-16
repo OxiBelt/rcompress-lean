@@ -1203,3 +1203,7 @@ import RCompress.Formats.Zstd.Reverse.DeferredPrices
 import RCompress.Formats.Zstd.Reverse.DeferredReduction
 import RCompress.Formats.Zstd.Reverse.DeferredAdmission
 import RCompress.Formats.Zstd.Reverse.DeferredRecovery
+import RCompress.Formats.Zstd.Reverse.DeferredPlanner
+import RCompress.Formats.Zstd.Reverse.DeferredWire
+import RCompress.Formats.Zstd.Reverse.DeferredStudy
+import RCompress.Algorithms.Waves.FrontierOutputCost

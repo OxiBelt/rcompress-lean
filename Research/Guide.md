@@ -994,3 +994,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Recover every normal-parse byte price](ZstdDeferredReduction.md) carries the finer internal comparison through division and final Pareto selection.
 - [Match the complete assignment and schedule product](ZstdDeferredAdmission.md) proves Pareto equality with the independent physical grammar at each permitted search depth.
 - [Emit complete frames from the deterministic ring search](ZstdDeferredRecovery.md) constructs a certified token-only planner with exact credit behavior.
+- [Reuse the reverse table across entering histories](ZstdDeferredPlanner.md) separates root settlement from a single history-independent build.
+- [Emit frames after shared table preparation](ZstdDeferredWire.md) extends shared settlement to ordered token witnesses and block choices.
+- [Separate local tag tests from whole-search work](ZstdDeferredCost.md) counts deterministic and branching proposals, retained rows and comparison bounds.
+- [A quadratic lower bound from surviving labels](WaveFrontierOutputCost.md) derives a comparison floor for the earlier list frontier and records a scaling problem.
