@@ -1,0 +1,5 @@
+last,state,feasible_triples,min_net,ties,x,y,sum
+true,0,3994,1,2,34,33,67
+false,0,3994,1,2,34,33,67
+false,1,3994,1,2,34,33,67
+false,2,3994,1,2,34,33,67

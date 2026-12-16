@@ -2631,3 +2631,25 @@ jobs:
       - name: Compare screened and joint algorithms on every short binary input
         run: |
           .lake/build/bin/YCensusStudy | cmp - Research/Data/YCensus.csv
+      - name: Compare all literal-state debits including prefix effects
+        run: |
+          .lake/build/bin/ULitStudy | cmp - Research/Data/ULit.csv
+      - name: Check match transition costs against every feasible band triple
+        run: |
+          .lake/build/bin/UMatchStudy | cmp - Research/Data/UMatch.csv
+      - name: Exercise terminal and interior columns around merged band thresholds
+        run: |
+          .lake/build/bin/UTransferStudy | cmp - Research/Data/UTransfer.csv
+      - name: Verify accumulated price credit on 135 command chains
+        run: |
+          .lake/build/bin/UPriceStudy | cmp - Research/Data/UPrice.csv
+      - name: Exercise section savings across both sequence-count field changes
+        run: |
+          .lake/build/bin/UPrefixStudy | cmp - Research/Data/UPrefix.csv
+      - name: Replay both sides of a sharp merge through the streaming decoder
+        run: |
+          .lake/build/bin/USharpStudy .lake/zstd-combine | cmp - Research/Data/USharp.csv
+          for f in .lake/zstd-combine/*.zst
+          do
+            .lake/build/bin/Pipe zstd 2 128 < "$f" | cmp - "${f%.zst}.bin"
+          done

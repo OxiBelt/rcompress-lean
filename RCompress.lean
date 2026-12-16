@@ -1161,3 +1161,9 @@ import RCompress.Formats.Zstd.Reverse.AnchorRelaxation
 import RCompress.Formats.Zstd.Reverse.AnchorPlanning
 import RCompress.Formats.Zstd.Reverse.AnchorScreen
 import RCompress.Formats.Zstd.Reverse.AnchorCensus
+import RCompress.Formats.Zstd.Reverse.MergeLiteral
+import RCompress.Formats.Zstd.Reverse.MergeMatch
+import RCompress.Formats.Zstd.Reverse.MergeTransfer
+import RCompress.Formats.Zstd.Reverse.MergeSaving
+import RCompress.Formats.Zstd.Reverse.MergePrepend
+import RCompress.Formats.Zstd.Reverse.MergeSharp

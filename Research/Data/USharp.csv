@@ -1,0 +1,3 @@
+case,n,commands,aliases,prediction_bits,actual_bits,price,frame,width4,width8,values
+before,85,5,136,59,61,19,28,24,14,4/1/1/1/1
+after,85,4,51,50,50,18,27,23,13,1/1/1/1

@@ -946,3 +946,12 @@ Each study gives its own model, scope and reproducible checks.
 - [Complete the byte certificate with a five-state fallback](ZstdAnchorPlanning.md) chooses a size-minimal assignment with unconstrained terminal history.
 - [Screen parses by strictly better feasible prices](ZstdAnchorScreen.md) retains every jointly efficient parse even when its explicit price is dominated.
 - [Recover the exact frontier after screening](ZstdAnchorCensus.md) proves equivalence to complete joint search and the independent price domain.
+
+## Eliminating equal-distance copy boundaries
+
+- [Account for the missing zero-literal command](ZstdMergeLiteral.md) bounds the net literal-column saving after reserving the prefix penalty.
+- [Bound the price of the combined match length](ZstdMergeMatch.md) checks 2,809 band pairs and lifts the result to all legal length sums.
+- [Nine net bits of credit at a copy merge](ZstdMergeTransfer.md) combines all three column charges with a reserve for the preceding entropy context.
+- [Compose savings across changing entropy states](ZstdMergeSaving.md) reserves the cost of earlier commands while accumulating nine bits per deletion.
+- [Preserve merge credit through preceding commands](ZstdMergePrepend.md) converts accumulated bit credit to a guaranteed section byte saving.
+- [Attain the nine-bit saving on a legal parse](ZstdMergeSharp.md) exhibits the exact prefix effect and both free-end minima on a common source.

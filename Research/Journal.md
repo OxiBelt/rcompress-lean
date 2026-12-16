@@ -9763,3 +9763,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdAnchorCensus.md).
 
 **Next.** Investigate structurally removing adjacent duplicate distances before optimization.
+
+## 253.31 · Account for the missing zero-literal command
+
+**Proof.** When merging equal-distance neighbors, the earlier literal count is unchanged. Removing the later zero-literal transition saves at least three net bits, or four for a terminal pair.
+
+**Evidence.** 180 terminal and interior class-code cases verify the bounds including changes of earlier-state penalty.
+[Derivation and limits](ZstdMergeLiteral.md).
+
+**Next.** Control every match-length growth case across the irregular band table.
+
+## 253.311 · Bound the price of the combined match length
+
+**Proof.** After reserving the earlier-state penalty, the match column saves at least one bit for any two legal lengths whose sum is legal. This includes the terminal exception.
+
+**Evidence.** An independent sweep over 3,994 feasible band triples per state attains one bit at lengths 34 and 33.
+[Derivation and limits](ZstdMergeMatch.md).
+
+**Next.** Combine the literal, offset and match effects, then lift the local comparison through every preceding command.
+
+## 253.312 · Nine net bits of credit at a copy merge
+
+**Proof.** Replacing (L,v,x) and (0,1,y) by (L,v,x+y) saves at least nine predicted bits including the possible penalty for changed classes. Both terminal and interior bounds have exact local witnesses.
+
+**Evidence.** 67,392 transition samples cover the terminal state and twelve interior successor classes.
+[Derivation and limits](ZstdMergeTransfer.md).
+
+**Next.** Lift the local comparison through the quotient fold and physical section rounding.
+
+## 253.313 · Compose savings across changing entropy states
+
+**Proof.** The comparison is reflexive and transitive on valid predefined command sequences. One local fusion earns nine bits plus the directed state penalty.
+
+**Evidence.** 135 repeated-copy chains include a case that spends the full two-bit penalty and leaves exactly nine bits.
+[Derivation and limits](ZstdMergeSaving.md).
+
+**Next.** Preserve the comparison on an arbitrary common prefix and derive a rounded saving.
+
+## 253.314 · Preserve merge credit through preceding commands
+
+**Proof.** Every common defaultable prefix preserves the comparison. Removing d commands saves at least d + floor(d/8) bytes plus any reduction of the count field.
+
+**Evidence.** 28 arithmetic sweeps exercise two and nine copies at fourteen prefix lengths, including 128 and 32,512 commands.
+[Derivation and limits](ZstdMergePrepend.md).
+
+**Next.** Establish an attaining full-prefix example and connect coalescing to real LZ expansions.
+
+## 253.315 · Attain the nine-bit saving on a legal parse
+
+**Proof.** Two fixed parses of 84 zeroes and a final one yield predicted bit counts 59 and 50. The minimum actual payload lengths are 19 and 18 bytes.
+
+**Evidence.** All 136 and 51 alternative assignments were checked. Both frames decoded byte for byte under Zstandard 1.5.7.
+[Derivation and limits](ZstdMergeSharp.md).
+
+**Next.** Prove token coalescing preserves expansion and the complete set of existing direct schedules.
