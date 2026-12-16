@@ -1,0 +1,8 @@
+prefix,distance,dictionary,payload,checked
+0,17,16,10,decode
+1,18,17,10,decode
+127,144,143,10,decode
+128,145,145,10,decode
+16383,16400,16400,11,decode
+16384,16401,16402,11,decode
+4611686018427387888,4611686018427387905,-,19,wire

@@ -1644,3 +1644,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Eliminate all aliases for the three-byte witness](BrotliReferenceNoAlias.md) extends uniqueness from one dictionary to all lengths and slots.
 - [The least dictionary forcing a wide static address](BrotliReferenceForced.md) attains the stronger file bound and a separate stream lower bound.
 - [Exact threshold bytes and packet replay](BrotliReferencePackets.md) makes both real dictionary files and all three payloads reproducible.
+- [Attain the largest packed payload symbolically](BrotliReferencePeak.md) proves that the 19-byte reservation cannot be reduced within the model.
+- [Specialize a dictionary order for one context](BrotliReferencePromote.md) replaces a dynamic map lookup by one stable promotion.
+- [A 64-byte saving independent of prefix representation](BrotliReferenceSurcharge.md) preserves the original length field exactly.
+- [Preserve execution for the selected reference context](BrotliReferenceExecution.md) covers both matching and rejection under arbitrary output budgets.
+- [Lower bounds conditional on a context map](BrotliReferenceMappedBounds.md) adds a compulsory 64 bytes to both dictionary minima.
+- [Achieve both bounds with a nonconstant map](BrotliReferenceMapped.md) tests the same payload on full and context-specialized files.
+- [A lookup that no map-free source can preserve across contexts](BrotliReferenceOrderWitness.md) proves a sharp limitation of single-context specialization.

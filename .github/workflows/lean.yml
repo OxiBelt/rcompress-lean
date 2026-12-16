@@ -2602,3 +2602,12 @@ jobs:
             .lake/build/bin/Pipe br-shared 1 4 serialized "$f.dict" < "$f.br" | cmp - "$f.bin"
             .lake/build/bin/Pipe br-shared 2 4 staged 1 24 serialized "$f.dict" < "$f.br" | cmp - "$f.bin"
           done
+      - name: Compare CSV outputs from LVPeakStudy through LVSwitchStudy
+        run: |
+          .lake/build/bin/LVPeakStudy | cmp - Research/Data/LVPeak.csv
+          .lake/build/bin/LVTrimStudy | cmp - Research/Data/LVTrim.csv
+          .lake/build/bin/LVClearStudy | cmp - Research/Data/LVClear.csv
+          .lake/build/bin/LVOmitStudy | cmp - Research/Data/LVOmit.csv
+          .lake/build/bin/LVLowerStudy | cmp - Research/Data/LVLower.csv
+          .lake/build/bin/LVEqualStudy | cmp - Research/Data/LVEqual.csv
+          .lake/build/bin/LVSwitchStudy | cmp - Research/Data/LVSwitch.csv

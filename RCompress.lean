@@ -1766,3 +1766,10 @@ import RCompress.Formats.Brotli.Reference.MinimumAttained
 import RCompress.Formats.Brotli.Reference.UniqueLastWord
 import RCompress.Formats.Brotli.Reference.EarliestAttained
 import RCompress.Formats.Brotli.Reference.ActualFiles
+import RCompress.Formats.Brotli.Reference.MaximumHit
+import RCompress.Formats.Brotli.Reference.ContextEnvelope
+import RCompress.Formats.Brotli.Reference.ContextCharge
+import RCompress.Formats.Brotli.Reference.OneContext
+import RCompress.Formats.Brotli.Reference.ContextFloor
+import RCompress.Formats.Brotli.Reference.SharpContext
+import RCompress.Formats.Brotli.Reference.ChangedPriority

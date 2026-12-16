@@ -15208,3 +15208,66 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliReferencePackets.md).
 
 **Next.** Attain the global 19-byte payload bound symbolically without materializing a huge prefix.
+
+## 264.18 · Attain the largest packed payload symbolically
+
+**Proof.** A valid dictionary using the maximum LZ prefix, standard word 16 at base length 24 and one custom identity transform reaches distance 2^62+1. The exact 19-byte stream decodes to that word.
+
+**Evidence.** Six smaller prefixes passed real serialization and output-limit tests. A seventh row verified only the high-distance wire against the fixed nineteen bytes.
+[Derivation and limits](BrotliReferencePeak.md).
+
+**Next.** Measure the cost of preserving a source's context map.
+
+## 264.19 · Specialize a dictionary order for one context
+
+**Proof.** Promoting the selected binding and clearing the map preserves file validity. Every new context sees exactly the former selected order.
+
+**Evidence.** Ten binding counts and all 64 context values matched an independent take-and-drop construction for 640 reorderings.
+[Derivation and limits](BrotliReferencePromote.md).
+
+**Next.** Prove the exact serialization saving, including original prefix spellings.
+
+## 264.2 · A 64-byte saving independent of prefix representation
+
+**Proof.** The selected binding order costs exactly 64 fewer bytes when a map was present and leaves the wire length unchanged otherwise. The new wire is admitted with the same prefix field.
+
+**Evidence.** Each of nine legal lengths for spelling zero passed the paired file parser in both map modes. The measured differences were zero and 64.
+[Derivation and limits](BrotliReferenceSurcharge.md).
+
+**Next.** Transfer full copy semantics and singleton optimality to the specialized source.
+
+## 264.21 · Preserve execution for the selected reference context
+
+**Proof.** Brotli copy returns the same optional history under the matching specialization. At context zero the complete SourceHit, Spelling, Beyond and Required relations are equivalent in both directions.
+
+**Evidence.** The 15,360 probes with alternating priorities matched, including 4,416 accepted copies and 10,944 rejected copies.
+[Derivation and limits](BrotliReferenceExecution.md).
+
+**Next.** Recover the exact file lower bounds conditional on enabling the context map.
+
+## 264.22 · Lower bounds conditional on a context map
+
+**Proof.** For an admitted wire with an enabled map, reaching a wide static address needs 2,229,312 bytes. Forcing one needs 2,230,081. Below the latter an ordinary alias exists for any nonempty wide hit.
+
+**Evidence.** Twelve actual files with four-, five- and nine-byte prefix fields paid exactly zero, one or five bytes over the corresponding floors.
+[Derivation and limits](BrotliReferenceMappedBounds.md).
+
+**Next.** Construct a nonconstant map attaining both bounds.
+
+## 264.23 · Achieve both bounds with a nonconstant map
+
+**Proof.** An initial selection of binding zero followed by 63 selections of the last binding gives valid mapped dictionaries attaining each conditional minimum. Both threshold streams keep the exact output-budget decision.
+
+**Evidence.** The original mapped files and their 64-byte-shorter forms decoded the same 14-byte payloads. Both short limits failed as required.
+[Derivation and limits](BrotliReferenceMapped.md).
+
+**Next.** Exhibit a lookup where two context orders cannot share one map-free source.
+
+## 264.24 · A lookup that no map-free source can preserve across contexts
+
+**Proof.** At the same ID and base length context zero returns four copies of 65 and context one returns three. A source with no map cannot implement both observations.
+
+**Evidence.** The 64 lookups matched their predicted results. Context-zero and context-one specializations used 14 and 12 bytes respectively for the three-byte word. Both cross-applied streams failed.
+[Derivation and limits](BrotliReferenceOrderWitness.md).
+
+**Next.** Use the exact online mask algebra to search real transform entries in source order.

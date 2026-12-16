@@ -1,0 +1,13 @@
+exclusive,mapped,field,size,floor,slack
+false,false,4,2229248,2229248,0
+false,false,5,2229249,2229248,1
+false,false,9,2229253,2229248,5
+false,true,4,2229312,2229312,0
+false,true,5,2229313,2229312,1
+false,true,9,2229317,2229312,5
+true,false,4,2230017,2230017,0
+true,false,5,2230018,2230017,1
+true,false,9,2230022,2230017,5
+true,true,4,2230081,2230081,0
+true,true,5,2230082,2230081,1
+true,true,9,2230086,2230081,5
