@@ -2153,3 +2153,9 @@ jobs:
       - name: Replay the decoder-first Zstandard search and count price probes
         run: |
           .lake/build/bin/ZFastStudy | cmp - Research/Data/ZFast.csv
+      - name: Enumerate nondominated cutoff policies by input and issue width
+        run: |
+          .lake/build/bin/ZPolicyStudy | cmp - Research/Data/ZPolicy.csv
+      - name: Cross-check the exact per-horizon optimum and replay witnesses
+        run: |
+          .lake/build/bin/ZFitStudy | cmp - Research/Data/ZFit.csv

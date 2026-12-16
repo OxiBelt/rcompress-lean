@@ -1009,3 +1009,5 @@ import RCompress.Formats.Zstd.Joint.PendingHybrid
 import RCompress.Formats.Zstd.Joint.PendingMerge
 import RCompress.Formats.Zstd.Joint.PendingEffort
 import RCompress.Formats.Zstd.Joint.PendingSearch
+import RCompress.Formats.Zstd.Joint.PendingPolicy
+import RCompress.Formats.Zstd.Joint.PendingOptimum

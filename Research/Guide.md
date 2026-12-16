@@ -785,3 +785,5 @@ Each study gives its own model, scope and reproducible checks.
 - [Merge shifted limits in one pass](ZstdPendingMerge.md) removes the repeated-zero failure and every other duplicate.
 - [A probe bound against early-exiting scans](ZstdPendingEffort.md) proves pointwise non-regression in price probes across all cutoffs.
 - [Test the decoder continuation before delayed prices](ZstdPendingSchedule.md) preserves exact witnesses and proves a row aggregate bound, with comparison traces at two widths.
+- [A cutoff frontier for each parser workload](ZstdPendingPolicy.md) prices merges separately and covers all cutoffs with 74 samples.
+- [How much does a single cutoff lose](ZstdPendingOptimum.md) solves the weighted per-horizon rule exactly on a fixed trace and preserves witnesses.

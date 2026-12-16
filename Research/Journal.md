@@ -8395,3 +8395,21 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPendingSchedule.md).
 
 **Next.** Account for the overhead of constructing a merge and keep separate cutoff tradeoffs by input and width.
+
+## 250.5.8 · A cutoff frontier for each parser workload
+
+**Proof.** Each horizon needs only its two extreme probe counts and the number of residual comparisons. All larger cutoffs reduce to 73. The retained representatives are feasible, cover every choice and are pairwise incomparable.
+
+**Evidence.** Twelve traces yield 246 efficient price pairs, independently compared with a grid through cutoff 89.
+[Derivation and limits](ZstdPendingPolicy.md).
+
+**Next.** Find the best possible horizon-specific rule for a given setup tariff and quantify losses from using a single cutoff.
+
+## 250.5.9 · How much does a single cutoff lose
+
+**Proof.** There are only two choices at any input position. Minimizing them independently is optimal among all functions of position. The trained rule and any replacement give the same parser outputs.
+
+**Evidence.** With eight illustrative setup prices the best per-position policy improves 24 of 96 runs, by at most 144 units on this grid.
+[Derivation and limits](ZstdPendingOptimum.md).
+
+**Next.** Move from variable bit costs to the emitted predefined-table payload in stored bytes.
