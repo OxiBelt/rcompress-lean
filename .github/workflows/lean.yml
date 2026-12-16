@@ -3385,3 +3385,18 @@ jobs:
       - name: Separate ranking and network work across 216 profiles
         run: |
           .lake/build/bin/JTotalStudy | cmp - Research/Data/JTotal.csv
+      - name: Check scalar and parallel reuse across supported match lengths
+        run: |
+          .lake/build/bin/JCalendarStudy | cmp - Research/Data/JCalendar.csv
+      - name: Check every token after a complete preset history
+        run: |
+          .lake/build/bin/JSkyGraphStudy | cmp - Research/Data/JSkyGraph.csv
+      - name: Check actual omitted edges against the general replacement test
+        run: |
+          .lake/build/bin/JSkyPickStudy | cmp - Research/Data/JSkyPick.csv
+      - name: Check both sides of the saturation threshold and replay all solutions
+        run: |
+          .lake/build/bin/JSkyPolicyStudy | cmp - Research/Data/JSkyPolicy.csv
+      - name: Exercise the extremal seeded graph through the actual selectors
+        run: |
+          .lake/build/bin/JSkyMaximumStudy | cmp - Research/Data/JSkyMaximum.csv

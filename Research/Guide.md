@@ -1215,3 +1215,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Pass boundaries through independent scan segments](DeflateSkylineSplit.md) verifies the parallel composition rule with padded leaves.
 - [Verify a five-level parallel selector](DeflateSkylineNetwork.md) covers up to 32 padded positions and preserves scalar output exactly.
 - [Count the work and depth of the padded network](DeflateSkylineCost.md) bounds the uniform scan in an abstract comparison model.
+- [Activate each span at its longest match](DeflateSkylineCalendar.md) reuses a single distance table on the way down through lengths.
+- [Characterize calendar tokens in the graph](DeflateSkylineGraph.md) retains supported literals and precisely the selected distances per length.
+- [Prove support and replacement coverage for every edge](DeflateSkylinePicker.md) discharges the two obligations of a guarded joint selector.
+- [Dispatch safely across the history threshold](DeflateSkylineSolver.md) integrates learned match reduction with exact spelling and issue prices.
+- [Realize the minimal per-length capacity in the actual solver](DeflateSkylineMaximum.md) closes the upper and lower bounds on the same graph interface.

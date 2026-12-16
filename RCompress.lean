@@ -1397,3 +1397,8 @@ import RCompress.Formats.Deflate.Learned.SkylineFrontier
 import RCompress.Formats.Deflate.Learned.SkylineSplit
 import RCompress.Formats.Deflate.Learned.SkylineNetwork
 import RCompress.Formats.Deflate.Learned.SkylineCost
+import RCompress.Formats.Deflate.Learned.SkylineCalendar
+import RCompress.Formats.Deflate.Learned.SkylineGraph
+import RCompress.Formats.Deflate.Learned.SkylinePicker
+import RCompress.Formats.Deflate.Learned.SkylineSolver
+import RCompress.Formats.Deflate.Learned.SkylineMaximum

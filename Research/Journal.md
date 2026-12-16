@@ -11887,3 +11887,48 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateSkylineCost.md).
 
 **Next.** Reuse a table across all match lengths instead of paying full setup for each one.
+
+## 254.3 · Activate each span at its longest match
+
+**Proof.** The cumulative table equals rebuilding from all active distances at each step. Scalar and parallel readouts produce exactly the same token list.
+
+**Evidence.** The 48 checks visit 312 original spans, issue 312 table updates and generate 807 tokens. Both table and ordered list agree.
+[Derivation and limits](DeflateSkylineCalendar.md).
+
+**Next.** Relate each emitted length to precisely the eligible spans.
+
+## 254.31 · Characterize calendar tokens in the graph
+
+**Proof.** After any number of activations, emitted copies correspond exactly to processed supported lengths and their cumulative distance frontiers. The scalar and parallel edge functions agree.
+
+**Evidence.** At 480 tested positions, 3,278 retained edges belong to the 7,420 eligible inputs. Both implementations agree in order. There are 120 positions with no supported edge.
+[Derivation and limits](DeflateSkylineGraph.md).
+
+**Next.** Prove that the emitted representatives cover every eligible predecessor.
+
+## 254.32 · Prove support and replacement coverage for every edge
+
+**Proof.** Every emitted edge is legal, fits the history allowance and is enabled. At positive width and sufficient saturation, every eligible graph edge has a same-length representative simulating its code and schedule.
+
+**Evidence.** Every one of 4,142 omitted edges has a usable representative under the general test. The complete input has 7,420 eligible edges.
+[Derivation and limits](DeflateSkylinePicker.md).
+
+**Next.** Use the verified selector inside the bounded solver with a fallback below saturation.
+
+## 254.33 · Dispatch safely across the history threshold
+
+**Proof.** Use the learned selector at saturation and the general guarded selector otherwise. At positive width the price set agrees with the late reference. Full depth gives exact physical and byte-oracle membership.
+
+**Evidence.** All 225 cases pass, including each side of the history guard. The 251 retained bit prices give 246 byte prices, and 30 ordered solutions differ from the original search.
+[Derivation and limits](DeflateSkylineSolver.md).
+
+**Next.** Transfer the sharp per-length cardinality bound through the complete calendar.
+
+## 254.34 · Realize the minimal per-length capacity in the actual solver
+
+**Proof.** Filtering the ordered calendar output to one length recovers its exact distance list. The upper bound holds for each length and equals the universal selector lower bound on the constructed history.
+
+**Evidence.** Both methods attain 27 copies plus the literal at width 8,194 and 26 copies plus the literal at width 8,193.
+[Derivation and limits](DeflateSkylineMaximum.md).
+
+**Next.** Avoid recomputing a list after an update that leaves all slots unchanged.
