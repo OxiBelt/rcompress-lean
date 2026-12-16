@@ -1318,3 +1318,10 @@ import RCompress.Algorithms.Waves.ProbeCoverage
 import RCompress.Algorithms.Waves.ProbeSavings
 import RCompress.Algorithms.Waves.ProbeTrade
 import RCompress.Algorithms.Waves.ProbeOptimal
+import RCompress.Algorithms.Waves.ProbeScan
+import RCompress.Algorithms.Waves.ProbeInclusion
+import RCompress.Algorithms.Waves.ProbeNormal
+import RCompress.Algorithms.Waves.ProbePermute
+import RCompress.Algorithms.Waves.ProbeFactorial
+import RCompress.Algorithms.Waves.ProbeMenu
+import RCompress.Algorithms.Waves.ProbeReduced

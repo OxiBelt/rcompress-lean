@@ -1124,3 +1124,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Bound every synthesized path and all its prices](LZProbeSavings.md) makes no-repeat coverage a cost guarantee.
 - [Optimize peak and aggregate probe regret together](LZProbeTrade.md) retains separate efficient trees for each empirical workload.
 - [Find the best aggregate price at the minimax peak](LZProbeOptimal.md) proves exact efficient membership for all deterministic competitors.
+- [Check occupancy at the first positive fee](LZProbeScan.md) stops a fee pass early when no suffix is available.
+- [Reduce adaptive probing to the all-false path](LZProbeInclusion.md) proves that one of two simple strategies uses only keys inspected by the original tree.
+- [Prove that two forms suffice for deterministic gates](LZProbeNormal.md) reduces arbitrary adaptive decisions to one header strategy or a fee permutation.
+- [Enumerate exactly the allowed fee orders](LZProbePermute.md) chooses one next edge and removes it from the remainder.
+- [Count the factorial search without duplicates](LZProbeFactorial.md) quantifies the remaining obstacle after decision-tree elimination.
+- [Synthesize from one occupancy test and all scan orders](LZProbeMenu.md) turns the structural reduction into an executable exact optimization.
+- [Equate the reduced and full probe frontiers](LZProbeReduced.md) bounds preference comparisons independently of scoring.

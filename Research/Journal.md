@@ -11176,3 +11176,66 @@ the same workload and each directory placement.
 [Derivation and limits](LZProbeOptimal.md).
 
 **Next.** Identify a structural simplification that avoids enumerating arbitrary branches.
+
+## 254.119.6.7 · Check occupancy at the first positive fee
+
+**Proof.** An ordered scan covering all edge keys computes the required vector. All-negative scans omit occupancy. At the first positive answer the suffix bit determines whether the rest of the list must be read.
+
+**Evidence.** At ten edges, direct scanning uses 14,332 probes against 22,526 for the full fee-first pass. Of 2,048 inputs, 1,022 strictly improve.
+[Derivation and limits](LZProbeScan.md).
+
+**Next.** Prove that the all-false path supplies a sufficient scan order.
+
+## 254.119.6.7.1 · Reduce adaptive probing to the all-false path
+
+**Proof.** If the blank path checks occupancy, occupancy-first is sufficient. Otherwise the first-hit scan in that path's order never requires a new key on any input.
+
+**Evidence.** For 312 trees on three edges, 192 reduce to occupancy-first and 120 to a scan. The 4,992 paths save 3,600 queries in total.
+[Derivation and limits](LZProbeInclusion.md).
+
+**Next.** Remove repeats and show that the scan order is a permutation.
+
+## 254.119.6.7.2 · Prove that two forms suffice for deterministic gates
+
+**Proof.** Every exact finite tree is weakly dominated on all observed key sets by a valid simple form. Each form computes the exact answer.
+
+**Evidence.** The 312 trees at three edges map to seven forms. Of those trees, 288 lose unnecessary probes on at least one input.
+[Derivation and limits](LZProbeNormal.md).
+
+**Next.** Enumerate the admissible permutations directly.
+
+## 254.119.6.7.3 · Enumerate exactly the allowed fee orders
+
+**Proof.** At the input list length, the recursive generator returns precisely the permutations. The statement covers membership in both directions.
+
+**Evidence.** Direct checks through seven edges see 5,040 different seven-key codes with no duplicate.
+[Derivation and limits](LZProbePermute.md).
+
+**Next.** Prove the size of the whole menu and bound enumeration costs.
+
+## 254.119.6.7.4 · Count the factorial search without duplicates
+
+**Proof.** Distinct keys yield a duplicate-free permutation list. Its length is n factorial, including the empty permutation.
+
+**Evidence.** The experiment materializes all orders through eight edges. At twelve edges the exact formula gives 479,001,601 forms including the occupancy-first option.
+[Derivation and limits](LZProbeFactorial.md).
+
+**Next.** Map these forms into exact Pareto candidates and compare with the larger oracle.
+
+## 254.119.6.7.5 · Synthesize from one occupancy test and all scan orders
+
+**Proof.** The n!+1 descriptions are distinct. Pruning their scores yields an exact frontier over arbitrary deterministic trees, including strategies outside the generated menu.
+
+**Evidence.** Complete input cubes through six edges preserve the minimax peak. At six edges the menu has 721 candidates.
+[Derivation and limits](LZProbeMenu.md).
+
+**Next.** Compare the entire set of efficient scores against the decision-tree oracle.
+
+## 254.119.6.7.6 · Equate the reduced and full probe frontiers
+
+**Proof.** Both complete frontiers have identical score membership. For m = n!+1 candidates, the comparator takes at most m(m−1) preference tests.
+
+**Evidence.** Every one of 140 comparisons agrees. Across the three-edge settings, dominance calls change from 11,410 to 225.
+[Derivation and limits](LZProbeReduced.md).
+
+**Next.** Extract the cost contribution of the first enabled key to avoid rescoring complete trees.

@@ -3135,3 +3135,24 @@ jobs:
       - name: Cross-check best aggregate cost with and without the minimax cap
         run: |
           .lake/build/bin/JAdaptiveStudy | cmp - Research/Data/JAdaptive.csv
+      - name: Compare first-hit scanning with complete fee passes
+        run: |
+          .lake/build/bin/JFirstStudy | cmp - Research/Data/JFirst.csv
+      - name: Check path inclusion for every small synthesized strategy
+        run: |
+          .lake/build/bin/JFamilyStudy | cmp - Research/Data/JFamily.csv
+      - name: Measure distinct strategy forms and strict reductions
+        run: |
+          .lake/build/bin/JNormalStudy | cmp - Research/Data/JNormal.csv
+      - name: Verify completeness and identify unique scan keys
+        run: |
+          .lake/build/bin/JOrdersStudy | cmp - Research/Data/JOrders.csv
+      - name: Check small catalogues and extrapolate exact form counts
+        run: |
+          .lake/build/bin/JVolumeStudy | cmp - Research/Data/JVolume.csv
+      - name: Check peak and total probe costs through six edges
+        run: |
+          .lake/build/bin/JCoverMenuStudy | cmp - Research/Data/JCoverMenu.csv
+      - name: Differentially check every reduced two-objective result
+        run: |
+          .lake/build/bin/JReducedStudy | cmp - Research/Data/JReduced.csv
