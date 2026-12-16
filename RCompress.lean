@@ -1014,3 +1014,6 @@ import RCompress.Formats.Zstd.Joint.PendingOptimum
 import RCompress.Algorithms.Waves.LiteralSupport
 import RCompress.Formats.Zstd.Joint.LiteralState
 import RCompress.Formats.Zstd.Joint.HeaderDistinction
+import RCompress.Formats.Zstd.Joint.HeaderHorizons
+import RCompress.Formats.Zstd.Joint.HeaderMargins
+import RCompress.Formats.Zstd.Joint.HeaderResiduals

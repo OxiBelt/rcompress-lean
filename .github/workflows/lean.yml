@@ -2168,3 +2168,12 @@ jobs:
       - name: Check every adjacent state at the last header increase
         run: |
           .lake/build/bin/ZDistStudy | cmp - Research/Data/ZDist.csv
+      - name: Compare shifted rise tests with full future headers
+        run: |
+          .lake/build/bin/ZHeaderRiseStudy | cmp - Research/Data/ZHeaderRise.csv
+      - name: Validate signed maxima against direct prefix enumeration
+        run: |
+          .lake/build/bin/ZMarginStudy | cmp - Research/Data/ZMargin.csv
+      - name: Check finite residuals against explicit future vectors
+        run: |
+          .lake/build/bin/ZResidualStudy | cmp - Research/Data/ZResidual.csv

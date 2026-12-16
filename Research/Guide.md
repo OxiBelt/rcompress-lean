@@ -790,3 +790,6 @@ Each study gives its own model, scope and reproducible checks.
 - [Which bytes must be literals](WaveLiteralSupport.md) derives exact byte support under overlap, with an explicit preset-history failure.
 - [An exact literal fee without per-label byte values](ZstdStoredLiterals.md) separates raw payload from a saturating header counter using one source-wide predicate.
 - [Why a fee band cannot replace its counter](ZstdHeaderDistinction.md) proves an exact state lower bound even with early additive credits.
+- [Only the proposed replacement’s rises matter](ZstdHeaderHorizons.md) certifies at most four probes per fee across any future horizon.
+- [Signed worst-case header differences](ZstdHeaderMargins.md) computes the exact surcharge and an attaining prefix in at most four samples.
+- [One silent class and the live rises](ZstdHeaderResiduals.md) bounds normalized continuation classes by 1+3h for horizon h and gives a constant-size equality check.

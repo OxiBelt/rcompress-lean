@@ -8440,3 +8440,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdHeaderDistinction.md).
 
 **Next.** Exploit the actual horizon and transfer the currently owed amount out of the state.
+
+## 250.6.2 · Only the proposed replacement’s rises matter
+
+**Proof.** A nonnegative step charge has a constant left segment reaching each point. At its left endpoint the opposing fee can only be smaller. Comparing there suffices.
+
+**Evidence.** 2,100 tied-price comparisons agree with exhaustive decisions. Their potential probe counts are 3,420 versus 11,033,400. Checking only the current fee would give 612 false accepts.
+[Derivation and limits](ZstdHeaderHorizons.md).
+
+**Next.** Extract the worst signed difference and a concrete prefix count attaining it.
+
+## 250.6.3 · Signed worst-case header differences
+
+**Proof.** The selected signed difference is an upper bound for every in-range prefix and is attained. Adding it to the committed price exactly decides the universal inequality.
+
+**Evidence.** 2,592 comparisons against full maximum enumeration include 549 strictly negative maxima and 622 selected witnesses above zero.
+[Derivation and limits](ZstdHeaderMargins.md).
+
+**Next.** Identify residual equivalence with a test on both signed margins and bound the number of finite-horizon classes.
+
+## 250.6.4 · One silent class and the live rises
+
+**Proof.** The two signed margins sum to zero exactly for equal increments. Sharing is preserved by an advance and decrease of the remaining horizon. Every moving count lies in the h positions before some rise.
+
+**Evidence.** For eight steps 25 representative slots suffice. Explicit future vectors reduce these to nine classes per literal meter and ten for sequences.
+[Derivation and limits](ZstdHeaderResiduals.md).
+
+**Next.** Derive exact class counts and direct indexing for the concrete rise spacing.
