@@ -8755,3 +8755,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdKeySelect.md).
 
 **Next.** Account for the active index list and synthesize complete comparison orders.
+
+## 250.9.5.9.3.3.1 · Pricing early exits and lane padding
+
+**Proof.** The sum of active widths before each plane equals the total visits to first mismatch. Each plane leaves at most w−1 inactive lanes after ideal packing.
+
+**Evidence.** Small consecutive values require 262 reads in ascending plane order and 1,284 in reverse. Moving the entropy upward changes the preferred order.
+[Derivation and limits](ZstdKeyEffort.md).
+
+**Next.** Enumerate all complete orders and retain separate efficient sets under scalar and packet costs.
+
+## 250.9.5.9.3.3.2 · All byte-plane permutations
+
+**Proof.** The generator selects one remaining plane at a time. Its membership condition is exactly permutation of the original list, and every listed order is complete.
+
+**Evidence.** All 120 orders agree with scalar filtering on seven queries in each of four rows. On the mixed 32-key row total probe costs range from 260 to 720.
+[Derivation and limits](ZstdKeyOrders.md).
+
+**Next.** Prove that repeated-plane schedules can be removed from additive Pareto searches.
+
+## 250.9.5.9.3.3.2.1 · Only first occurrences are needed
+
+**Proof.** Every duplicate test sees only candidates already known to pass it. Removing all repeats takes a subsequence of the original active-length trace. Every nonnegative additive length tariff therefore weakly improves.
+
+**Evidence.** 2,880 comparisons include up to eight redundant copies of each plane. All clean orders agree with the originals.
+[Derivation and limits](ZstdKeyNormalize.md).
+
+**Next.** Combine resource tariffs and certify Pareto coverage for every complete list.
+
+## 250.9.5.9.3.3.3 · Workload-specific plane frontiers
+
+**Proof.** First-occurrence normalization dominates repetitions across every job. Preorder pruning chooses incomparable representatives covering the infinite family with at most 120 candidates.
+
+**Evidence.** The first 108 workloads have one efficient price each. A designed eight-key control at width four admits both 11 reads in four batches and 12 reads in three.
+[Derivation and limits](ZstdKeyFrontier.md).
+
+**Next.** Prove the batch reversal and challenge greedy initial selectivity.
+
+## 250.9.5.9.3.3.3.1 · Most selective first can lose
+
+**Proof.** Of ten candidates only four survive the unique most selective plane. Every order starting there charges at least sixteen reads. A different order needs fifteen. The eight-key fixture has exactly two efficient price pairs.
+
+**Evidence.** The kernel reduces the permutation table, then the normalization lemma extends the bounds to every complete list. Five first-plane control rows confirm the extremal values.
+[Derivation and limits](ZstdKeyGreedy.md).
+
+**Next.** Apply the storage and filtering proofs to actual joint parser rows.
+
+## 250.9.5.9.4 · Find actual parser states in byte columns
+
+**Proof.** Eligibility follows from the viable suffix invariant. Filtering the columns of encoded states gives exactly the scalar position equality indices, with five payload bytes per key.
+
+**Evidence.** Three sources, two layouts and two widths show little gain from offline ordering. The uniform input saves eleven probes and no batches. The other two inputs tie the default.
+[Derivation and limits](ZstdPackingStudies.md).
+
+**Next.** Prune across unequal compact coding states using simultaneous future price bounds.

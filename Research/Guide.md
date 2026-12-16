@@ -825,3 +825,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Five octets in a fixed internal order](ZstdKeyOctets.md) converts any 40-bit word to five little-endian bytes with both round trips.
 - [Contiguous records or five byte columns](ZstdKeyColumns.md) proves equal payload lengths and exact indexed reads for two concrete ByteArray layouts.
 - [Reject by byte planes in any complete order](ZstdKeySelect.md) intersects survivor masks without changing the ordered match list.
+- [Pricing early exits and lane padding](ZstdKeyEffort.md) equates survivor counts with scalar comparisons and bounds ideal compaction losses.
+- [All byte-plane permutations](ZstdKeyOrders.md) provides a proved complete oracle of 120 five-plane schedules.
+- [Only first occurrences are needed](ZstdKeyNormalize.md) reduces arbitrary complete lists to the finite oracle with no increase in additive costs.
+- [Workload-specific plane frontiers](ZstdKeyFrontier.md) finds all efficient costs for two additive active-length tariffs, even over arbitrarily long complete orders.
+- [Most selective first can lose](ZstdKeyGreedy.md) refutes a greedy plane-choice heuristic and proves incomparable read and batch optima.
+- [Find actual parser states in byte columns](ZstdPackingStudies.md) proves state-identity lookup on live rows and compares all orders for sampled workloads.

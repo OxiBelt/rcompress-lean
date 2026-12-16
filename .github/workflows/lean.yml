@@ -2273,3 +2273,21 @@ jobs:
       - name: Test reordered, repeated and missing key columns
         run: |
           .lake/build/bin/ZKeysSelectStudy | cmp - Research/Data/ZKeysSelect.csv
+      - name: Check staged filtering across data shapes and lane widths
+        run: |
+          .lake/build/bin/ZPlaneCostStudy | cmp - Research/Data/ZPlaneCost.csv
+      - name: Check all short-circuit column permutations against scalar keys
+        run: |
+          .lake/build/bin/ZOrdersStudy | cmp - Research/Data/ZOrders.csv
+      - name: Check repeated-column normalization and trace costs
+        run: |
+          .lake/build/bin/ZKeyOnceStudy | cmp - Research/Data/ZKeyOnce.csv
+      - name: Compare column Pareto sets with pairwise elimination
+        run: |
+          .lake/build/bin/ZOrderCostsStudy | cmp - Research/Data/ZOrderCosts.csv
+      - name: Check each first-byte choice against all complete continuations
+        run: |
+          .lake/build/bin/ZGreedyGapStudy | cmp - Research/Data/ZGreedyGap.csv
+      - name: Validate packed-key comparisons and workload order tradeoffs
+        run: |
+          .lake/build/bin/ZColumnRowsStudy | cmp - Research/Data/ZColumnRows.csv

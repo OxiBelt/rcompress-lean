@@ -1049,3 +1049,9 @@ import RCompress.Formats.Zstd.Joint.PackedPosition
 import RCompress.Formats.Zstd.Joint.KeyOctets
 import RCompress.Formats.Zstd.Joint.KeyColumns
 import RCompress.Formats.Zstd.Joint.KeySelect
+import RCompress.Formats.Zstd.Joint.KeyEffort
+import RCompress.Formats.Zstd.Joint.KeyOrders
+import RCompress.Formats.Zstd.Joint.KeyNormalize
+import RCompress.Formats.Zstd.Joint.KeyFrontier
+import RCompress.Formats.Zstd.Joint.KeyGreedy
+import RCompress.Formats.Zstd.Joint.PackingStudies
