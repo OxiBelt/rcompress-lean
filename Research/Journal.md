@@ -10177,3 +10177,57 @@ the same workload and each directory placement.
 [Derivation and limits](WaveFrontierOutputCost.md).
 
 **Next.** Partition compatible candidates by a key while reproducing the same ordered frontier.
+
+## 253.454 · Partition preference tests by a compatible key
+
+**Proof.** For any preorder whose comparable inputs share a key, filtering an insertion gives the same ordered list as inserting directly into the affected bucket. Key collisions are permitted.
+
+**Evidence.** 5,916 checks exercise five key moduli, arbitrary input lists and empty buckets. 5,046 concern unchanged buckets.
+[Derivation and limits](WavePreferenceKey.md).
+
+**Next.** Keep a distinct source position for each occurrence to recover deterministic tie order.
+
+## 253.455 · Tag input occurrences without changing the order
+
+**Proof.** Lifting comparisons to the candidate component of a tagged input commutes with insertion and pruning. Erasing the ordinals returns exactly the original ordered representatives.
+
+**Evidence.** 21 repeated-list cases include 260 input occurrences and several distinct candidates with identical scores.
+[Derivation and limits](WavePreferenceTicket.md).
+
+**Next.** Prove exact per-bucket projection of the full fold and preserve the retained source order.
+
+## 253.456 · Project a complete frontier onto any bucket
+
+**Proof.** Slicing after the right fold gives the same ordered list as independently pruning that slice. Each result is a subsequence of the reversed input.
+
+**Evidence.** Thirty cases range from empty lists through 128 inputs. Separating 37 groups gives the same 37 surviving witnesses as a single list.
+[Derivation and limits](WavePreferenceSlice.md).
+
+**Next.** Construct a sparse map and verify every lookup against the slice specification.
+
+## 253.457 · Build sparse local frontiers
+
+**Proof.** Looking up any key in the folded hash table retrieves the exact ordered projection of the global frontier. Local list lengths are bounded by their input occupancy.
+
+**Evidence.** A 512-proposal sweep retains the same 89 candidates at four moduli including the constant-key case.
+[Derivation and limits](WavePreferenceTable.md).
+
+**Next.** Recover global order without comparing full witness values.
+
+## 253.458 · Reconstruct the exact global order
+
+**Proof.** Filtering the reverse traversal of indexed proposals by local survivor indices returns the identical global tagged frontier. The proof uses unique ordinals and the subsequence property.
+
+**Evidence.** With three copies of a 64-item list, value-only restoration produces 33 elements in place of 11 at every tested modulus.
+[Derivation and limits](WavePreferenceRestore.md).
+
+**Next.** Compose the two passes and check threshold-based algorithm selection.
+
+## 253.459 · Make sparse selection interchangeable with the list scan
+
+**Proof.** Indexed local pruning, ordinal restoration and projection return the same ordered list for every preorder with a compatible key. Selecting either implementation by size preserves this equality.
+
+**Evidence.** 196,605 comparisons on 21,845 input lists exercise repeated values, genuine ties and collapsed groups.
+[Derivation and limits](WavePreferenceSelect.md).
+
+**Next.** Bound the number of preference calls and account separately for reconstruction.

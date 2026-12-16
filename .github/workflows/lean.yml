@@ -2785,3 +2785,21 @@ jobs:
       - name: Track candidate growth and output-sensitive comparison lower bounds
         run: |
           .lake/build/bin/HCostStudy | cmp - Research/Data/HCost.csv
+      - name: Check locality of pruning in colliding buckets
+        run: |
+          .lake/build/bin/HKeyStudy | cmp - Research/Data/HKey.csv
+      - name: Keep the same occurrence under repeated equivalent inputs
+        run: |
+          .lake/build/bin/HIndexStudy | cmp - Research/Data/HIndex.csv
+      - name: Compare independent bucket selection to the full ordered result
+        run: |
+          .lake/build/bin/HFilterStudy | cmp - Research/Data/HFilter.csv
+      - name: Check empty, colliding and separated map lookups
+        run: |
+          .lake/build/bin/HMapStudy | cmp - Research/Data/HMap.csv
+      - name: Expose duplicate inflation from value-only restoration
+        run: |
+          .lake/build/bin/HStableStudy | cmp - Research/Data/HStable.csv
+      - name: Compare two selection strategies under three key moduli and thresholds
+        run: |
+          .lake/build/bin/HSelectStudy | cmp - Research/Data/HSelect.csv

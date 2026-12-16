@@ -998,3 +998,12 @@ Each study gives its own model, scope and reproducible checks.
 - [Emit frames after shared table preparation](ZstdDeferredWire.md) extends shared settlement to ordered token witnesses and block choices.
 - [Separate local tag tests from whole-search work](ZstdDeferredCost.md) counts deterministic and branching proposals, retained rows and comparison bounds.
 - [A quadratic lower bound from surviving labels](WaveFrontierOutputCost.md) derives a comparison floor for the earlier list frontier and records a scaling problem.
+
+## Sparse order-preserving frontier selection
+
+- [Partition preference tests by a compatible key](WavePreferenceKey.md) preserves the affected bucket and leaves every unrelated bucket unchanged.
+- [Tag input occurrences without changing the order](WavePreferenceTicket.md) keeps each source ordinal outside the preference relation.
+- [Project a complete frontier onto any bucket](WavePreferenceSlice.md) establishes order preservation and exact bucket membership.
+- [Build sparse local frontiers](WavePreferenceTable.md) constructs only occupied buckets and proves each lookup returns its specified survivors.
+- [Reconstruct the exact global order](WavePreferenceRestore.md) identifies survivors by ordinal without comparing token payloads.
+- [Make sparse selection interchangeable with the list scan](WavePreferenceSelect.md) permits arbitrary compatible codes, moduli and length cutoffs.

@@ -1207,3 +1207,9 @@ import RCompress.Formats.Zstd.Reverse.DeferredPlanner
 import RCompress.Formats.Zstd.Reverse.DeferredWire
 import RCompress.Formats.Zstd.Reverse.DeferredStudy
 import RCompress.Algorithms.Waves.FrontierOutputCost
+import RCompress.Algorithms.Waves.PreferenceKey
+import RCompress.Algorithms.Waves.PreferenceTicket
+import RCompress.Algorithms.Waves.PreferenceSlice
+import RCompress.Algorithms.Waves.PreferenceTable
+import RCompress.Algorithms.Waves.PreferenceRestore
+import RCompress.Algorithms.Waves.PreferenceSelect
