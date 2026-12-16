@@ -772,3 +772,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Joint predefined-FSE and issue search](ZstdJointBitSearch.md) combines exact explicit sequence pricing with the shared direct continuation parser.
 - [Packing the pending predefined coding key](ZstdJointClasses.md) bounds and packs the unfinished literal context in 21 bits for a single block.
 - [Pruning explicit offsets in the predefined profile](ZstdJointOffsets.md) reduces the universal coding test to one scalar offset comparison on equal lengths.
+- [Comparing unequal pending literal states](ZstdPendingPrices.md) compares pending tariffs over all possible literal prefixes with an FSE continuation penalty.
+- [A safe unequal-key continuation order](ZstdPendingOrder.md) proves that earlier literals and matches preserve the stronger pending comparison.
+- [A parser interface for unequal coding states](JointContextDominance.md) admits a position-dependent preorder on viable continuations with explicit simulation obligations.
+- [Context simulation in a circular parser](JointContextRing.md) lifts coordinate-dependent coding simulation to exact circular storage and terminal frontiers.
+- [Fewer delayed coding states during search](ZstdPendingSearch.md) applies the certified pending comparison while building suffix rows on the restricted match graph.

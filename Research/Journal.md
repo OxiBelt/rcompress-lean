@@ -8278,3 +8278,48 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdJointOffsets.md).
 
 **Next.** Compare pending states over possible earlier literals so more continuations can be pruned safely.
+
+## 250.5.1 · Comparing unequal pending literal states
+
+**Proof.** The evaluator exactly recovers the independent price and FSE class for each earlier literal count. The proposed order is reflexive, transitive and at least as permissive as comparison on identical coding keys.
+
+**Evidence.** In 41,870 paired arithmetic tests 19,740 satisfy the pending-price order and 3,220 pass identical-key comparisons. There were 48 strict immediate-price reversals.
+[Derivation and limits](ZstdPendingPrices.md).
+
+**Next.** Prove monotonicity at each earlier transition before using this order for search.
+
+## 250.5.2 · A safe unequal-key continuation order
+
+**Proof.** A surviving representative can absorb the same legal earlier edge while preserving both the direct profile and all pending literal prices. The relation permits different coding keys. A strict price reversal is checked in the kernel.
+
+**Evidence.** 15 controls reduced 3,442 label occurrences to 384 on fully populated reference rows. The study checks 25,376 pending comparisons against independent grouping.
+[Derivation and limits](ZstdPendingOrder.md).
+
+**Next.** Use the order during expansion so that smaller rows prevent many later coding offers.
+
+## 250.5.2.1 · A parser interface for unequal coding states
+
+**Proof.** A certified relation supports the predecessor step and final projection. It must preserve same-state substitutions, simulate every allowed earlier transition and protect terminal charges.
+
+**Evidence.** 352 source positions using the original order reproduced the existing selector step, including all 688 retained records.
+[Derivation and limits](JointContextDominance.md).
+
+**Next.** Carry the context-dependent invariant through circular storage.
+
+## 250.5.2.2 · Context simulation in a circular parser
+
+**Proof.** Under the interval horizon and positive width, any certified context preorder gives the correct joint price set. Instantiating the original order recovers the same stored contents, rows and final list.
+
+**Evidence.** 84 baseline controls compared all stored cells, cursor positions and task-bearing results. 366 ring cells held 1,036 labels and 110 solutions replayed.
+[Derivation and limits](JointContextRing.md).
+
+**Next.** Instantiate the complete parser with Zstandard's unresolved-literal comparison.
+
+## 250.5.3 · Fewer delayed coding states during search
+
+**Proof.** For a single block at positive width, the solver preserves the original graph domain and exact joint prices. Its selected witnesses preserve byte output and the independent variable bit score.
+
+**Evidence.** On 15 workloads at the same retained graph edges the new parser kept 326 labels against 3,231 and made 1,054 extension proposals against 5,058. Both returned the same 21 prices.
+[Derivation and limits](ZstdPendingSearch.md).
+
+**Next.** Replace the linear scan of preceding counts with a certified short set of tests at literal-band boundaries.

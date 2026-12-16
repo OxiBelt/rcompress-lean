@@ -2114,3 +2114,18 @@ jobs:
       - name: Check equal joint prices and reduced edge sets under explicit offsets
         run: |
           .lake/build/bin/ZOfferStudy | cmp - Research/Data/ZOffer.csv
+      - name: Check unequal-state savings and count reversals of immediate bit choices
+        run: |
+          .lake/build/bin/ZPricesStudy | cmp - Research/Data/ZPrices.csv
+      - name: Check pruning gains, transducer prices and a strict literal reversal
+        run: |
+          .lake/build/bin/ZOrderStudy | cmp - Research/Data/ZOrder.csv
+      - name: Check the generic simulation step against the original comparison policy
+        run: |
+          .lake/build/bin/ZRuleStudy | cmp - Research/Data/ZRule.csv
+      - name: Compare all stored rows, cursors and labels with the original policy
+        run: |
+          .lake/build/bin/ZRecStudy | cmp - Research/Data/ZRec.csv
+      - name: Check relaxed rows, fewer successor proposals and exact optimal replay prices
+        run: |
+          .lake/build/bin/ZParserStudy | cmp - Research/Data/ZParser.csv

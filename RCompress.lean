@@ -996,3 +996,8 @@ import RCompress.Formats.Zstd.Joint.BitTariff
 import RCompress.Formats.Zstd.Joint.BitSearch
 import RCompress.Formats.Zstd.Joint.BitClasses
 import RCompress.Formats.Zstd.Joint.ExplicitOffers
+import RCompress.Formats.Zstd.Joint.PendingPrices
+import RCompress.Formats.Zstd.Joint.PendingOrder
+import RCompress.Algorithms.Waves.ContextDominance
+import RCompress.Algorithms.Waves.ContextRing
+import RCompress.Formats.Zstd.Joint.PendingParser
