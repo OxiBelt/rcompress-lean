@@ -11932,3 +11932,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateSkylineMaximum.md).
 
 **Next.** Avoid recomputing a list after an update that leaves all slots unchanged.
+
+## 254.35 · Detect exact invalidation at the written slot
+
+**Proof.** Equality at the addressed slot is equivalent to equality of the complete pre-update and post-update arrays. All other positions are invariant.
+
+**Evidence.** Only 236 of 2,940 first-pass offers change a slot. The second pass changes none on the same inputs.
+[Derivation and limits](DeflateSkylineChanges.md).
+
+**Next.** Cache the latest scan and maintain a refresh credit.
+
+## 254.36 · Bound refreshes by actual slot changes
+
+**Proof.** The cached list is either absent or exactly the current scan. Total reads that recompute it plus one for a pending invalidation do not exceed slot changes.
+
+**Evidence.** Across the batched trials, 1,716 changes trigger 1,164 refreshes. There are 4,884 already-valid reads.
+[Derivation and limits](DeflateSkylineCache.md).
+
+**Next.** Carry the cache through all activation batches and disabled lengths.
+
+## 254.37 · Refresh on demand across match lengths
+
+**Proof.** After any number of activations the lazy implementation has the original bank and exactly the original token list. A disabled length updates the bank without requesting a list.
+
+**Evidence.** On 100 constant-run requests, 2,260 possible length positions and 468 representative changes yield only 70 actual refreshes. The lists contain 4,782 emitted tokens.
+[Derivation and limits](DeflateSkylineRefresh.md).
+
+**Next.** Separate the effects of common endpoints from those of changing representatives.
+
+## 254.38 · Bound scans by the smaller of spans and supported lengths
+
+**Proof.** Every span enters once. The number of refreshed lists is bounded by both the number of input spans and the number of supported lengths. Emitted copies are bounded by 256 times the width-sensitive slot count.
+
+**Evidence.** With 128 lengths and spans at width 128 the dense case requires one refresh for identical endpoints, 128 for staggered endpoints, nine for reversed distances and eight for grouped endpoints.
+[Derivation and limits](DeflateSkylineRefreshCost.md).
+
+**Next.** Lift equality through the ring parser and retain the unfavorable cases.
+
+## 254.39 · Reuse frontier scans in a complete joint parse
+
+**Proof.** The lazy picker agrees with its eager counterpart at every position. At saturation it emits at most one literal plus 256 times the slot count. The solver preserves its fallback outside saturation.
+
+**Evidence.** Each of 225 cached results agrees with both eager variants. The test separately tracks changes from the earlier baseline.
+[Derivation and limits](DeflateSkylineCachedSolver.md).
+
+**Next.** Cross-check the entire physical product, byte projection and direct replay.
+
+## 254.4 · Verify cached pricing against the full wire and schedule product
+
+**Proof.** At positive width and full graph depth, cached search recovers exactly the minimal physical bit and byte prices. Every retained witness replays with the exact task count and preserves byte suffixes.
+
+**Evidence.** The 1,260 requests enumerate 33,989 physical pairs and return 1,028 bit and 1,024 byte prices. All emitted solutions round-trip.
+[Derivation and limits](DeflateSkylinePhysical.md).
+
+**Next.** Move from one header to a portfolio of valid block alternatives.

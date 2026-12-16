@@ -3400,3 +3400,21 @@ jobs:
       - name: Exercise the extremal seeded graph through the actual selectors
         run: |
           .lake/build/bin/JSkyMaximumStudy | cmp - Research/Data/JSkyMaximum.csv
+      - name: Verify exact invalidation and repeated distance stability
+        run: |
+          .lake/build/bin/JSkyUpdatesStudy | cmp - Research/Data/JSkyUpdates.csv
+      - name: Track cache credit and batched refreshes for two scan methods
+        run: |
+          .lake/build/bin/JSkyCacheStudy | cmp - Research/Data/JSkyCache.csv
+      - name: Compare lazy and direct activation traces across 100 length requests
+        run: |
+          .lake/build/bin/JEpochStudy | cmp - Research/Data/JEpoch.csv
+      - name: Compare grouped, staggered and reversed match endpoints
+        run: |
+          .lake/build/bin/JSkyBudgetStudy | cmp - Research/Data/JSkyBudget.csv
+      - name: Compare complete cached solutions to eager scalar and tree search
+        run: |
+          .lake/build/bin/JSkyCachedStudy | cmp - Research/Data/JSkyCached.csv
+      - name: Compare 1260 full-graph requests with exhaustive spelling and schedule products
+        run: |
+          .lake/build/bin/JSkyFullStudy | cmp - Research/Data/JSkyFull.csv

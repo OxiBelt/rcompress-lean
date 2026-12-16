@@ -1220,3 +1220,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Prove support and replacement coverage for every edge](DeflateSkylinePicker.md) discharges the two obligations of a guarded joint selector.
 - [Dispatch safely across the history threshold](DeflateSkylineSolver.md) integrates learned match reduction with exact spelling and issue prices.
 - [Realize the minimal per-length capacity in the actual solver](DeflateSkylineMaximum.md) closes the upper and lower bounds on the same graph interface.
+- [Detect exact invalidation at the written slot](DeflateSkylineChanges.md) checks the old and new values only at the addressed key.
+- [Bound refreshes by actual slot changes](DeflateSkylineCache.md) stores an optional ordered frontier with a credit invariant.
+- [Refresh on demand across match lengths](DeflateSkylineRefresh.md) preserves the full activation state and ordered token output.
+- [Bound scans by the smaller of spans and supported lengths](DeflateSkylineRefreshCost.md) gives separate bounds for refresh, update and token counts.
+- [Reuse frontier scans in a complete joint parse](DeflateSkylineCachedSolver.md) preserves ordered solutions across both scalar and tree readouts.
+- [Verify cached pricing against the full wire and schedule product](DeflateSkylinePhysical.md) closes both objectives and the replay contract through the optimized path.
