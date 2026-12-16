@@ -1167,3 +1167,9 @@ import RCompress.Formats.Zstd.Reverse.MergeTransfer
 import RCompress.Formats.Zstd.Reverse.MergeSaving
 import RCompress.Formats.Zstd.Reverse.MergePrepend
 import RCompress.Formats.Zstd.Reverse.MergeSharp
+import RCompress.Formats.Zstd.Reverse.MergeCopies
+import RCompress.Formats.Zstd.Reverse.MergeProgram
+import RCompress.Formats.Zstd.Reverse.MergeBinding
+import RCompress.Formats.Zstd.Reverse.MergeGroups
+import RCompress.Formats.Zstd.Reverse.MergeCharge
+import RCompress.Formats.Zstd.Reverse.MergeMeasure

@@ -955,3 +955,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Compose savings across changing entropy states](ZstdMergeSaving.md) reserves the cost of earlier commands while accumulating nine bits per deletion.
 - [Preserve merge credit through preceding commands](ZstdMergePrepend.md) converts accumulated bit credit to a guaranteed section byte saving.
 - [Attain the nine-bit saving on a legal parse](ZstdMergeSharp.md) exhibits the exact prefix effect and both free-end minima on a common source.
+- [Fold adjacent equal-distance copies](ZstdMergeCopies.md) proves expansion preservation with an explicit output-length premise.
+- [Preserve the complete decoder plan set](ZstdMergeProgram.md) injects every old rebasing and schedule into the fused representation.
+- [Characterize the merge fixed points](ZstdMergeBinding.md) identifies certified offset traces and exact changes in command counts.
+- [Transfer entropy savings through the token fold](ZstdMergeGroups.md) handles pending literals and an arbitrary entering anchor.
+- [Emit a strictly smaller payload for every obstruction](ZstdMergeCharge.md) converts the predicted saving to a legal offset assignment and wire offer.
+- [Count merge comparisons and retained commands](ZstdMergeMeasure.md) accounts for linear local work and preserves a workload with no opportunity to merge.

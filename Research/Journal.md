@@ -9817,3 +9817,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdMergeSharp.md).
 
 **Next.** Prove token coalescing preserves expansion and the complete set of existing direct schedules.
+
+## 253.32 · Fold adjacent equal-distance copies
+
+**Proof.** A right fold combines each maximal group of adjacent copies at the same backward distance. Expansion is unchanged whenever total output fits the match-length cap.
+
+**Evidence.** 256 synthetic periodic cases agree under the Zstandard grammar. DEFLATE rejects 96 coalesced copies and the kernel verifies a specific 259-byte failure.
+[Derivation and limits](ZstdMergeCopies.md).
+
+**Next.** Transport operations and schedules while retaining every history bound.
+
+## 253.321 · Preserve the complete decoder plan set
+
+**Proof.** Every allowed program remains valid with identical operations, history allowance and schedule. The direct minimum issue count can only decrease.
+
+**Evidence.** All 3,090 distinct within-request schedules survive on 96 cases. Eight cases admit a strictly smaller issue count.
+[Derivation and limits](ZstdMergeProgram.md).
+
+**Next.** Track reduced token count and the invariant literal pool.
+
+## 253.322 · Characterize the merge fixed points
+
+**Proof.** The coalescing fold is idempotent and fixes precisely the normal token lists. Any coalescing relation preserves the literal pool, and token deletions equal command deletions.
+
+**Evidence.** The structural census checks 19,531 strings with 22,266 deleted tokens in aggregate.
+[Derivation and limits](ZstdMergeBinding.md).
+
+**Next.** Lift the entropy comparison from a single pair to the complete fold.
+
+## 253.323 · Transfer entropy savings through the token fold
+
+**Proof.** For any legal expansion with pending literal count plus remaining length within the block bound, coalescing relates the two predicted command lists by the accumulated entropy inequality.
+
+**Evidence.** Each of three initial states produced the same 30,638-bit aggregate saving over 378 test paths. This equality is experimental.
+[Derivation and limits](ZstdMergeGroups.md).
+
+**Next.** Convert the predicted comparison into a statement about actual emitted bytes.
+
+## 253.324 · Emit a strictly smaller payload for every obstruction
+
+**Proof.** For legal dictionary-free expansion and distinct entering first two repeat slots, the folded parse admits the deterministic predicted trace. Its payload beats every assignment of the original parse whenever folding changes any token.
+
+**Evidence.** Of 46,590 parse instances, 1,672 changed. The total guaranteed saving of 1,692 bytes compares with an observed 3,398 bytes against each old fixed-parse minimum.
+[Derivation and limits](ZstdMergeCharge.md).
+
+**Next.** Account for comparisons and show that optimal parses never require a branching offset solver.
+
+## 253.325 · Count merge comparisons and retained commands
+
+**Proof.** The executable instrumented fold returns the same tokens. Its merge count equals the number of deleted copies and is bounded by the number of distance tests, at most one per token boundary.
+
+**Evidence.** At 1,024 adjacent copies the same 1,023 tests remove all but one identical distance or remove nothing on alternating distances.
+[Derivation and limits](ZstdMergeMeasure.md).
+
+**Next.** Show the complete physical price frontier can be found entirely within normal parses.

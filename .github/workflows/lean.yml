@@ -2653,3 +2653,21 @@ jobs:
           do
             .lake/build/bin/Pipe zstd 2 128 < "$f" | cmp - "${f%.zst}.bin"
           done
+      - name: Validate merged expansions and reject overlength DEFLATE copies
+        run: |
+          .lake/build/bin/UCopyStudy | cmp - Research/Data/UCopy.csv
+      - name: Compare every short direct partition before and after fusion
+        run: |
+          .lake/build/bin/UPlanStudy | cmp - Research/Data/UPlan.csv
+      - name: Check normal forms, literal pools and deletion counts on every short token string
+        run: |
+          .lake/build/bin/UBindingStudy | cmp - Research/Data/UBinding.csv
+      - name: Compare grouped prices under three entering repeat histories
+        run: |
+          .lake/build/bin/UGroupsStudy | cmp - Research/Data/UGroups.csv
+      - name: Compare fused payloads with each fixed-parse optimum and replay every change
+        run: |
+          .lake/build/bin/UChargeStudy | cmp - Research/Data/UCharge.csv
+      - name: Measure distance tests and retained commands on four token families
+        run: |
+          .lake/build/bin/UMeterStudy | cmp - Research/Data/UMeter.csv
