@@ -1614,3 +1614,15 @@ import RCompress.Formats.Zstd.Templates.Schedule.FrameCost
 import RCompress.Formats.Zstd.Templates.Schedule.LookaheadWitness
 import RCompress.Formats.Zstd.Templates.Schedule.StreamBuilder
 import RCompress.Formats.Zstd.Templates.Schedule.ScheduleVectors
+import RCompress.Formats.Zstd.Templates.Schedule.ShiftedMarks
+import RCompress.Formats.Zstd.Templates.Schedule.BoundaryPrice
+import RCompress.Formats.Zstd.Templates.Schedule.RenderSegments
+import RCompress.Formats.Zstd.Templates.Schedule.PacketPlans
+import RCompress.Formats.Zstd.Templates.Schedule.HorizonPrice
+import RCompress.Formats.Zstd.Templates.Schedule.StreamBoundary
+import RCompress.Formats.Zstd.Templates.Schedule.BudgetFrame
+import RCompress.Formats.Zstd.Templates.Schedule.WorstCase
+import RCompress.Formats.Zstd.Templates.Schedule.SpacedOptimum
+import RCompress.Formats.Zstd.Templates.Schedule.TightHorizon
+import RCompress.Formats.Zstd.Templates.Schedule.HorizonWork
+import RCompress.Formats.Zstd.Templates.Schedule.HorizonFrontier

@@ -1471,3 +1471,18 @@ Each study gives its own model, scope and reproducible checks.
 - [The scheduler recovers the entire fourteen-byte gap](ZstdScheduleTie.md) proves the optimal marks and actual emitted bytes for the local tie example.
 - [An end-to-end writer for fixed regular cuts](ZstdScheduleInput.md) covers empty input, clipped requests and concatenated independent frames.
 - [Retaining an installed book across plain blocks](ZstdScheduleVectors.md) cross-checks 255 scheduled frames and series through independent readers.
+
+## Bounded Zstandard lookahead with a tight additive guarantee
+
+- [Splitting a route at any block boundary](ZstdScheduleLink.md) composes independent countdown logs and extracts the true exit state.
+- [The exact cost envelope of one early commitment](ZstdScheduleBoundary.md) extends the two-block loss bound to arbitrary prefix and suffix lengths.
+- [Producing the same block list with local countdowns](ZstdScheduleStitch.md) proves byte-preserving composition without future suffix lengths.
+- [An incremental packet interface with one carried origin](ZstdSchedulePacket.md) needs only a nonempty batch, its predecessor and the final-batch indication.
+- [A sharp fourteen bytes per internal boundary](ZstdScheduleAdditive.md) gives a size guarantee independent of batch widths and source lengths.
+- [Dividing the block list into bounded nonempty batches](ZstdScheduleDivision.md) controls how often a commitment can cost bytes.
+- [A bounded-lookahead frame with an explicit byte guarantee](ZstdScheduleBuffered.md) translates block horizon and byte width into an end-to-end bound.
+- [Equal-width batches that never install a table](ZstdScheduleSpacers.md) constructs an adversary for every positive commitment horizon.
+- [One installation realizes the entire horizon gap](ZstdScheduleSaturation.md) proves that the per-boundary factor cannot be reduced for this batching policy.
+- [Uniform source cuts attain the byte bound](ZstdScheduleTight.md) lifts the adverse sequence to actual encoded frame lengths.
+- [How many bytes and edits must one batch accommodate](ZstdScheduleHorizon.md) bounds the logical input, winning marks and candidate writes without assuming native layout.
+- [Six workload frontiers for frame bytes, input retention and slot writes](ZstdScheduleFrontier.md) preserves the tradeoffs among 84 settings per workload without a common winner.

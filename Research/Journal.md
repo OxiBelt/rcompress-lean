@@ -13840,3 +13840,111 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdScheduleVectors.md).
 
 **Next.** Quantify the cost of committing a batch before seeing its suffix.
+
+## 259.24 · Splitting a route at any block boundary
+
+**Proof.** Two compatible routes can be joined with additive price. Every complete route can also be split, preserving its mark sequence under the countdown translation.
+
+**Evidence.** Twenty-one cut positions included empty left and right segments and preserved the exit state.
+[Derivation and limits](ZstdScheduleLink.md).
+
+**Next.** Bound the price of committing the prefix before seeing the rest.
+
+## 259.25 · The exact cost envelope of one early commitment
+
+**Proof.** Committing an optimal prefix and solving the suffix from its actual exit is at least as cheap as resetting. Even the reset comparison costs at most fourteen bytes above the unconstrained optimum.
+
+**Evidence.** In 1,600 comparisons, retaining the state strictly helped 675 times. Fifteen cases still incurred a fourteen-byte penalty with state carried.
+[Derivation and limits](ZstdScheduleBoundary.md).
+
+**Next.** Render two decisions without computing a global mark offset.
+
+## 259.26 · Producing the same block list with local countdowns
+
+**Proof.** A locally rendered prefix with the correct end indicator followed by a rendered suffix equals the full rendering with translated marks.
+
+**Evidence.** All eleven cuts of a ten-chunk mixed stream produced the identical body for the joined decision and exactly one terminal flag.
+[Derivation and limits](ZstdScheduleStitch.md).
+
+**Next.** Make the packet operation return the saved predecessor explicitly.
+
+## 259.27 · An incremental packet interface with one carried origin
+
+**Proof.** Any list of nonempty batches yields a single legal route at the sum of its successive warm-start prices. Packet output equals rendering that route globally.
+
+**Evidence.** The six replay tests include zero-length chunks, raw interruptions and up to 29 batches or 64 blocks. Each had one last flag.
+[Derivation and limits](ZstdSchedulePacket.md).
+
+**Next.** Sum the boundary penalty and intersect it with the plain-storage bound.
+
+## 259.28 · A sharp fourteen bytes per internal boundary
+
+**Proof.** For b batches the actual body lies between the unrestricted fixed-partition minimum and that minimum plus 14 max(b−1,0). It is also no larger than the plain fallback.
+
+**Evidence.** The 48 scenarios include 99 three-block batches costing 9,999 bytes versus 8,627 with full lookahead. The 1,372-byte gap exactly equals 98 times fourteen.
+[Derivation and limits](ZstdScheduleAdditive.md).
+
+**Next.** Turn the batch count into a bound in terms of a user-selected horizon.
+
+## 259.29 · Dividing the block list into bounded nonempty batches
+
+**Proof.** For a positive clipped horizon H, flattening the constructed batches restores the chunks. No batch exceeds H and at most floor((N−1)/H) internal boundaries are needed for N positive blocks.
+
+**Evidence.** Thirteen requested horizons and 258 lengths each gave the expected ceiling batch count, including zero blocks.
+[Derivation and limits](ZstdScheduleDivision.md).
+
+**Next.** Recover frame validity and the end-to-end byte bound for a regular block width.
+
+## 259.3 · A bounded-lookahead frame with an explicit byte guarantee
+
+**Proof.** For clipped width W, horizon H and input length L, the extra bytes over the full fixed-cut planner are at most 14 floor(floor(max(L−1,0)/W)/H). Every sufficiently provisioned read recovers the source.
+
+**Evidence.** The 56 checks varied width and horizon, including zero requests. Each encoded a 1,025-byte source and tested both sufficient and one-byte-short budgets.
+[Derivation and limits](ZstdScheduleBuffered.md).
+
+**Next.** Construct instances meeting the bound at arbitrary nonzero horizons.
+
+## 259.31 · Equal-width batches that never install a table
+
+**Proof.** Each batch of h spacers then one tie chunk costs exactly 41(h+1) under the local policy. The state remains empty through any number of these batches.
+
+**Evidence.** The 48 runs included horizons through 32 and nineteen batches. None emitted a table mark.
+[Derivation and limits](ZstdScheduleSpacers.md).
+
+**Next.** Construct a single cheaper full route and close the optimum with the additive inequality.
+
+## 259.31.1 · One installation realizes the entire horizon gap
+
+**Proof.** Across k+1 copies of the equal-width adversarial batch the policy's body costs exactly 14k bytes more than the optimum on the same jobs.
+
+**Evidence.** The 54 runs include 64-block horizons with nineteen batches, costing 49,856 versus 49,604 body bytes.
+[Derivation and limits](ZstdScheduleSaturation.md).
+
+**Next.** Prove that real input cutting and marker placement yield the same sharp wire gap.
+
+## 259.31.2 · Uniform source cuts attain the byte bound
+
+**Proof.** At width 38, horizon h+1 and k internal boundaries, the constructed byte string produces a buffered frame exactly 14k bytes larger than the full-lookahead frame.
+
+**Evidence.** All thirty frame pairs decoded to the same input. At horizon sixteen and seven cuts the sizes were 5,254 and 5,156.
+[Derivation and limits](ZstdScheduleTight.md).
+
+**Next.** Measure the amount of input, witness storage and slot work needed within each batch.
+
+## 259.32 · How many bytes and edits must one batch accommodate
+
+**Proof.** At horizon H and clipped block width W the current batch contains at most HW source bytes, H winning marks and 16H active edits. The ledger has 241 rows. Total active edits are invariant under grouping.
+
+**Evidence.** For width thirteen on 4,096 bytes the edit count was 1,231 at every tested horizon. Initializing a fresh ledger every batch added 76,156 slot initializations at horizon one.
+[Derivation and limits](ZstdScheduleHorizon.md).
+
+**Next.** Separate frame price, input retention and table work in a workload-specific frontier.
+
+## 259.33 · Six workload frontiers for frame bytes, input retention and slot writes
+
+**Proof.** The profile's frame price equals actual length. Its input maximum is bounded by the horizon times width. The frontier test is equivalent to no competing sample weakly improving all three coordinates and strictly improving one.
+
+**Evidence.** All 504 generated frames passed exact length and readback checks. There were 18 to 30 distinct frontier cost triples per workload.
+[Derivation and limits](ZstdScheduleFrontier.md).
+
+**Next.** Investigate initialization avoidance and counterexamples to monotone lookahead assumptions.

@@ -2405,3 +2405,17 @@ jobs:
             zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
             .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
           done
+      - name: Compare CSV outputs from KQShiftStudy through KQFrontierStudy
+        run: |
+          .lake/build/bin/KQShiftStudy | cmp - Research/Data/KQShift.csv
+          .lake/build/bin/KQSplitStudy | cmp - Research/Data/KQSplit.csv
+          .lake/build/bin/KQStitchStudy | cmp - Research/Data/KQStitch.csv
+          .lake/build/bin/KQPacksStudy | cmp - Research/Data/KQPacks.csv
+          .lake/build/bin/KQJoinStudy | cmp - Research/Data/KQJoin.csv
+          .lake/build/bin/KQBoundedStudy | cmp - Research/Data/KQBounded.csv
+          .lake/build/bin/KQCarryStudy | cmp - Research/Data/KQCarry.csv
+          .lake/build/bin/KQRegretStudy | cmp - Research/Data/KQRegret.csv
+          .lake/build/bin/KQSpacedStudy | cmp - Research/Data/KQSpaced.csv
+          .lake/build/bin/KQTightStudy | cmp - Research/Data/KQTight.csv
+          .lake/build/bin/KQHorizonStudy | cmp - Research/Data/KQHorizon.csv
+          .lake/build/bin/KQFrontierStudy | cmp - Research/Data/KQFrontier.csv
