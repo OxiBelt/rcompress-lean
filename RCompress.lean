@@ -1079,3 +1079,12 @@ import RCompress.Formats.Zstd.Joint.PrefixShape
 import RCompress.Formats.Zstd.Joint.PrefixWitness
 import RCompress.Formats.Zstd.Joint.FeasiblePrices
 import RCompress.Formats.Zstd.Joint.FeasibleSteps
+import RCompress.Formats.Zstd.Joint.CountEvents
+import RCompress.Formats.Zstd.Joint.CountCeilings
+import RCompress.Formats.Zstd.Joint.FeasibleBasis
+import RCompress.Formats.Zstd.Joint.SharedSamples
+import RCompress.Formats.Zstd.Joint.FeasibleMaximum
+import RCompress.Formats.Zstd.Joint.SampleBound
+import RCompress.Formats.Zstd.Joint.ContextLimits
+import RCompress.Formats.Zstd.Joint.TrailingSweep
+import RCompress.Formats.Zstd.Joint.OrderedContext

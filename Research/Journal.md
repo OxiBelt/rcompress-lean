@@ -9025,3 +9025,84 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdFeasibleSteps.md).
 
 **Next.** Discard most count probes while preserving a feasible witness for rejection.
+
+## 252.4 · Three positive copy-count probes
+
+**Proof.** After one incoming copy only the two later count thresholds can introduce a new left charge. A shift to an earlier equal-charge point frees source budget and does not improve the proposed replacement.
+
+**Evidence.** The first event grid covers 1,866,024 positive counts with 344 sampled values across 216 ledger pairs and horizons.
+[Derivation and limits](ZstdCountEvents.md).
+
+**Next.** Shift literal count in the opposite direction while preserving feasibility.
+
+## 252.5 · Two opposing literal thresholds
+
+**Proof.** At fixed positive copy count, a legal literal count can increase until the next right-hand header rise or source cap. The original trailing run remains permitted and disadvantage cannot fall.
+
+**Evidence.** 324 sampled responses cover 1,084,416 literal counts. In 74,938 cases a boundary is needed instead of the overall cap.
+[Derivation and limits](ZstdCountCeilings.md).
+
+**Next.** Unite the match-specific ceilings and two shared literal boundaries with the delayed-length basis.
+
+## 252.6 · A joint basis for feasible price failures
+
+**Proof.** Lower the copy count, raise the literal count, then reduce the adjacent length inside its stable segment. This preserves feasibility and never decreases the signed disadvantage.
+
+**Evidence.** All 324 decisions agree with exhaustive feasible comparisons. At horizon 32 the lists admit 719 valid triples out of 2,018 trial slots for 36 pairs.
+[Derivation and limits](ZstdFeasibleBasis.md).
+
+**Next.** Share factor evaluations across the reduced product and avoid enumerating triples.
+
+## 252.7 · At most 81 active factor entries
+
+**Proof.** Store a signed fee and its input position once per candidate. The three tables hold at most 5+3+73 entries and give exactly the original universal test.
+
+**Evidence.** All 324 reduced comparisons agree across nine horizons. At 131,072 the 36 pairs have 11,942 potential triple slots and only 1,394 factor entries.
+[Derivation and limits](ZstdSharedSamples.md).
+
+**Next.** Eliminate products within each fixed literal count by maximizing the other two coordinates.
+
+## 252.8 · Project away two context dimensions
+
+**Proof.** For each literal count, the eligible positive match counts and pending run lengths form a Cartesian product. Two attained maxima suffice, with empty projections accepted vacuously.
+
+**Evidence.** 5,880 independent signed-credit tests agree with triple scanning. Of 980 full decisions, 664 need only the preliminary test or the short-position rule.
+[Derivation and limits](ZstdFeasibleMaximum.md).
+
+**Next.** Bound the number of secondary reads and compare a shared traversal with independent scans.
+
+## 252.9 · Bound the extra filtering work
+
+**Proof.** After the preliminary checks the materialized projected method needs at most 81 factor entries and 380 eligibility tests. At most 380 entries survive those filters over the whole call.
+
+**Evidence.** At horizon 131,072 the diagnostic peak is 63 factor slots and 290 predicate tests. A smaller active product can make repeated filtering expensive.
+[Derivation and limits](ZstdSampleBound.md).
+
+**Next.** Fold the copy choices into the literal entries, then remove repeated trailing-length scans.
+
+## 252.9.1 · Collapse the copy projection
+
+**Proof.** With the literal position fixed, the largest legal copy charge is simultaneously attainable for every trailing run below the limit. No eligible copies means no constraint.
+
+**Evidence.** 1,536 signed-credit decisions agree with triple scanning on synthetic tables including empty inputs and horizons.
+[Derivation and limits](ZstdContextLimits.md).
+
+**Next.** Consume both ordered lists in one pass, carrying only a maximum over earlier trailing positions.
+
+## 252.9.2 · A single pass over strict thresholds
+
+**Proof.** Each nonfinal step consumes the earliest run or the smallest literal limit. All remaining limits admit a consumed run. No remaining run can affect a discharged limit. The step count is at most the sum of the two lengths.
+
+**Evidence.** 1,400 comparisons agree with the direct test. The 73-run and five-limit control attains 78 steps.
+[Derivation and limits](ZstdTrailingSweep.md).
+
+**Next.** Apply ordering and the sweep to the generated context tables and account for sorting and setup.
+
+## 252.9.3 · Price a sorted sweep and retain the crossover
+
+**Proof.** An insertion sort of no more than five limits needs at most ten comparisons. The delayed input is already ordered. The full test agrees with the feasible order after at most 15 copy tests, ten sorting comparisons and 78 merge steps.
+
+**Evidence.** 2,560 internal control cases preserve all decisions. The width-four horizon loses in the unit proxy. At the block limit the proxy falls from 21,559 to 12,303.
+[Derivation and limits](ZstdOrderedContext.md).
+
+**Next.** Carry this order to full parsings through an explicit terminal completion.

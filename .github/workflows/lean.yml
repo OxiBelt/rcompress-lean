@@ -2373,3 +2373,30 @@ jobs:
       - name: Preserve feasible triple dominance through live predecessor edges
         run: |
           .lake/build/bin/ZShapeLawStudy | cmp - Research/Data/ZShapeLaw.csv
+      - name: Cover positive match contexts across full prefix horizons
+        run: |
+          .lake/build/bin/ZRisesStudy | cmp - Research/Data/ZRises.csv
+      - name: Cover all literal counts on both sides of each opposing step
+        run: |
+          .lake/build/bin/ZCeilingStudy | cmp - Research/Data/ZCeiling.csv
+      - name: Cross-check reduced feasible comparisons against the full count grid
+        run: |
+          .lake/build/bin/ZBasisStudy | cmp - Research/Data/ZBasis.csv
+      - name: Compare bounded shared charges with the direct reduced test
+        run: |
+          .lake/build/bin/ZFactorSetStudy | cmp - Research/Data/ZFactorSet.csv
+      - name: Check the two independent inner maxima across signed credits
+        run: |
+          .lake/build/bin/ZMaxStudy | cmp - Research/Data/ZMax.csv
+      - name: Account for all eligibility filters before short circuits
+        run: |
+          .lake/build/bin/ZSampleCostStudy | cmp - Research/Data/ZSampleCost.csv
+      - name: Compare feasible copy maxima with whole triple tests
+        run: |
+          .lake/build/bin/ZLimitsStudy | cmp - Research/Data/ZLimits.csv
+      - name: Check ordered compatibility with ties and maximal scan length
+        run: |
+          .lake/build/bin/ZLineStudy | cmp - Research/Data/ZLine.csv
+      - name: Compare early-exiting projections with a shared ordered pass
+        run: |
+          .lake/build/bin/ZSortedStudy | cmp - Research/Data/ZSorted.csv

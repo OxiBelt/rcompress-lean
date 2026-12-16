@@ -855,3 +855,12 @@ Each study gives its own model, scope and reproducible checks.
 - [Every permitted triple has a legal witness](ZstdPrefixWitness.md) proves sufficiency through the block limit on the all-zero source.
 - [Compare only feasible incoming shapes](ZstdFeasiblePrices.md) separates a literal-only payment from all contexts still needing another entropy state.
 - [Preserve the smaller relation through a copy](ZstdFeasibleSteps.md) proves extension even after deleting the old terminal constraints.
+- [Three positive copy-count probes](ZstdCountEvents.md) moves match counts downward without breaking a feasible triple or losing a worse fee difference.
+- [Two opposing literal thresholds](ZstdCountCeilings.md) increases the literal count to a competing header boundary or the source limit.
+- [A joint basis for feasible price failures](ZstdFeasibleBasis.md) reduces each witness to at most five literal, three copy and 73 delayed-length positions.
+- [At most 81 active factor entries](ZstdSharedSamples.md) shares literal, sequence and delayed-length charges across the constrained grid.
+- [Project away two context dimensions](ZstdFeasibleMaximum.md) replaces the conditioned product by at most five pairs of maxima.
+- [Bound the extra filtering work](ZstdSampleBound.md) distinguishes factor evaluation, eligibility tests and transient list sizes.
+- [Collapse the copy projection](ZstdContextLimits.md) reduces each literal candidate to one signed amount with a strict trailing-length limit.
+- [A single pass over strict thresholds](ZstdTrailingSweep.md) checks every applicable pair with an ordered merge and one running maximum.
+- [Price a sorted sweep and retain the crossover](ZstdOrderedContext.md) bounds the component counts and records losses on short contexts.
