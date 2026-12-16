@@ -8863,3 +8863,21 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPriceDominance.md).
 
 **Next.** Combine the coding and decoder orders inside the circular parser.
+
+## 250.9.6.5 · Physical lookup laws inside the circular solver
+
+**Proof.** A reusable law separates the executable comparison from validity obligations. The independent context rule instantiates it. The search matches the complete product oracle at full admitted depth.
+
+**Evidence.** All 2,295 binary requests at three widths and three history caps agree on 2,319 solutions across 315,771 labeled products.
+[Derivation and limits](ZstdContextSolver.md).
+
+**Next.** Compare retained rows and remaining costs under shallow searches as well.
+
+## 250.9.6.6 · Pricing the actual parser rows
+
+**Proof.** Every lawful order preserves the projected frontier on the admitted route domain, even below full search depth. The returned row is bounded by input size plus one.
+
+**Evidence.** Ten bounded searches reduce summed row retention from 10,308 to 532 and proposals from 20,643 to 1,752. The new order uses 19,728 factor samples.
+[Derivation and limits](ZstdContextProfile.md).
+
+**Next.** Test the stored search as an end-to-end block encoder, then revisit correlations between context dimensions.

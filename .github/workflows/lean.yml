@@ -2309,3 +2309,9 @@ jobs:
       - name: Recheck dominance after every sampled legal predecessor
         run: |
           .lake/build/bin/ZPriorStudy | cmp - Research/Data/ZPrior.csv
+      - name: Compare price-box search against the direct physical oracle at three history caps
+        run: |
+          .lake/build/bin/ZSolverStudy | cmp - Research/Data/ZSolver.csv
+      - name: Compare shallow residual solvers and count factor workloads
+        run: |
+          .lake/build/bin/ZStatsStudy | cmp - Research/Data/ZStats.csv

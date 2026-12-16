@@ -837,3 +837,5 @@ Each study gives its own model, scope and reproducible checks.
 - [Advance a key before evaluating a context](ZstdPriceShift.md) proves the exact continuation fee after a literal or copy deposit.
 - [Close one delayed length and open another](ZstdPricePrepend.md) simulates a copy update while retaining the special terminal entropy case.
 - [Lift incoming price comparisons through the graph](ZstdPriceDominance.md) derives transition safety from viable suffixes, aligned positions and representable matches.
+- [Physical lookup laws inside the circular solver](ZstdContextSolver.md) combines compact prices, predecessor preservation, candidate filtering and actual replay.
+- [Pricing the actual parser rows](ZstdContextProfile.md) proves equivalence on restricted candidate graphs and measures additions as well as savings.
