@@ -1588,3 +1588,13 @@ Each study gives its own model, scope and reproducible checks.
 - [A synchronized scanner with early rejection](BrotliShiftOnline.md) fuses the walks and keeps just the current intersection.
 - [Bound the scanner's work and current input bytes](BrotliShiftScanBounds.md) accounts separately for paired groups and first-only suffixes.
 - [Prove the scanner returns every alias in order](BrotliShiftOnlineOracle.md) matches both normalized inference and brute-force decoder enumeration.
+- [A dense code for 67,714 residual sets](BrotliShiftPacked.md) encodes each scanner state in seventeen logical bits.
+- [Generate every mask with at most three bytes](BrotliShiftReachable.md) rules out pruning unreachable codes.
+- [Test a paused state with a three-byte suffix](BrotliShiftContinuation.md) constructs a decision experiment for each parameter.
+- [Exactly resuming at a proven source boundary](BrotliShiftAligned.md) identifies when a cut permits independent execution.
+- [A complete checkpoint for an aligned scanner](BrotliShiftResume.md) restores exact residual membership after the pause.
+- [Seventeen bits are necessary even for a yes or no answer](BrotliShiftStateMinimum.md) proves a tight lower bound on checkpoint information.
+- [An abstract binary network for constraint intersection](BrotliShiftReduction.md) separates semantic correctness from depth and work.
+- [An optimal balanced reduction for fixed constraints](BrotliShiftOptimalTree.md) minimizes joins and depth over all binary trees using the same leaves.
+- [A sharp five-stage reduction for dictionary words](BrotliShiftLanes.md) bounds the work once each side has at most 31 bytes.
+- [Four interchangeable inverse algorithms](BrotliShiftMethods.md) proves the safety of data-dependent algorithm selection.

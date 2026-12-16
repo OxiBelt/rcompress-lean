@@ -1,0 +1,4 @@
+bits,states,mergedPairs,distinguishable,witnessMax
+15,32768,34946,34946,63358
+16,65536,2178,2178,63358
+17,131072,0,0,0

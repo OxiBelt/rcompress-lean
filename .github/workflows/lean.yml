@@ -2520,3 +2520,15 @@ jobs:
           .lake/build/bin/LTOnlineStudy | cmp - Research/Data/LTOnline.csv
           .lake/build/bin/LTWorkStudy | cmp - Research/Data/LTWork.csv
           .lake/build/bin/LTLinkStudy | cmp - Research/Data/LTLink.csv
+      - name: Compare CSV outputs from LTClosedStudy through LTBriefStudy
+        run: |
+          .lake/build/bin/LTClosedStudy | cmp - Research/Data/LTClosed.csv
+          .lake/build/bin/LTReachStudy | cmp - Research/Data/LTReach.csv
+          .lake/build/bin/LTSeparationStudy | cmp - Research/Data/LTSeparation.csv
+          .lake/build/bin/LTBoundaryStudy | cmp - Research/Data/LTBoundary.csv
+          .lake/build/bin/LTStoredStudy | cmp - Research/Data/LTStored.csv
+          .lake/build/bin/LTLowerStudy | cmp - Research/Data/LTLower.csv
+          .lake/build/bin/LTProductStudy | cmp - Research/Data/LTProduct.csv
+          .lake/build/bin/LTScheduleStudy | cmp - Research/Data/LTSchedule.csv
+          .lake/build/bin/LTCostStudy | cmp - Research/Data/LTCost.csv
+          .lake/build/bin/LTBriefStudy | cmp - Research/Data/LTBrief.csv

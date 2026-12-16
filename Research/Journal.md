@@ -14731,3 +14731,93 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliShiftOnlineOracle.md).
 
 **Next.** Determine how little state can be retained between well-aligned prefix and suffix queries.
+
+## 262.1 · A dense code for 67,714 residual sets
+
+**Proof.** Packing and unpacking are mutual inverses. Transitions and folding on the finite code refine the original mask operations.
+
+**Evidence.** All 67,714 codes survived an inverse check and seven representative transitions each.
+[Derivation and limits](BrotliShiftPacked.md).
+
+**Next.** Construct actual source and target pairs for every code.
+
+## 262.11 · Generate every mask with at most three bytes
+
+**Proof.** Every mask has a source and target of equal length forming complete groups, with size between one and three. Their exact comparison yields that mask.
+
+**Evidence.** All 67,714 constructions matched both the group check and the scanner.
+[Derivation and limits](BrotliShiftReachable.md).
+
+**Next.** Make all prefixes the same length and expose a continuation that tests any desired field.
+
+## 262.12 · Test a paused state with a three-byte suffix
+
+**Proof.** Four-byte padded prefixes encode each mask. A three-byte suffix pair that permits only a chosen field turns a final yes or no answer into that field's membership test.
+
+**Evidence.** The experiment checked three separating probes for every mask, totalling 203,142 queries.
+[Derivation and limits](BrotliShiftContinuation.md).
+
+**Next.** Give a precise cut criterion for continuing a scan on general byte words.
+
+## 262.12.1 · Exactly resuming at a proven source boundary
+
+**Proof.** If the source prefix consists of complete groups, all-groups execution distributes over a suffix. Equal prefix lengths then factor the matching relation. There is a concrete failure at a partial cut.
+
+**Evidence.** All 22,324 aligned cuts agreed. Processing the two pieces independently gave 3,430 mismatches among 7,116 partial cuts.
+[Derivation and limits](BrotliShiftAligned.md).
+
+**Next.** Store the mask at an aligned pause and prove an exact resumption theorem.
+
+## 262.12.2 · A complete checkpoint for an aligned scanner
+
+**Proof.** Saving the packed row and resuming on two suffixes returns the same mask as the original whole-word scan. The existence answer is exact, including rejected prefixes.
+
+**Evidence.** All 67,714 distinct states were recovered from actual four-byte prefixes. The experiment compares 135,428 suffix continuations.
+[Derivation and limits](BrotliShiftResume.md).
+
+**Next.** Prove no smaller deterministic checkpoint can always answer the existence question.
+
+## 262.13 · Seventeen bits are necessary even for a yes or no answer
+
+**Proof.** Any correct deterministic four-plus-three protocol must distinguish 67,714 states. A fixed-width checkpoint therefore needs at least seventeen bits and the dense encoding attains this bound.
+
+**Evidence.** Truncating the dense code to sixteen bits merged 2,178 pairs. Every pair had an explicit suffix that changed the final answer.
+[Derivation and limits](BrotliShiftStateMinimum.md).
+
+**Next.** Consider parallel evaluation once complete unit constraints are known.
+
+## 262.14 · An abstract binary network for constraint intersection
+
+**Proof.** An arbitrary binary tree executes the fold of its leaves, including reordered leaves. A tree with W joins and depth D can expose at most W+1 and 2^D leaves.
+
+**Evidence.** Chains from zero through 64 fields kept the same aggregate in both directions and respected both capacity bounds.
+[Derivation and limits](BrotliShiftReduction.md).
+
+**Next.** Build a network that simultaneously attains the two lower bounds.
+
+## 262.15 · An optimal balanced reduction for fixed constraints
+
+**Proof.** Splitting at half the count gives N−1 joins for nonempty input and depth at most d whenever N ≤ 2^d. No permutation tree beats either cost.
+
+**Evidence.** All 257 lengths from zero through 256 reached the predicted work and smallest feasible depth.
+[Derivation and limits](BrotliShiftOptimalTree.md).
+
+**Next.** Lift the network to word matching and find a sharp bound for dictionary-sized inputs.
+
+## 262.16 · A sharp five-stage reduction for dictionary words
+
+**Proof.** The balanced tree produces the exact scanner result, uses at most 30 binary joins and needs at most five join stages. Thirty-one identical ASCII bytes attain both bounds in all-groups mode.
+
+**Evidence.** Across 32,768 trial queries the depth cap held. At length 31 the all-groups row totals 6,252 serial pair visits and 11,499 parallel joins.
+[Derivation and limits](BrotliShiftLanes.md).
+
+**Next.** Compare prediction, prepared queries, online scanning and balanced execution on separate query shapes.
+
+## 262.17 · Four interchangeable inverse algorithms
+
+**Proof.** Every method yields the same progression and matches the independent byte relation. Any selector using the mode and two inputs therefore preserves the entire oracle answer.
+
+**Evidence.** All four agreed on 7,680 queries. For a first-byte failure in 31 ASCII bytes the scanner inspected one pair while the tree consumed 31 leaves and 30 joins.
+[Derivation and limits](BrotliShiftMethods.md).
+
+**Next.** Apply exact inference to actual dictionary source selection, with wire price included.

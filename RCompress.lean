@@ -1713,3 +1713,13 @@ import RCompress.Formats.Brotli.Scalars.QueryComposition
 import RCompress.Formats.Brotli.Scalars.OnlineMatching
 import RCompress.Formats.Brotli.Scalars.ScanCost
 import RCompress.Formats.Brotli.Scalars.ProgressionBridge
+import RCompress.Formats.Brotli.Scalars.StateCode
+import RCompress.Formats.Brotli.Scalars.ClassWitness
+import RCompress.Formats.Brotli.Scalars.CompletionTest
+import RCompress.Formats.Brotli.Scalars.AlignedSource
+import RCompress.Formats.Brotli.Scalars.FixedCheckpoint
+import RCompress.Formats.Brotli.Scalars.MinimumMemory
+import RCompress.Formats.Brotli.Scalars.TileReduction
+import RCompress.Formats.Brotli.Scalars.ParallelConstraints
+import RCompress.Formats.Brotli.Scalars.ReductionBounds
+import RCompress.Formats.Brotli.Scalars.MatchCampaign
