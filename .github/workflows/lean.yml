@@ -3003,3 +3003,21 @@ jobs:
       - name: Track visits before early symbol checks and substitution
         run: |
           .lake/build/bin/JBridgeStudy | cmp - Research/Data/JBridge.csv
+      - name: Check probe thresholds against direct row operations
+        run: |
+          .lake/build/bin/JBillsStudy | cmp - Research/Data/JBills.csv
+      - name: Check learned fees and support at all distances
+        run: |
+          .lake/build/bin/JQuoteStudy | cmp - Research/Data/JQuote.csv
+      - name: Check mixed packed widths and boundary reads
+        run: |
+          .lake/build/bin/JSlabStudy | cmp - Research/Data/JSlab.csv
+      - name: Verify arithmetic symbol addressing and the 258 exception
+        run: |
+          .lake/build/bin/JSymbolPriceStudy | cmp - Research/Data/JSymbolPrice.csv
+      - name: Check both nibble positions and arithmetic length fees
+        run: |
+          .lake/build/bin/JNibbleStudy | cmp - Research/Data/JNibble.csv
+      - name: Compare packed table trade-offs on literal and match workloads
+        run: |
+          .lake/build/bin/JTablesStudy | cmp - Research/Data/JTables.csv

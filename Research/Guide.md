@@ -1077,3 +1077,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Select matches only among supported edges](LZGuardedSelector.md) removes an unnecessary coverage obligation for silent edges.
 - [Run conditional edge selection in a suffix ring](LZGuardedRing.md) distinguishes list equality from efficient price equality.
 - [Separate support checks from suffix visits](DeflateLearnedWork.md) bounds three work measures and records the price of extra checks.
+- [Find the break-even support cost](DeflateLearnedBreakEven.md) bounds the extra lookup charge for each workload separately.
+- [Encode eligibility in the price itself](DeflateLearnedQuote.md) separates missing fields from positive charges in a 2,454-bit layout.
+- [Read three packed arrays in 307 bytes](DeflateLearnedPacked.md) proves unaligned extraction of learned prices.
+- [Pack precharged symbols in 165 bytes](DeflateLearnedSymbols.md) shares an unaligned boundary across both copy fields.
+- [Recover prices from 158 bytes of widths](DeflateLearnedNibbles.md) proves single-byte access to each canonical width.
+- [Choose a price layout by workload](DeflateLearnedLayouts.md) derives an exact four-coordinate frontier for three readers.

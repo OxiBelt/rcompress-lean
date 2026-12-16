@@ -1274,3 +1274,9 @@ import RCompress.Algorithms.Waves.GuardedEdges
 import RCompress.Algorithms.Waves.GuardedSelector
 import RCompress.Algorithms.Waves.GuardedRing
 import RCompress.Formats.Deflate.Learned.LearnedWork
+import RCompress.Formats.Deflate.Learned.LearnedBreakEven
+import RCompress.Formats.Deflate.Learned.LearnedQuote
+import RCompress.Formats.Deflate.Learned.LearnedPacked
+import RCompress.Formats.Deflate.Learned.LearnedSymbols
+import RCompress.Formats.Deflate.Learned.LearnedNibbles
+import RCompress.Formats.Deflate.Learned.LearnedLayouts

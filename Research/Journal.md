@@ -10780,3 +10780,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedWork.md).
 
 **Next.** Derive break-even conditions and investigate combining price and support probes.
+
+## 254.115 · Find the break-even support cost
+
+**Proof.** A non-increasing visit, proposal and comparison count gives an exact additive balance against extra support probes. With positive probe growth the largest admissible integer price is the quotient of savings by extra probes.
+
+**Evidence.** All 240 thresholds pass direct comparison on both sides. Unit visit weights alone admit a positive probe price in 42 of 80 cases. Unit weights on all three avoided costs do so in 57.
+[Derivation and limits](DeflateLearnedBreakEven.md).
+
+**Next.** Share one lookup across eligibility and price computation.
+
+## 254.116 · Encode eligibility in the price itself
+
+**Proof.** Literal prices fit four bits. Length charges including extras are bounded by 20, distance charges by 28. In both cases five bits suffice with zero reserved for an absent field.
+
+**Evidence.** Five books and 171,520 probes agree with direct occupancy and the normal fee function on active inputs.
+[Derivation and limits](DeflateLearnedQuote.md).
+
+**Next.** Pack the variable-width fields and verify actual byte addressing.
+
+## 254.116.1 · Read three packed arrays in 307 bytes
+
+**Proof.** The field widths and occupancies give arrays of 128, 160 and 19 bytes. For every legal token the packed lookup equals the direct table result. Each extracted field lies in a two-byte span.
+
+**Evidence.** The packed readers pass 171,520 probes, including lengths adjacent to the final length code and the top distance band.
+[Derivation and limits](DeflateLearnedPacked.md).
+
+**Next.** Replace direct length indexing with a second level of arithmetic symbol addressing.
+
+## 254.116.2 · Pack precharged symbols in 165 bytes
+
+**Proof.** Offsetting the distance index by 29 permits one 37-byte array of five-bit charges. With 128 literal bytes it agrees with the larger table on legal tokens.
+
+**Evidence.** All 171,520 probes match, including the last length, first offset and 32 KiB endpoint.
+[Derivation and limits](DeflateLearnedSymbols.md).
+
+**Next.** Explore reading widths alone, reconstructing both extra charges on demand.
+
+## 254.116.3 · Recover prices from 158 bytes of widths
+
+**Proof.** Packing 286 literal and length widths with 30 distance widths places two fields per byte. Using the arithmetic extra counts gives the original charge for every legal token.
+
+**Evidence.** All 316 fields in each of five books pass direct extraction checks. The 171,520 token probes match the expanded reader.
+[Derivation and limits](DeflateLearnedNibbles.md).
+
+**Next.** Compare storage, byte requests, band computations and arithmetic as separate objectives.
+
+## 254.116.4 · Choose a price layout by workload
+
+**Proof.** All three layouts agree on legal input. If copies are present, each is efficient in the stated model. With no copies, the width array dominates.
+
+**Evidence.** On an eighteen-byte run at depth eighteen, 680 copy candidates expose the memory and arithmetic trade-off. A distinct-byte source requires literal probes alone.
+[Derivation and limits](DeflateLearnedLayouts.md).
+
+**Next.** Use the shared reader interface to fuse the lookup with proposal generation.
