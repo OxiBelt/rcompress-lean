@@ -3225,3 +3225,24 @@ jobs:
       - name: Verify grouped gating with stale and live suffix frontiers
         run: |
           .lake/build/bin/JBandPolicyStudy | cmp - Research/Data/JBandPolicy.csv
+      - name: Check every final alignment and trailing bytes for learned dynamic blocks
+        run: |
+          .lake/build/bin/JWireStudy | cmp - Research/Data/JWire.csv
+      - name: Check learned prices against full parse and issue products
+        run: |
+          .lake/build/bin/JProductStudy | cmp - Research/Data/JProduct.csv
+      - name: Compare entire physical frontiers including strict trade-offs
+        run: |
+          .lake/build/bin/JPhysicalStudy | cmp - Research/Data/JPhysical.csv
+      - name: Check byte projection against the physical product
+        run: |
+          .lake/build/bin/JByteFrontStudy | cmp - Research/Data/JByteFront.csv
+      - name: Check concrete 113-bit header, all prices and training aliases
+        run: |
+          .lake/build/bin/JStampStudy | cmp - Research/Data/JStamp.csv
+      - name: Enumerate small input and history splits under the rounding witness
+        run: |
+          .lake/build/bin/JMinimalStudy | cmp - Research/Data/JMinimal.csv
+      - name: Cross a seeded rounding witness with history and width changes
+        run: |
+          .lake/build/bin/JSeededStudy | cmp - Research/Data/JSeeded.csv

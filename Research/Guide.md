@@ -1154,3 +1154,13 @@ Each study gives its own model, scope and reproducible checks.
 - [Factor scheduling choices by shared coding fee](DeflateLearnedRepeatFees.md) preserves the physical distance while identifying shared price keys.
 - [Reuse one cached price for all copies in a band](DeflateLearnedFeeIndex.md) lifts a shared price table to the ordered candidate list.
 - [Fan out decisions from distinct fees to physical edges](DeflateLearnedBandPolicy.md) checks the shared suffix once at the price-key level.
+
+## Physical learned-block optimization and rounding
+
+- [Relate learned witnesses to actual block syntax](DeflateLearnedSpelling.md) separates the stored byte count from the sequence of consumed bits.
+- [Price all supported block and execution pairs](DeflateLearnedProduct.md) uses actual code lengths and independent legal issue partitions.
+- [Verify a Cartesian oracle for learned prices](DeflateLearnedWitness.md) combines independent source enumeration and legal schedule enumeration.
+- [Recover the physical byte frontier after rounding](DeflateLearnedBytes.md) establishes a second pruning step after final byte alignment.
+- [Exhibit a four-byte rounding loss](DeflateLearnedRounding.md) certifies an actual transmitted header, two streams and a complete product.
+- [Prove a sharp minimum of four combined bytes](DeflateLearnedMinimal.md) rules out any such displacement on shorter unseeded input.
+- [Reach the three-byte minimum with a preset](DeflateLearnedSeeded.md) exposes the interaction between history allowance and rounding.

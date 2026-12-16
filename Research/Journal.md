@@ -11446,3 +11446,66 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedBandPolicy.md).
 
 **Next.** Connect the selected witnesses to independent physical bit and byte objectives.
+
+## 254.12 · Relate learned witnesses to actual block syntax
+
+**Proof.** Every spelling for a fixed valid header carries a legal expansion, actual code support, exact bit count and a decoder result preserving arbitrary following bytes. The writer supplies such a spelling for every supported parse.
+
+**Evidence.** The experiment checks 905 final padding strings across thirty blocks and all eight alignment lengths. Truncating any tested stream by one byte fails.
+[Derivation and limits](DeflateLearnedSpelling.md).
+
+**Next.** Combine the independent spelling relation with an execution schedule.
+
+## 254.13 · Price all supported block and execution pairs
+
+**Proof.** A bit-and-issue price is attainable in the joint model exactly when a physical spelling and a legal schedule exist on the same path. Full graph depth gives exact efficient membership over every allowed parse.
+
+**Evidence.** Enumeration of 9,360 physical pairs over 384 requests agrees with joint search. This first corpus has only singleton or empty frontiers.
+[Derivation and limits](DeflateLearnedProduct.md).
+
+**Next.** Exercise cases with nontrivial trade-offs and prove executable oracle completeness.
+
+## 254.14 · Verify a Cartesian oracle for learned prices
+
+**Proof.** The executable product covers exactly the physical bit prices. Its quadratic filter agrees with every verified layout and jump policy on a sufficiently deep graph.
+
+**Evidence.** The run corpus includes 56 requests and 68 efficient points. Two parses of four equal bytes give 22 scheduled pairs and two efficient prices at width four.
+[Derivation and limits](DeflateLearnedWitness.md).
+
+**Next.** Project to stored bytes without losing a better physical schedule.
+
+## 254.141 · Recover the physical byte frontier after rounding
+
+**Proof.** Taking byte ceilings and pruning the bit frontier produces exactly the efficient stored sizes and issue counts. Every retained pair has a real byte spelling.
+
+**Evidence.** Across 84 cases, 101 efficient bit prices leave 97 efficient byte prices. The independent product and writer sizes agree.
+[Derivation and limits](DeflateLearnedBytes.md).
+
+**Next.** Isolate the shortest stream showing a lost efficient point.
+
+## 254.142 · Exhibit a four-byte rounding loss
+
+**Proof.** One 113-bit header admits exactly two efficient prices at width four, (122,2) and (126,1). Both occupy 16 bytes. The rounded frontier consists only of (16,1).
+
+**Evidence.** A 240-histogram sweep finds 92 cases with a strictly shorter copy spelling at the same stored size. The concrete case reproduces the two raw byte strings.
+[Derivation and limits](DeflateLearnedRounding.md).
+
+**Next.** Rule out a shorter unseeded example under the same model.
+
+## 254.143 · Prove a sharp minimum of four combined bytes
+
+**Proof.** If the preset and output have combined length at most three, all valid token paths are literals. Every efficient bit point remains efficient after rounding for any fixed book and route domain.
+
+**Evidence.** The complete split sweep finds two losses on four-byte, empty-history inputs. Both use the certified all-zero example, at widths two and four.
+[Derivation and limits](DeflateLearnedMinimal.md).
+
+**Next.** Distinguish the minimum output length when preset bytes are counted separately.
+
+## 254.144 · Reach the three-byte minimum with a preset
+
+**Proof.** Two or fewer output bytes cannot lose an efficient point under any history and fixed book. Three zero bytes after a single zero can. The two efficient bit prices are (131,3) and (134,1), both 17 bytes.
+
+**Evidence.** At width four the gap falls from two to one to zero issues as the allowance rises from one to three. Thirty threshold combinations check ordered replay and price membership.
+[Derivation and limits](DeflateLearnedSeeded.md).
+
+**Next.** Prove the largest possible issue gap at this output length.

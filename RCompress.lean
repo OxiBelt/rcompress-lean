@@ -1348,3 +1348,10 @@ import RCompress.Formats.Deflate.Learned.LearnedPolicy
 import RCompress.Formats.Deflate.Learned.LearnedRepeatFees
 import RCompress.Formats.Deflate.Learned.LearnedFeeIndex
 import RCompress.Formats.Deflate.Learned.LearnedBandPolicy
+import RCompress.Formats.Deflate.Learned.LearnedFrontier
+import RCompress.Formats.Deflate.Learned.LearnedProduct
+import RCompress.Formats.Deflate.Learned.LearnedWitness
+import RCompress.Formats.Deflate.Learned.LearnedBytes
+import RCompress.Formats.Deflate.Learned.LearnedRounding
+import RCompress.Formats.Deflate.Learned.LearnedMinimal
+import RCompress.Formats.Deflate.Learned.LearnedRoundedLoss
