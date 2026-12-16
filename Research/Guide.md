@@ -834,3 +834,6 @@ Each study gives its own model, scope and reproducible checks.
 - [A box of incoming price contexts](ZstdPriceContext.md) compares unequal residual states over conservative budgets for literals, matches and the unfinished length.
 - [Three maxima in at most 81 samples](ZstdPriceFactors.md) finds independent worst-case literal, sequence and delayed-length differences.
 - [The worst independent triple is executable](ZstdPriceMaxima.md) reduces the universal three-parameter test to one signed sum and matching status.
+- [Advance a key before evaluating a context](ZstdPriceShift.md) proves the exact continuation fee after a literal or copy deposit.
+- [Close one delayed length and open another](ZstdPricePrepend.md) simulates a copy update while retaining the special terminal entropy case.
+- [Lift incoming price comparisons through the graph](ZstdPriceDominance.md) derives transition safety from viable suffixes, aligned positions and representable matches.

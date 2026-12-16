@@ -2300,3 +2300,12 @@ jobs:
       - name: Check price corners against a Cartesian oracle and restricted prefixes
         run: |
           .lake/build/bin/ZCornersStudy | cmp - Research/Data/ZCorners.csv
+      - name: Cross-check both header shifts through future budgets
+        run: |
+          .lake/build/bin/ZShiftStudy | cmp - Research/Data/ZShift.csv
+      - name: Check copy transitions on both sides of entropy initialization
+        run: |
+          .lake/build/bin/ZCarryStudy | cmp - Research/Data/ZCarry.csv
+      - name: Recheck dominance after every sampled legal predecessor
+        run: |
+          .lake/build/bin/ZPriorStudy | cmp - Research/Data/ZPrior.csv

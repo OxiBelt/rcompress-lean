@@ -8836,3 +8836,30 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdPriceMaxima.md).
 
 **Next.** Prove that the price comparison survives prepending actual literals and copies.
+
+## 250.9.6.2 · Advance a key before evaluating a context
+
+**Proof.** The increment already paid plus the future rise from the updated key equals the original rise at the combined count. Prepending a literal shifts both total and adjacent literal counts by one.
+
+**Evidence.** 13,608 deposits and continuations agree across two source classes, seven horizons and both kinds of advance.
+[Derivation and limits](ZstdPriceShift.md).
+
+**Next.** Analyze the entropy transition when a copy commits the delayed length.
+
+## 250.9.6.3 · Close one delayed length and open another
+
+**Proof.** Resolving a prepended copy is a class-label update without the separate raw literal charge. For terminal status, both old resolved classes agree. Otherwise valid classes use the existing monotone entropy transition.
+
+**Evidence.** 11,520 direct transition comparisons agree on state and price across the two source classes, four suffix shapes and five copy lengths.
+[Derivation and limits](ZstdPricePrepend.md).
+
+**Next.** Combine the literal and copy proofs with actual path and decoder invariants.
+
+## 250.9.6.4 · Lift incoming price comparisons through the graph
+
+**Proof.** Backward extension preserves the box relation. A literal shifts two context coordinates. A match resets the adjacent length and consumes one of the older sequence positions.
+
+**Evidence.** 1,453 accepted price comparisons survive a sampled legal extension, including 686 unequal coding states.
+[Derivation and limits](ZstdPriceDominance.md).
+
+**Next.** Combine the coding and decoder orders inside the circular parser.

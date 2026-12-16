@@ -1058,3 +1058,6 @@ import RCompress.Formats.Zstd.Joint.PackingStudies
 import RCompress.Formats.Zstd.Joint.PriceContext
 import RCompress.Formats.Zstd.Joint.PriceFactors
 import RCompress.Formats.Zstd.Joint.PriceMaxima
+import RCompress.Formats.Zstd.Joint.PriceShift
+import RCompress.Formats.Zstd.Joint.PricePrepend
+import RCompress.Formats.Zstd.Joint.PriceDominance
