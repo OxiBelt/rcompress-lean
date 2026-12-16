@@ -1138,3 +1138,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Prepend a probe to a ranked suffix](LZProbeTransfer.md) updates the peak and sum using only unresolved samples.
 - [Merge efficient suffix orders exactly](LZProbeRankStep.md) proves one Pareto step for the remaining-key recurrence.
 - [Bound the recursive rank frontier](LZProbeRankRecursion.md) keeps a witness for each efficient peak without a fixed winner.
+- [Recover pending samples from the remaining keys](LZProbeRemainder.md) removes prefix order from the state definition.
+- [Enumerate unique remaining sets](LZProbeSubsets.md) uses canonical subsequences to avoid permutations of subproblem keys.
+- [Tabulate by the number of remaining edges](LZProbeTabulation.md) reuses only the preceding layer of answer lists.
+- [Count subproblem transitions independently of lookup](LZProbeCellCount.md) proves n×2^(n−1) child lookups for positive n.

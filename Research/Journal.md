@@ -11302,3 +11302,39 @@ the same workload and each directory placement.
 [Derivation and limits](LZProbeRankRecursion.md).
 
 **Next.** Share results among prefixes that leave the same untested keys.
+
+## 254.119.6.7.9.4 · Recover pending samples from the remaining keys
+
+**Proof.** A sample remains exactly when all its positive edge keys are untested. Erasing one remaining key gives the same stable list as filtering out that key's successful samples.
+
+**Evidence.** All prefixes of all permutations through six keys agree. At six keys the 5,040 prefix states preserve order and multiplicity, including duplicate blank observations.
+[Derivation and limits](LZProbeRemainder.md).
+
+**Next.** Enumerate only distinct remaining sets in canonical order.
+
+## 254.119.6.7.9.5 · Enumerate unique remaining sets
+
+**Proof.** The generator returns every sublist of the original order, has length 2^n and has no duplicates when the source keys are distinct.
+
+**Evidence.** The dimension sweep through thirteen checks count, layer symmetry and the total number of outgoing child choices. At twelve, 4,096 sets have peak layer size 924.
+[Derivation and limits](LZProbeSubsets.md).
+
+**Next.** Prove the rolling two-layer program correct for the entire subset lattice.
+
+## 254.119.6.7.9.6 · Tabulate by the number of remaining edges
+
+**Proof.** Every cell solves the rank problem for its canonical sublist and exactly the corresponding pending samples. The final cell gives the full workload frontier.
+
+**Evidence.** Through ten edges every retained order achieves its reported score. The table and recursion agree through six edges, including the strict trade-off.
+[Derivation and limits](LZProbeTabulation.md).
+
+**Next.** Bound the number of dependencies and the cost of searching a layer.
+
+## 254.119.6.7.9.7 · Count subproblem transitions independently of lookup
+
+**Proof.** Twice the sum of subset sizes is n times 2^n. Each linear child lookup compares at most the length of its layer, bounded by 2^n.
+
+**Evidence.** At eleven edges, 11,264 child lookups require 1,945,570 list-key equality tests in this table order.
+[Derivation and limits](LZProbeCellCount.md).
+
+**Next.** Replace list-key comparisons with a bitmask index and prove dependency order.

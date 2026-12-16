@@ -3177,3 +3177,15 @@ jobs:
       - name: Check recursive Pareto pruning with a strict ranking trade-off
         run: |
           .lake/build/bin/JRecStudy | cmp - Research/Data/JRec.csv
+      - name: Verify stable filtering with different query prefixes
+        run: |
+          .lake/build/bin/JFilterStudy | cmp - Research/Data/JFilter.csv
+      - name: Check subset layer cardinalities and transition sums
+        run: |
+          .lake/build/bin/JSubsetsStudy | cmp - Research/Data/JSubsets.csv
+      - name: Check rolling subset layers and their realized rankings
+        run: |
+          .lake/build/bin/JDPStudy | cmp - Research/Data/JDP.csv
+      - name: Separate transition counts from position lookup work
+        run: |
+          .lake/build/bin/JStateCostStudy | cmp - Research/Data/JStateCost.csv

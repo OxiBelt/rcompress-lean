@@ -1332,3 +1332,7 @@ import RCompress.Algorithms.Waves.ProbeWorkloads
 import RCompress.Algorithms.Waves.ProbeTransfer
 import RCompress.Algorithms.Waves.ProbeRankStep
 import RCompress.Algorithms.Waves.ProbeRankRecursion
+import RCompress.Algorithms.Waves.ProbeRemainder
+import RCompress.Algorithms.Waves.ProbeSubsets
+import RCompress.Algorithms.Waves.ProbeTabulation
+import RCompress.Algorithms.Waves.ProbeCellCount
