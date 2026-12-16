@@ -1756,3 +1756,13 @@ import RCompress.Formats.Brotli.Reference.MinimumFile
 import RCompress.Formats.Brotli.Reference.UniqueTables
 import RCompress.Formats.Brotli.Reference.RepeatedBinding
 import RCompress.Formats.Brotli.Reference.EarliestFloor
+import RCompress.Formats.Brotli.Reference.CompactData
+import RCompress.Formats.Brotli.Reference.FinalOperation
+import RCompress.Formats.Brotli.Reference.ThresholdTables
+import RCompress.Formats.Brotli.Reference.ExactFileSizes
+import RCompress.Formats.Brotli.Reference.CompiledSlots
+import RCompress.Formats.Brotli.Reference.LastAddress
+import RCompress.Formats.Brotli.Reference.MinimumAttained
+import RCompress.Formats.Brotli.Reference.UniqueLastWord
+import RCompress.Formats.Brotli.Reference.EarliestAttained
+import RCompress.Formats.Brotli.Reference.ActualFiles

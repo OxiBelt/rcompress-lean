@@ -2582,3 +2582,23 @@ jobs:
           .lake/build/bin/LVUniqueStudy | cmp - Research/Data/LVUnique.csv
           .lake/build/bin/LVRepeatStudy | cmp - Research/Data/LVRepeat.csv
           .lake/build/bin/LVFirstStudy | cmp - Research/Data/LVFirst.csv
+      - name: Compare CSV outputs from LVDataStudy through LVProofStudy
+        run: |
+          .lake/build/bin/LVDataStudy | cmp - Research/Data/LVData.csv
+          .lake/build/bin/LVRecipeStudy | cmp - Research/Data/LVRecipe.csv
+          .lake/build/bin/LVFilesStudy | cmp - Research/Data/LVFiles.csv
+          .lake/build/bin/LVPackedStudy | cmp - Research/Data/LVPacked.csv
+          .lake/build/bin/LVCompileStudy | cmp - Research/Data/LVCompile.csv
+          .lake/build/bin/LVOffsetStudy | cmp - Research/Data/LVOffset.csv
+          .lake/build/bin/LVAnyStudy | cmp - Research/Data/LVAny.csv
+          .lake/build/bin/LVTargetStudy | cmp - Research/Data/LVTarget.csv
+          .lake/build/bin/LVProofStudy | cmp - Research/Data/LVProof.csv
+      - name: Recover three exact outputs by full and staged packet decoders
+        run: |
+          .lake/build/bin/LVRealStudy .lake/required | cmp - Research/Data/LVReal.csv
+          for name in earlier alias unique
+          do
+            f=".lake/required/$name"
+            .lake/build/bin/Pipe br-shared 1 4 serialized "$f.dict" < "$f.br" | cmp - "$f.bin"
+            .lake/build/bin/Pipe br-shared 2 4 staged 1 24 serialized "$f.dict" < "$f.br" | cmp - "$f.bin"
+          done

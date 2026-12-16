@@ -1634,3 +1634,13 @@ Each study gives its own model, scope and reproducible checks.
 - [Near the floor every resolved dictionary is identical](BrotliReferenceCoincidence.md) accounts for sharing and context permutations.
 - [Recover an ordinary spelling from repeated bindings](BrotliReferenceAliases.md) proves that a wide hit need not require a wide encoding.
 - [When an extended static distance is compulsory](BrotliReferenceNecessity.md) raises the lower bound by exactly one full transform-bank charge.
+- [A compact full word list with one distinguished position](BrotliReferenceWords.md) spends exactly the required word bytes.
+- [Two full recipe banks at the same minimum charge](BrotliReferenceLast.md) changes the final transform without introducing parameters or affixes.
+- [Share one population across all 64 bindings](BrotliReferenceFixture.md) constructs the repeated and distinguished terminal orders.
+- [Serialize the threshold dictionaries exactly](BrotliReferencePacked.md) proves both file lengths with the same four-byte prefix-length field.
+- [Locate the only three-byte target inside a full bank](BrotliReferenceLocal.md) proves an exact lookup formula for both bank variants.
+- [Prove the global final ID by induction over bindings](BrotliReferenceAddress.md) relates the constructed files to the actual static lookup relation.
+- [The least dictionary admitting a wide static hit](BrotliReferenceAttained.md) proves sharpness while exhibiting a cheaper ordinary encoding.
+- [Eliminate all aliases for the three-byte witness](BrotliReferenceNoAlias.md) extends uniqueness from one dictionary to all lengths and slots.
+- [The least dictionary forcing a wide static address](BrotliReferenceForced.md) attains the stronger file bound and a separate stream lower bound.
+- [Exact threshold bytes and packet replay](BrotliReferencePackets.md) makes both real dictionary files and all three payloads reproducible.

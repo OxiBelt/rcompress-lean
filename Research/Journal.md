@@ -15118,3 +15118,93 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliReferenceNecessity.md).
 
 **Next.** Construct actual serialized files attaining both lower bounds.
+
+## 264.1 · A compact full word list with one distinguished position
+
+**Proof.** The proposed list is valid, has 32,768 four-byte slots and zero capacity at every other admissible base length. Its serialization costs 131,100 bytes.
+
+**Evidence.** All 32,768 word lookups matched their predicted bytes. Exactly one yielded four copies of 65.
+[Derivation and limits](BrotliReferenceWords.md).
+
+**Next.** Build the cheapest full transform bank and change only its last action.
+
+## 264.11 · Two full recipe banks at the same minimum charge
+
+**Proof.** Both banks have 255 valid entries, an empty parameter array and a 769-byte serialization. They differ in the last entry only.
+
+**Evidence.** Expanding both banks yielded 255 identities in one and 254 identities followed by one omission in the other.
+[Derivation and limits](BrotliReferenceLast.md).
+
+**Next.** Attach the two versions to selected bindings and calculate total capacity.
+
+## 264.11.1 · Share one population across all 64 bindings
+
+**Proof.** Both table sets are valid. Each expanded binding has 8,355,840 four-byte slots and the actual order is 63 identical dictionaries followed by the chosen terminal one.
+
+**Evidence.** Both cases reached 534,773,760 total addresses. The last result was four bytes with the original bank and three with the modified bank.
+[Derivation and limits](BrotliReferenceFixture.md).
+
+**Next.** Build the two minimal dictionary files including the exact LZ prefix.
+
+## 264.11.2 · Serialize the threshold dictionaries exactly
+
+**Proof.** Both examples are valid serialized files in either prefix profile. Their lengths are exactly 2,229,248 and 2,230,017. Their final ID has distance 536,871,001.
+
+**Evidence.** The full parser recovered both files, including table sections of 132,001 and 132,770 bytes.
+[Derivation and limits](BrotliReferencePacked.md).
+
+**Next.** Prove the exact byte output at every relevant local index.
+
+## 264.12 · Locate the only three-byte target inside a full bank
+
+**Proof.** The local word index is the remainder modulo 32,768 and the rank is the quotient. In the altered bank only ID 8,355,839 gives [65,65,65]. Every unaltered result has length four.
+
+**Evidence.** The 68,584 local probes include all 32,768 positions of the final rank in both banks. Exactly one produced the desired target.
+[Derivation and limits](BrotliReferenceLocal.md).
+
+**Next.** Lift the local formula to every possible terminal binding count.
+
+## 264.13 · Prove the global final ID by induction over bindings
+
+**Proof.** With k ordinary leading dictionaries the target occurs at (k+1)·8,355,840−1. Both 64-binding files produce valid initial wide hits and 14-byte singleton streams.
+
+**Evidence.** Across 128 binding-count and variant combinations at the fixed prefix, only the 64-binding rows selected an extended header.
+[Derivation and limits](BrotliReferenceAddress.md).
+
+**Next.** Attain the first lower bound and exhibit a cheaper ordinary alias.
+
+## 264.14 · The least dictionary admitting a wide static hit
+
+**Proof.** The 2,229,248-byte construction attains the universal lower bound. Its last four-byte word can also be produced at distance 2,130,009 with a 12-byte ordinary stream.
+
+**Evidence.** Four different IDs produced the same four octets at costs 12, 12, 13 and 14 bytes. All rejected a three-byte output limit.
+[Derivation and limits](BrotliReferenceAttained.md).
+
+**Next.** Show that the more expensive two-bank construction prevents every earlier alias.
+
+## 264.15 · Eliminate all aliases for the three-byte witness
+
+**Proof.** Any source hit for [65,65,65] in the two-bank construction has base length four and global ID 534,773,759.
+
+**Evidence.** Of 448 targeted address probes only the terminal ID gave the word. All 27 other base lengths had zero address mass.
+[Derivation and limits](BrotliReferenceNoAlias.md).
+
+**Next.** Combine uniqueness with the dictionary and payload lower bounds.
+
+## 264.16 · The least dictionary forcing a wide static address
+
+**Proof.** The two-bank dictionary is minimal under Required. Every singleton spelling for the target uses the extended profile and needs at least 14 bytes, even if the base length is free.
+
+**Evidence.** The symbol oracle found 64 extended choices at the witness address, no ordinary ones and exactly four minimizing 14-byte spellings.
+[Derivation and limits](BrotliReferenceForced.md).
+
+**Next.** Publish reproducible dictionary and compressed-byte fixtures for both thresholds.
+
+## 264.17 · Exact threshold bytes and packet replay
+
+**Proof.** The byte lists for both late references and the early alias are fixed by equality to the verified writer. Decoding succeeds exactly when the required output budget is available.
+
+**Evidence.** All three wires passed the complete decoder, one-byte packet reads and staged decoding. The insufficient-budget checks rejected.
+[Derivation and limits](BrotliReferencePackets.md).
+
+**Next.** Attain the global 19-byte payload bound symbolically without materializing a huge prefix.
