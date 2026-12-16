@@ -3093,3 +3093,27 @@ jobs:
       - name: Cross twelve fused strategies and replay final dynamic blocks
         run: |
           .lake/build/bin/JOrbitStudy | cmp - Research/Data/JOrbit.csv
+      - name: Check certificate tests against every indistinguishable alternative
+        run: |
+          .lake/build/bin/JExistStudy | cmp - Research/Data/JExist.csv
+      - name: Compare minimum certificate prices to exhaustive masks
+        run: |
+          .lake/build/bin/JFloorStudy | cmp - Research/Data/JFloor.csv
+      - name: Separate peak and aggregate regret over complete probe cubes
+        run: |
+          .lake/build/bin/JRegretStudy | cmp - Research/Data/JRegret.csv
+      - name: Check transcript capture with repetition and omission
+        run: |
+          .lake/build/bin/JChoiceStudy | cmp - Research/Data/JChoice.csv
+      - name: Expose repeated last queries and their first appearances
+        run: |
+          .lake/build/bin/JLookStudy | cmp - Research/Data/JLook.csv
+      - name: Check adaptive prefix strategies against singleton challenges
+        run: |
+          .lake/build/bin/JMinimaxStudy | cmp - Research/Data/JMinimax.csv
+      - name: Check both trees and their exact query paths
+        run: |
+          .lake/build/bin/JStrategiesStudy | cmp - Research/Data/JStrategies.csv
+      - name: Check the optimal selector and aggregate-cost reversals
+        run: |
+          .lake/build/bin/JCompareStudy | cmp - Research/Data/JCompare.csv

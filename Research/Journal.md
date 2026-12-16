@@ -11050,3 +11050,75 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedSweep.md).
 
 **Next.** Measure the intrinsic price of discovering which local pairs of predicates to test.
+
+## 254.119.4 · Characterize what a suffix gate must observe
+
+**Proof.** For arbitrary independent bits, a partial observation fixes the output vector exactly if it proves an empty suffix, or reveals all edge bits plus either the suffix bit or universal edge failure.
+
+**Evidence.** Of 21,844 input and observation pairs, 5,602 determine the complete answer. Fourteen omit the suffix bit.
+[Derivation and limits](LZProbeCertificates.md).
+
+**Next.** Assign different costs to shared and individual observations.
+
+## 254.119.5 · Price the least evidence in hindsight
+
+**Proof.** With a header price H and per-edge price A, the best certificate either pays for a false header, all edges when all are false, or all keys. A constructed witness meets the bound on every input.
+
+**Evidence.** All 3,570 priced inputs through seven edges agree with exhaustive minimization over visibility masks. Zero prices are included.
+[Derivation and limits](LZProbeMinimum.md).
+
+**Next.** Compare online strategies against this input-specific lower bound.
+
+## 254.119.6 · Bound the cost of choosing the first test
+
+**Proof.** Testing occupancy first has additive regret at most H. Checking all edge bits first has regret at most nA. Both strategies return valid evidence on all inputs.
+
+**Evidence.** The measured maxima equal both bounds over complete input cubes through ten edges and six price settings.
+[Derivation and limits](LZProbeRegret.md).
+
+**Next.** Model arbitrary adaptive strategies that decide their next observation from previous answers.
+
+## 254.119.6.1 · Derive causal query paths from decision trees
+
+**Proof.** Every exact finite decision tree produces a certificate. Agreement on an executed prefix forces the same next question, and agreement on a whole path fixes the output.
+
+**Evidence.** The study checks omitted, repeated and reordered keys for all input pairs through five edges.
+[Derivation and limits](LZProbeTranscript.md).
+
+**Next.** Find the last first occurrence even when the path repeats observations.
+
+## 254.119.6.2 · Find the last new question
+
+**Proof.** Every nonempty finite trace has a last first occurrence. Changing only that key preserves every distinct question on the original path through this occurrence.
+
+**Evidence.** Among 87,380 nonempty words of length at most eight on four keys, 74,260 end in a repeated key.
+[Derivation and limits](LZProbeLast.md).
+
+**Next.** Use a single changed answer to force an unavoidable excess cost.
+
+## 254.119.6.3 · Force the cost of one wrong first decision
+
+**Proof.** For every exact deterministic tree on a positive number of edges, one singleton assignment forces regret of at least min(H,nA). With zero edges the lower bound is zero.
+
+**Evidence.** In 140 adaptive prefix and weight cases, the singleton challenge maximum agrees with the maximum over the entire cube. Eighty-five exceed the universal floor.
+[Derivation and limits](LZProbeAdversary.md).
+
+**Next.** Build explicit trees for both first-pass choices.
+
+## 254.119.6.4 · Realize both baseline orders as decision trees
+
+**Proof.** The two trees compute exactly the vector of conjunctions. Their observed keys match the lists used in the regret analysis, including the case of no edge.
+
+**Evidence.** For nine edges the occupancy-first pass makes 5,632 probes and the complete edge-first pass 10,238 over all 1,024 inputs.
+[Derivation and limits](LZProbeStrategies.md).
+
+**Next.** Dispatch by the smaller worst-case premium and prove optimality.
+
+## 254.119.6.5 · Prove exact minimax regret for shared occupancy
+
+**Proof.** The selector pays at most the oracle plus min(H,nA). Some input meets this bound and every correct deterministic strategy has a worst case at least as large.
+
+**Evidence.** All 63 price and dimension settings attain the formula. At eight edges and costs 32 and one, the selected tree accumulates 2,040 units of regret while the other accumulates 56.
+[Derivation and limits](LZProbeMinimax.md).
+
+**Next.** Look beyond the peak and synthesize strategies on the peak versus aggregate frontier.

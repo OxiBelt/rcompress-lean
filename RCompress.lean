@@ -1304,3 +1304,11 @@ import RCompress.Algorithms.Waves.JumpPolicy
 import RCompress.Formats.Deflate.Learned.LearnedLast
 import RCompress.Formats.Deflate.Learned.LearnedWalk
 import RCompress.Formats.Deflate.Learned.LearnedSweep
+import RCompress.Algorithms.Waves.ProbeCertificates
+import RCompress.Algorithms.Waves.ProbeMinimum
+import RCompress.Algorithms.Waves.ProbeRegret
+import RCompress.Algorithms.Waves.ProbeTranscript
+import RCompress.Algorithms.Waves.ProbeLast
+import RCompress.Algorithms.Waves.ProbeAdversary
+import RCompress.Algorithms.Waves.ProbeStrategies
+import RCompress.Algorithms.Waves.ProbeMinimax

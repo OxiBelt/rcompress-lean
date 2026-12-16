@@ -1107,3 +1107,14 @@ Each study gives its own model, scope and reproducible checks.
 - [Protect the terminal row and certify final gaps](DeflateLearnedLast.md) settles skipping at both ends of the backward search.
 - [Account for every backward search position](DeflateLearnedWalk.md) bounds calls, jumps and ordinary rows with a single invariant.
 - [Close twelve sparse parser variants against the baseline](DeflateLearnedSweep.md) certifies every table and schedule combination to the ordered solution list.
+
+## Optimal shared suffix checks
+
+- [Characterize what a suffix gate must observe](LZProbeCertificates.md) identifies exactly which facts determine all active edges.
+- [Price the least evidence in hindsight](LZProbeMinimum.md) gives a closed-form optimum over all valid certificates.
+- [Bound the cost of choosing the first test](LZProbeRegret.md) separates maximum extra work from its total over a workload.
+- [Derive causal query paths from decision trees](LZProbeTranscript.md) makes the lower bound apply to arbitrary adaptive deterministic probes.
+- [Find the last new question](LZProbeLast.md) retains a lower-bound witness under arbitrary repeated probes.
+- [Force the cost of one wrong first decision](LZProbeAdversary.md) needs only a single true input bit to witness the lower bound.
+- [Realize both baseline orders as decision trees](LZProbeStrategies.md) certifies outputs and observation paths separately.
+- [Prove exact minimax regret for shared occupancy](LZProbeMinimax.md) balances one shared probe against n individual tests.
