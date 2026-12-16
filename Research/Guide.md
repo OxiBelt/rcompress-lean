@@ -1413,3 +1413,7 @@ Each study gives its own model, scope and reproducible checks.
 - [An eight-method cover and a conditional lower bound](ZstdEightCover.md) distinguishes achieving the targets from proving minimal menu size.
 - [A finite checker for the eight-anchor premise](ZstdEightSeparation.md) tests the remaining cardinality hypothesis against the reduced menu.
 - [Ten lower tests suffice for all 241 price equalities](ZstdEightEndpoints.md) reduces a global optimality claim to checks at left endpoints.
+- [A universal update floor for power-of-two count tables](ZstdPowerFloor.md) bounds compressed header bytes even for sparse signed competitors.
+- [An attained baseline across the entire power family](ZstdPowerOptimal.md) includes direct nibbles, reserved values, holes and arbitrary terminal choices.
+- [Saving at least 2,299 bytes over 241 book descriptions](ZstdPowerSeparation.md) establishes a strict advantage independent of the large search.
+- [What is established for the compact header](ZstdPowerLimits.md) compares three distinct claims about the same writer.

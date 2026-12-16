@@ -13372,3 +13372,39 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdEightEndpoints.md).
 
 **Next.** Seek a strict comparison that needs no unrestricted price hypothesis.
+
+## 257.17.84 · A universal update floor for power-of-two count tables
+
+**Proof.** A legal count description needs at least two bytes. In the power family each nonterminal observed symbol contributes at least one update bit. Two initial states need at least ten bits.
+
+**Evidence.** Six sampled table designs respected the bound, including distributions with holes and signed counts.
+[Derivation and limits](ZstdPowerFloor.md).
+
+**Next.** Construct a method meeting the lower bound at every origin.
+
+## 257.17.85 · An attained baseline across the entire power family
+
+**Proof.** Every such rival costs at least floor((a+23)/8)+4. The balanced [16,16] table attains this price, as does the earlier optimized sparse writer.
+
+**Evidence.** Twenty origins compare the balanced construction, dense reference and signed sparse winner with the exact price.
+[Derivation and limits](ZstdPowerOptimal.md).
+
+**Next.** Certify the savings of the compact non-power menu against this entire rival family.
+
+## 257.17.86 · Saving at least 2,299 bytes over 241 book descriptions
+
+**Proof.** The compact writer never loses to any power-family rival, improves at least 223 origins and saves at least 22 bytes at origin 240. Its upper prices total 2,867 against a 5,166-byte optimum for that baseline family.
+
+**Evidence.** The compiled sweep reproduces the pointwise savings and both aggregate inequalities.
+[Derivation and limits](ZstdPowerSeparation.md).
+
+**Next.** Separate the unconditional gain from the stronger claim of unrestricted optimality.
+
+## 257.18 · What is established for the compact header
+
+**Proof.** The unrestricted minimum is at least five, the compact writer is at most fourteen and both attain five at origins zero and one. The unrestricted comparison elsewhere is stated with its explicit endpoint premise.
+
+**Evidence.** The two writers matched all 241 prices, with different bit patterns at 220 origins.
+[Derivation and limits](ZstdPowerLimits.md).
+
+**Next.** Use the certified compact price and the paired streams in complete literal sections.

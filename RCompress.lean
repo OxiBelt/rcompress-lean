@@ -1562,3 +1562,7 @@ import RCompress.Formats.Zstd.Huffman.Reduction.MenuCertificate
 import RCompress.Formats.Zstd.Huffman.Reduction.TableLowerBound
 import RCompress.Formats.Zstd.Huffman.Reduction.CoverageCheck
 import RCompress.Formats.Zstd.Huffman.Reduction.EndpointOracle
+import RCompress.Formats.Zstd.Huffman.Reduction.DyadicFloor
+import RCompress.Formats.Zstd.Huffman.Reduction.DyadicOptimum
+import RCompress.Formats.Zstd.Huffman.Reduction.DyadicSeparation
+import RCompress.Formats.Zstd.Huffman.Reduction.FullCompare

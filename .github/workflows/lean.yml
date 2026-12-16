@@ -2323,3 +2323,9 @@ jobs:
           .lake/build/bin/KOLowerStudy | cmp - Research/Data/KOLower.csv
           .lake/build/bin/KOScoreStudy | cmp - Research/Data/KOScore.csv
           .lake/build/bin/KOScoreProofStudy | cmp - Research/Data/KOScoreProof.csv
+      - name: Compare CSV outputs from KODyadicStudy through KOResultStudy
+        run: |
+          .lake/build/bin/KODyadicStudy | cmp - Research/Data/KODyadic.csv
+          .lake/build/bin/KOAttainStudy | cmp - Research/Data/KOAttain.csv
+          .lake/build/bin/KOSeparationStudy | cmp - Research/Data/KOSeparation.csv
+          .lake/build/bin/KOResultStudy | cmp - Research/Data/KOResult.csv
