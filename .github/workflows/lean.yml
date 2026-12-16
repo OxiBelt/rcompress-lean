@@ -2504,3 +2504,15 @@ jobs:
           .lake/build/bin/LSPivotStudy | cmp - Research/Data/LSPivot.csv
           .lake/build/bin/LSOrbitStudy | cmp - Research/Data/LSOrbit.csv
           .lake/build/bin/LSEqualityStudy | cmp - Research/Data/LSEquality.csv
+      - name: Compare CSV outputs from LSParamStudy through LSGateStudy
+        run: |
+          .lake/build/bin/LSParamStudy | cmp - Research/Data/LSParam.csv
+          .lake/build/bin/LSAliasStudy | cmp - Research/Data/LSAlias.csv
+          .lake/build/bin/LSInferStudy | cmp - Research/Data/LSInfer.csv
+          .lake/build/bin/LSCheckStudy | cmp - Research/Data/LSCheck.csv
+          .lake/build/bin/LSBenchStudy | cmp - Research/Data/LSBench.csv
+          .lake/build/bin/LSCounterStudy | cmp - Research/Data/LSCounter.csv
+          .lake/build/bin/LSNegateStudy | cmp - Research/Data/LSNegate.csv
+          .lake/build/bin/LSTwoStudy | cmp - Research/Data/LSTwo.csv
+          .lake/build/bin/LSReuseStudy | cmp - Research/Data/LSReuse.csv
+          .lake/build/bin/LSGateStudy | cmp - Research/Data/LSGate.csv

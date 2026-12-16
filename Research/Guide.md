@@ -1565,3 +1565,13 @@ Each study gives its own model, scope and reproducible checks.
 - [One controlling group for a mixed-width word](BrotliShiftPivot.md) selects the first widest active group and tracks its phase.
 - [Canonical representatives for unrestricted shifts](BrotliShiftOrbit.md) reduces word equality to an orbit key and phase.
 - [An exact normalized-key test for a proposed parameter](BrotliShiftSignature.md) separates orbit membership from the required displacement.
+- [Which phases have a wire parameter](BrotliShiftAdmissible.md) identifies the hole in the widest scalar ring.
+- [Represent all spellings by one bounded progression](BrotliShiftAliases.md) recovers exact, strictly ordered parameter lists.
+- [Recover every parameter from a pair of byte words](BrotliShiftInference.md) joins canonical comparison and signed reachability.
+- [Exact agreement with exhaustive decoder execution](BrotliShiftOracle.md) proves equality of ordered results and rejection behavior.
+- [Count aliases and select the smallest field](BrotliShiftMinimum.md) answers two optimization queries on the compact result.
+- [A four-byte word without a one-step inverse](BrotliShiftException.md) rejects general 16-bit fusion and naive modular negation.
+- [Classify every failure of single-step negation](BrotliShiftNegation.md) proves both directions of the inverse criterion.
+- [A shortest undo schedule with at most two operations](BrotliShiftUndo.md) proves exact recovery and a global operation-count minimum.
+- [Cache canonical source and target summaries](BrotliShiftReuse.md) amortizes normalization and quantifies equal-key collisions.
+- [Predict one field and verify it in the original walker](BrotliShiftReplay.md) eliminates the need to construct either normalized string for a one-off query.

@@ -1693,3 +1693,13 @@ import RCompress.Formats.Brotli.Scalars.ModularComposition
 import RCompress.Formats.Brotli.Scalars.LargestModulus
 import RCompress.Formats.Brotli.Scalars.CanonicalImage
 import RCompress.Formats.Brotli.Scalars.ImageEquality
+import RCompress.Formats.Brotli.Scalars.LegalParameters
+import RCompress.Formats.Brotli.Scalars.AliasCardinality
+import RCompress.Formats.Brotli.Scalars.ParameterInference
+import RCompress.Formats.Brotli.Scalars.MatchingOracle
+import RCompress.Formats.Brotli.Scalars.ScalarCensus
+import RCompress.Formats.Brotli.Scalars.InverseLimits
+import RCompress.Formats.Brotli.Scalars.InverseCriterion
+import RCompress.Formats.Brotli.Scalars.ShortestUndo
+import RCompress.Formats.Brotli.Scalars.SignatureIndex
+import RCompress.Formats.Brotli.Scalars.AbsoluteTarget

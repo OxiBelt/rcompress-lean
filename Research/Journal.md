@@ -14551,3 +14551,93 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliShiftSignature.md).
 
 **Next.** Invert the residue equation over the finite set of legal wire parameters.
+
+## 261.16 · Which phases have a wire parameter
+
+**Proof.** At a supported modulus M a parameter solves the equation exactly when the residue is attainable and its field has the required low bits modulo min(M,65536).
+
+**Evidence.** Enumeration found 2,031,616 unreachable phases in the largest ring and none in the four smaller rings.
+[Derivation and limits](BrotliShiftAdmissible.md).
+
+**Next.** Recover the full alias set without probing a parameter table.
+
+## 261.17 · Represent all spellings by one bounded progression
+
+**Proof.** For a reachable residue d the first unsigned field is d mod 65536. The step S is min(M,65536) and there are 65536/S values.
+
+**Evidence.** Sixty modulus and residue cases agreed with an ascending scan of all 65,536 fields per case.
+[Derivation and limits](BrotliShiftAliases.md).
+
+**Next.** Return a progression directly from a source and a target.
+
+## 261.18 · Recover every parameter from a pair of byte words
+
+**Proof.** Success is equivalent to equal keys, admissible displacement and the specified progression. Every returned value fits the field and the first is a witness.
+
+**Evidence.** All 28,672 generated positive queries recovered the original parameter and passed endpoint checks.
+[Derivation and limits](BrotliShiftInference.md).
+
+**Next.** Compare the entire returned list against exhaustive execution.
+
+## 261.19 · Exact agreement with exhaustive decoder execution
+
+**Proof.** Expansion of the inferred progression equals the original decoder filtered over every 16-bit parameter. Failure means there is no possible witness.
+
+**Evidence.** Ninety full comparisons covered 5,898,240 executions, including inert groups, altered targets and signed extremes.
+[Derivation and limits](BrotliShiftOracle.md).
+
+**Next.** Extract the minimum field and solution count without enumerating the answer.
+
+## 261.2 · Count aliases and select the smallest field
+
+**Proof.** The chosen start equals the minimum of the brute-force list. Its cardinality is always 0, 1, 32, 512 or 65536.
+
+**Evidence.** The 24,576 queries include the empty word, perturbed targets and both shift modes. Every returned minimum reproduced its target.
+[Derivation and limits](BrotliShiftMinimum.md).
+
+**Next.** Determine exactly when an inverse can use a single parameter.
+
+## 261.21 · A four-byte word without a one-step inverse
+
+**Proof.** Folding in 16 bits works whenever the active period divides 65536. Two occurrences of −32768 on the four-byte witness cannot be represented by any single parameter.
+
+**Evidence.** Exhaustive negation checks failed exactly once on each of three wide rows. The other seven rows had no failure.
+[Derivation and limits](BrotliShiftException.md).
+
+**Next.** Characterize the exceptional parameter for all words.
+
+## 261.22 · Classify every failure of single-step negation
+
+**Proof.** An undo parameter exists exactly when the word's period is smaller than 2097152 or the original field differs from 32768. Ordinary 16-bit negation works in all these cases.
+
+**Evidence.** Exhaustive runs for five moduli and two modes tested 655,360 parameter choices and matched the impossibility criterion.
+[Derivation and limits](BrotliShiftNegation.md).
+
+**Next.** Prove a shortest repair schedule including zero-work cases.
+
+## 261.23 · A shortest undo schedule with at most two operations
+
+**Proof.** The computed schedule returns the original bytes and is no longer than any same-mode sequence of legal parameters that undoes the given shift.
+
+**Evidence.** Across twelve source and mode pairs, all 786,432 fields were checked against the unchanged-word test and exact one-step inference.
+[Derivation and limits](BrotliShiftUndo.md).
+
+**Next.** Reuse source summaries across many targets.
+
+## 261.24 · Cache canonical source and target summaries
+
+**Proof.** Prepared lookup equals direct inference. The stored key is exactly as long as the original word, also in aggregate.
+
+**Evidence.** On the wide workload, 8,192 of 16,384 ordered pairs per mode shared a key. Only 244 admitted a parameter.
+[Derivation and limits](BrotliShiftReuse.md).
+
+**Next.** Remove the normalized strings when servicing just one query.
+
+## 261.25 · Predict one field and verify it in the original walker
+
+**Proof.** The low 16 bits of the phase difference succeed exactly when some legal parameter succeeds. One replay recovers the same optional span as key comparison.
+
+**Evidence.** Of 30,720 queries, 12,112 were accepted, 210 hit the signed gap and 18,398 failed key equality.
+[Derivation and limits](BrotliShiftReplay.md).
+
+**Next.** Derive an online method that can stop before reading a late pivot.
