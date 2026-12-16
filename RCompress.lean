@@ -1270,3 +1270,7 @@ import RCompress.Algorithms.Waves.PriceGate
 import RCompress.Algorithms.Waves.GatedTable
 import RCompress.Formats.Deflate.Learned.LearnedThreshold
 import RCompress.Formats.Deflate.Learned.LearnedStability
+import RCompress.Algorithms.Waves.GuardedEdges
+import RCompress.Algorithms.Waves.GuardedSelector
+import RCompress.Algorithms.Waves.GuardedRing
+import RCompress.Formats.Deflate.Learned.LearnedWork

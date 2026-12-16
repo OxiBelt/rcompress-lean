@@ -1073,3 +1073,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Lift local filtering through a dependent table](LZGatedTable.md) states a certificate on reachable rows only.
 - [Certify the support cutoff at every suffix](DeflateLearnedThreshold.md) separates dictionary length from the bytes charged to a block.
 - [Preserve exact witness order at block closure](DeflateLearnedStability.md) proves ordered equality across the late and early solvers.
+- [Check edge eligibility before visiting suffix rows](LZGuardedEdges.md) removes failed edges before the suffix walk.
+- [Select matches only among supported edges](LZGuardedSelector.md) removes an unnecessary coverage obligation for silent edges.
+- [Run conditional edge selection in a suffix ring](LZGuardedRing.md) distinguishes list equality from efficient price equality.
+- [Separate support checks from suffix visits](DeflateLearnedWork.md) bounds three work measures and records the price of extra checks.

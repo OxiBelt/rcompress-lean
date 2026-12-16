@@ -2991,3 +2991,15 @@ jobs:
       - name: Check complete witness order and emitted bytes with varying graph depth
         run: |
           .lake/build/bin/JLawStudy | cmp - Research/Data/JLaw.csv
+      - name: Count skipped suffix visits at unsupported edges
+        run: |
+          .lake/build/bin/JEdgeStudy | cmp - Research/Data/JEdge.csv
+      - name: Check replacement coverage after symbol preselection
+        run: |
+          .lake/build/bin/JPickerStudy | cmp - Research/Data/JPicker.csv
+      - name: Compare exact witnesses and price sets after early selection
+        run: |
+          .lake/build/bin/JFastGateStudy | cmp - Research/Data/JFastGate.csv
+      - name: Track visits before early symbol checks and substitution
+        run: |
+          .lake/build/bin/JBridgeStudy | cmp - Research/Data/JBridge.csv

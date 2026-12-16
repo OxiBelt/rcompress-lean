@@ -10744,3 +10744,39 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedStability.md).
 
 **Next.** Move the eligibility check outside the suffix loop to save reads as well as proposals.
+
+## 254.113.7 · Check edge eligibility before visiting suffix rows
+
+**Proof.** Filtering the edge list and using original offers gives the exact restricted proposal list for an arbitrary lookup. Traversed suffix labels cannot increase.
+
+**Evidence.** Three books on the same eleven-byte sequence give 24 to 0, 24 to 21 and 24 to 24 suffix visits.
+[Derivation and limits](LZGuardedEdges.md).
+
+**Next.** Integrate selection among the remaining edges.
+
+## 254.113.8 · Select matches only among supported edges
+
+**Proof.** Replacing one enabled token by another has exactly the original simulation condition. A selector covering only fitting enabled edges induces the same proposals as a full selector with silent edges restored.
+
+**Evidence.** On twelve zero bytes following twelve zeros, the width-four sparse example with allowance sixteen reduces 672 admitted edges to 93 enabled edges and 39 representatives.
+[Derivation and limits](LZGuardedSelector.md).
+
+**Next.** Execute the reduced selector in a bounded ring and check witness ties.
+
+## 254.113.9 · Run conditional edge selection in a suffix ring
+
+**Proof.** Each gated ring step agrees with the restored selector. Without substitution the full ring agrees exactly with the restricted solver. With coverage alone the result still satisfies the joint frontier specification.
+
+**Evidence.** All 1,536 searches preserve the price sets. Of 1,024 nonempty results, 231 differ in witness or order after substitution.
+[Derivation and limits](LZGuardedRing.md).
+
+**Next.** Expose both choices to the learned-block solver and evaluate the work saved.
+
+## 254.114 · Separate support checks from suffix visits
+
+**Proof.** The full gated solver returns the original ordered solution list. The sparse selector retains exactly its price set. Per position, early filtering cannot increase suffix visits, proposals or dominance comparisons.
+
+**Evidence.** Across 80 cases the baseline visits 15,058 labels, the suffix-only reduction visits 11,621 and the early edge check visits 4,519 for 12,990 support probes.
+[Derivation and limits](DeflateLearnedWork.md).
+
+**Next.** Derive break-even conditions and investigate combining price and support probes.
