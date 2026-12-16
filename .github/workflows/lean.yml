@@ -3586,3 +3586,24 @@ jobs:
       - name: Enumerate fixed byte subsets over the common eleven-byte probe range
         run: |
           .lake/build/bin/KNInverseStudy | cmp - Research/Data/KNInverse.csv
+      - name: Locate all 242 origins and export the candidate probes
+        run: |
+          .lake/build/bin/KNClassStudy | cmp - Research/Data/KNClass.csv
+      - name: Retain five header pairs that differ at just one accessible offset
+        run: |
+          .lake/build/bin/KNIndexStudy | cmp - Research/Data/KNIndex.csv
+      - name: Replay the decision tree with four suffixes per header
+        run: |
+          .lake/build/bin/KNAdaptiveStudy | cmp - Research/Data/KNAdaptive.csv
+      - name: Enumerate the second-read feasibility of every root
+        run: |
+          .lake/build/bin/KNLowerStudy | cmp - Research/Data/KNLower.csv
+      - name: Check the per-origin depth and 221 mandatory second-read witnesses
+        run: |
+          .lake/build/bin/KNBestStudy | cmp - Research/Data/KNBest.csv
+      - name: Compare header byte counts and dependent rounds on seven distributions
+        run: |
+          .lake/build/bin/KNPriceStudy | cmp - Research/Data/KNPrice.csv
+      - name: Test three header probes on every truncation and single-bit neighbor
+        run: |
+          .lake/build/bin/KNGateStudy | cmp - Research/Data/KNGate.csv

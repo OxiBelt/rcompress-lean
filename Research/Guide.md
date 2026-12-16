@@ -1288,3 +1288,10 @@ Each study gives its own model, scope and reproducible checks.
 - [Prove affine synthesis against the actual lead bits](DeflateNibbleAffine.md) establishes equality for all 242 dynamic headers.
 - [Read every lead from a 163-byte image](DeflateNibbleSeeds.md) includes constants and range descriptors in the storage model.
 - [Search fixed probes over the first eleven bytes](DeflateNibbleInverse.md) identifies three adjacent positions sufficient for classification.
+- [Invert the three-byte projection](DeflateNibbleClass.md) derives the origin directly from bytes 7, 8 and 9.
+- [Three forced positions for a fixed classifier](DeflateNibbleIndex.md) gives an exact necessary and sufficient set of fixed offsets.
+- [An adaptive two-read classifier](DeflateNibbleDecision.md) separates origin identification from full header comparison.
+- [Why the middle byte must be read first](DeflateNibbleRoot.md) uses incompatible collision pairs to force the root.
+- [Pointwise optimality with a two-read cap](DeflateNibbleOptimal.md) proves an individual lower bound for all 242 paths.
+- [Classify under different workload distributions](DeflateNibbleDistribution.md) compares a fixed triple, an adaptive pair and a biased shortcut.
+- [Validate the whole lead after classification](DeflateNibbleGate.md) proves recognition equivalent to a genuine template prefix.

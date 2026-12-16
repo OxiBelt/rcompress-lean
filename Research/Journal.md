@@ -12409,3 +12409,66 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateNibbleInverse.md).
 
 **Next.** Derive a direct classifier and prove fixed-probe necessity without assuming the enumeration is complete.
+
+## 255.29.905 · Invert the three-byte projection
+
+**Proof.** The classifier returns the original window for every synthesized lead, with any appended input.
+
+**Evidence.** The middle byte alone identifies 21 origins. The remaining cases split into 139 left probes and 82 right probes.
+[Derivation and limits](DeflateNibbleClass.md).
+
+**Next.** Prove which offsets a nonadaptive classifier must observe.
+
+## 255.29.906 · Three forced positions for a fixed classifier
+
+**Proof.** A list of first-eleven-byte probes separates all 242 headers if and only if it includes 7, 8 and 9. In particular it has length at least three.
+
+**Evidence.** Five retained pairs exhibit single-coordinate disagreements, including three needed for the fixed lower bound.
+[Derivation and limits](DeflateNibbleIndex.md).
+
+**Next.** Allow the second address to depend on the first result.
+
+## 255.29.9061 · An adaptive two-read classifier
+
+**Proof.** A tree with root 8 may stop or choose one neighbor. Every generated lead and suffix is identified. No single byte at a shared offset can suffice for all origins.
+
+**Evidence.** The tree identifies every origin under four representative suffixes.
+[Derivation and limits](DeflateNibbleDecision.md).
+
+**Next.** Prove the unique feasible root among all deterministic two-read trees.
+
+## 255.29.9062 · Why the middle byte must be read first
+
+**Proof.** Every exact plan of depth at most two starts at 8 and has cost two at origin 11.
+
+**Evidence.** The experiment enumerates every first address and every possible second address for each induced bucket. Only offset 8 has no impossible bucket.
+[Derivation and limits](DeflateNibbleRoot.md).
+
+**Next.** Find which individual origins can terminate at depth one.
+
+## 255.29.9063 · Pointwise optimality with a two-read cap
+
+**Proof.** For every origin and every exact deterministic plan of depth at most two, adaptive cost is no greater than the competing cost.
+
+**Evidence.** There are 21 singleton origins and 221 with an explicit competitor sharing their root value. Uniform total cost is 463.
+[Derivation and limits](DeflateNibbleOptimal.md).
+
+**Next.** Evaluate weighted traffic and include a cheaper biased shortcut with a larger worst case.
+
+## 255.29.9064 · Classify under different workload distributions
+
+**Proof.** For any list of origins the two-read tree minimizes total reads among exact plans obeying that cap. A three-read shortcut improves some origins and loses at others.
+
+**Evidence.** All three strategies are nondominated on uniform traffic for reads and dependent rounds. The shortcut dominates the two-read plan for the six selected starts.
+[Derivation and limits](DeflateNibbleDistribution.md).
+
+**Next.** Check the complete candidate prefix before invoking the pair loop.
+
+## 255.29.907 · Validate the whole lead after classification
+
+**Proof.** All three gates succeed exactly when the input starts with the reported lead and return exactly its suffix. The leads form a prefix-free family.
+
+**Evidence.** The 3,030 strict truncations and 24,240 one-bit changes all missed. Of the changed headers, 21,007 kept the original candidate guess.
+[Derivation and limits](DeflateNibbleGate.md).
+
+**Next.** Specify the byte grammar that may follow a confirmed lead.

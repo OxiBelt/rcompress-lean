@@ -1455,3 +1455,10 @@ import RCompress.Formats.Deflate.Coupled.NibbleDelta
 import RCompress.Formats.Deflate.Coupled.NibbleAffine
 import RCompress.Formats.Deflate.Coupled.NibbleSeeds
 import RCompress.Formats.Deflate.Coupled.NibbleInverse
+import RCompress.Formats.Deflate.Coupled.NibbleClass
+import RCompress.Formats.Deflate.Coupled.NibbleIndex
+import RCompress.Formats.Deflate.Coupled.NibbleDecision
+import RCompress.Formats.Deflate.Coupled.NibbleRoot
+import RCompress.Formats.Deflate.Coupled.NibbleOptimal
+import RCompress.Formats.Deflate.Coupled.NibbleDistribution
+import RCompress.Formats.Deflate.Coupled.NibbleGate
