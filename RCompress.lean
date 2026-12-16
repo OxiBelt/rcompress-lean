@@ -1746,3 +1746,13 @@ import RCompress.Formats.Brotli.Reference.SharedStream
 import RCompress.Formats.Brotli.Reference.ExactLength
 import RCompress.Formats.Brotli.Reference.ReferenceMinimum
 import RCompress.Formats.Brotli.Reference.WideVectors
+import RCompress.Formats.Brotli.Reference.TableExtent
+import RCompress.Formats.Brotli.Reference.ComponentPrice
+import RCompress.Formats.Brotli.Reference.CapacityGap
+import RCompress.Formats.Brotli.Reference.AddressThreshold
+import RCompress.Formats.Brotli.Reference.FullPopulation
+import RCompress.Formats.Brotli.Reference.FullBindings
+import RCompress.Formats.Brotli.Reference.MinimumFile
+import RCompress.Formats.Brotli.Reference.UniqueTables
+import RCompress.Formats.Brotli.Reference.RepeatedBinding
+import RCompress.Formats.Brotli.Reference.EarliestFloor

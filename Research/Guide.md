@@ -1624,3 +1624,13 @@ Each study gives its own model, scope and reproducible checks.
 - [An exact price for the packed payload](BrotliReferenceSize.md) bounds the output at 13 ordinary or 19 extended bytes.
 - [Price all aliases of a fixed base word length](BrotliReferenceOptimum.md) proves that selecting the earliest matching address attains the least singleton payload size.
 - [Ordinary Brotli interoperability for 420 exact references](BrotliReferenceCrosscheck.md) connects the empty shared file to the built-in dictionary.
+- [Count the serialized dictionary as well as the payload](BrotliReferenceLayout.md) decomposes all accepted dictionary files into exact component lengths.
+- [Minimum charges of full custom tables](BrotliReferenceComponents.md) derives lower bounds from actual stored data.
+- [A discrete gap below full static capacity](BrotliReferenceGap.md) bounds the penalty of even one deficient binding.
+- [The smallest LZ prefix that can reach a wide address](BrotliReferenceRequiredPrefix.md) forces a specific dictionary structure near the threshold.
+- [Full bindings force custom words and recipes](BrotliReferenceSelected.md) rules out a free built-in alternative to either component.
+- [A lower bound on all non-prefix bytes](BrotliReferenceOverhead.md) charges the binding list and the true variable-length integer.
+- [A 2,229,248-byte lower bound for a wide static hit](BrotliReferenceFirstFloor.md) forces the exact prefix, component charges and final index at equality.
+- [Near the floor every resolved dictionary is identical](BrotliReferenceCoincidence.md) accounts for sharing and context permutations.
+- [Recover an ordinary spelling from repeated bindings](BrotliReferenceAliases.md) proves that a wide hit need not require a wide encoding.
+- [When an extended static distance is compulsory](BrotliReferenceNecessity.md) raises the lower bound by exactly one full transform-bank charge.

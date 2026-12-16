@@ -15028,3 +15028,93 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliReferenceCrosscheck.md).
 
 **Next.** Ask when real shared dictionaries need extended distances.
+
+## 264 · Count the serialized dictionary as well as the payload
+
+**Proof.** The full length is four fixed bytes plus the prefix length field, LZ data, word lists, recipe banks and bindings. A present binding table with 64 pairs costs at least 130 bytes.
+
+**Evidence.** All 140 files over the binding, recipe, shift and context grid round-tripped with the predicted layout.
+[Derivation and limits](BrotliReferenceLayout.md).
+
+**Next.** Find the least charge for maximal word and transform populations.
+
+## 264.01 · Minimum charges of full custom tables
+
+**Proof.** A full word population of 32,768 at base length at least four requires 131,100 bytes. A full transform bank of 255 entries costs at least 769 bytes. Two different stored components incur both charges.
+
+**Evidence.** The 28 base-length rows range from 131,100 to 1,015,836 word bytes. A full parameterized bank adds 510 bytes to the minimum.
+[Derivation and limits](BrotliReferenceComponents.md).
+
+**Next.** Quantify the smallest capacity loss when one binding is short of full.
+
+## 264.02 · A discrete gap below full static capacity
+
+**Proof.** Every dictionary contributes either 8,355,840 slots or at most 8,323,072 at a fixed base length. A deficient member reduces the combined maximum by at least 32,768.
+
+**Evidence.** The grid of sixteen stored depths and 256 transform counts reached the non-full bound at depth fifteen.
+[Derivation and limits](BrotliReferenceGap.md).
+
+**Next.** Translate the capacity gap into constraints on the LZ prefix and binding count.
+
+## 264.03 · The smallest LZ prefix that can reach a wide address
+
+**Proof.** An initial static address above 536,871,000 requires at least 2,097,241 prefix bytes. Below 2,300,000 prefix bytes it requires 64 bindings and at least one full member. Below 2,130,009 all must be full.
+
+**Evidence.** All 2,144 binding and full-count combinations met both structural implications.
+[Derivation and limits](BrotliReferenceRequiredPrefix.md).
+
+**Next.** Eliminate free built-in tables from a full binding.
+
+## 264.04 · Full bindings force custom words and recipes
+
+**Proof.** The standard population never exceeds 2,048 in the modeled length range. A full binding resolves to a stored custom word list and recipe bank satisfying both component charges.
+
+**Evidence.** The 28 length cases showed that neither built-in words with 255 transforms nor built-in transforms with maximal words can reach 8,355,840.
+[Derivation and limits](BrotliReferenceSelected.md).
+
+**Next.** Combine prefix, binding, component and integer-field costs.
+
+## 264.05 · A lower bound on all non-prefix bytes
+
+**Proof.** For any qualifying file below 2,300,000 bytes the LZ prefix plus at least 132,007 bytes is required. Its canonical prefix length field has four bytes.
+
+**Evidence.** The 140 full-binding layouts reached 2,229,248 bytes only at base length four and 64 bindings.
+[Derivation and limits](BrotliReferenceOverhead.md).
+
+**Next.** Prove the overall minimum and characterize equality.
+
+## 264.06 · A 2,229,248-byte lower bound for a wide static hit
+
+**Proof.** No accepted dictionary wire enabling an initial wide static address can be smaller. Equality forces ID 534,773,759, prefix length 2,097,241 and word, recipe and map charges of 131,100, 769 and 130.
+
+**Evidence.** All 325 slack and deficiency combinations followed the predicted 32,768-byte penalty per non-full binding in the idealized model.
+[Derivation and limits](BrotliReferenceFirstFloor.md).
+
+**Next.** Test whether an ordinary-address alias is unavoidable at this size.
+
+## 264.07 · Near the floor every resolved dictionary is identical
+
+**Proof.** Below 2,230,017 bytes, any wide initial hit uses an ordered list whose members all equal its first dictionary.
+
+**Evidence.** Only one full word table and one full transform bank fit below that threshold in the eighteen tested charge combinations.
+[Derivation and limits](BrotliReferenceCoincidence.md).
+
+**Next.** Construct an earlier legal static reference producing exactly the same bytes.
+
+## 264.08 · Recover an ordinary spelling from repeated bindings
+
+**Proof.** Below the second threshold every initial wide hit has a smaller ID producing the same word. For nonempty output the earlier spelling has an ordinary window and uses at most 13 bytes.
+
+**Evidence.** The eighteen arithmetic probes compare a late ID to its corresponding first-binding position. At the floor the final slot moves from distance 536,871,001 to 10,453,081.
+[Derivation and limits](BrotliReferenceAliases.md).
+
+**Next.** Define the stronger requirement that every same-length static hit uses a wide address.
+
+## 264.09 · When an extended static distance is compulsory
+
+**Proof.** If no ordinary initial source hit at the same base length gives the same output, a dictionary containing a wide hit needs at least 2,230,017 bytes. Every competing distance choice then uses the large-window profile.
+
+**Evidence.** The sixteen addresses around the transition change from one ordinary choice to none. All kept at least one extended choice.
+[Derivation and limits](BrotliReferenceNecessity.md).
+
+**Next.** Construct actual serialized files attaining both lower bounds.

@@ -2570,3 +2570,15 @@ jobs:
               .lake/build/bin/Pipe br 3 37 < "$f.br" | cmp - "$f.bin"
             done
           done
+      - name: Compare CSV outputs from LVLayoutStudy through LVFirstStudy
+        run: |
+          .lake/build/bin/LVLayoutStudy | cmp - Research/Data/LVLayout.csv
+          .lake/build/bin/LVCostStudy | cmp - Research/Data/LVCost.csv
+          .lake/build/bin/LVMassStudy | cmp - Research/Data/LVMass.csv
+          .lake/build/bin/LVReachStudy | cmp - Research/Data/LVReach.csv
+          .lake/build/bin/LVWordsStudy | cmp - Research/Data/LVWords.csv
+          .lake/build/bin/LVMapsStudy | cmp - Research/Data/LVMaps.csv
+          .lake/build/bin/LVMinimumStudy | cmp - Research/Data/LVMinimum.csv
+          .lake/build/bin/LVUniqueStudy | cmp - Research/Data/LVUnique.csv
+          .lake/build/bin/LVRepeatStudy | cmp - Research/Data/LVRepeat.csv
+          .lake/build/bin/LVFirstStudy | cmp - Research/Data/LVFirst.csv
