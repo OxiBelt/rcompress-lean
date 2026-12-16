@@ -11851,3 +11851,39 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateSkylineFilter.md).
 
 **Next.** Transfer coverage and separation to the full original candidate set.
+
+## 254.26 · Recover the full learned distance frontier
+
+**Proof.** The final list consists of eligible original offers, covers every eligible offer and is pairwise incomparable at every positive width under the stated order.
+
+**Evidence.** Across 690 rotated or reversed inputs, 27,600 eligible offers produce 4,301 retained distances. Coordinate sets agree with ordinary pruning and 348 ordered physical lists differ.
+[Derivation and limits](DeflateSkylineFrontier.md).
+
+**Next.** Compose a parallel scan over the original optional slots.
+
+## 254.27 · Pass boundaries through independent scan segments
+
+**Proof.** Each leaf models its slot, including an empty one. Joining two nodes that model adjacent sublists produces a model of their concatenation for every valid boundary condition.
+
+**Evidence.** The test checks 1,656 combinations of splits and conditions across ten width settings.
+[Derivation and limits](DeflateSkylineSplit.md).
+
+**Next.** Assemble a fixed-depth tree over every possible slot.
+
+## 254.28 · Verify a five-level parallel selector
+
+**Proof.** A depth-k balanced tree handles any optional slot list of length at most 2^k. At depth five it covers every learned bank. Ordered results agree with the scalar scan.
+
+**Evidence.** The 1,440 comparisons include empty banks, internal gaps and unused high lanes at fifteen widths across three books.
+[Derivation and limits](DeflateSkylineNetwork.md).
+
+**Next.** Account for the extra comparisons spent to shorten the dependency chain.
+
+## 254.29 · Count the work and depth of the padded network
+
+**Proof.** For height k and m active leaves the cost recurrence gives 4(2^k−1)+4m comparison units and span 3+2k. Five levels give span 13 and at most 232 units.
+
+**Evidence.** The 216 profiles include three occupied positions where the scalar scan costs 12 units and the tree 136. At 27 the scan costs are 108 and 232.
+[Derivation and limits](DeflateSkylineCost.md).
+
+**Next.** Reuse a table across all match lengths instead of paying full setup for each one.

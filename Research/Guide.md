@@ -1211,3 +1211,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Combine fee minima and lane maxima](DeflateSkylineAlgebra.md) builds an associative summary for directional elimination.
 - [Carry lane and price extrema in opposite directions](DeflateSkylineScan.md) filters the occupied list with one forward and one backward dependency.
 - [Prove the directional tests keep exactly the winners](DeflateSkylineFilter.md) gives an independent specification for the compacted list.
+- [Recover the full learned distance frontier](DeflateSkylineFrontier.md) composes per-key coverage with exact survivor selection.
+- [Pass boundaries through independent scan segments](DeflateSkylineSplit.md) verifies the parallel composition rule with padded leaves.
+- [Verify a five-level parallel selector](DeflateSkylineNetwork.md) covers up to 32 padded positions and preserves scalar output exactly.
+- [Count the work and depth of the padded network](DeflateSkylineCost.md) bounds the uniform scan in an abstract comparison model.

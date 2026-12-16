@@ -3373,3 +3373,15 @@ jobs:
       - name: Compare each retained position against every rival
         run: |
           .lake/build/bin/JInteriorStudy | cmp - Research/Data/JInterior.csv
+      - name: Verify all live distances and tied coordinate choices
+        run: |
+          .lake/build/bin/JExactFrontStudy | cmp - Research/Data/JExactFront.csv
+      - name: Cross empty lanes and arbitrary scan partitions
+        run: |
+          .lake/build/bin/JJoinedStudy | cmp - Research/Data/JJoined.csv
+      - name: Check scalar and tree output order with empty and padded lanes
+        run: |
+          .lake/build/bin/JVectorScanStudy | cmp - Research/Data/JVectorScan.csv
+      - name: Separate ranking and network work across 216 profiles
+        run: |
+          .lake/build/bin/JTotalStudy | cmp - Research/Data/JTotal.csv
