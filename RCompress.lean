@@ -1417,3 +1417,9 @@ import RCompress.Formats.Deflate.Coupled.IsolatedWidth
 import RCompress.Formats.Deflate.Coupled.ZeroPrefix
 import RCompress.Formats.Deflate.Coupled.TwoDirect
 import RCompress.Formats.Deflate.Coupled.TinyMetadata
+import RCompress.Formats.Deflate.Coupled.TinyWitness
+import RCompress.Formats.Deflate.Coupled.ShortCatalogue
+import RCompress.Formats.Deflate.Coupled.ShortPositions
+import RCompress.Formats.Deflate.Coupled.LateLiteral
+import RCompress.Formats.Deflate.Coupled.ShortDecode
+import RCompress.Formats.Deflate.Coupled.TinyWires

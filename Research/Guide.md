@@ -1238,3 +1238,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Charge the two zero strings separately](DeflatePairCapacity.md) locates the exact 16-bit boundary.
 - [Two zeros require two direct zero commands](DeflateDirectZeros.md) rules out repetition shortcuts for a residual of length two.
 - [Lower bounds for a two-bit body](DeflatePairMetadata.md) proves the 92-bit position restriction and a stronger obstruction at 253.
+- [A six-bit body beats every two-bit body](DeflateCoupledWitness.md) certifies a strict five-bit improvement that crosses a byte boundary.
+- [Construct all shortest one-byte headers](DeflateShortHeaders.md) supplies 24 complete scripts attaining the candidate boundary.
+- [Classify the 92-bit optimum](DeflateShortestPositions.md) proves necessity and attainability at exactly 24 byte values.
+- [An exact second price near the last literal](DeflateLateLiterals.md) locates six more bit optima and a 15-value byte optimum.
+- [Preserve the one-byte gap through wrappers](DeflateShortDecoding.md) tracks exact suffixes and member overhead.
+- [Replay 47 boundary blocks in three formats](DeflateShortVectors.md) exports the exact raw and wrapped spellings.

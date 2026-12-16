@@ -12067,3 +12067,57 @@ the same workload and each directory placement.
 [Derivation and limits](DeflatePairMetadata.md).
 
 **Next.** Construct a complete spelling that sacrifices payload bits and wins a byte.
+
+## 255.09 · A six-bit body beats every two-bit body
+
+**Proof.** On byte 253 a complete block of 93 bits is optimal. Every payload-optimal model costs at least 98 bits and that bound is attained.
+
+**Evidence.** The joint optimum, best two-bit-body witness and trainer give 12, 13 and 15 bytes. Re-optimizing the trained header still leaves 13.
+[Derivation and limits](DeflateCoupledWitness.md).
+
+**Next.** Classify all positions attaining the 92-bit lower bound.
+
+## 255.09.1 · Construct all shortest one-byte headers
+
+**Proof.** Every catalogue entry applies to its independently generated width vector. The literal and distance trees pass the complete profile.
+
+**Evidence.** Each checked five-command script costs 19 bits and produces a 12-byte block.
+[Derivation and limits](DeflateShortHeaders.md).
+
+**Next.** Derive the full optimum classification in both directions.
+
+## 255.09.2 · Classify the 92-bit optimum
+
+**Proof.** Best at 92 bits is equivalent to being 0, 255 or in 117 through 138.
+
+**Evidence.** The catalogue matches the predicate without duplicates over all 256 values.
+[Derivation and limits](DeflateShortestPositions.md).
+
+**Next.** Assess the next-price family and the effect of byte rounding.
+
+## 255.09.3 · An exact second price near the last literal
+
+**Proof.** The eight-leaf tree costs 93 bits at 249 through 255. It is optimal at 249 through 254. Sixteen leaves give 94 bits at 241 through 255 and attain the byte minimum throughout.
+
+**Evidence.** The late-byte sweep compares the trainer with both complete headers, recording zero where the eight-leaf code is unavailable.
+[Derivation and limits](DeflateLateLiterals.md).
+
+**Next.** Test the raw and wrapped decoder contracts.
+
+## 255.09.4 · Preserve the one-byte gap through wrappers
+
+**Proof.** Every single-block spelling leaves an appended byte suffix untouched. The one-byte price separation persists under a fixed valid gzip header or a zlib wrapper without preset.
+
+**Evidence.** All 27 raw and wrapped examples decode. The gzip fixture adds 33 bytes and the zlib wrapper adds six.
+[Derivation and limits](DeflateShortDecoding.md).
+
+**Next.** Export the boundary families for reference decoders.
+
+## 255.1 · Replay 47 boundary blocks in three formats
+
+**Proof.** Membership in the sample family guarantees the literal and end marker are present. The three complete decoders return the source byte.
+
+**Evidence.** All 47 gzip and all 47 zlib files matched GNU gzip and pigz respectively in local reference checks.
+[Derivation and limits](DeflateShortVectors.md).
+
+**Next.** Prove which slightly larger bit counts still fit in twelve bytes.

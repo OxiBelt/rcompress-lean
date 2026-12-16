@@ -3445,3 +3445,34 @@ jobs:
       - name: Verify every capacity-compatible metadata price triple
         run: |
           .lake/build/bin/KCMetaStudy | cmp - Research/Data/KCMeta.csv
+      - name: Compare global one-literal witnesses with exact fixed-book header prices
+        run: |
+          .lake/build/bin/KCWitnessStudy | cmp - Research/Data/KCWitness.csv
+      - name: Check every minimal-position header and raw replay
+        run: |
+          .lake/build/bin/KCCatalogueStudy | cmp - Research/Data/KCCatalogue.csv
+      - name: Compare each possible byte with its complete width certificate
+        run: |
+          .lake/build/bin/KCPositionsStudy | cmp - Research/Data/KCPositions.csv
+      - name: Check three- and four-bit leaves near the end symbol
+        run: |
+          .lake/build/bin/KCLateStudy | cmp - Research/Data/KCLate.csv
+      - name: Replay every minimum position in raw and wrapped streams
+        run: |
+          .lake/build/bin/KCDecodeStudy | cmp - Research/Data/KCDecode.csv
+      - name: Replay 47 single-literal blocks, gzip members and zlib streams
+        run: |
+          .lake/build/bin/KCWiresStudy .lake/coupled-literals | cmp - Research/Data/KCWires.csv
+          for f in .lake/coupled-literals/*.zz
+          do
+            base=${f%.zz}
+            if test -f "$base.dict"
+            then
+              .lake/build/bin/Pipe zlib 3 1 "$base.dict" < "$f" | cmp - "$base.bin"
+            else
+              gzip -dc < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe gzip 5 1 < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe zlib 2 1 < "$f" | cmp - "$base.bin"
+              .lake/build/bin/Pipe deflate 1 2 1 < "$base.raw" | cmp - "$base.bin"
+            fi
+          done

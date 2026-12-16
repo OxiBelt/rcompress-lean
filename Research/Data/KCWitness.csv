@@ -1,0 +1,4 @@
+book,header,payload,total,bytes,optimal_header,active_ll,active_distances
+0,84,6,93,12,84,8,0
+1,93,2,98,13,93,2,1
+2,115,2,120,15,93,2,0
