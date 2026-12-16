@@ -11653,3 +11653,48 @@ the same workload and each directory placement.
 [Derivation and limits](DeflateLearnedRunMinimum.md).
 
 **Next.** Prove the marginal change when trading one bit for another copy.
+
+## 254.144.3.7.6 · Bound the extra issue cost of saving one bit
+
+**Proof.** At width one all eight optimal issue costs equal the output length. At every width at least two, each extra copy raises the minimum by four to ten issues. Both bounds are attained.
+
+**Evidence.** Twenty-six width and seed settings test all seven successive differences. Width two reaches four and width 70 reaches ten.
+[Derivation and limits](DeflateLearnedRunGrowth.md).
+
+**Next.** Characterize the full efficient frontier for every positive width.
+
+## 254.144.3.7.7 · Classify the complete run frontier at all widths
+
+**Proof.** At every w ≥ 2 the efficient bit scores are exactly (232−k,F(k,w)) for 0 ≤ k ≤ 7. At width one only (225,N) remains. The byte frontier has one point at every width.
+
+**Evidence.** Both seed choices match the optimized solver at 23 widths each, including the adjacent widths 69 through 72.
+[Derivation and limits](DeflateLearnedRunAllWidths.md).
+
+**Next.** Determine the loss at the shortest spelling compared with the best equally sized block.
+
+## 254.144.3.7.8 · Attain the issue-gap ceiling for every nonscalar width
+
+**Proof.** For every w ≥ 2, the minimum-bit representative and the equally sized literal representative differ by exactly N−⌈N/w⌉ issues. This reaches the general physical bound.
+
+**Evidence.** The 71-byte case at width eight gives 71 and nine issues. At width 71 it gives 71 and one. All 34 width and seed settings match the formula.
+[Derivation and limits](DeflateLearnedRunAllGaps.md).
+
+**Next.** Derive a direct feasibility test for joint caps.
+
+## 254.144.3.7.9 · Decide bit, byte and issue caps without search
+
+**Proof.** A bit cap B admits an answer exactly when B ≥ 225 and the issue budget is at least F(max(0,232−B),w). A byte cap instead requires 29 bytes and ⌈N/w⌉ issues.
+
+**Evidence.** The two decisions agree with 40,150 executable cap comparisons. In 4,689 settings rounding the requested cap upward changes infeasibility into feasibility.
+[Derivation and limits](DeflateLearnedRunBudget.md).
+
+**Next.** Check wrapper sizes and retain complete independent vectors.
+
+## 254.145 · Replay sharp equal-byte examples through wrappers
+
+**Proof.** Every placed run encodes to 29 raw bytes. The preset and unseeded zlib streams take 39 and 35 bytes. An ordinary gzip member takes its actual header length plus 37. Decoding returns the original source.
+
+**Evidence.** All 38 vectors pass Lean checks. GNU gzip and pigz independently check the 20 unseeded members and zlib streams. The other 18 require preset history.
+[Derivation and limits](DeflateLearnedVectors.md).
+
+**Next.** Use learned widths to derive which same-length distances can be removed during joint search.

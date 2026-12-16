@@ -1183,3 +1183,8 @@ Each study gives its own model, scope and reproducible checks.
 - [Fill partial issues between successive copies](DeflateLearnedRunSpread.md) places remaining literals while retaining the exact same copy count.
 - [Construct valid interleaved streams](DeflateLearnedRunSequence.md) supplies an executable spelling for each point and width.
 - [Meet the exact issue floor at any positive width](DeflateLearnedRunMinimum.md) joins the interleaving formula to an independent physical lower bound.
+- [Bound the extra issue cost of saving one bit](DeflateLearnedRunGrowth.md) proves a sharp interval for every adjacent copy count.
+- [Classify the complete run frontier at all widths](DeflateLearnedRunAllWidths.md) proves the scalar exception and the exact eight-price regime.
+- [Attain the issue-gap ceiling for every nonscalar width](DeflateLearnedRunAllGaps.md) shows how a seven-bit saving can require the maximum additional work.
+- [Decide bit, byte and issue caps without search](DeflateLearnedRunBudget.md) turns the characterized frontier into direct integer tests.
+- [Replay sharp equal-byte examples through wrappers](DeflateLearnedVectors.md) connects seeded streams to zlib and fresh ones to gzip and zlib.

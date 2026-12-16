@@ -3294,3 +3294,31 @@ jobs:
       - name: Check the closed form at 8192 width and path settings
         run: |
           .lake/build/bin/JLongMinimumStudy | cmp - Research/Data/JLongMinimum.csv
+      - name: Exercise strict growth and scalar equality across thirteen widths
+        run: |
+          .lake/build/bin/JLongGrowthStudy | cmp - Research/Data/JLongGrowth.csv
+      - name: Compare the physical classification with exact graph search at 46 settings
+        run: |
+          .lake/build/bin/JLongAllStudy | cmp - Research/Data/JLongAll.csv
+      - name: Check the exact width-dependent rounding penalty
+        run: |
+          .lake/build/bin/JLongGapsStudy | cmp - Research/Data/JLongGaps.csv
+      - name: Check forty thousand width and joint threshold comparisons
+        run: |
+          .lake/build/bin/JLongBudgetStudy | cmp - Research/Data/JLongBudget.csv
+      - name: Compare original and learned placement vectors with external gzip and Lean packet decoders
+        run: |
+          .lake/build/bin/JLongVectorStudy .lake/learned-rounding | cmp - Research/Data/JLongVector.csv
+          for f in .lake/learned-rounding/*.zz
+          do
+            base=${f%.zz}
+            if test -f "$base.dict"
+            then
+              .lake/build/bin/Pipe zlib 3 128 "$base.dict" < "$f" | cmp - "$base.bin"
+            else
+              gzip -dc < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe gzip 5 128 < "$base.gz" | cmp - "$base.bin"
+              .lake/build/bin/Pipe zlib 2 128 < "$f" | cmp - "$base.bin"
+              .lake/build/bin/Pipe deflate 1 2 128 < "$base.raw" | cmp - "$base.bin"
+            fi
+          done
