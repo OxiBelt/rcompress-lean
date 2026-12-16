@@ -13471,3 +13471,57 @@ the same workload and each directory placement.
 [Derivation and limits](ZstdTemplateFrames.md).
 
 **Next.** Eliminate even the per-block numeric tree forecast.
+
+## 258.06.1 · Checking the left ends of the selected tables
+
+**Proof.** The kernel evaluates each selected quote at its band's first origin. It also verifies that two successful quotes on one table are ordered by origin.
+
+**Evidence.** The twenty endpoint emissions across ten bands agree with their predicted charge.
+[Derivation and limits](ZstdTemplateStarts.md).
+
+**Next.** Pin every interior point by monotonicity within the chosen table.
+
+## 258.06.2 · Exact book bytes from a range lookup
+
+**Proof.** The selected quote and actual serialization length are exactly the band price. Among fresh compact plans covering the same input, the earliest origin costs least.
+
+**Evidence.** All 241 scalar quotes, selected band values and actual byte lengths agreed.
+[Derivation and limits](ZstdTemplateConstant.md).
+
+**Next.** Establish precise aggregate savings and a local decision theorem.
+
+## 258.06.3 · Exact aggregate savings and the least paired plan
+
+**Proof.** The compact writer uses 2,867 bytes across separate headers against 5,166 for the sparse optimum. It is strictly shorter on 223 origins. The route wins among all compact fresh or reusable paired choices.
+
+**Evidence.** The five initial states produced 1,320 feasible cases and 10,491 competing plan entries. All minimum checks passed.
+[Derivation and limits](ZstdTemplateMinimum.md).
+
+**Next.** Use the proved equality to substitute the cheaper price implementation.
+
+## 258.06.4 · Substitute the range price through the full frame
+
+**Proof.** The quick selector equals the original offer selector as a function. The resulting schemes and frame builders are extensionally equal.
+
+**Evidence.** All forty parser, alphabet and block-width settings produced identical complete bytes before and after substitution.
+[Derivation and limits](ZstdTemplateBypass.md).
+
+**Next.** Compare the complete selected section with alternate stream layouts.
+
+## 258.07 · A section-level guarantee against alternative stream layouts
+
+**Proof.** For a covered source, the quick selector costs at most any encodable fresh section with a description at least as long as the compact one at that origin. This includes every power-family rival.
+
+**Evidence.** The tested winner was strictly smaller in 170 comparisons with balanced descriptions, including short four-stream layouts.
+[Derivation and limits](ZstdTemplateRivals.md).
+
+**Next.** Integrate optional validation-only admission into a reader with a full fallback.
+
+## 258.08 · Optional preflight on resident literal data
+
+**Proof.** For every book, parsed header and resident array the guarded reader returns the same optional bytes as the general stream reader.
+
+**Evidence.** Ninety-six valid cases accepted. The paired truncations and invalid terminal bytes were all rejected.
+[Derivation and limits](ZstdTemplateGuard.md).
+
+**Next.** Substitute the paired parser in compressed blocks while preserving the sequence machine.

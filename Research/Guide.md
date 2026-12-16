@@ -1427,3 +1427,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Try the installed tree and then the earliest fresh origin](ZstdTemplatePolicy.md) gives a complete selector for the paired plan family.
 - [Adding paired literals to an arbitrary base scheme](ZstdTemplateScheme.md) preserves the existing scheme contract and never raises its local price.
 - [Lifting pair selection through arbitrary sequence sources](ZstdTemplateFrames.md) places the policy in a complete Zstandard frame with an HTTP-compatible window.
+- [Checking the left ends of the selected tables](ZstdTemplateStarts.md) completes the endpoint information for the actual compact writer.
+- [Exact book bytes from a range lookup](ZstdTemplateConstant.md) removes FSE state evolution from calculating the compact writer's price.
+- [Exact aggregate savings and the least paired plan](ZstdTemplateMinimum.md) proves the local optimum against every eligible plan with the same prior tree.
+- [Substitute the range price through the full frame](ZstdTemplateBypass.md) preserves the entire wire while removing the per-offer tree forecast.
+- [A section-level guarantee against alternative stream layouts](ZstdTemplateRivals.md) compares complete fresh offers, including their length fields.
+- [Optional preflight on resident literal data](ZstdTemplateGuard.md) rejects invalid flat payloads before constructing decoded output.

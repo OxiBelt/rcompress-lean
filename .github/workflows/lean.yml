@@ -2338,3 +2338,11 @@ jobs:
           .lake/build/bin/KPPickStudy | cmp - Research/Data/KPPick.csv
           .lake/build/bin/KPSchemeStudy | cmp - Research/Data/KPScheme.csv
           .lake/build/bin/KPFrameStudy | cmp - Research/Data/KPFrame.csv
+      - name: Compare CSV outputs from KPLeftStudy through KPGuardStudy
+        run: |
+          .lake/build/bin/KPLeftStudy | cmp - Research/Data/KPLeft.csv
+          .lake/build/bin/KPCertStudy | cmp - Research/Data/KPCert.csv
+          .lake/build/bin/KPExactStudy | cmp - Research/Data/KPExact.csv
+          .lake/build/bin/KPAvoidStudy | cmp - Research/Data/KPAvoid.csv
+          .lake/build/bin/KPWinnerStudy | cmp - Research/Data/KPWinner.csv
+          .lake/build/bin/KPGuardStudy | cmp - Research/Data/KPGuard.csv

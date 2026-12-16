@@ -1573,3 +1573,9 @@ import RCompress.Formats.Zstd.Templates.ReuseFirst
 import RCompress.Formats.Zstd.Templates.BookPolicy
 import RCompress.Formats.Zstd.Templates.LiteralScheme
 import RCompress.Formats.Zstd.Templates.FrameWriter
+import RCompress.Formats.Zstd.Templates.PriceStarts
+import RCompress.Formats.Zstd.Templates.FastPrice
+import RCompress.Formats.Zstd.Templates.EightPrice
+import RCompress.Formats.Zstd.Templates.BypassPricing
+import RCompress.Formats.Zstd.Templates.OfferMinimum
+import RCompress.Formats.Zstd.Templates.ByteGate
