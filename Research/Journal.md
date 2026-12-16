@@ -14821,3 +14821,138 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliShiftMethods.md).
 
 **Next.** Apply exact inference to actual dictionary source selection, with wire price included.
+
+## 263 · The complete configuration space for a single reference
+
+**Proof.** Each profile has exactly 64 different postfix and direct configurations. Ordinary singleton fields take six to ten bits, extended fields eight to eleven.
+
+**Evidence.** All 128 rows had an active prefix identical to filtering the alphabet by the decoder's symbol predicate.
+[Derivation and limits](BrotliReferenceParameters.md).
+
+**Next.** Upper-bound reachable distance in terms of the number of extra bits.
+
+## 263.01 · Bound the last address at each extra-bit width
+
+**Proof.** A numeric symbol with w extra bits reaches at most NDIRECT + (2^(w+2) − 4)·2^NPOSTFIX. The initial cache contributes at most sixteen.
+
+**Evidence.** The 90,358 endpoint evaluations tested zero and maximal extra values for every legal symbol in both profiles.
+[Derivation and limits](BrotliReferenceReach.md).
+
+**Next.** Invert the endpoint inequality to obtain a legal symbol with a budget.
+
+## 263.02 · Turn a distance bound into a constructive symbol
+
+**Proof.** Below the reach for k extra bits, the numeric inverse uses at most k bits and lies before the end of the first 2k scaled rows. If those rows are admitted, the inverse is legal.
+
+**Evidence.** Of 33,276 reconstructed probes across 5,632 configuration and width rows, 32,692 also met the symbol restriction.
+[Derivation and limits](BrotliReferenceInverse.md).
+
+**Next.** Take a maximum over all ordinary configurations for each total fee.
+
+## 263.03 · Ordinary reach as a function of total distance fee
+
+**Proof.** Every legal ordinary index with fee k is bounded by regular(k). The absolute largest distance is at most 536,871,000.
+
+**Evidence.** An endpoint sweep for budgets six through 37 reached the formula in every row.
+[Derivation and limits](BrotliReferenceOrdinary.md).
+
+**Next.** Compare the large-window profile including its extra header charge.
+
+## 263.04 · Bound the extended alphabet without overstating its reach
+
+**Proof.** Extended distance fee k implies an address at most max(240,2^(k−5)−16). On the ordinary address range, regular(k+13) reaches at least that requested address.
+
+**Evidence.** The extended endpoint sweep met the bound for budgets 13 through 68. At eight the actual reach was 16 against a bound of 240.
+[Derivation and limits](BrotliReferenceWide.md).
+
+**Next.** Find explicit encodings for the short ordinary levels.
+
+## 263.05 · Use the initial distance cache through sixteen
+
+**Proof.** Every distance from one through sixteen has a six-bit initial-cache spelling. Seven bits cannot extend that range. The configuration with p=2 and NDIRECT=48 covers the next band for eight.
+
+**Evidence.** The selected fees matched the best zero-extra spelling in all 48 short-address cases.
+[Derivation and limits](BrotliReferenceInitial.md).
+
+**Next.** Construct a complete ordinary selector including the last eight distances.
+
+## 263.06 · Four configuration bands cover every ordinary address
+
+**Proof.** The chosen index is legal for every positive ordinary address and the fee never exceeds 34.
+
+**Evidence.** All 96 boundary probes reconstructed their distances, including the eight high addresses unreachable by the preceding band.
+[Derivation and limits](BrotliReferenceBands.md).
+
+**Next.** Prove every selected fee is minimal, including low-band aliases.
+
+## 263.07 · An exact ordinary price oracle without enumeration
+
+**Proof.** For every positive d a legal ordinary encoding of fee at most k exists exactly when k is at least six and d ≤ regular(k). The four-band selector attains the least fee.
+
+**Evidence.** The 29 thresholds include an empty seven-bit level and an eight-address final level.
+[Derivation and limits](BrotliReferencePrice.md).
+
+**Next.** Cover the remaining extended-only addresses constructively.
+
+## 263.08 · One extended configuration covers every needed high address
+
+**Proof.** With p=2 and NDIRECT=0 every positive address up to 2^63−16 is legal and costs at most 68 distance bits. Above 240 no extended competitor uses fewer.
+
+**Evidence.** All 168 probes around budgets 13 through 68 followed the reach calculation. The next symbol after the final endpoint was forbidden.
+[Derivation and limits](BrotliReferenceExtended.md).
+
+**Next.** Include the window field in a common candidate language.
+
+## 263.09 · Include window syntax in the price
+
+**Proof.** A standard window needs at least one bit and a large-window header always costs fourteen. The chosen profile and index are valid through the wide ceiling.
+
+**Evidence.** All 15 ordinary and 53 extended window values round-tripped with an untouched trailing pattern.
+[Derivation and limits](BrotliReferenceWindow.md).
+
+**Next.** Prove the combined choice minimal across both profiles and every allowed distance index.
+
+## 263.1 · The optimal first-distance price across profiles
+
+**Proof.** An admissible witness exists for every positive d through 2^63−16. Its charge is no larger than any valid candidate and is at most 35 ordinary bits or 82 in general.
+
+**Evidence.** Twenty-eight cases include the transition from 35 bits at 536,871,000 to 49 at the next address and 82 near the largest shared prefix.
+[Derivation and limits](BrotliReferenceBest.md).
+
+**Next.** Invert the joint fee test and derive monotonicity for source search.
+
+## 263.11 · Test a combined bit budget before writing
+
+**Proof.** For a positive d through the ceiling, the chosen price is at most k precisely when fits holds. The optimal price is monotone in the address.
+
+**Evidence.** All 72 endpoint tests kept a nondecreasing price and increased immediately after the selected endpoint where a successor existed.
+[Derivation and limits](BrotliReferenceBudget.md).
+
+**Next.** Find how few profile and configuration keys can cover the optimum.
+
+## 263.12 · Five configuration keys are necessary and sufficient
+
+**Proof.** Any fixed menu attaining the optimal window and distance price over the stated address range needs four particular ordinary keys and at least one extended key.
+
+**Evidence.** The addresses 16, 48, 112 and 536,871,000 each have just one compatible key under the necessary budget test. The first wider address requires the other profile.
+[Derivation and limits](BrotliReferenceMenu.md).
+
+**Next.** Check the closed form by full legal-symbol enumeration independent of the selector.
+
+## 263.13 · An exact distance oracle by individual symbol inversion
+
+**Proof.** The oracle returns a configuration and index exactly when that pair is legal for the requested distance and initial cache.
+
+**Evidence.** For 240 distances the 24,995 legal profile and symbol choices included the selected candidate at the exact minimum in every case. There were 167 cases with multiple minima.
+[Derivation and limits](BrotliReferenceOracle.md).
+
+**Next.** Bound the complete set of initial addresses arising from serialized Shared Brotli files.
+
+## 263.14 · All real first static addresses fit the selector
+
+**Proof.** For a valid source hit at base length 4 through 31, the initial address is positive and at most 4,611,686,018,962,161,648. The transformed word has at most 541 bytes.
+
+**Evidence.** All 216 synthetic capacity combinations stayed within the wide limit and the 82-bit price bound.
+[Derivation and limits](BrotliReferenceSource.md).
+
+**Next.** Build the complete singleton coding tables for these choices.

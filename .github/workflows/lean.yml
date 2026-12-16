@@ -2532,3 +2532,20 @@ jobs:
           .lake/build/bin/LTScheduleStudy | cmp - Research/Data/LTSchedule.csv
           .lake/build/bin/LTCostStudy | cmp - Research/Data/LTCost.csv
           .lake/build/bin/LTBriefStudy | cmp - Research/Data/LTBrief.csv
+      - name: Compare CSV outputs from LUModeStudy through LUSizeStudy
+        run: |
+          .lake/build/bin/LUModeStudy | cmp - Research/Data/LUMode.csv
+          .lake/build/bin/LUReachStudy | cmp - Research/Data/LUReach.csv
+          .lake/build/bin/LUReverseStudy | cmp - Research/Data/LUReverse.csv
+          .lake/build/bin/LUOrdinaryStudy | cmp - Research/Data/LUOrdinary.csv
+          .lake/build/bin/LUWideStudy | cmp - Research/Data/LUWide.csv
+          .lake/build/bin/LUCacheStudy | cmp - Research/Data/LUCache.csv
+          .lake/build/bin/LUSelectStudy | cmp - Research/Data/LUSelect.csv
+          .lake/build/bin/LUCheaperStudy | cmp - Research/Data/LUCheaper.csv
+          .lake/build/bin/LULargeStudy | cmp - Research/Data/LULarge.csv
+          .lake/build/bin/LUWindowStudy | cmp - Research/Data/LUWindow.csv
+          .lake/build/bin/LUBestStudy | cmp - Research/Data/LUBest.csv
+          .lake/build/bin/LUBudgetStudy | cmp - Research/Data/LUBudget.csv
+          .lake/build/bin/LUMinimalStudy | cmp - Research/Data/LUMinimal.csv
+          .lake/build/bin/LUOracleStudy | cmp - Research/Data/LUOracle.csv
+          .lake/build/bin/LUSizeStudy | cmp - Research/Data/LUSize.csv

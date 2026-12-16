@@ -1,0 +1,8 @@
+distance,price,compatible,requiredLarge,post,nibble
+16,7,1,false,0,0
+48,9,1,false,2,12
+112,10,1,false,3,14
+536871000,35,1,false,3,15
+536871001,49,4,true,2,0
+4611686018427387904,82,52,true,2,0
+9223372036854775792,82,2,true,2,0

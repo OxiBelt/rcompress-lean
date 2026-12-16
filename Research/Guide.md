@@ -1598,3 +1598,21 @@ Each study gives its own model, scope and reproducible checks.
 - [An optimal balanced reduction for fixed constraints](BrotliShiftOptimalTree.md) minimizes joins and depth over all binary trees using the same leaves.
 - [A sharp five-stage reduction for dictionary words](BrotliShiftLanes.md) bounds the work once each side has at most 31 bytes.
 - [Four interchangeable inverse algorithms](BrotliShiftMethods.md) proves the safety of data-dependent algorithm selection.
+
+## Optimal single-reference payloads and Shared Brotli address limits
+
+- [The complete configuration space for a single reference](BrotliReferenceParameters.md) charges the theoretical alphabet and checks active symbols independently.
+- [Bound the last address at each extra-bit width](BrotliReferenceReach.md) derives a monotone endpoint shared by both profiles.
+- [Turn a distance bound into a constructive symbol](BrotliReferenceInverse.md) locates the inverse below an explicit alphabet cutoff.
+- [Ordinary reach as a function of total distance fee](BrotliReferenceOrdinary.md) finds the four jumps and the final saturation point.
+- [Bound the extended alphabet without overstating its reach](BrotliReferenceWide.md) accounts for unused symbols and the window-header penalty.
+- [Use the initial distance cache through sixteen](BrotliReferenceInitial.md) eliminates a search over short and direct spellings.
+- [Four configuration bands cover every ordinary address](BrotliReferenceBands.md) replaces a configuration search by three ordered comparisons.
+- [An exact ordinary price oracle without enumeration](BrotliReferencePrice.md) proves a necessary and sufficient fee threshold.
+- [One extended configuration covers every needed high address](BrotliReferenceExtended.md) proves fee optimality above 240 for the chosen wide range.
+- [Include window syntax in the price](BrotliReferenceWindow.md) assigns a concrete legal header to each profile.
+- [The optimal first-distance price across profiles](BrotliReferenceBest.md) proves the chosen window and distance fee optimal together.
+- [Test a combined bit budget before writing](BrotliReferenceBudget.md) proves that smaller initial addresses never increase the optimal charge.
+- [Five configuration keys are necessary and sufficient](BrotliReferenceMenu.md) proves minimal menu size for simultaneous bit optimality.
+- [An exact distance oracle by individual symbol inversion](BrotliReferenceOracle.md) avoids enumerating up to 62 extra bits per symbol.
+- [All real first static addresses fit the selector](BrotliReferenceSource.md) connects the abstract distance theorem to arbitrary valid Shared Brotli dictionaries.
