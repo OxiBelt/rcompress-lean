@@ -1849,3 +1849,15 @@ import RCompress.Formats.Shared.Search.Trade.FrozenEntry
 import RCompress.Formats.Shared.Search.Trade.InstalledRoute
 import RCompress.Formats.Shared.Search.Trade.ResidentTables
 import RCompress.Formats.Shared.Search.Trade.PolicyOutputs
+import RCompress.Formats.Brotli.Segmentation.SkipCounter
+import RCompress.Formats.Brotli.Segmentation.TransitionDigits
+import RCompress.Formats.Brotli.Segmentation.TableComposition
+import RCompress.Formats.Brotli.Segmentation.PrependCode
+import RCompress.Formats.Brotli.Segmentation.ReachSets
+import RCompress.Formats.Brotli.Segmentation.ExactTraceSet
+import RCompress.Formats.Brotli.Segmentation.FermentCensus
+import RCompress.Formats.Brotli.Segmentation.ShiftCensus
+import RCompress.Formats.Brotli.Segmentation.StableLayer
+import RCompress.Formats.Brotli.Segmentation.StateMinimum
+import RCompress.Formats.Brotli.Segmentation.LegalStates
+import RCompress.Formats.Brotli.Segmentation.BoundaryWitness

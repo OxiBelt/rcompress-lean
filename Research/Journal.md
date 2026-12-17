@@ -15955,3 +15955,111 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliParetoWriter.md).
 
 **Next.** Treat the results as candidates for independent implementation and compare the decoder-side opportunity for parallel segmentation.
+
+## 270 · Boundary detection as a bounded countdown
+
+**Proof.** A zero counter consumes the current requested width minus one. A positive counter ignores the byte and decrements. The walk composes on append, stays in range and admits every bounded request trace from real bytes.
+
+**Evidence.** Three operation settings, all lengths through 31 and 256 constructed words per length matched their midpoint splits for every legal incoming counter.
+[Derivation and limits](BrotliSegmentCounter.md).
+
+**Next.** Encode the complete input-to-output function of a chunk.
+
+## 270.01 · Encode a transition function in radix order
+
+**Proof.** For any bounded digit function the encoding is below the radix raised to its length. Reading a digit recovers its value, and repacking any in-range integer is exact.
+
+**Evidence.** Every code for radices two through five and digit counts up to the radix survived reconstruction, including 3,125 five-digit functions.
+[Derivation and limits](BrotliSegmentDigits.md).
+
+**Next.** Compose the integer summaries while preserving byte order.
+
+## 270.02 · An associative algebra of packed transitions
+
+**Proof.** The packed composition sends each state through the first table and then the second. It is associative, has the empty input as identity on bounded codes and represents byte concatenation.
+
+**Evidence.** All 65,536 four-state pairs and 729 three-state pairs passed every digit check. Only 2,824 four-state pairs commuted.
+[Derivation and limits](BrotliSegmentMonoid.md).
+
+**Next.** Specialize the combination with one leading byte.
+
+## 270.03 · Specialize composition with one leading request
+
+**Proof.** Prepending a byte with request x takes digit x of the old table as the new low digit. Remaining outputs are the old lower digits shifted up by one place.
+
+**Evidence.** Every request and every table through radix five matched full composition. At four states each request below three had only 64 distinct images while request three retained all 256.
+[Derivation and limits](BrotliSegmentPrepend.md).
+
+**Next.** Use the one-byte operation to enumerate exact reachable sets.
+
+## 270.04 · Enumerate reachability with a characteristic bitset
+
+**Proof.** For a finite graph closed on all admissible paths, a layer bit is set exactly for a path of that length. The cumulative mask includes precisely the layers up to its bound.
+
+**Evidence.** Complete path enumeration through six symbols agreed for all radices one through four. At radix four, 4,096 six-symbol paths had 168 distinct effects.
+[Derivation and limits](BrotliSegmentSets.md).
+
+**Next.** Instantiate the finite solver with actual packed counter tables.
+
+## 270.05 · Connect counter effects to exact length layers
+
+**Proof.** Every accepted trace compiles to a bounded code. The corresponding layer is duplicate-free and contains exactly those tables realizable at the stated length. The cumulative list has the analogous bounded-length semantics.
+
+**Evidence.** The executable run recorded exact and cumulative characteristic integers for every length through 31 at radices two, three and four.
+[Derivation and limits](BrotliSegmentReach.md).
+
+**Next.** Certify the complete three-state and four-state catalogues.
+
+## 270.06 · The exact Ferment transition catalogue
+
+**Proof.** The first ten exact and cumulative counts, the six-to-nine layer equality and the cumulative catalogue through radius five are kernel-checked. The full catalogue contains 24 codes.
+
+**Evidence.** The 27-row table lists each map's three outcomes, collision status, earliest length and tested availability. Three permutations never occur.
+[Derivation and limits](BrotliSegmentFerment.md).
+
+**Next.** Repeat the calculation for the Shift walker with its additional counter.
+
+## 270.07 · The exact four-state Shift catalogue
+
+**Proof.** The 17 exact and cumulative observations through length sixteen, the repeated layer and all four full rotation phases are kernel-checked. The catalogue has 236 entries.
+
+**Evidence.** Two maps first occur at length nine. Their codes 91 and 173 have outcome vectors [3,2,1,1] and [1,3,2,2]. Length twelve has 233 entries, one more than length eleven.
+[Derivation and limits](BrotliSegmentShift.md).
+
+**Next.** Extend finite certificates to every longer chunk.
+
+## 270.08 · From finite reachability to arbitrary input length
+
+**Proof.** After a repeated layer all further layers repeat at the same spacing. A cumulative mask covering one complete cycle contains every later state. The verified certificates specialize both statements.
+
+**Evidence.** Every computed layer from saturation through length 1,024 matched the phase-specific mask for both walkers.
+[Derivation and limits](BrotliSegmentCycle.md).
+
+**Next.** State the exact cardinalities and the reachable function criterion without a finite horizon.
+
+## 270.09 · All singular maps and exactly the rotations
+
+**Proof.** Any function with a collision is reachable. The remaining reachable maps are cyclic rotations. At every fixed length from six or twelve onward, all singular maps and one prescribed rotation occur.
+
+**Evidence.** Ferment has 21 singular maps and three rotations. Shift has 232 singular maps and four rotations. Three and twenty other permutations respectively are unreachable.
+[Derivation and limits](BrotliSegmentExact.md).
+
+**Next.** Prove the packed records describe the actual bytes in both directions.
+
+## 270.1 · Lift counter summaries back to byte strings
+
+**Proof.** Membership at a given length is equivalent to a byte string of that length producing the code. The packed five- or eight-bit records return the correct counter from every incoming state.
+
+**Evidence.** All 49,152 byte-word samples passed midpoint composition, code-range and counter readback checks.
+[Derivation and limits](BrotliSegmentPhysical.md).
+
+**Next.** Give a lower bound for every alternative checkpoint satisfying the same observation contract.
+
+## 270.11 · A tight storage bound with one byte of prior context
+
+**Proof.** An exact fixed-length summary answering every incoming counter requires at least as many messages as distinct reachable tables. Even an observer given one arbitrary preceding byte must distinguish that many.
+
+**Evidence.** At Shift length twelve, truncating the eight-bit encoding to seven bits merged 105 pairs. Every pair had an explicit preceding byte exposing the error.
+[Derivation and limits](BrotliSegmentLower.md).
+
+**Next.** Study whether one shared message can serve both rewrites in fewer bits.

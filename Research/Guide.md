@@ -1742,3 +1742,18 @@ Each study gives its own model, scope and reproducible checks.
 - [Select a frontier point once per populated bank](BrotliParetoMaterialization.md) makes planning, installation and query execution separate stages.
 - [Bound aggregate reservation across a whole shared file](BrotliParetoResident.md) counts every retained bank while preserving the prepared writer.
 - [Preserve the shortest stream at every key budget](BrotliParetoWriter.md) compares resident construction, query and key charges on identical targets.
+
+## Parallel segmentation of Brotli dictionary transforms
+
+- [Boundary detection as a bounded countdown](BrotliSegmentCounter.md) exposes the incoming state a parallel chunk must handle.
+- [Encode a transition function in radix order](BrotliSegmentDigits.md) packs all possible incoming counter outcomes.
+- [An associative algebra of packed transitions](BrotliSegmentMonoid.md) proves exact chunk combination and order dependence.
+- [Specialize composition with one leading request](BrotliSegmentPrepend.md) reduces the full function composition to a digit and a radix shift.
+- [Enumerate reachability with a characteristic bitset](BrotliSegmentSets.md) gives a path-based specification independent of bit operations.
+- [Connect counter effects to exact length layers](BrotliSegmentReach.md) proves all reachable summaries and no others are enumerated.
+- [The exact Ferment transition catalogue](BrotliSegmentFerment.md) certifies a three-state finite search and its cycle endpoints.
+- [The exact four-state Shift catalogue](BrotliSegmentShift.md) identifies every reachable function and the final new entries.
+- [From finite reachability to arbitrary input length](BrotliSegmentCycle.md) uses deterministic propagation to prove eventual periodicity.
+- [All singular maps and exactly the rotations](BrotliSegmentExact.md) gives sharp saturation thresholds for both operations.
+- [Lift counter summaries back to byte strings](BrotliSegmentPhysical.md) provides actual realizations and compact executable records.
+- [A tight storage bound with one byte of prior context](BrotliSegmentLower.md) proves five and eight bits are necessary for saturated chunks.

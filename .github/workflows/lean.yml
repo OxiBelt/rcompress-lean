@@ -2701,3 +2701,17 @@ jobs:
           .lake/build/bin/BrotliInstallStudy MAAgenda | cmp - Research/Data/MAAgenda.csv
           .lake/build/bin/BrotliInstallStudy MAStore | cmp - Research/Data/MAStore.csv
           .lake/build/bin/BrotliInstallStudy MAWrite | cmp - Research/Data/MAWrite.csv
+      - name: Compare CSV outputs from MBMove through MBWitness
+        run: |
+          .lake/build/bin/BrotliCountersStudy MBMove | cmp - Research/Data/MBMove.csv
+          .lake/build/bin/BrotliCountersStudy MBPack | cmp - Research/Data/MBPack.csv
+          .lake/build/bin/BrotliCountersStudy MBCompose | cmp - Research/Data/MBCompose.csv
+          .lake/build/bin/BrotliCountersStudy MBFirst | cmp - Research/Data/MBFirst.csv
+          .lake/build/bin/BrotliCountersStudy MBSeen | cmp - Research/Data/MBSeen.csv
+          .lake/build/bin/BrotliCountersStudy MBReach | cmp - Research/Data/MBReach.csv
+          .lake/build/bin/BrotliCountersStudy MBSmall | cmp - Research/Data/MBSmall.csv
+          .lake/build/bin/BrotliCountersStudy MBWide | cmp - Research/Data/MBWide.csv
+          .lake/build/bin/BrotliCountersStudy MBRotate | cmp - Research/Data/MBRotate.csv
+          .lake/build/bin/BrotliCountersStudy MBCap | cmp - Research/Data/MBCap.csv
+          .lake/build/bin/BrotliCountersStudy MBReal | cmp - Research/Data/MBReal.csv
+          .lake/build/bin/BrotliCountersStudy MBWitness | cmp - Research/Data/MBWitness.csv

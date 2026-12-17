@@ -1,0 +1,6 @@
+operation,payload,states,singular,rotations,reachable,unreachable,fixed,variable
+0,0,3,21,3,24,3,22,24
+1,0,4,232,4,236,20,233,236
+2,1,4,232,4,236,20,233,236
+3,32768,4,232,4,236,20,233,236
+4,65535,4,232,4,236,20,233,236
