@@ -2361,123 +2361,136 @@ jobs:
             wait "$pid" || failed=1
           done
           exit "$failed"
-      - name: Compare CSV outputs from KQModelStudy through KQLiveStudy
+      - name: Replay independent Zstandard table and scheduling experiments in parallel
         run: |
-          .lake/build/bin/KQModelStudy | cmp - Research/Data/KQModel.csv
-          .lake/build/bin/KQEntryStudy | cmp - Research/Data/KQEntry.csv
-          .lake/build/bin/KQGainStudy | cmp - Research/Data/KQGain.csv
-          .lake/build/bin/KQBidStudy | cmp - Research/Data/KQBid.csv
-          .lake/build/bin/KQMoveStudy | cmp - Research/Data/KQMove.csv
-          .lake/build/bin/KQStepStudy | cmp - Research/Data/KQStep.csv
-          .lake/build/bin/KQBoundStudy | cmp - Research/Data/KQBound.csv
-          .lake/build/bin/KQUpperStudy | cmp - Research/Data/KQUpper.csv
-          .lake/build/bin/KQOptStudy | cmp - Research/Data/KQOpt.csv
-          .lake/build/bin/KQOrderStudy | cmp - Research/Data/KQOrder.csv
-          .lake/build/bin/KQIndexStudy | cmp - Research/Data/KQIndex.csv
-          .lake/build/bin/KQTableStudy | cmp - Research/Data/KQTable.csv
-          .lake/build/bin/KQWorkStudy | cmp - Research/Data/KQWork.csv
-          .lake/build/bin/KQOracleStudy | cmp - Research/Data/KQOracle.csv
-          .lake/build/bin/KQWindowStudy | cmp - Research/Data/KQWindow.csv
-          .lake/build/bin/KQLiveStudy | cmp - Research/Data/KQLive.csv
-      - name: Compare CSV outputs from KQBlockStudy through KQStreamStudy
-        run: |
-          .lake/build/bin/KQBlockStudy | cmp - Research/Data/KQBlock.csv
-          .lake/build/bin/KQShapeStudy | cmp - Research/Data/KQShape.csv
-          .lake/build/bin/KQRenderStudy | cmp - Research/Data/KQRender.csv
-          .lake/build/bin/KQFrameStudy | cmp - Research/Data/KQFrame.csv
-          .lake/build/bin/KQMatchStudy | cmp - Research/Data/KQMatch.csv
-          .lake/build/bin/KQTieStudy | cmp - Research/Data/KQTie.csv
-          .lake/build/bin/KQStreamStudy | cmp - Research/Data/KQStream.csv
-      - name: Cross-check stored and repeated blocks between planned table uses
-        run: |
-          .lake/build/bin/KQWireStudy .lake/zstd-paths | cmp - Research/Data/KQWire.csv
-          test "$(find .lake/zstd-paths -maxdepth 1 -name '*.zst' | wc -l)" = 255
-          for f in .lake/zstd-paths/*.zst
+          # Each group has its own outputs. Preserve the first failure in every pipeline.
+          pids=()
+          (
+            set -eo pipefail
+            # Compare CSV outputs from KQModelStudy through KQLiveStudy
+            .lake/build/bin/KQModelStudy | cmp - Research/Data/KQModel.csv
+            .lake/build/bin/KQEntryStudy | cmp - Research/Data/KQEntry.csv
+            .lake/build/bin/KQGainStudy | cmp - Research/Data/KQGain.csv
+            .lake/build/bin/KQBidStudy | cmp - Research/Data/KQBid.csv
+            .lake/build/bin/KQMoveStudy | cmp - Research/Data/KQMove.csv
+            .lake/build/bin/KQStepStudy | cmp - Research/Data/KQStep.csv
+            .lake/build/bin/KQBoundStudy | cmp - Research/Data/KQBound.csv
+            .lake/build/bin/KQUpperStudy | cmp - Research/Data/KQUpper.csv
+            .lake/build/bin/KQOptStudy | cmp - Research/Data/KQOpt.csv
+            .lake/build/bin/KQOrderStudy | cmp - Research/Data/KQOrder.csv
+            .lake/build/bin/KQIndexStudy | cmp - Research/Data/KQIndex.csv
+            .lake/build/bin/KQTableStudy | cmp - Research/Data/KQTable.csv
+            .lake/build/bin/KQWorkStudy | cmp - Research/Data/KQWork.csv
+            .lake/build/bin/KQOracleStudy | cmp - Research/Data/KQOracle.csv
+            .lake/build/bin/KQWindowStudy | cmp - Research/Data/KQWindow.csv
+            .lake/build/bin/KQLiveStudy | cmp - Research/Data/KQLive.csv
+            # Compare CSV outputs from KQBlockStudy through KQStreamStudy
+            .lake/build/bin/KQBlockStudy | cmp - Research/Data/KQBlock.csv
+            .lake/build/bin/KQShapeStudy | cmp - Research/Data/KQShape.csv
+            .lake/build/bin/KQRenderStudy | cmp - Research/Data/KQRender.csv
+            .lake/build/bin/KQFrameStudy | cmp - Research/Data/KQFrame.csv
+            .lake/build/bin/KQMatchStudy | cmp - Research/Data/KQMatch.csv
+            .lake/build/bin/KQTieStudy | cmp - Research/Data/KQTie.csv
+            .lake/build/bin/KQStreamStudy | cmp - Research/Data/KQStream.csv
+            # Cross-check stored and repeated blocks between planned table uses
+            .lake/build/bin/KQWireStudy .lake/zstd-paths | cmp - Research/Data/KQWire.csv
+            test "$(find .lake/zstd-paths -maxdepth 1 -name '*.zst' | wc -l)" = 255
+            for f in .lake/zstd-paths/*.zst
+            do
+              zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
+              .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
+            done
+            # Compare CSV outputs from KQShiftStudy through KQFrontierStudy
+            .lake/build/bin/KQShiftStudy | cmp - Research/Data/KQShift.csv
+            .lake/build/bin/KQSplitStudy | cmp - Research/Data/KQSplit.csv
+            .lake/build/bin/KQStitchStudy | cmp - Research/Data/KQStitch.csv
+            .lake/build/bin/KQPacksStudy | cmp - Research/Data/KQPacks.csv
+            .lake/build/bin/KQJoinStudy | cmp - Research/Data/KQJoin.csv
+            .lake/build/bin/KQBoundedStudy | cmp - Research/Data/KQBounded.csv
+            .lake/build/bin/KQCarryStudy | cmp - Research/Data/KQCarry.csv
+            .lake/build/bin/KQRegretStudy | cmp - Research/Data/KQRegret.csv
+            .lake/build/bin/KQSpacedStudy | cmp - Research/Data/KQSpaced.csv
+            .lake/build/bin/KQTightStudy | cmp - Research/Data/KQTight.csv
+            .lake/build/bin/KQHorizonStudy | cmp - Research/Data/KQHorizon.csv
+            .lake/build/bin/KQFrontierStudy | cmp - Research/Data/KQFrontier.csv
+          ) &
+          pids+=("$!")
+          (
+            set -eo pipefail
+            # Compare CSV outputs from KRNestStudy through KROptStudy
+            .lake/build/bin/KRNestStudy | cmp - Research/Data/KRNest.csv
+            .lake/build/bin/KRConflictStudy | cmp - Research/Data/KRConflict.csv
+            .lake/build/bin/KRFeeStudy | cmp - Research/Data/KRFee.csv
+            .lake/build/bin/KRProbeStudy | cmp - Research/Data/KRProbe.csv
+            .lake/build/bin/KRMarksStudy | cmp - Research/Data/KRMarks.csv
+            .lake/build/bin/KRDualStudy | cmp - Research/Data/KRDual.csv
+            .lake/build/bin/KRJoinStudy | cmp - Research/Data/KRJoin.csv
+            .lake/build/bin/KRMinStudy | cmp - Research/Data/KRMin.csv
+            .lake/build/bin/KRSymStudy | cmp - Research/Data/KRSym.csv
+            .lake/build/bin/KRReplayStudy | cmp - Research/Data/KRReplay.csv
+            .lake/build/bin/KRBenefitStudy | cmp - Research/Data/KRBenefit.csv
+            .lake/build/bin/KRRiskStudy | cmp - Research/Data/KRRisk.csv
+            .lake/build/bin/KRPeakStudy | cmp - Research/Data/KRPeak.csv
+            .lake/build/bin/KRPriceStudy | cmp - Research/Data/KRPrice.csv
+            .lake/build/bin/KROptStudy | cmp - Research/Data/KROpt.csv
+            # Compare CSV outputs from KRScanStudy through KRCasesStudy
+            .lake/build/bin/KRScanStudy | cmp - Research/Data/KRScan.csv
+            .lake/build/bin/KRSeedStudy | cmp - Research/Data/KRSeed.csv
+            .lake/build/bin/KRLiveStudy | cmp - Research/Data/KRLive.csv
+            .lake/build/bin/KRTopStudy | cmp - Research/Data/KRTop.csv
+            .lake/build/bin/KRChoiceStudy | cmp - Research/Data/KRChoice.csv
+            .lake/build/bin/KRCutStudy | cmp - Research/Data/KRCut.csv
+            .lake/build/bin/KREstimateStudy | cmp - Research/Data/KREstimate.csv
+            .lake/build/bin/KRSolveStudy | cmp - Research/Data/KRSolve.csv
+            .lake/build/bin/KRFrameStudy | cmp - Research/Data/KRFrame.csv
+            .lake/build/bin/KRSealStudy | cmp - Research/Data/KRSeal.csv
+            .lake/build/bin/KRPhysicalStudy | cmp - Research/Data/KRPhysical.csv
+            .lake/build/bin/KRMatchStudy | cmp - Research/Data/KRMatch.csv
+            .lake/build/bin/KROracleStudy | cmp - Research/Data/KROracle.csv
+            .lake/build/bin/KRCasesStudy | cmp - Research/Data/KRCases.csv
+          ) &
+          pids+=("$!")
+          (
+            set -eo pipefail
+            # Compare CSV outputs from KRKeepStudy through KRAttainStudy
+            .lake/build/bin/KRKeepStudy | cmp - Research/Data/KRKeep.csv
+            .lake/build/bin/KRChooseStudy | cmp - Research/Data/KRChoose.csv
+            .lake/build/bin/KRFastStudy | cmp - Research/Data/KRFast.csv
+            .lake/build/bin/KRPacketStudy | cmp - Research/Data/KRPacket.csv
+            .lake/build/bin/KRMultiStudy | cmp - Research/Data/KRMulti.csv
+            .lake/build/bin/KRTotalStudy | cmp - Research/Data/KRTotal.csv
+            .lake/build/bin/KRFallbackStudy | cmp - Research/Data/KRFallback.csv
+            .lake/build/bin/KRNeutralStudy | cmp - Research/Data/KRNeutral.csv
+            .lake/build/bin/KRBranchesStudy | cmp - Research/Data/KRBranches.csv
+            .lake/build/bin/KRDriftStudy | cmp - Research/Data/KRDrift.csv
+            .lake/build/bin/KRBankStudy | cmp - Research/Data/KRBank.csv
+            .lake/build/bin/KRAmortizedStudy | cmp - Research/Data/KRAmortized.csv
+            .lake/build/bin/KRCycleStudy | cmp - Research/Data/KRCycle.csv
+            .lake/build/bin/KRAttainStudy | cmp - Research/Data/KRAttain.csv
+            # Compare CSV outputs from KRPolicyStudy through KRReverseStudy
+            .lake/build/bin/KRPolicyStudy | cmp - Research/Data/KRPolicy.csv
+            .lake/build/bin/KRWorkStudy | cmp - Research/Data/KRWork.csv
+            .lake/build/bin/KRMetricsStudy | cmp - Research/Data/KRMetrics.csv
+            .lake/build/bin/KRCurveStudy | cmp - Research/Data/KRCurve.csv
+            .lake/build/bin/KRPerfectStudy | cmp - Research/Data/KRPerfect.csv
+            .lake/build/bin/KRCureStudy | cmp - Research/Data/KRCure.csv
+            .lake/build/bin/KRReverseStudy | cmp - Research/Data/KRReverse.csv
+            # Cross-decode worst cases, loss elimination, forks and concatenation
+            .lake/build/bin/KRWireStudy .lake/zstd-risk | cmp - Research/Data/KRWire.csv
+            test "$(find .lake/zstd-risk -maxdepth 1 -name '*.zst' | wc -l)" = 81
+            for f in .lake/zstd-risk/*.zst
+            do
+              zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
+              .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
+            done
+          ) &
+          pids+=("$!")
+          failed=0
+          for pid in "${pids[@]}"
           do
-            zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
-            .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
+            wait "$pid" || failed=1
           done
-      - name: Compare CSV outputs from KQShiftStudy through KQFrontierStudy
-        run: |
-          .lake/build/bin/KQShiftStudy | cmp - Research/Data/KQShift.csv
-          .lake/build/bin/KQSplitStudy | cmp - Research/Data/KQSplit.csv
-          .lake/build/bin/KQStitchStudy | cmp - Research/Data/KQStitch.csv
-          .lake/build/bin/KQPacksStudy | cmp - Research/Data/KQPacks.csv
-          .lake/build/bin/KQJoinStudy | cmp - Research/Data/KQJoin.csv
-          .lake/build/bin/KQBoundedStudy | cmp - Research/Data/KQBounded.csv
-          .lake/build/bin/KQCarryStudy | cmp - Research/Data/KQCarry.csv
-          .lake/build/bin/KQRegretStudy | cmp - Research/Data/KQRegret.csv
-          .lake/build/bin/KQSpacedStudy | cmp - Research/Data/KQSpaced.csv
-          .lake/build/bin/KQTightStudy | cmp - Research/Data/KQTight.csv
-          .lake/build/bin/KQHorizonStudy | cmp - Research/Data/KQHorizon.csv
-          .lake/build/bin/KQFrontierStudy | cmp - Research/Data/KQFrontier.csv
-      - name: Compare CSV outputs from KRNestStudy through KROptStudy
-        run: |
-          .lake/build/bin/KRNestStudy | cmp - Research/Data/KRNest.csv
-          .lake/build/bin/KRConflictStudy | cmp - Research/Data/KRConflict.csv
-          .lake/build/bin/KRFeeStudy | cmp - Research/Data/KRFee.csv
-          .lake/build/bin/KRProbeStudy | cmp - Research/Data/KRProbe.csv
-          .lake/build/bin/KRMarksStudy | cmp - Research/Data/KRMarks.csv
-          .lake/build/bin/KRDualStudy | cmp - Research/Data/KRDual.csv
-          .lake/build/bin/KRJoinStudy | cmp - Research/Data/KRJoin.csv
-          .lake/build/bin/KRMinStudy | cmp - Research/Data/KRMin.csv
-          .lake/build/bin/KRSymStudy | cmp - Research/Data/KRSym.csv
-          .lake/build/bin/KRReplayStudy | cmp - Research/Data/KRReplay.csv
-          .lake/build/bin/KRBenefitStudy | cmp - Research/Data/KRBenefit.csv
-          .lake/build/bin/KRRiskStudy | cmp - Research/Data/KRRisk.csv
-          .lake/build/bin/KRPeakStudy | cmp - Research/Data/KRPeak.csv
-          .lake/build/bin/KRPriceStudy | cmp - Research/Data/KRPrice.csv
-          .lake/build/bin/KROptStudy | cmp - Research/Data/KROpt.csv
-      - name: Compare CSV outputs from KRScanStudy through KRCasesStudy
-        run: |
-          .lake/build/bin/KRScanStudy | cmp - Research/Data/KRScan.csv
-          .lake/build/bin/KRSeedStudy | cmp - Research/Data/KRSeed.csv
-          .lake/build/bin/KRLiveStudy | cmp - Research/Data/KRLive.csv
-          .lake/build/bin/KRTopStudy | cmp - Research/Data/KRTop.csv
-          .lake/build/bin/KRChoiceStudy | cmp - Research/Data/KRChoice.csv
-          .lake/build/bin/KRCutStudy | cmp - Research/Data/KRCut.csv
-          .lake/build/bin/KREstimateStudy | cmp - Research/Data/KREstimate.csv
-          .lake/build/bin/KRSolveStudy | cmp - Research/Data/KRSolve.csv
-          .lake/build/bin/KRFrameStudy | cmp - Research/Data/KRFrame.csv
-          .lake/build/bin/KRSealStudy | cmp - Research/Data/KRSeal.csv
-          .lake/build/bin/KRPhysicalStudy | cmp - Research/Data/KRPhysical.csv
-          .lake/build/bin/KRMatchStudy | cmp - Research/Data/KRMatch.csv
-          .lake/build/bin/KROracleStudy | cmp - Research/Data/KROracle.csv
-          .lake/build/bin/KRCasesStudy | cmp - Research/Data/KRCases.csv
-      - name: Compare CSV outputs from KRKeepStudy through KRAttainStudy
-        run: |
-          .lake/build/bin/KRKeepStudy | cmp - Research/Data/KRKeep.csv
-          .lake/build/bin/KRChooseStudy | cmp - Research/Data/KRChoose.csv
-          .lake/build/bin/KRFastStudy | cmp - Research/Data/KRFast.csv
-          .lake/build/bin/KRPacketStudy | cmp - Research/Data/KRPacket.csv
-          .lake/build/bin/KRMultiStudy | cmp - Research/Data/KRMulti.csv
-          .lake/build/bin/KRTotalStudy | cmp - Research/Data/KRTotal.csv
-          .lake/build/bin/KRFallbackStudy | cmp - Research/Data/KRFallback.csv
-          .lake/build/bin/KRNeutralStudy | cmp - Research/Data/KRNeutral.csv
-          .lake/build/bin/KRBranchesStudy | cmp - Research/Data/KRBranches.csv
-          .lake/build/bin/KRDriftStudy | cmp - Research/Data/KRDrift.csv
-          .lake/build/bin/KRBankStudy | cmp - Research/Data/KRBank.csv
-          .lake/build/bin/KRAmortizedStudy | cmp - Research/Data/KRAmortized.csv
-          .lake/build/bin/KRCycleStudy | cmp - Research/Data/KRCycle.csv
-          .lake/build/bin/KRAttainStudy | cmp - Research/Data/KRAttain.csv
-      - name: Compare CSV outputs from KRPolicyStudy through KRReverseStudy
-        run: |
-          .lake/build/bin/KRPolicyStudy | cmp - Research/Data/KRPolicy.csv
-          .lake/build/bin/KRWorkStudy | cmp - Research/Data/KRWork.csv
-          .lake/build/bin/KRMetricsStudy | cmp - Research/Data/KRMetrics.csv
-          .lake/build/bin/KRCurveStudy | cmp - Research/Data/KRCurve.csv
-          .lake/build/bin/KRPerfectStudy | cmp - Research/Data/KRPerfect.csv
-          .lake/build/bin/KRCureStudy | cmp - Research/Data/KRCure.csv
-          .lake/build/bin/KRReverseStudy | cmp - Research/Data/KRReverse.csv
-      - name: Cross-decode worst cases, loss elimination, forks and concatenation
-        run: |
-          .lake/build/bin/KRWireStudy .lake/zstd-risk | cmp - Research/Data/KRWire.csv
-          test "$(find .lake/zstd-risk -maxdepth 1 -name '*.zst' | wc -l)" = 81
-          for f in .lake/zstd-risk/*.zst
-          do
-            zstd -qdc < "$f" | cmp - "${f%.zst}.bin"
-            .lake/build/bin/Pipe zstd 17 16385 < "$f" | cmp - "${f%.zst}.bin"
-          done
+          exit "$failed"
       - name: Compare CSV outputs from LSHeadStudy through LSEqualityStudy
         run: |
           .lake/build/bin/LSHeadStudy | cmp - Research/Data/LSHead.csv
