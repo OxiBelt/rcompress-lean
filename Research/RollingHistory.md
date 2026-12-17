@@ -151,3 +151,32 @@ logical history and configured window before either subcopy. If a
 copy can be interrupted, carry the residual distance and length
 through that interruption. It is unsafe to restart it against the
 pre-interruption history.
+
+## Array ownership during a point update
+
+[Ring.put](../RCompress/Core/Ring.lean) computes the array size,
+successor cursor and next occupancy before updating the cell.
+`Ring.put_equation` proves equality by reduction with the original
+simultaneous structure expression for every state and input, including
+zero capacity. The updated array and both scalar fields are unchanged.
+
+This order matters for the executable Lean prototype. In the generated
+output on the pinned Linux toolchain the original function retained
+the old array across its element update because a later expression
+still requested its size. This can turn an otherwise unshared update
+into a copy. In the reordered version the last size read is before
+the update and the extra reference on that path disappears. Inspect
+the local build after a clean compilation.
+
+```sh
+lake build RCompress.Core.Ring
+grep -A 105 'Ring_put(lean_object\* v_' .lake/build/ir/RCompress/Core/Ring.c
+```
+
+The file in this diagnostic is a disposable compiler product. No
+generated implementation is tracked. Inspect the location of the last
+array size access and any retained array reference across the update.
+Generated names, optimizer decisions and runtime ownership are specific
+to the build. Independently shared inputs can still require copying.
+The proof gives semantic equality. It does not promise allocation
+behavior, physical write counts or throughput on another implementation.

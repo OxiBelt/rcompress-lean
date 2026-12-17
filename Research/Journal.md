@@ -20187,3 +20187,14 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](LengthCensus.md).
 
 **Next.** Use the same discipline for dictionary identities and extension-specific reach rules before transferring the result to another codec.
+
+## 296.99 · Preserve array ownership at the final point update
+
+The executable decoder research exposed a later size read that could
+keep the original ring array alive at its write. Computing the scalar
+fields first removes that dependency. The universal equality is
+`RCompress.LZ.Ring.put_equation`. Existing ring tests, output checks
+and all callers use the unchanged interface. The observation concerns
+Lean's generated code and does not measure a native codec.
+
+See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during-a-point-update).

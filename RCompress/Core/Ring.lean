@@ -16,8 +16,17 @@ def create (w : Nat) : Ring := ⟨Array.replicate w 0,0,0⟩
 
 def next (w i : Nat) := if i+1 < w then i+1 else 0
 
+/-- Compute the cursor and occupancy before requesting the element
+    update. No subsequent projection needs the original cells. -/
 def put (s : Ring) (x : UInt8) : Ring :=
-  ⟨s.cells.setIfInBounds s.cursor x,next s.cells.size s.cursor,min s.cells.size (s.used+1)⟩
+  let w := s.cells.size
+  let pos := next w s.cursor
+  let filled := min w (s.used+1)
+  ⟨s.cells.setIfInBounds s.cursor x,pos,filled⟩
+
+theorem put_equation (s : Ring) (x : UInt8) :
+    s.put x = ⟨s.cells.setIfInBounds s.cursor x,next s.cells.size s.cursor,
+      min s.cells.size (s.used+1)⟩ := rfl
 
 def loc (w i d : Nat) := if d ≤ i then i-d else i+w-d
 
