@@ -2871,3 +2871,13 @@ jobs:
           .lake/build/bin/MaskPeakStudy MJMax | cmp - Research/Data/MJMax.csv
           .lake/build/bin/MaskPeakStudy MJReal | cmp - Research/Data/MJReal.csv
           .lake/build/bin/MaskPeakStudy MJGuard | cmp - Research/Data/MJGuard.csv
+      - name: Compare CSV outputs from MJSlow through MJTrials
+        run: |
+          .lake/build/bin/MaskCostStudy MJSlow | cmp - Research/Data/MJSlow.csv
+          .lake/build/bin/MaskCostStudy MJUpper | cmp - Research/Data/MJUpper.csv
+          .lake/build/bin/MaskCostStudy MJCost | cmp - Research/Data/MJCost.csv
+          .lake/build/bin/MaskCostStudy MJReject | cmp - Research/Data/MJReject.csv
+          .lake/build/bin/MaskCostStudy MJCycle | cmp - Research/Data/MJCycle.csv
+          .lake/build/bin/MaskCostStudy MJStore | cmp - Research/Data/MJStore.csv
+          .lake/build/bin/MaskCostStudy MJFull | cmp - Research/Data/MJFull.csv
+          .lake/build/bin/MaskCostStudy MJTrials | cmp - Research/Data/MJTrials.csv

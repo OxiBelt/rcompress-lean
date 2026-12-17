@@ -1980,3 +1980,11 @@ import RCompress.Formats.Brotli.Snapshots.IntervalPaths
 import RCompress.Formats.Brotli.Snapshots.PeakReads
 import RCompress.Formats.Brotli.Snapshots.PathWitness
 import RCompress.Formats.Brotli.Snapshots.WorstRejection
+import RCompress.Formats.Brotli.Snapshots.StablePeaks
+import RCompress.Formats.Brotli.Snapshots.ClosedInverse
+import RCompress.Formats.Brotli.Snapshots.RankCost
+import RCompress.Formats.Brotli.Snapshots.EdgeRejection
+import RCompress.Formats.Brotli.Snapshots.RejectionCycle
+import RCompress.Formats.Brotli.Snapshots.MaskSerialization
+import RCompress.Formats.Brotli.Snapshots.StoredPair
+import RCompress.Formats.Brotli.Snapshots.MaskTransfers

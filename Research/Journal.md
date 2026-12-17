@@ -17134,3 +17134,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliMaskLastPath.md).
 
 **Next.** Propagate the maximum-cost envelopes to lengths beyond the finite experiment.
+
+## 278.06.8 · Additive periods of the maximum-cost recurrence
+
+**Proof.** In every physical state the decoder maximum rises by two with one further byte from length four. The encoder maximum rises by five with three further bytes from length six.
+
+**Evidence.** Both laws held through length 256 in the independent replay. Moving the thresholds back one position fails for some states.
+[Derivation and limits](BrotliMaskPeriods.md).
+
+**Next.** Extract the exact per-arrival decoder formula and the short-length exceptions.
+
+## 278.06.9 · Two reads for each byte after the first
+
+**Proof.** For length n at least four and initial counters s,f the maximum is 2n−s−f−2. At fresh counters it is 2 times the natural predecessor of n for every length. A legal rank attains this bound.
+
+**Evidence.** The experiment checked 1,500 individual state formulas through 128 bytes, plus 384 attaining ranks and 384 excessive ranks in the dictionary domain.
+[Derivation and limits](BrotliMaskDecodeFormula.md).
+
+**Next.** Solve the encoder envelope and provide a simultaneous witness where it exists.
+
+## 278.07 · A closed encoder bound and a common extremal word
+
+**Proof.** The rank maximum at fresh counters is min(2(n−1), floor((5n−1)/3)) with saturated subtraction. One 31-byte word attains 51 rank reads and 60 deferred decoder reads.
+
+**Evidence.** The closed forms agreed at all lengths from zero through 128. The joint witness has rank 3,587,655,373,841.
+[Derivation and limits](BrotliMaskEncodeFormula.md).
+
+**Next.** Compute the exact cost of failed decoding separately from the all-input maximum.
+
+## 278.07.1 · A recurrence just for rejected ranks
+
+**Proof.** Every excessive index takes the last available child and checks exactly one fewer weight than the number of branches. The remaining excess propagates recursively.
+
+**Evidence.** The analytic rejection count matched 4,644 attempts through length 128, including displacements by 2⁵¹².
+[Derivation and limits](BrotliMaskExcess.md).
+
+**Next.** Find the cycle of the final-child map and give a constant-time cost formula.
+
+## 278.07.2 · Fourteen reads per nine-byte rejection cycle
+
+**Proof.** For all n, the excess cost at n+9 is fourteen more than at n. At 31 bytes every rank at least 4,063,779,142,687 produces exactly failure and 48 reads.
+
+**Evidence.** The formula held through length 256. There were 387 direct rejection checks including enormous excesses through length 128.
+[Derivation and limits](BrotliMaskRejectCycle.md).
+
+**Next.** Pack the index as an internal field while preserving the exact invalid-code rule.
+
+## 278.08 · An exact internal rank field
+
+**Proof.** For lengths through 31, the field round trip recovers the mask pair. A wrong field width or an ordinal at least the independent mass are the only causes of rejection.
+
+**Evidence.** The study checked 4,096 source round trips, 28,510 fixed-width fields and 57,010 wrong-length attempts.
+[Derivation and limits](BrotliMaskInternalField.md).
+
+**Next.** Pack many word ranks into rows with an independently verified random access reader.
+
+## 278.09 · Dense rows with a six-byte access limit
+
+**Proof.** Each indexed entry recovers the correct pair for the original word length. A row of stride at most 42 bits requires at most six logical source bytes per rank. The bound is attained.
+
+**Evidence.** All 13,504 built-in entries and 8,192 synthetic entries replayed. The actual built-in fields occupied 16,768 bytes and used 26,736 logical byte accesses for one pass.
+[Derivation and limits](BrotliMaskPackedRows.md).
+
+**Next.** Replay complete transforms using the packed ranks, original bytes and externally supplied lengths.
+
+## 278.1 · Full transform replay from packed ordinals
+
+**Proof.** An in-bounds packed entry and its original source give the exact scalar action, prefixes and suffixes. The theorem extends pointwise to arbitrary transform arrays.
+
+**Evidence.** All 1,633,984 standard and 67,520 additional Shift results matched on the 13,504 built-in words. One complete pass of ordinal inversion needed 111,847 logical weight reads.
+[Derivation and limits](BrotliMaskPackedEdits.md).
+
+**Next.** Compare direct interning of the much smaller observed mask support and a bounded fallback.

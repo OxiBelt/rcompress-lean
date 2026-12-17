@@ -1894,3 +1894,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Two exact read envelopes](BrotliMaskEnvelopes.md) uses a maximum of sums over child states to bound both directions.
 - [Synthesizing witnesses for both maxima](BrotliMaskPeakWords.md) constructs a real source for each winning counter path.
 - [All oversized indices share the last path](BrotliMaskLastPath.md) proves equality of every selected state and the exact charge.
+- [Additive periods of the maximum-cost recurrence](BrotliMaskPeriods.md) proves how the worst charges grow for all sufficiently long words.
+- [Two reads for each byte after the first](BrotliMaskDecodeFormula.md) derives a sharp upper bound that includes failures.
+- [A closed encoder bound and a common extremal word](BrotliMaskEncodeFormula.md) derives both rank and inverse maxima without a dynamic-program run.
+- [A recurrence just for rejected ranks](BrotliMaskExcess.md) eliminates all dependence on the size of the excessive input.
+- [Fourteen reads per nine-byte rejection cycle](BrotliMaskRejectCycle.md) solves the failed-input recurrence at a fresh word boundary.
+- [An exact internal rank field](BrotliMaskInternalField.md) gives a bounded encoder and a checked mask reader.
+- [Dense rows with a six-byte access limit](BrotliMaskPackedRows.md) converts the ordinal to actual bytes and proves the extraction footprint.
+- [Full transform replay from packed ordinals](BrotliMaskPackedEdits.md) applies the recovered pair to every transform on a real dictionary word.
