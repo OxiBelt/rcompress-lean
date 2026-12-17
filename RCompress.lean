@@ -1869,3 +1869,17 @@ import RCompress.Formats.Brotli.Segmentation.WholeDigitPass
 import RCompress.Formats.Brotli.Segmentation.ProductAction
 import RCompress.Formats.Brotli.Segmentation.VerifiedReachPass
 import RCompress.Formats.Brotli.Segmentation.PairedGraphs
+import RCompress.Formats.Brotli.Segmentation.PopulationCounts
+import RCompress.Formats.Brotli.Segmentation.SeparatedAddition
+import RCompress.Formats.Brotli.Segmentation.StripePairs
+import RCompress.Formats.Brotli.Segmentation.ParallelPopcount
+import RCompress.Formats.Brotli.Segmentation.WordCensus
+import RCompress.Formats.Brotli.Segmentation.DigitPopulation
+import RCompress.Formats.Brotli.Segmentation.BothSaturated
+import RCompress.Formats.Brotli.Segmentation.PairedClosure
+import RCompress.Formats.Brotli.Segmentation.PairedLowerBound
+import RCompress.Formats.Brotli.Segmentation.ExactGranularity
+import RCompress.Formats.Brotli.Segmentation.StateRectangle
+import RCompress.Formats.Brotli.Segmentation.CyclicOrder
+import RCompress.Formats.Brotli.Segmentation.JointClassification
+import RCompress.Formats.Brotli.Segmentation.ComponentProducts

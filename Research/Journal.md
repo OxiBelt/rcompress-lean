@@ -16135,3 +16135,129 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliJointDual.md).
 
 **Next.** Count the bits with a separate verified procedure suitable for kernel reduction.
+
+## 271.08 · Count the live states with a balanced decomposition
+
+**Proof.** The recursive population of the low 2^h bits equals the number of indices in the independently filtered support. For the paired masks, counting 8,192 bits gives the exact 6,912-bit result.
+
+**Evidence.** All 41 test masks agreed at each of fourteen depths, including zero, a full mask and generated transition layers.
+[Derivation and limits](BrotliJointPopulation.md).
+
+**Next.** Reduce the kernel memory cost of checking many counts at once.
+
+## 271.08.1 · Isolate carries between adjacent logical fields
+
+**Proof.** If the two values in each field sum below the radix then each field of the ordinary integer sum equals the separate sum. Two s-bit values fit inside a 2s-bit addition lane for s positive.
+
+**Evidence.** All 327,680 byte-pair experiments agreed with the carry condition. Four-bit fields had 47,040 failures on unrestricted addition.
+[Derivation and limits](BrotliJointCarry.md).
+
+**Next.** Select the two halves of each wider addition field.
+
+## 271.08.2 · Reduce every adjacent field pair in one packed operation
+
+**Proof.** The selected low halves of a 2s-bit field contain exactly the requested s-bit values. Their packed sum yields every neighboring pair sum with no leakage across fields.
+
+**Evidence.** All 9,720 measured outputs matched separate addition, with source widths through 256 bits and intentionally populated high bits outside the active region.
+[Derivation and limits](BrotliJointHalves.md).
+
+**Next.** Iterate this identity across the entire population-count tree.
+
+## 271.08.3 · A fieldwise proof for all population-count stages
+
+**Proof.** At height h every output field counts exactly its own contiguous source interval of 2^h bits. The final field equals the balanced reference weight.
+
+**Evidence.** The 655,320 intermediate checks across forty masks agreed with the reference at all fourteen levels. The aggregate over the test masks stayed 143,938 at every level.
+[Derivation and limits](BrotliJointPacked.md).
+
+**Next.** Reduce the cost of generating repeated masks and check the complete recurrence with the kernel.
+
+## 271.08.4 · Construct periodic masks by doubling
+
+**Proof.** The doubled mask equals the linear recursive stripe at every stride, radix and repetition count. At most k recursion levels suffice exactly when the repetition count is below 2^k.
+
+**Evidence.** Thirteen counting masks and seven mixed-radix coordinate masks matched. The longest repeated pattern used 4,096 periods and thirteen nonempty levels.
+[Derivation and limits](BrotliJointDoubling.md).
+
+**Next.** Use the fast count to discharge every required finite state-size equality.
+
+## 271.09 · Kernel-check the paired population sequence
+
+**Proof.** The kernel validates all 38 fixed populations through length 37, the first nineteen cumulative counts and exact equality of the endpoint masks needed for induction.
+
+**Evidence.** The fixed census reaches 4,060 at 15 bytes and 4,264 at 16. The cumulative census first reaches 5,256 at 18.
+[Derivation and limits](BrotliJointCertificate.md).
+
+**Next.** Lift the mask equalities to every subsequent length.
+
+## 271.1 · A twelve-step cycle for paired membership
+
+**Proof.** The joint bitset repeats from 25 to 37 bytes and every subsequent layer follows that period. Each length from 25 has 4,997 states. The total set from 18 onward has 5,256.
+
+**Evidence.** Length 24 has only 4,996 states and the union through 17 only 5,253. The executable comparison matched every set through length 145.
+[Derivation and limits](BrotliJointPeriod.md).
+
+**Next.** Separate the observation contract from the bitset representation.
+
+## 271.11 · Recover the joint code from observable boundary results
+
+**Proof.** Two byte strings have identical paired codes exactly when their outgoing counter answers agree in every mode for every incoming state. The complete union has precisely the actual byte-string witnesses.
+
+**Evidence.** The 5,256 reachable codes split into 4,872 with both maps singular, 372 with only Shift singular and twelve with both maps bijective. None had only Ferment singular.
+[Derivation and limits](BrotliJointRecovery.md).
+
+**Next.** Derive sharp information bounds with and without a known length.
+
+## 271.12 · A tight thirteen-bit bound for both walkers
+
+**Proof.** If the operation and incoming counter may be supplied after discarding the chunk, every exact implementation needs at least the layer population in distinct states. Thirteen bits suffice and are necessary from length sixteen. A length-independent protocol must distinguish at least 5,256 states.
+
+**Evidence.** At sixteen bytes at least 168 excess states cannot fit in twelve bits. Truncating the raw code produced 1,102 colliding pairs with distinguishing preceding octets.
+[Derivation and limits](BrotliJointThirteen.md).
+
+**Next.** Derive the optimal fixed width at every smaller length.
+
+## 271.13 · The exact message width at every fixed chunk length
+
+**Proof.** Dense ranking in the reachable set gives a sufficient fixed-width message. A smaller fixed width violates the state lower bound for every length, including the zero-bit empty case.
+
+**Evidence.** Four-byte and five-byte chunks each save four bits over separately optimized fixed-width summaries. At four bytes the 235 possible codes fit a byte. The saving vanishes at length sixteen.
+[Derivation and limits](BrotliJointGranularity.md).
+
+**Next.** Characterize exactly which transition pairs account for this difference.
+
+## 271.14 · Cartesian products inside a mixed-radix state mask
+
+**Proof.** Position 27a+b lies in a rectangle precisely when the Shift and Ferment predicates hold at a and b in range. The rectangle of two singular maps has 4,872 members.
+
+**Evidence.** All 25 pairs of predicates matched explicit ordered Cartesian enumeration and exact bit counts.
+[Derivation and limits](BrotliJointRectangles.md).
+
+**Next.** Generate the remaining part of the reachable set using cyclic order.
+
+## 271.15 · A cyclic-order constraint explains the exceptional region
+
+**Proof.** The union equals the two-singular rectangle together with cyclic Shift maps paired with Ferment rotations. Each of the twelve complete phases satisfies the more restrictive fixed-length formula.
+
+**Evidence.** Among 256 Shift codes, 128 have at most one cyclic descent. Of these, 124 are singular and four rotate the four outcomes.
+[Derivation and limits](BrotliJointOrder.md).
+
+**Next.** State exact reachability as a condition on two independently requested maps.
+
+## 271.16 · A direct membership test for an arbitrary pair of summaries
+
+**Proof.** For n≥25, either both functions are singular, or Shift has at most one cyclic descent and is singular or the prescribed rotation, while Ferment is the prescribed rotation. Without a length bound the latter rule accepts any rotation of Ferment and any cyclic Shift map.
+
+**Evidence.** All 165,888 comparisons over lengths 25 through 48 agreed. Each layer contains 4,872 states in the first region and 125 in the second.
+[Derivation and limits](BrotliJointCriterion.md).
+
+**Next.** Construct an explicit failure of the independent-product assumption.
+
+## 271.17 · An impossible pair with two genuine marginal witnesses
+
+**Proof.** At length 27 the Shift map 145 and Ferment map 21 are individually realizable. They cannot coexist at any length. For n≥25 the independent product overcounts by 129. Across unrestricted lengths it overcounts by 408.
+
+**Evidence.** The explicit pair failed every joint lookup through length 31, including the two sampled saturated lengths where both marginal tests succeeded.
+[Derivation and limits](BrotliJointDeficit.md).
+
+**Next.** Build a parallel decoder that consumes the actual boundary information and handles incomplete words.

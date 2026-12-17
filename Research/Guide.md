@@ -1768,3 +1768,17 @@ Each study gives its own model, scope and reproducible checks.
 - [Update both transition summaries with one byte](BrotliJointAction.md) connects mixed-radix arithmetic to two actual sequential walkers.
 - [Discover the exact paired byte language](BrotliJointSolver.md) proves that every live bit has a byte witness and every byte witness is represented.
 - [Opposite construction orders give identical sets](BrotliJointDual.md) connects the bitset solver to the independent graph recurrence.
+- [Count the live states with a balanced decomposition](BrotliJointPopulation.md) replaces explicit index lists by a verified integer calculation.
+- [Isolate carries between adjacent logical fields](BrotliJointCarry.md) proves the necessary headroom discipline for parallel counting.
+- [Reduce every adjacent field pair in one packed operation](BrotliJointHalves.md) uses a stripe and a right shift to align the operands.
+- [A fieldwise proof for all population-count stages](BrotliJointPacked.md) gives exact subtotals throughout a packed reduction.
+- [Construct periodic masks by doubling](BrotliJointDoubling.md) bounds initialization depth in the number of repeated periods.
+- [Kernel-check the paired population sequence](BrotliJointCertificate.md) records the complete numerical basis for the all-length result.
+- [A twelve-step cycle for paired membership](BrotliJointPeriod.md) derives the exact counts after saturation.
+- [Recover the joint code from observable boundary results](BrotliJointRecovery.md) characterizes the information a reusable message must carry.
+- [A tight thirteen-bit bound for both walkers](BrotliJointThirteen.md) excludes a twelve-bit reusable summary at every length from sixteen.
+- [The exact message width at every fixed chunk length](BrotliJointGranularity.md) identifies the most favorable block sizes for joint coding.
+- [Cartesian products inside a mixed-radix state mask](BrotliJointRectangles.md) defines a compact language for the final classification.
+- [A cyclic-order constraint explains the exceptional region](BrotliJointOrder.md) certifies a structured membership formula against exact bitsets.
+- [A direct membership test for an arbitrary pair of summaries](BrotliJointCriterion.md) eliminates search after the initial length threshold.
+- [An impossible pair with two genuine marginal witnesses](BrotliJointDeficit.md) quantifies exactly how independent counting overestimates joint reach.

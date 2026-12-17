@@ -2738,3 +2738,19 @@ jobs:
           .lake/build/bin/BrotliJointStudy MCAct | cmp - Research/Data/MCAct.csv
           .lake/build/bin/BrotliJointStudy MCFlow | cmp - Research/Data/MCFlow.csv
           .lake/build/bin/BrotliJointStudy MCBuild | cmp - Research/Data/MCBuild.csv
+      - name: Compare CSV outputs from MCCount through MCRank
+        run: |
+          .lake/build/bin/BrotliPhasesStudy MCCount | cmp - Research/Data/MCCount.csv
+          .lake/build/bin/BrotliPhasesStudy MCCarry | cmp - Research/Data/MCCarry.csv
+          .lake/build/bin/BrotliPhasesStudy MCFields | cmp - Research/Data/MCFields.csv
+          .lake/build/bin/BrotliPhasesStudy MCSweep | cmp - Research/Data/MCSweep.csv
+          .lake/build/bin/BrotliPhasesStudy MCTally | cmp - Research/Data/MCTally.csv
+          .lake/build/bin/BrotliPhasesStudy MCMask | cmp - Research/Data/MCMask.csv
+          .lake/build/bin/BrotliPhasesStudy MCCycle | cmp - Research/Data/MCCycle.csv
+          .lake/build/bin/BrotliPhasesStudy MCEnd | cmp - Research/Data/MCEnd.csv
+          .lake/build/bin/BrotliPhasesStudy MCBits | cmp - Research/Data/MCBits.csv
+          .lake/build/bin/BrotliPhasesStudy MCLimits | cmp - Research/Data/MCLimits.csv
+          .lake/build/bin/BrotliPhasesStudy MCRect | cmp - Research/Data/MCRect.csv
+          .lake/build/bin/BrotliPhasesStudy MCOrient | cmp - Research/Data/MCOrient.csv
+          .lake/build/bin/BrotliPhasesStudy MCClass | cmp - Research/Data/MCClass.csv
+          .lake/build/bin/BrotliPhasesStudy MCRank | cmp - Research/Data/MCRank.csv
