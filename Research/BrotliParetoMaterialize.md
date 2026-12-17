@@ -1,0 +1,5 @@
+# Force posting construction before repeated queries
+
+[FrozenEntry](../RCompress/Formats/Shared/Search/Trade/FrozenEntry.lean) addresses an execution pitfall encountered in the first full-budget study. Lean compiled a function returning a function into a procedure accepting both the setup and query arguments. The posting builder could therefore run again on every matching target. The original proof of function values was correct, but partial application did not enforce the proposed schedule.
+
+The new Core and Entry constructors explicitly store a completed rank map or a shared projected directory. Their reader selects among stored values. The initial slow campaign was interrupted and its partial output discarded. [MAFreezeStudy](../Experiments/MAFreezeStudy.lean) checks the constructors and the reference queries in [MAFreeze](Data/MAFreeze.csv). This is a staging correction with no inference about native CPU performance. Reproduce with `lake exe BrotliInstallStudy MAFreeze | cmp - Research/Data/MAFreeze.csv`.

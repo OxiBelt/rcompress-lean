@@ -1845,3 +1845,7 @@ import RCompress.Formats.Shared.Search.Trade.BinarySetup
 import RCompress.Formats.Shared.Search.Trade.ReducedFamilies
 import RCompress.Formats.Shared.Search.Trade.FrontierReduction
 import RCompress.Formats.Shared.Search.Trade.StandardCharges
+import RCompress.Formats.Shared.Search.Trade.FrozenEntry
+import RCompress.Formats.Shared.Search.Trade.InstalledRoute
+import RCompress.Formats.Shared.Search.Trade.ResidentTables
+import RCompress.Formats.Shared.Search.Trade.PolicyOutputs

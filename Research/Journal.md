@@ -15919,3 +15919,39 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliParetoWorkloads.md).
 
 **Next.** Check the executable boundary between directory preparation and repeated queries.
+
+## 269.13.5 · Force posting construction before repeated queries
+
+**Proof.** Reading an installed entry is extensionally equal to the previous staged function. Combining the materialized entries preserves the full query result for any supplied selection.
+
+**Evidence.** Across 1,440 comparisons the three strategies agreed. The posted plan held 318 rank cells in twelve live entries. Three constant results required no tables.
+[Derivation and limits](BrotliParetoMaterialize.md).
+
+**Next.** Materialize the policy selection itself before invoking it for each class.
+
+## 269.13.6 · Select a frontier point once per populated bank
+
+**Proof.** The installed shelf equals the original selector-based shelf. Its recorded reservation is within the requested cap and its entry count is zero for missing populations or one per class otherwise.
+
+**Evidence.** The twenty plans across five lengths and four caps served 400 comparisons, including an absent base length.
+[Derivation and limits](BrotliParetoMaterialization.md).
+
+**Next.** Assemble every dictionary and base length into one resident collection.
+
+## 269.13.7 · Bound aggregate reservation across a whole shared file
+
+**Proof.** The stored collection exposes exactly the previous index. For a valid file it contains 28 rows per binding and the sum of per-row logical reservations is at most 1,792 times the local cap.
+
+**Evidence.** All 25 file and budget combinations passed. With 64 bindings, a cap of 136 bits gave an aggregate 8,704 bits in the example. A cap of 135 gave zero.
+[Derivation and limits](BrotliParetoResident.md).
+
+**Next.** Run the complete cap and objective campaign against the materialized writer.
+
+## 269.14 · Preserve the shortest stream at every key budget
+
+**Proof.** At every local cap the selected bill is efficient and minimizes the chosen monotone objective. Sending through the installed records yields exactly the reference writer's bytes, preserves the optimum and obeys the output limit.
+
+**Evidence.** All eighteen cap and score settings reproduced 35 successful payloads totalling 354 bytes and two misses. Each successful output passed ordinary Brotli decoding.
+[Derivation and limits](BrotliParetoWriter.md).
+
+**Next.** Treat the results as candidates for independent implementation and compare the decoder-side opportunity for parallel segmentation.

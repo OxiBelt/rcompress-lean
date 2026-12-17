@@ -1738,3 +1738,7 @@ Each study gives its own model, scope and reproducible checks.
 - [Reduce only the eligible families of a mixed bank](BrotliParetoCompressed.md) preserves coverage and real feasibility under composition.
 - [Preserve every capped optimum through the reduction](BrotliParetoPreservation.md) recovers complete selectors from the compact expression.
 - [Built-in frontiers across five separate request distributions](BrotliParetoWorkloads.md) records every efficient triple and an executable family assignment.
+- [Force posting construction before repeated queries](BrotliParetoMaterialize.md) replaces a partially applied lookup with an explicit data boundary.
+- [Select a frontier point once per populated bank](BrotliParetoMaterialization.md) makes planning, installation and query execution separate stages.
+- [Bound aggregate reservation across a whole shared file](BrotliParetoResident.md) counts every retained bank while preserving the prepared writer.
+- [Preserve the shortest stream at every key budget](BrotliParetoWriter.md) compares resident construction, query and key charges on identical targets.

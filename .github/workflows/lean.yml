@@ -2695,3 +2695,9 @@ jobs:
           .lake/build/bin/BrotliLimitsStudy MAFast | cmp - Research/Data/MAFast.csv
           .lake/build/bin/BrotliLimitsStudy MAFence | cmp - Research/Data/MAFence.csv
           .lake/build/bin/BrotliLimitsStudy MAReal | cmp - Research/Data/MAReal.csv
+      - name: Compare CSV outputs from MAFreeze through MAWrite
+        run: |
+          .lake/build/bin/BrotliInstallStudy MAFreeze | cmp - Research/Data/MAFreeze.csv
+          .lake/build/bin/BrotliInstallStudy MAAgenda | cmp - Research/Data/MAAgenda.csv
+          .lake/build/bin/BrotliInstallStudy MAStore | cmp - Research/Data/MAStore.csv
+          .lake/build/bin/BrotliInstallStudy MAWrite | cmp - Research/Data/MAWrite.csv
