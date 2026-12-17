@@ -17296,3 +17296,84 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliPaletteWork.md).
 
 **Next.** Pack the emitted labels and show that no fixed-width representation can improve their width.
+
+## 279.06 · A packed directory of minimum-width labels
+
+**Proof.** A packed directory preserves every optional stream position. Its stride is the exact minimum width for the observed support and its stored size is the rounded bit cost.
+
+**Evidence.** The built-in rows took 4,984 label bytes. Every one of the 13,504 reads recovered the right stamp and 42 past-end checks returned none.
+[Derivation and limits](BrotliPaletteDirectory.md).
+
+**Next.** Add a directly addressed table of full mask representatives.
+
+## 279.07 · One UInt64 per distinct mask
+
+**Proof.** The paired lookup equals optional access to the original stamps. For cap 16, only width three at index residues two and five modulo eight can cross a byte boundary.
+
+**Evidence.** The label payload and 100 mask entries occupied 5,784 bytes. There were 2,304 crossing lookups, 11,168 single-byte lookups and 32 zero-byte label lookups.
+[Derivation and limits](BrotliPaletteFixed.md).
+
+**Next.** Pack the representatives themselves and measure the additional extraction work.
+
+## 279.08 · Packing the representatives themselves
+
+**Proof.** Packing the distinct UInt64 values preserves optional lookup. The representative stride is the smallest uniform width retaining every actual integer. The combined byte charge cannot increase.
+
+**Evidence.** The built-in mask entries took 291 bytes in place of the fixed array's 800, giving 5,275 total with the labels. One lookup per word read 35,609 representative bytes and 15,776 label bytes.
+[Derivation and limits](BrotliPaletteTight.md).
+
+**Next.** Retain both forms and provide a certified non-table fallback.
+
+## 279.09 · Four encodings under one cache interface
+
+**Proof.** Every requested representation returns the same pair at a live entry of at most 31 bytes. Both palette constructors fall back to raw storage exactly when the distinct count exceeds the cap.
+
+**Evidence.** The experiment checked 46,440 optional lookups over 360 configurations. There were 96 capacity-triggered fallback configurations.
+[Derivation and limits](BrotliPaletteChoice.md).
+
+**Next.** Compare the layouts per workload and account for the common ordinal table.
+
+## 279.1 · Separate frontiers for retained bytes and three lookup charges
+
+**Proof.** Filtering the four layouts keeps exactly the methods for which no candidate improves any one of four coordinates without increasing another.
+
+**Evidence.** The 168 profiles retained 417 entries counting ties. Packed palettes survived 167 profiles, direct palettes 126, raw arrays 120 and universal ordinals four.
+[Derivation and limits](BrotliPaletteFrontier.md).
+
+**Next.** Bind the chosen constructor to a frozen, testable row interface.
+
+## 279.11 · A frozen row with exact coverage
+
+**Proof.** A verified row builder preserves every live source observation and every absent index. The 28-row resolver succeeds exactly for a covered in-range word.
+
+**Evidence.** The 40 configurations issued 10,880 probes. They include a synthetic truncated word buffer to exercise actual fetched lengths.
+[Derivation and limits](BrotliPaletteFrozen.md).
+
+**Next.** Connect row access to transform execution and dictionary capacity routing.
+
+## 279.12 · Static command resolution through packed rows
+
+**Proof.** A source satisfying the row invariant preserves every action, all dictionary lookups and every selected ordinal in a list of good sources.
+
+**Evidence.** The 5,600 mixed-layout probes included 2,720 successful results. Every empty, repeated and boundary entry agreed with direct search.
+[Derivation and limits](BrotliPaletteCommands.md).
+
+**Next.** Lift the resolver equality through complete ordinary and shared streams.
+
+## 279.13 · Ordinary and Shared decoding with packed row choices
+
+**Proof.** Any verified row builder qualifies. The resulting ordinary entry point and the serialized Shared decoder are equal to their baseline functions.
+
+**Evidence.** There were 3,456 comparisons, with 864 intended outputs, 864 rejected short budgets, no accepted truncations and 352 accepted bit alterations.
+[Derivation and limits](BrotliPaletteGrammar.md).
+
+**Next.** Enforce a raw-payload guard before allocating the final representation.
+
+## 279.14 · An exact raw-storage guard and the sharp small-row exception
+
+**Proof.** At cap at most 16, rows with at least 18 words cannot cost more than eight bytes per word. At 17 words with 16 distinct masks the fixed palette needs one extra byte. The guard retains the smaller payload.
+
+**Evidence.** The 680 trials cover up to 33 words. The fixed palette used 137 bytes at both 17 and 18 words. Raw bytes were respectively 136 and 144.
+[Derivation and limits](BrotliPaletteGuard.md).
+
+**Next.** Apply the guard before attaching rows to multiple bindings.

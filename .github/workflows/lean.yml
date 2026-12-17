@@ -2893,3 +2893,14 @@ jobs:
           .lake/build/bin/PaletteDiscoveryStudy MKOnce | cmp - Research/Data/MKOnce.csv
           .lake/build/bin/PaletteDiscoveryStudy MKStop | cmp - Research/Data/MKStop.csv
           .lake/build/bin/PaletteDiscoveryStudy MKCost | cmp - Research/Data/MKCost.csv
+      - name: Compare CSV outputs from MKPack through MKProof
+        run: |
+          .lake/build/bin/PaletteLayoutsStudy MKPack | cmp - Research/Data/MKPack.csv
+          .lake/build/bin/PaletteLayoutsStudy MKFix | cmp - Research/Data/MKFix.csv
+          .lake/build/bin/PaletteLayoutsStudy MKField | cmp - Research/Data/MKField.csv
+          .lake/build/bin/PaletteLayoutsStudy MKMode | cmp - Research/Data/MKMode.csv
+          .lake/build/bin/PaletteLayoutsStudy MKTrade | cmp - Research/Data/MKTrade.csv
+          .lake/build/bin/PaletteLayoutsStudy MKIndex | cmp - Research/Data/MKIndex.csv
+          .lake/build/bin/PaletteLayoutsStudy MKSource | cmp - Research/Data/MKSource.csv
+          .lake/build/bin/PaletteLayoutsStudy MKDecode | cmp - Research/Data/MKDecode.csv
+          .lake/build/bin/PaletteLayoutsStudy MKProof | cmp - Research/Data/MKProof.csv

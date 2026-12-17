@@ -1998,3 +1998,12 @@ import RCompress.Formats.Brotli.Snapshots.CombinedStep
 import RCompress.Formats.Brotli.Snapshots.SinglePass
 import RCompress.Formats.Brotli.Snapshots.EarlyStop
 import RCompress.Formats.Brotli.Snapshots.LookupBudget
+import RCompress.Formats.Brotli.Snapshots.PackedLabels
+import RCompress.Formats.Brotli.Snapshots.PaletteRead
+import RCompress.Formats.Brotli.Snapshots.PackedPalette
+import RCompress.Formats.Brotli.Snapshots.FallbackFamily
+import RCompress.Formats.Brotli.Snapshots.LayoutPrices
+import RCompress.Formats.Brotli.Snapshots.ReadOnlyRows
+import RCompress.Formats.Brotli.Snapshots.WordResolution
+import RCompress.Formats.Brotli.Snapshots.PaletteStream
+import RCompress.Formats.Brotli.Snapshots.FullFootprint

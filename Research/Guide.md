@@ -1915,3 +1915,12 @@ Each study gives its own model, scope and reproducible checks.
 - [A resumable one-pass ordinal builder](BrotliPaletteFold.md) proves exact table and label outputs for a monadic fold.
 - [The first unsatisfied insertion](BrotliPaletteStop.md) proves early termination agrees with the independent bounded-set oracle.
 - [What the second search pass would cost](BrotliPaletteWork.md) derives an equality for completed scans and bounds partially completed ones.
+- [A packed directory of minimum-width labels](BrotliPaletteDirectory.md) connects the label lower bound to actual bit extraction and byte counts.
+- [One UInt64 per distinct mask](BrotliPaletteFixed.md) combines the packed label directory with fixed-size representatives.
+- [Packing the representatives themselves](BrotliPaletteTight.md) preserves exact reads at a smaller or equal retained payload.
+- [Four encodings under one cache interface](BrotliPaletteChoice.md) preserves all row lookups and gives an exact overflow rule.
+- [Separate frontiers for retained bytes and three lookup charges](BrotliPaletteFrontier.md) makes the price of reusing a common count table explicit.
+- [A frozen row with exact coverage](BrotliPaletteFrozen.md) makes mask coverage independent of how the row is represented.
+- [Static command resolution through packed rows](BrotliPaletteCommands.md) returns the original bytes even on a cache miss.
+- [Ordinary and Shared decoding with packed row choices](BrotliPaletteGrammar.md) transports the alternative action path through the complete stream reader.
+- [An exact raw-storage guard and the sharp small-row exception](BrotliPaletteGuard.md) prevents a successful palette from expanding the retained payload.
