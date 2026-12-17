@@ -1,0 +1,4 @@
+field,states,bits,capacity,spare,truncated,colliding
+0,235,8,256,21,128,107
+1,60,6,64,4,32,28
+2,593,10,1024,431,512,81

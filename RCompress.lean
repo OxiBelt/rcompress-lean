@@ -1905,3 +1905,17 @@ import RCompress.Formats.Brotli.Segmentation.EffectCycle
 import RCompress.Formats.Brotli.Segmentation.FermentLane
 import RCompress.Formats.Brotli.Segmentation.SinglePassCalls
 import RCompress.Formats.Brotli.Segmentation.PathFrontiers
+import RCompress.Formats.Brotli.Segmentation.FourOctetClass
+import RCompress.Formats.Brotli.Segmentation.AllArrivals
+import RCompress.Formats.Brotli.Segmentation.ObservationSets
+import RCompress.Formats.Brotli.Segmentation.SortedTileKeys
+import RCompress.Formats.Brotli.Segmentation.BoundedCertificate
+import RCompress.Formats.Brotli.Segmentation.TileCardinalities
+import RCompress.Formats.Brotli.Segmentation.UniqueCardinalities
+import RCompress.Formats.Brotli.Segmentation.InvisibleDifference
+import RCompress.Formats.Brotli.Segmentation.ClippedRequests
+import RCompress.Formats.Brotli.Segmentation.MaskAddresses
+import RCompress.Formats.Brotli.Segmentation.TransferAddresses
+import RCompress.Formats.Brotli.Segmentation.HeaderLookup
+import RCompress.Formats.Brotli.Segmentation.TileReadback
+import RCompress.Formats.Brotli.Segmentation.CompactQueries

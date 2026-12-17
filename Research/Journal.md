@@ -16459,3 +16459,129 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliSegmentPareto.md).
 
 **Next.** Synthesize a four-byte chunk schedule and account separately for interior marks and transferred summaries.
+
+## 274 · A complete four-byte alphabet
+
+**Proof.** The five representatives cover every original octet for both boundary actions. At length four each tag string has one code below 625 with a right inverse.
+
+**Evidence.** Varying each octet in every canonical quartet gave 640,000 probes. In 627,500 cases the representative bytes differed from the input.
+[Derivation and limits](BrotliQuartetTags.md).
+
+**Next.** Recover the marks inside the quartet for every incoming counter.
+
+## 274.01 · Seven possible arrivals
+
+**Proof.** The low three nibbles describe Ferment and the high four describe Shift. Extraction yields exactly four scalar start decisions for every legal arrival.
+
+**Evidence.** Across 625 inputs the zero-arrival row took seven distinct Ferment patterns and eight Shift patterns. Both tested Shift fields agreed for all four arrivals.
+[Derivation and limits](BrotliQuartetRows.md).
+
+**Next.** Characterize the complete equivalence relation when one table serves both outputs.
+
+## 274.02 · What distinguishes two quartets
+
+**Proof.** Equal signatures are necessary and sufficient for equal masks and exits at all legal arrivals for every parameter. Every attainable signature has a canonical representative.
+
+**Evidence.** The ordered-pair census examined 390,625 pairs of codes. Only 689 pairs agreed on both observations, including the 625 diagonal pairs.
+[Derivation and limits](BrotliQuartetSemantics.md).
+
+**Next.** Make the exact cardinality proof small enough for independent kernel replay.
+
+## 274.02.1 · Counting signatures by adjacent comparisons
+
+**Proof.** Filtering adjacent equal runs in sorted order retains exactly the original support and produces a permutation of the ordinary distinct list.
+
+**Evidence.** On all three projections, reversing the input preserved the sorted result. The combined projection lost just 32 terms from 625.
+[Derivation and limits](BrotliQuartetDedup.md).
+
+**Next.** Provide structurally bounded merge operations for kernel evaluation.
+
+## 274.02.2 · Fixed-depth sorting for kernel replay
+
+**Proof.** A merge with fuel at least the two input lengths combined agrees with the library merge. Height h suffices for every list of length at most two to the power h.
+
+**Evidence.** All 44 lists through length 1,024 matched the standard sort. The 625-entry census needs ten levels.
+[Derivation and limits](BrotliQuartetKernel.md).
+
+**Next.** Split the cardinality proof so the largest reducible expressions are checked independently.
+
+## 274.03 · Exact numbers of observable four-byte behaviors
+
+**Proof.** The fingerprint is injective on pairs of observations. Its attainable cardinality follows from the independently checked exit census and two bounded sorts.
+
+**Evidence.** There were 561 singleton and 32 doubleton joint classes. The largest exit class contained 46 patterns and the largest mask class contained 30.
+[Derivation and limits](BrotliQuartetCensus.md).
+
+**Next.** Convert these counts into sharp fixed-width storage bounds.
+
+## 274.04 · Sharp bit budgets for quartets
+
+**Proof.** The exit, interior and full observation problems need exactly 8, 6 and 10 bits respectively. The full lower bound survives an arbitrary decoding function answering one selected query at a time.
+
+**Evidence.** Truncating the three ranks to one bit below their minima produced 107, 28 and 81 excess entries sharing an index.
+[Derivation and limits](BrotliQuartetMinimum.md).
+
+**Next.** Locate the precise loss of information at the final octet.
+
+## 274.05 · Exactly 32 hidden final digits
+
+**Proof.** For canonical indices below 625 equality after removing a hidden high digit is equivalent to full semantic equality. No other collisions remain.
+
+**Evidence.** Among the 125 prefixes exactly 32 admit the substitution of final class four by class zero. Codes 25 and 525 coincide.
+[Derivation and limits](BrotliQuartetAliases.md).
+
+**Next.** Avoid indexing the masks by a digit whose payload cannot affect them.
+
+## 274.06 · A mixed-radix address for interior marks
+
+**Proof.** Changing the fourth byte cannot affect any interior mark. Three clipped digits suffice to form an address below 60.
+
+**Evidence.** Each of 125 prefixes has one interior pattern over its five endings. For 93 prefixes those endings induce five different exits, and for 32 they induce four.
+[Derivation and limits](BrotliQuartetRadix.md).
+
+**Next.** Prove the clipped address has no unused or duplicated patterns.
+
+## 274.07 · Sixty exact mask keys
+
+**Proof.** The decoder expands the address of every four-byte word to its actual seven rows. Equal addresses are equivalent to equal interior observations.
+
+**Evidence.** The sixty representatives returned distinct masks. Testing every legal arrival gave 420 direct reads.
+[Derivation and limits](BrotliQuartetBijection.md).
+
+**Next.** Encode the exit projection with an independently addressable byte.
+
+## 274.08 · A byte index into the transition alphabet
+
+**Proof.** Every legal quartet code maps to a valid UInt8 rank. A UInt16 load recovers the exact paired transition without truncation.
+
+**Evidence.** All 235 ranks were reached across the 625 canonical codes. The entry immediately beyond the input table was rejected.
+[Derivation and limits](BrotliQuartetExitTable.md).
+
+**Next.** Recover the seven masks from a short position-specific record.
+
+## 274.09 · Reconstructing the forced prefix
+
+**Proof.** The packing fits below 4,096 and expands to the original seven rows on all attainable interior patterns. Every address derived from four bytes reads back exactly.
+
+**Evidence.** All 60 compact values differed. The logical words occupy 120 bytes, and address 60 was rejected.
+[Derivation and limits](BrotliQuartetForcedBits.md).
+
+**Next.** Combine the two independent lookups without introducing a new rank search.
+
+## 274.1 · A 1,215-byte split layout
+
+**Proof.** Both token fields fit their compiled arrays. Transition and inner-row selection refine the scalar observations on every four-byte input.
+
+**Evidence.** All 625 codes passed 11 mark checks each, covering Ferment and two distinct Shift fields.
+[Derivation and limits](BrotliQuartetSplitLayout.md).
+
+**Next.** Compare a one-load alternative using the same executable interface.
+
+## 274.11 · One load or three
+
+**Proof.** A flat entry fits in 25 bits and round trips through UInt32. Reading either layout yields the same transition and mask record at every valid code.
+
+**Evidence.** Both paths passed 4,375 arrival checks each. The flat array costs 2,500 logical bytes and the split arrays cost 1,215.
+[Derivation and limits](BrotliQuartetFlatLayout.md).
+
+**Next.** Handle incomplete quartets without damaging final-unit semantics.

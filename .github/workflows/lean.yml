@@ -2780,3 +2780,19 @@ jobs:
           .lake/build/bin/BrotliFragmentsStudy MEFerment | cmp - Research/Data/MEFerment.csv
           .lake/build/bin/BrotliFragmentsStudy MEClamp | cmp - Research/Data/MEClamp.csv
           .lake/build/bin/BrotliFragmentsStudy MEProfile | cmp - Research/Data/MEProfile.csv
+      - name: Compare CSV outputs from MFCode through MFForm
+        run: |
+          .lake/build/bin/BrotliTilesStudy MFCode | cmp - Research/Data/MFCode.csv
+          .lake/build/bin/BrotliTilesStudy MFShape | cmp - Research/Data/MFShape.csv
+          .lake/build/bin/BrotliTilesStudy MFSets | cmp - Research/Data/MFSets.csv
+          .lake/build/bin/BrotliTilesStudy MFSort | cmp - Research/Data/MFSort.csv
+          .lake/build/bin/BrotliTilesStudy MFKernel | cmp - Research/Data/MFKernel.csv
+          .lake/build/bin/BrotliTilesStudy MFExact | cmp - Research/Data/MFExact.csv
+          .lake/build/bin/BrotliTilesStudy MFLower | cmp - Research/Data/MFLower.csv
+          .lake/build/bin/BrotliTilesStudy MFCollision | cmp - Research/Data/MFCollision.csv
+          .lake/build/bin/BrotliTilesStudy MFMark | cmp - Research/Data/MFMark.csv
+          .lake/build/bin/BrotliTilesStudy MFInside | cmp - Research/Data/MFInside.csv
+          .lake/build/bin/BrotliTilesStudy MFDense | cmp - Research/Data/MFDense.csv
+          .lake/build/bin/BrotliTilesStudy MFBuild | cmp - Research/Data/MFBuild.csv
+          .lake/build/bin/BrotliTilesStudy MFRead | cmp - Research/Data/MFRead.csv
+          .lake/build/bin/BrotliTilesStudy MFForm | cmp - Research/Data/MFForm.csv

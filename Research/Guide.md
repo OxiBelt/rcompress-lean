@@ -1807,3 +1807,20 @@ Each study gives its own model, scope and reproducible checks.
 - [Only a complete terminal byte can change](BrotliFermentTerminal.md) derives a byte-local edit guarded by the owner and requested width.
 - [Combine terminal Ferment and staged Shift decoding](BrotliFermentVector.md) proves the mixed engine through ordinary and shared stream parsing.
 - [When shared fragments are efficient](BrotliSegmentPareto.md) derives a precise criterion and keeps the rejected schedules in the data.
+
+## Four-byte boundary tables and cached rewrites
+
+- [A complete four-byte alphabet](BrotliQuartetTags.md) reduces every boundary request to a base-five digit while retaining the payload.
+- [Seven possible arrivals](BrotliQuartetRows.md) stores the start marks a worker needs before it knows its incoming state.
+- [What distinguishes two quartets](BrotliQuartetSemantics.md) characterizes interchangeability for both start positions and outgoing counters.
+- [Counting signatures by adjacent comparisons](BrotliQuartetDedup.md) relates sorted adjacent elimination to duplicate removal in input order.
+- [Fixed-depth sorting for kernel replay](BrotliQuartetKernel.md) bounds merge recursion and proves agreement with the library sort.
+- [Exact numbers of observable four-byte behaviors](BrotliQuartetCensus.md) proves the finite image has 235 exits, 60 masks and 593 joint states.
+- [Sharp bit budgets for quartets](BrotliQuartetMinimum.md) proves both necessity and sufficiency for fixed-width reports.
+- [Exactly 32 hidden final digits](BrotliQuartetAliases.md) derives a decision rule for all joint signature collisions.
+- [A mixed-radix address for interior marks](BrotliQuartetRadix.md) indexes interior information from the first three bytes alone.
+- [Sixty exact mask keys](BrotliQuartetBijection.md) proves reconstruction and uniqueness for the mixed-radix path.
+- [A byte index into the transition alphabet](BrotliQuartetExitTable.md) moves rank search out of the per-quartet execution path.
+- [Reconstructing the forced prefix](BrotliQuartetForcedBits.md) stores twelve variable mask bits in a two-byte entry.
+- [A 1,215-byte split layout](BrotliQuartetSplitLayout.md) combines a byte-indexed exit and a directly addressed mask.
+- [One load or three](BrotliQuartetFlatLayout.md) retains both table layouts on the footprint and access frontier.
