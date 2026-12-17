@@ -15415,3 +15415,138 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliSearchProbes.md).
 
 **Next.** Include table construction, shared projections, physical key length and query frequency before selecting a policy.
+
+## 266 · Invert the possible output lengths for each class
+
+**Proof.** A class yields the supplied size exactly at the routed base lengths. Positive cores determine one base length. Complete omission yields a prefix of possible lengths.
+
+**Evidence.** All 74,796 target, opcode and affix combinations matched measured output extents. The largest admissible set had six base lengths.
+[Derivation and limits](BrotliSearchRouting.md).
+
+**Next.** Handle the ambiguity of a zero-length core without accessing word positions.
+
+## 266.01 · Remove all word accesses for a completely omitted stem
+
+**Proof.** A nonempty population and an admissible rank give the same empty core at every position. The smallest ID is the least rank times the population. The resulting full output must be exactly the two concatenated affixes.
+
+**Evidence.** Both omission directions agreed with product search for all tested base lengths at populations from zero through 32,768. At the maximum population and rank three the minimum ID was 98,304.
+[Derivation and limits](BrotliSearchOmission.md).
+
+**Next.** Compile fixed results without building a word or rank directory.
+
+## 266.02 · Compile constant results and length-guarded lookups
+
+**Proof.** For a uniform source population the specialized query is identical to the original job query. A lookup page can only run for the unique routed positive length.
+
+**Evidence.** The 1,680 comparisons across five actions, 28 base lengths and both search directions included constant pages and rejected targets.
+[Derivation and limits](BrotliSearchPage.md).
+
+**Next.** Link the guards to the original-ID oracle and count the remaining probes.
+
+## 266.03 · Check the gated search against direct lookup
+
+**Proof.** Per base length the gated page list yields the same minimum as the original-ID interpreter. Empty populations compile to empty lists. A page has a probe charge only if its length and both affixes agree and a nonempty core is required.
+
+**Evidence.** Across 252 queries the budgets summed to 22,869 with no filters, 4,545 with affix checks and 297 after dimension checks. All answers matched.
+[Derivation and limits](BrotliSearchPageCost.md).
+
+**Next.** Add charges over all lengths by transposing the sum.
+
+## 266.04 · Count work once per class across lengths
+
+**Proof.** Total lookup charges summed by base length equal the same charges summed by class. For an incompatible length a class contributes zero. A compatible length contributes at most the rank count under the smaller-side rule.
+
+**Evidence.** All 72 affixed and perturbed queries in a bank exposing every action and base length had identical row and column totals.
+[Derivation and limits](BrotliSearchTranspose.md).
+
+**Next.** Use positive-core uniqueness to eliminate the factor of 28.
+
+## 266.05 · A single transform-count bound across every base length
+
+**Proof.** For any list of distinct base lengths the prepared query costs at most the transform count in total. The complete Shared Brotli base range thus needs at most 255 logical index probes per dictionary.
+
+**Evidence.** For the standard 121 transforms, the pre-affix upper envelope peaked at 120 for output lengths 13, 14 and 15. A separate loop over unfiltered nonempty rows would charge 2,541.
+[Derivation and limits](BrotliSearchAllLengths.md).
+
+**Next.** Realize the theoretical bound using a serialized shift bank.
+
+## 266.06 · Attain 255 probes with a legal shift dictionary
+
+**Proof.** A valid file with 255 distinct ShiftAll fields on standard words incurs exactly 255 directory probes for every four-byte target. Its length-four population is 1,024.
+
+**Evidence.** The 1,288-byte file was reparsed. Seven targets including two misses all used 255 probes. The direct oracle agreed on the selected ID or absence over a search domain of 261,120 slots.
+[Derivation and limits](BrotliSearchSaturation.md).
+
+**Next.** Extend the search to ordered bindings without flattening the logical address space.
+
+## 266.07 · Stop at the first matching dictionary
+
+**Proof.** A sequence of exact local minimum procedures finds the global minimum static ID. An earlier match is always better than every later ID. A miss advances by the full capacity.
+
+**Evidence.** All 4,050 queries across 45 segmented and rotated lists agreed with searching a flattened oracle.
+[Derivation and limits](BrotliSearchFirst.md).
+
+**Next.** Integrate the length-aware page tables and quantify total charges.
+
+## 266.08 · Bound all initial lookups in context order
+
+**Proof.** For each length a prepared sequence yields the minimum static hit. Across all lengths and dictionaries the logical charge is at most 255 times the number of bindings. A first-binding hit incurs no later charge at that length.
+
+**Evidence.** With 64 two-word dictionaries and 255 shifts per binding, the first, middle and last queries used 2, 66 and 128 probes. The absent word also used 128.
+[Derivation and limits](BrotliSearchBindings.md).
+
+**Next.** Quantify actual source hits in the order selected by the dictionary file.
+
+## 266.09 · At most 28 relevant IDs per initial output
+
+**Proof.** Each offered ID is the least actual source hit at that length. Every valid hit has a retained candidate with no larger ID at its own length. A prepared query charges at most 16,320 logical probes over all 64 bindings.
+
+**Evidence.** The 61 tested target sizes included a single 31-byte output admitting every one of the 28 base lengths.
+[Derivation and limits](BrotliSearchCandidates.md).
+
+**Next.** Choose between different base lengths by complete bit cost.
+
+## 266.1 · Price length and address jointly
+
+**Proof.** A winner exists exactly when a source hit exists. Its unpadded charge is no larger than the raw bit length of any legal singleton competitor at any base and ID.
+
+**Evidence.** Twenty valid dictionaries produced two encodings each. The address-only rule lost one byte in four cases. The shortest-base rule lost one in six.
+[Derivation and limits](BrotliSearchWinner.md).
+
+**Next.** Connect the bit minimum to the actual packed writer and exclude zero-length outputs.
+
+## 266.11 · An exact writer for the whole initial static language
+
+**Proof.** A prepared writer returns a payload exactly when there is a nonempty singleton spelling. Every returned payload uses at most 19 bytes and is shortest across all admitted spellings. Decoding at any output limit has an exact decision.
+
+**Evidence.** All 420 selected outputs passed the decoder and rejected the short limit. The bank generated 4,311 total stream bytes and recovered 138 earlier aliases.
+[Derivation and limits](BrotliSearchWriter.md).
+
+**Next.** Enumerate the full physical search space on a small fixture.
+
+## 266.12 · Enumerate every admitted singleton wire
+
+**Proof.** The wire list contains exactly the singleton language. The optional minimum packed length equals the prepared writer's optional length, including an empty answer.
+
+**Evidence.** The small fixture generated 139,264 spellings totalling 1,499,780 packed bytes across fourteen targets. There were 1,404 minimizing spellings. Four empty-output hits yielded no valid final wire.
+[Derivation and limits](BrotliSearchWireOracle.md).
+
+**Next.** Accept a serialized dictionary and enforce the exact output-size domain.
+
+## 266.13 · A byte-level entry point for prepared static encoding
+
+**Proof.** The writer succeeds exactly when an accepted dictionary parse and a singleton spelling exist. Its result is shortest and at most 19 bytes. The original dictionary bytes and a sufficient output budget recover the input.
+
+**Evidence.** Both prefix profiles accepted all nine length spellings of zero. Each decoded 541 bytes from a 10-byte stream and rejected the short budget. All 108 additional negative cases failed as intended.
+[Derivation and limits](BrotliSearchFile.md).
+
+**Next.** Exercise real multi-megabyte dictionaries that force a wide address.
+
+## 266.14 · Find and emit the compulsory large-window reference
+
+**Proof.** Every direction policy must emit the specified 14-byte payload on the forcing file. On the repeated file the writer saves at least two bytes versus the demonstrated late reference.
+
+**Evidence.** Four serialized dictionaries each had 534,773,760 length-four slots. The emitted lengths were 12, 14, 14 and 12 bytes and each short output budget failed.
+[Derivation and limits](BrotliSearchThreshold.md).
+
+**Next.** Measure sharing and the construction cost that a probe-only objective omits.

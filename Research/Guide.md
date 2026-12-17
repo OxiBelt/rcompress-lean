@@ -1670,3 +1670,21 @@ Each study gives its own model, scope and reproducible checks.
 - [A complete minimum-ID search for one dictionary and length](BrotliSearchDictionary.md) connects both optimized loops to the original static word relation.
 - [An oracle in the original address order](BrotliSearchOriginalScan.md) checks early termination and impossible targets.
 - [The best directory-probe budget for the two join directions](BrotliSearchProbes.md) bounds prepared queries by 255 probes per dictionary and base length.
+
+## Exact initial-reference encoding across dictionaries and base lengths
+
+- [Invert the possible output lengths for each class](BrotliSearchRouting.md) solves the length equation before probing any directory.
+- [Remove all word accesses for a completely omitted stem](BrotliSearchOmission.md) turns a potentially multi-length match into an arithmetic lookup.
+- [Compile constant results and length-guarded lookups](BrotliSearchPage.md) makes the zero-core shortcut part of the executable search.
+- [Check the gated search against direct lookup](BrotliSearchPageCost.md) records logical probe costs at the actual query stages.
+- [Count work once per class across lengths](BrotliSearchTranspose.md) changes the order of the cost sum without changing the search.
+- [A single transform-count bound across every base length](BrotliSearchAllLengths.md) removes the factor of 28 in the probe budget.
+- [Attain 255 probes with a legal shift dictionary](BrotliSearchSaturation.md) proves the all-length bound sharp for this procedure.
+- [Stop at the first matching dictionary](BrotliSearchFirst.md) preserves offsets for empty, repeated and reordered sources.
+- [Bound all initial lookups in context order](BrotliSearchBindings.md) combines the early-stop law with the all-length result.
+- [At most 28 relevant IDs per initial output](BrotliSearchCandidates.md) proves that one candidate per base length suffices for address-monotone pricing.
+- [Price length and address jointly](BrotliSearchWinner.md) rejects both smallest-ID and shortest-base selection across lengths.
+- [An exact writer for the whole initial static language](BrotliSearchWriter.md) proves feasibility, byte optimality and output-limit behavior together.
+- [Enumerate every admitted singleton wire](BrotliSearchWireOracle.md) compares the optimized writer to a reference search over original addresses and syntax.
+- [A byte-level entry point for prepared static encoding](BrotliSearchFile.md) accepts noncanonical dictionary length fields without changing the guarantee.
+- [Find and emit the compulsory large-window reference](BrotliSearchThreshold.md) tests the index on the actual sharp address fixtures.

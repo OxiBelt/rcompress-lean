@@ -2629,3 +2629,20 @@ jobs:
           .lake/build/bin/BrotliSearchStudy LWCode | cmp - Research/Data/LWCode.csv
           .lake/build/bin/BrotliSearchStudy LWBrute | cmp - Research/Data/LWBrute.csv
           .lake/build/bin/BrotliSearchStudy LWCost | cmp - Research/Data/LWCost.csv
+      - name: Compare CSV outputs from LXExtent through LXResults
+        run: |
+          .lake/build/bin/BrotliLengthsStudy LXExtent | cmp - Research/Data/LXExtent.csv
+          .lake/build/bin/BrotliLengthsStudy LXZero | cmp - Research/Data/LXZero.csv
+          .lake/build/bin/BrotliLengthsStudy LXGate | cmp - Research/Data/LXGate.csv
+          .lake/build/bin/BrotliLengthsStudy LXMerge | cmp - Research/Data/LXMerge.csv
+          .lake/build/bin/BrotliLengthsStudy LXCount | cmp - Research/Data/LXCount.csv
+          .lake/build/bin/BrotliLengthsStudy LXCeiling | cmp - Research/Data/LXCeiling.csv
+          .lake/build/bin/BrotliLengthsStudy LXLower | cmp - Research/Data/LXLower.csv
+          .lake/build/bin/BrotliLengthsStudy LXChoice | cmp - Research/Data/LXChoice.csv
+          .lake/build/bin/BrotliLengthsStudy LXStack | cmp - Research/Data/LXStack.csv
+          .lake/build/bin/BrotliLengthsStudy LXQualify | cmp - Research/Data/LXQualify.csv
+          .lake/build/bin/BrotliLengthsStudy LXWinner | cmp - Research/Data/LXWinner.csv
+          .lake/build/bin/BrotliLengthsStudy LXPacket | cmp - Research/Data/LXPacket.csv
+          .lake/build/bin/BrotliLengthsStudy LXBrute | cmp - Research/Data/LXBrute.csv
+          .lake/build/bin/BrotliLengthsStudy LXFiles | cmp - Research/Data/LXFiles.csv
+          .lake/build/bin/BrotliLengthsStudy LXResults | cmp - Research/Data/LXResults.csv
