@@ -1,6 +1,6 @@
 # Exact DEFLATE header prices by maximal run
 
-For a fixed pair of canonical data books, [RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.7)
+For a fixed pair of canonical data books, [RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#page-13)
 encodes the two width vectors as a single string. The earlier
 [header oracle](Dynamic.md) tests all 156 command and extra-field
 combinations at every row, checks the alphabet by decoding a trial

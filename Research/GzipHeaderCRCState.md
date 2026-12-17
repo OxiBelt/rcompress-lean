@@ -1,6 +1,6 @@
 # How much state survives two header checks?
 
-[RFC 1952 section 2.3.1](https://www.rfc-editor.org/rfc/rfc1952.html#section-2.3.1)
+[RFC 1952 section 2.3.1](https://www.rfc-editor.org/rfc/rfc1952.html#page-6)
 specifies the optional FHCRC using the low half of
 the finalized header CRC32. Saving only the visible
 half looks tempting at a packet boundary. The relevant

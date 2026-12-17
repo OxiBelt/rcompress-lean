@@ -1,8 +1,18 @@
 # Research guide
 
-Find the [standards ledger](Standards.md), [proof index](Evidence.md),
-[program](Program.md), [corpus protocol](Corpus.md) and [chronological journal](Journal.md).
-Each study gives its own model, scope and reproducible checks.
+Start with the [measured results and counterexamples](Findings.md) and
+the [implementation handoff](Handoff.md). Use the [standards ledger](Standards.md),
+[theorem source ranges](Evidence.md) and [source recheck](SourceReview.md)
+to review assumptions. The [protocol](Program.md), [corpus instructions](Corpus.md)
+and [journal](Journal.md) cover reproduction and investigation history.
+
+| Question | Jump to the study family |
+|---|---|
+| Where are the independent oracles? | [Match and replay](#shared-match-and-replay-algorithms), [mixed issues](#exact-schedule-synthesis-for-mixed-lz-waves), [fixed DEFLATE](#deflate-and-direct-execution), [Zstandard](#joint-zstandard-parsing-and-replay) |
+| How do code choices interact with physical bytes? | [DEFLATE blocks](#deflate-entropy-and-block-optimization), [learned prices](#joint-parsing-under-learned-deflate-prices), [Zstandard sequences](#zstandard-sequences-and-parsing), [Brotli encoding](#brotli-encoding-and-optimization) |
+| How do wrappers and dictionaries change the answer? | [gzip headers](#gzip-header-resumption-and-extra-fields), [preset sets](#complete-zlib-decoding-with-an-application-supplied-preset-set), [Zstandard catalogues](#zstandard-dictionary-provenance-and-compiled-resolution), [Shared Brotli](#shared-brotli-dictionaries-and-groups) |
+| How much state must a reader retain? | [Rolling Brotli](#brotli-continuation-memory-and-latency), [checkpoint information](#checkpoint-information-for-present-output-and-future-reads), [history growth](#online-decoder-reservations-and-exact-growth-schedules), [real packet costs](#predict-scheduled-history-costs-from-one-decode) |
+| How do container profiles differ? | [Framing](#shared-brotli-containers), [packet validation](#streaming-layout-and-resource-validation), [continued channels](#scheduled-extraction-of-continued-shared-brotli-channels), [conflicting conventions](#shared-brotli-container-interpretation-and-profile-diagnostics) |
 
 ## Shared match and replay algorithms
 

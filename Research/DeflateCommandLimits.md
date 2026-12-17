@@ -8,7 +8,7 @@ end marker, then round up to bytes. Stored and fixed alternatives
 are separate objectives.
 
 [CommandLimits](../RCompress/Formats/Deflate/Coupled/CommandLimits.lean) starts at the declarative command productions of
-[RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.7).
+[RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#page-13).
 The two zero runs cover at most 10 and 138 entries. Repeating a
 previous positive width covers at most six. Reaching exactly one
 entry forces direct coding. For an entire run list the minimum of

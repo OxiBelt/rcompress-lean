@@ -7,7 +7,7 @@ requested dictionary. The final ignored alignment has fewer than
 eight bits. Its contents need not be zero in this relation. The
 writer supplies a canonical zero-filled member of the family.
 
-Use [RFC 1951 §§3.2.3–3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.3)
+Use [RFC 1951 §§3.2.3–3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#page-9)
 for the block and match rules. This study uses the complete-tree
 profile and the ordinary length mapping. It does not search for
 alternative headers here. The stream proof handles a byte-aligned

@@ -2,7 +2,7 @@
 
 ## Wire prices enter the parser
 
-Use one final fixed block under [RFC 1951 §§3.2.3–3.2.6](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.6).
+Use one final fixed block under [RFC 1951 §§3.2.3–3.2.6](https://www.rfc-editor.org/rfc/rfc1951.html#page-12).
 The fixed token price includes literal or length code bits,
 distance code bits and applicable extra fields. Add three
 block header bits and the seven-bit end-of-block symbol.

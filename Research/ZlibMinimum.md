@@ -2,7 +2,7 @@
 
 ## Observation interface
 
-Read a single [RFC 1950 §2.2](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2)
+Read a single [RFC 1950 §2.2](https://www.rfc-editor.org/rfc/rfc1950.html#page-4)
 opening from a byte sequence. Success returns the window exponent,
 whether to use a preset and the exact untouched suffix. The compression
 level hint does not affect this interface. A preset, when supplied,

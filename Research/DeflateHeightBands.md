@@ -2,7 +2,7 @@
 
 [HeightBands](../RCompress/Formats/Deflate/Coupled/HeightBands.lean) lets h be the transmitted field count and sets
 t = 10 − floor(h/2). The permutation in
-[RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.7)
+[RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#page-13)
 forces every active width to be at least t. The body contributes
 at least 2t. After the framing bits and metadata the command
 price B satisfies

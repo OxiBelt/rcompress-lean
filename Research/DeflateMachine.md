@@ -93,7 +93,7 @@ one-bit leaves in each data tree. Write every width separately,
 including the zero suffix. The end code alone terminates the body.
 No distance is emitted.
 
-[RFC 1951 §§3.2.6–3.2.7 and 3.3](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.7)
+[RFC 1951 §§3.2.6–3.2.7 and 3.3](https://www.rfc-editor.org/rfc/rfc1951.html#page-13)
 distinguish the transmitted distance count from actual use of reserved
 codes. This model permits 32 transmitted lengths and forbids decoding
 distance symbols 30 and 31. In the longer test both corresponding

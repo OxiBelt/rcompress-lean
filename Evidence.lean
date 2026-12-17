@@ -5,6 +5,34 @@ import RCompress
     the project import graph. The classification and scope notes are manual. -/
 open Lean Elab Command
 
+/-- Older RFC Editor HTML assigns page anchors to subsections.
+    Preserve the precise printed section number as the link label. -/
+private def anchor (rfc sectionId : String) : String :=
+  match rfc,sectionId with
+  | "1950","2.1" => "page-3"
+  | "1950","2.2" => "page-4"
+  | "1950","2.3" => "page-7"
+  | "1951","3.1" => "page-5"
+  | "1951","3.1.1" => "page-5"
+  | "1951","3.2" => "page-6"
+  | "1951","3.2.1" => "page-6"
+  | "1951","3.2.2" => "page-7"
+  | "1951","3.2.3" => "page-9"
+  | "1951","3.2.4" => "page-11"
+  | "1951","3.2.5" => "page-11"
+  | "1951","3.2.6" => "page-12"
+  | "1951","3.2.7" => "page-13"
+  | "1951","3.3" => "page-14"
+  | "1952","2.1" => "page-4"
+  | "1952","2.2" => "page-5"
+  | "1952","2.3" => "page-5"
+  | "1952","2.3.1" => "page-6"
+  | "1952","2.3.1.1" => "page-8"
+  | "1952","2.3.1.2" => "page-9"
+  | "8878","A" => "section-appendix.a"
+  | _,"A" | _,"B" => "appendix-" ++ sectionId
+  | _,_ => "section-" ++ sectionId
+
 set_option maxRecDepth 4096 in
 run_cmd do
   let rows : Array (String × String × String × Name × String) := #[
@@ -22,6 +50,20 @@ run_cmd do
       ``RCompress.Zlib.wrap_valid, "Wrappers"),
     ("1950", "2.3", "Packetized opening, DEFLATE and trailer",
       ``RCompress.Zlib.Incremental.result, "StreamingWrappers"),
+    ("1950", "2.2", "Recover the numeric preset identifier separately from content identity",
+      ``RCompress.Zlib.Preset.decode, "ZlibPresetIdentifier"),
+    ("1950", "2.2", "Lower bound on the first ambiguous catalogue answer",
+      ``RCompress.Zlib.Preset.Catalogue.lower, "ZlibPresetShortestConflict"),
+    ("1950", "2.2", "Thirteen-byte ambiguity at a valid preset header",
+      ``RCompress.Zlib.Preset.Catalogue.sharp, "ZlibPresetShortestConflict"),
+    ("1950", "2.3", "Resolve candidates over arbitrary input packetization",
+      ``RCompress.Zlib.Preset.Catalogue.partition, "ZlibPresetCataloguePackets"),
+    ("1950", "2.3", "Reuse one parse for projected catalogue resolution",
+      ``RCompress.Zlib.Preset.Catalogue.Project.allSplits, "ZlibPresetProjectedFile"),
+    ("1950", "2.3", "Scheduled history under the ordinary dictionary and trailer policy",
+      ``RCompress.LZ.Reservation.Scheduled.Wrapped.decodeEq, "ReservationZlibRead"),
+    ("1950", "2.3", "Shortened ring writes with the full zlib relation",
+      ``RCompress.LZ.Reservation.Compact.Deflate.WrappedFile.exact, "ReservationCompactWrappers"),
     ("1951", "3.1.1", "Packing with final byte alignment",
       ``RCompress.Wire.unpack_pack, "Bits"),
     ("1951", "3.2.2", "Canonical code reader for admissible width vectors",
@@ -54,6 +96,32 @@ run_cmd do
       ``RCompress.Review.extra14, "Registry"),
     ("1951", "3.2.7", "Reported 8429, an all-zero distance vector emits no symbol",
       ``RCompress.Review.no_symbol, "Registry"),
+    ("1951", "3.2.5", "Explicit experimental alternate length spelling",
+      ``RCompress.Deflate.Variant.exact, "DeflateLengthAlias"),
+    ("1951", "3.2.5", "Alternate bitstream profile and parser relation",
+      ``RCompress.Deflate.Variant.file_iff, "DeflateAliasStream"),
+    ("1951", "3.2.5", "Strict conversion within the given repair menu",
+      ``RCompress.Deflate.Variant.Repair.valid, "DeflateStrictTransfer"),
+    ("1951", "3.2.5", "Shortened range fold preserves the entire ring state",
+      ``RCompress.LZ.Reservation.Compact.loadEq, "ReservationCompactArray"),
+    ("1951", "3.2.5", "When a DEFLATE token batch can skip overwritten writes",
+      ``RCompress.LZ.Reservation.Compact.Deflate.threshold, "ReservationCompactTokens"),
+    ("1951", "3.3", "Full parsing with a selected tree rule and exact suffix",
+      ``RCompress.LZ.Reservation.Compact.Deflate.same, "ReservationCompactInflate"),
+    ("1951", "3.3", "Complete strict raw input with a 32 KiB horizon",
+      ``RCompress.LZ.Reservation.Compact.Deflate.inflateEq, "ReservationCompactInflate"),
+    ("1951", "3.2.5", "History projections after regrouping one accepted token parse",
+      ``RCompress.LZ.Reservation.Compact.Deflate.Survey.substitute, "ReservationTokenReport"),
+    ("1951", "3.2.5", "Exact nonterminal transfer count and savings accounting",
+      ``RCompress.LZ.Reservation.Compact.Deflate.Survey.charged, "ReservationTransferCorpus"),
+    ("1951", "3.2.6", "Fixed-block counterexample to isolated match pruning under a joint objective",
+      ``RCompress.LZ.Wave.Joint.Standalone.witness, "DirectMatchWitness"),
+    ("1951", "3.2.6", "Fixed-block byte and direct-issue frontier at full depth",
+      ``RCompress.Deflate.JointFixed.byte_exact, "DeflateJointBandSearch"),
+    ("1951", "3.2.6", "Minimum fixed-block bytes at a supplied issue budget",
+      ``RCompress.Deflate.JointFixed.minimum, "DeflateJointBudget"),
+    ("1951", "3.2.6", "Recovery of a selected budget-constrained block",
+      ``RCompress.Deflate.JointFixed.decode, "DeflateJointBudget"),
     ("1952", "2.3", "Nonempty member sequence under a cumulative limit",
       ``RCompress.Gzip.decode_iff, "Wrappers"),
     ("1952", "2.3.1", "Optional fields, reserved flags, header CRC and suffix",
@@ -68,6 +136,14 @@ run_cmd do
       ``RCompress.Gzip.Errata.eid7517, "VerifiedErrata"),
     ("1952", "2.3.1.2", "Streaming member sequence",
       ``RCompress.Gzip.Incremental.exact, "StreamingWrappers"),
+    ("1952", "2.3.1.1", "Structured extra region serialization and length",
+      ``RCompress.Gzip.Subfields.roundtrip, "GzipExtraWriter"),
+    ("1952", "2.3.1.1", "Validated subfield boundary index",
+      ``RCompress.Gzip.Subfields.index_iff, "GzipExtraIndex"),
+    ("1952", "2.3.1.2", "Explicit alias profile in member concatenations",
+      ``RCompress.Deflate.Variant.all_iff, "DeflateAliasWrappers"),
+    ("1952", "2.3.1.2", "Compact updates beneath member and series checks",
+      ``RCompress.LZ.Reservation.Compact.Deflate.Archive.exact, "ReservationCompactWrappers"),
     ("8878", "3", "Typed packet diagnostics projected to ordinary success or failure",
       ``RCompress.Zstd.Report.exact, "ZstdDiagnostics"),
     ("8878", "3.1", "Entire nonempty series under the window, dictionary and output policy",
@@ -134,10 +210,46 @@ run_cmd do
       ``RCompress.Experiments.Weights.example_order, "Registry"),
     ("8878", "5", "Zero repeat rejection in both dictionary profiles",
       ``RCompress.Review.positive_repeats, "Registry"),
+    ("8878", "3.1.1.1.3", "Exact dictionary resolution from provisioned sources",
+      ``RCompress.Zstd.Catalogue.selectIff, "ZstdCatalogueSettings"),
+    ("8878", "7.4", "Identity under the explicit assignment policy",
+      ``RCompress.Zstd.Catalogue.assignedUnique, "ZstdCatalogueProfiles"),
+    ("8878", "6", "Catalogue decoding under arbitrary input cuts",
+      ``RCompress.Zstd.Catalogue.partition, "ZstdCatalogueSeries"),
+    ("8878", "6", "Receiver compatibility under the private assignment contract",
+      ``RCompress.Zstd.Catalogue.Allocation.receiver, "ZstdAllocationEndToEnd"),
+    ("8878", "3.1.1.1.4", "Tighten credit with declared size without changing the answer",
+      ``RCompress.LZ.Reservation.Scheduled.Frames.restrict, "ReservationFrameAllowance"),
+    ("8878", "3.1.1.1.4", "Reject impossible size before dictionary lookup in an option API",
+      ``RCompress.LZ.Reservation.Scheduled.Frames.impossible, "ReservationOversizedFrame"),
+    ("8878", "3.1.1.3", "Match the independent block interpreter including all tracks",
+      ``RCompress.LZ.Reservation.Scheduled.Frames.blockEq, "ReservationScheduledPart"),
+    ("8878", "3.1.1.4", "Transfer exactly the nonterminal output arrays and bound charges",
+      ``RCompress.LZ.Reservation.Scheduled.Frames.traffic, "ReservationFrameTraffic"),
+    ("8878", "3.1.1.4", "At most one saved put per nonterminal block under the fixed schedule",
+      ``RCompress.LZ.Reservation.Compact.Zstd.atMost, "ReservationCompactZstd"),
+    ("8878", "3.1", "Bounded decoding of any nonempty series",
+      ``RCompress.LZ.Reservation.Scheduled.Frames.exact, "ReservationScheduledFile"),
+    ("8878", "3.1", "Complete wire agreement after shortening stable updates",
+      ``RCompress.LZ.Reservation.Compact.Zstd.decodeEq, "ReservationCompactFrames"),
+    ("8878", "5", "Formatted dictionary echo at sufficient output credit",
+      ``RCompress.LZ.Reservation.Scheduled.Frames.echo, "ReservationFramePreset"),
+    ("8878", "3.1.1.3", "Exhaustive product oracle under the specified section writer",
+      ``RCompress.Zstd.Joined.Stored.Product.exact, "ZstdStoredOracle"),
+    ("8878", "3.1.1.3", "Joint physical-price and issue frontier at full graph depth",
+      ``RCompress.Zstd.Joined.Stored.Product.agrees, "ZstdStoredOracle"),
+    ("8878", "3.1.1.3", "Scalar recovery of an eligible five-byte internal search key",
+      ``RCompress.Zstd.Joined.Stored.Compact.Layout.scalar_ok, "ZstdPackedPosition"),
+    ("8878", "3.1.1.3", "Lane-bounded recovery under the same coding layout",
+      ``RCompress.Zstd.Joined.Stored.Compact.Layout.parallel_ok, "ZstdPackedPosition"),
     ("9659", "3", "HTTP window limit at raw descriptor level",
       ``RCompress.Zstd.HTTP.gate_iff, "ZstdHTTPMigration"),
     ("9659", "5.1", "HTTP zstd content coding under arbitrary packetization",
       ``RCompress.Zstd.HTTP.packets, "VerifiedErrata"),
+    ("9659", "3", "Header-based HTTP admission despite reduced physical capacity",
+      ``RCompress.LZ.Reservation.Scheduled.Frames.profile, "ReservationFrameProfile"),
+    ("9659", "3", "Distinguish descriptors 104 and 105 at zero output",
+      ``RCompress.LZ.Reservation.Scheduled.Frames.boundary, "ReservationFrameProfile"),
     ("7932", "2", "Different adjacent block types in the same category",
       ``RCompress.Brotli.SwitchRule.exact, "BrotliSwitchRule"),
     ("7932", "3", "Codeword consumption including zero-bit singleton codes",
@@ -184,6 +296,20 @@ run_cmd do
       ``RCompress.Review.implicit_category, "Registry"),
     ("7932", "9.1", "Minimum window preserving all resolved addresses for a fixed mode",
       ``RCompress.Brotli.Resize.preservation, "BrotliScan"),
+    ("7932", "9.3", "Terminal syntax with invalid fill on a single byte",
+      ``RCompress.Brotli.Growth.badFillSteps, "ReservationGrowPadding"),
+    ("7932", "10", "Scheduled packet reader and complete stream grammar",
+      ``RCompress.Brotli.Growth.accepted, "ReservationGrowDecode"),
+    ("7932", "10", "Live cells, growth metadata and pending output",
+      ``RCompress.Brotli.Growth.Flow.space, "ReservationGrowSpace"),
+    ("7932", "10", "Fuse any ordered output fold into the reader",
+      ``RCompress.Brotli.Growth.foldPackets, "ReservationGrowConsumer"),
+    ("7932", "10", "Recording preserves output and the entire history charge log",
+      ``RCompress.Brotli.Growth.Study.instrument, "ReservationEventMeter"),
+    ("7932", "10", "Exact policy frontier after a successful recording",
+      ``RCompress.Brotli.Growth.Study.selected, "ReservationEventMenus"),
+    ("7932", "10", "Arbitrary additive ring savings on legal ten-bit-window files",
+      ``RCompress.Brotli.Growth.Trim.family, "ReservationCompactGap"),
     ("9841", "3.1", "Compiled dictionary lookup order and tables",
       ``RCompress.Shared.File.compiled_valid, "SharedDictionary"),
     ("9841", "3.2", "LZ prefix dispatch under a fixed address trace",
@@ -253,12 +379,59 @@ run_cmd do
     ("9841", "8.4.11", "Complete local recognition from a bounded suffix",
       ``RCompress.Container.Footer.indexed, "ContainerFooterIndex"),
     ("9841", "8.4.11", "Minimum suffix length without a footer promise",
-      ``RCompress.Container.Footer.validates, "ContainerFooterMinimum")]
+      ``RCompress.Container.Footer.validates, "ContainerFooterMinimum"),
+    ("9841", "5", "Parsed shared dictionaries and scheduled streams",
+      ``RCompress.Brotli.Growth.sharedIff, "ReservationGrowPreset"),
+    ("9841", "6", "Every legal ordinary or extended window in the shared stored writer",
+      ``RCompress.Brotli.Growth.large, "ReservationGrowWindows"),
+    ("9841", "7", "Crossing from immutable shared bytes into previous output",
+      ``RCompress.Brotli.Growth.Aligned.dictionary, "ReservationGrowCross"),
+    ("9841", "7", "Full serialized shared reader with compact delivery",
+      ``RCompress.Brotli.Growth.Trim.sharedEq, "ReservationCompactRecovery"),
+    ("9841", "8", "Archive interpretation for every complete packetization",
+      ``RCompress.Container.Stream.Extraction.prescribed, "ContainerPacketExecution"),
+    ("9841", "8", "Exact output credit and encoded body ceiling",
+      ``RCompress.Container.Stream.Extraction.price, "ContainerPacketCredit"),
+    ("9841", "8", "Retained state of suspended decoders under the stated budgets",
+      ``RCompress.Container.Stream.Extraction.retained_bound, "ContainerPacketRetention"),
+    ("9841", "8.1", "Convention conversion preserves the interpreted flag",
+      ``RCompress.Container.Profiles.meaning, "ContainerProfileFlag"),
+    ("9841", "8.4.11", "One packet parse for four footer and placement readings",
+      ``RCompress.Container.Profiles.complete, "ContainerProfileBounded"),
+    ("9841", "8.4.12", "Five distinct layout reports are necessary",
+      ``RCompress.Container.Profiles.minimal, "ContainerProfileMasks"),
+    ("9841", "8.4.12", "One extraction diagnostic with a per-profile invoice",
+      ``RCompress.Container.Profiles.spec, "ContainerProfileArchives"),
+    ("9841", "8.4.12", "Successful profile projections agree on archive and credit",
+      ``RCompress.Container.Profiles.agreement, "ContainerProfileArchives"),
+    ("9841", "8.4.12", "Joint closure includes full extraction success",
+      ``RCompress.Container.Profiles.allIff, "ContainerProfileComplete"),
+    ("9841", "8.2", "Preserve early output and credit across keep-decoder chunks",
+      ``RCompress.Container.Rolling.Linked.step, "ContainerRollingStep"),
+    ("9841", "8.2", "Exact final fill and closure under deferred claims",
+      ``RCompress.Container.Rolling.Linked.success, "ContainerRollingClose"),
+    ("9841", "8.2", "Exact disjoint history and committed output debt",
+      ``RCompress.Container.Rolling.Linked.space, "ContainerRollingUnion"),
+    ("9841", "8.2", "Compare complete prefix storage and independent backlog storage",
+      ``RCompress.Container.Rolling.comparisons, "ContainerRollingCorpus"),
+    ("9841", "8.2", "Preserve channel setup including dictionary assembly",
+      ``RCompress.Container.Rolling.setupEq, "ContainerRollingSetup"),
+    ("9841", "8.4.9", "Carry resource, checksum and repeat state through each operation",
+      ``RCompress.Container.Rolling.transitionEq, "ContainerRollingMachine"),
+    ("9841", "8", "Complete scheduled archive extraction under the stated profile",
+      ``RCompress.Container.Rolling.exact, "ContainerRollingPackets"),
+    ("9841", "8", "Exact dual limits and remaining credit",
+      ``RCompress.Container.Rolling.price, "ContainerRollingPackets"),
+    ("9841", "8", "Channel and collection bounds at every delivered prefix",
+      ``RCompress.Container.Rolling.reachable, "ContainerRollingPrefix"),
+    ("9841", "8", "Bound interval reads and rear rotations by actual decoded debit",
+      ``RCompress.Container.Rolling.report, "ContainerRollingInvoice")]
   let env ← getEnv
   IO.println "# Selected proof entry points"
   IO.println ""
   IO.println "Read the [scope and policy choices](Standards.md) before using these results."
-  IO.println "Each link identifies a theorem and the module that declares it."
+  IO.println s!"Each of the {rows.size} entries links to its Lean source range and RFC clause."
+  IO.println "For RFCs 1950–1952, subsection links open the page containing the heading."
   IO.println "The adjacent handoff explains its premises and experiments."
   IO.println "The clause associations are reviewed interpretations. The Lean check"
   IO.println "resolves names and source modules. It does not translate RFC prose."
@@ -283,7 +456,10 @@ run_cmd do
       IO.println ""
       IO.println "| Clause | Property | Theorem under `RCompress` | Handoff |"
       IO.println "|---|---|---|---|"
-    let part := if sectionId == "A" || sectionId == "B" then "appendix-" else "section-"
-    let url := s!"https://www.rfc-editor.org/rfc/rfc{rfc}.html#{part}{sectionId}"
+    let some loc ← findDeclarationRanges? name | throwError "No source position for {name}"
+    let first := loc.selectionRange.pos.line
+    let last := loc.range.endPos.line
+    unless 0 < first ∧ first ≤ last do throwError "Invalid source position for {name}"
+    let url := s!"https://www.rfc-editor.org/rfc/rfc{rfc}.html#{anchor rfc sectionId}"
     let decl := (name.toString.drop 10).toString
-    IO.println s!"| [{sectionId}]({url}) | {topic} | [`{decl}`](../{path}) | [{note}]({note}.md) |"
+    IO.println s!"| [{sectionId}]({url}) | {topic} | [`{decl}`](../{path}#L{first}-L{last}) | [{note}]({note}.md) |"

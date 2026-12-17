@@ -6,7 +6,7 @@ A learned distance tree can assign shorter words to
 more distant matches. The transmitted cost for active
 symbol j is the book width plus max(floor(j/2)−1,0)
 extra bits. [DistanceCharge](../RCompress/Formats/Deflate/Learned/DistanceCharge.lean) verifies this formula across the
-distance bands in [RFC 1951 §3.2.5](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.5)
+distance bands in [RFC 1951 §3.2.5](https://www.rfc-editor.org/rfc/rfc1951.html#page-11)
 and connects it to both existing implementations of
 the price. A zero book width means the symbol is
 unavailable. It must never be treated as a free word.

@@ -23,4 +23,6 @@ for n in (1,2,3,5,16,32,64,128,256,512,1024,2048,4096):
         outcome = "rejected"
     print(n, len(src), (src[6] >> 1) & 3, outcome, src.hex())
 '
-``` Reproduce with `lake exe CatalogueDecisionStudy NCCorpus | cmp - Research/Data/NCCorpus.csv`.
+```
+
+Reproduce with `lake exe CatalogueDecisionStudy NCCorpus | cmp - Research/Data/NCCorpus.csv`.

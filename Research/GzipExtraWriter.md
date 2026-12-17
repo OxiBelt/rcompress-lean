@@ -1,6 +1,6 @@
 # Structured extra fields and checked metadata writes
 
-[RFC 1952 section 2.3.1.1](https://www.rfc-editor.org/rfc/rfc1952.html#section-2.3.1.1)
+[RFC 1952 section 2.3.1.1](https://www.rfc-editor.org/rfc/rfc1952.html#page-8)
 defines a sequence inside an advertised extra region.
 [GExtraModel](../RCompress/Formats/Gzip/GExtraModel.lean) models each identifier, two-byte little-endian
 payload length and payload, excluding the reserved

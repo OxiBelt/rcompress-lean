@@ -2,7 +2,7 @@
 
 ## A whole copy as two sums
 
-Use the [RFC 1950](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2)
+Use the [RFC 1950](https://www.rfc-editor.org/rfc/rfc1950.html#page-4)
 pair (A,B) with initial value (1,0) and modulus P = 65521.
 As in the [CRC study](CRCCopy.md), let i count prior bytes,
 d be a positive distance into that history and n the length

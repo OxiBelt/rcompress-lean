@@ -5,18 +5,20 @@ It contains executable codecs, exhaustive small-instance
 oracles, verified transformations and research handoffs for
 DEFLATE, zlib, gzip, Zstandard, Brotli and Shared Brotli.
 
-Start with the [research guide](Research/Guide.md) for
-algorithms, the [standards ledger](Research/Standards.md)
-for the scope of each format and the [theorem index](Research/Evidence.md)
-for direct links to source modules. The [journal](Research/Journal.md)
-records development order, experiments and rejected hypotheses.
-The [research protocol](Research/Program.md) describes how
-to evaluate and extend the results.
+## Start here
+
+- [Results and priorities](Research/Findings.md) compares the oracles, measured opportunities, negative results and the workloads where each matters.
+- [Implementation handoff](Research/Handoff.md) gives the encoder recurrences, ring invariants, entry points and regression cases for an independent future port.
+- [Standards ledger](Research/Standards.md) separates acceptance rules, optional features, resource limits and unresolved readings. The [theorem index](Research/Evidence.md) links each selected claim to the Lean source lines and its RFC clause.
+- [Research guide](Research/Guide.md) indexes the studies and their data. The [journal](Research/Journal.md) records the investigation. The [protocol](Research/Program.md) defines the evidence categories.
 
 ## Questions with executable answers
 
 | Question | Finding and boundary |
 |---|---|
+| Can the cheapest match remove a better decoder plan? | A [fixed DEFLATE witness](Research/DirectMatchWitness.md) changes the best two-issue price from 63 to 74 bits. The [joint Zstandard oracle](Research/ZstdStoredOracle.md) also checks actual section bytes. |
+| Should the history scheduler change with the output allowance? | In [176 Brotli workloads](Research/ReservationEventCorpus.md), 131 frontier sets changed. A single successful decode can price all three policies at any sufficient credit with the same packetization. |
+| Can a reader skip overwritten history bytes? | [Exact physical equality](Research/ReservationCompactArray.md) and a [sharp write bound](Research/ReservationCompactOptimal.md) justify the change. [Full-file tests](Research/ReservationTransferCorpus.md) locate the narrow cases where it matters. |
 | Which LZ matches can an encoder discard? | With ordered distance prices and a stateless continuation, [record-low copy round counts](Research/DistancePruning.md) preserve the full size, rounds and history frontier. Learned prices and repeat state need separate arguments. |
 | How should overlapping copies be scheduled? | [Direct and indexed waves](Research/MixedWaves.md) have an exact mixed optimum in an additive model. Both refine scalar replay. |
 | How much can a DEFLATE writer optimize jointly? | [Code-length alphabets](Research/JointHeader.md) can be optimized exactly for fixed data books. [Block cuts](Research/BlockCuts.md) are optimal on a specified graph including alignment. |
@@ -33,7 +35,8 @@ predict native throughput by themselves.
 
 ## Scope
 
-The full research target includes the seven [source texts](Research/Data/Standards.tsv),
+The [source recheck](Research/SourceReview.md) covers the seven RFC texts.
+The full research target includes
 optional features, [verified corrections](Research/VerifiedErrata.md),
 [other reports](Research/Registry.md) and the HTTP Zstandard
 window profile. Coverage is qualified by the stated relations,
@@ -86,6 +89,7 @@ printf 'abcabcabc' > .lake/sample
 "$v" zstd-plain < .lake/sample | "$p" zstd 2 9 | cmp - .lake/sample
 "$v" br-lz-auto < .lake/sample | "$p" br 2 9 | cmp - .lake/sample
 lake env lean Evidence.lean | cmp - Research/Evidence.md
+lake env lean --run CheckResearch.lean
 ```
 
 The toolchain and dependency graph are pinned. Allow network access for the

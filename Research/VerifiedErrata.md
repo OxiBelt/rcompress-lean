@@ -7,7 +7,8 @@ contains 17 records. Five are verified. The other 12 have
 independent dispositions. In particular a report or a proposed
 future update does not silently amend a reference grammar.
 There are no verified corrections for RFCs 1950, 1951, 9659 or
-9841 in this snapshot.
+9841 in this snapshot. The [December 17 comparison](SourceReview.md)
+confirmed these dispositions against a later register.
 
 ## Verified set
 

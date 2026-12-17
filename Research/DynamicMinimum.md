@@ -16,7 +16,7 @@ below precede final byte rounding.
 | Complete with the stated singleton and zero exceptions | 83 | 90 | (83,4), (84,3), (86,1) |
 
 These are exact for the two interpretations in
-[Dynamic](Dynamic.md) of [RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.7).
+[Dynamic](Dynamic.md) of [RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#page-13).
 They hold for every admitted tree, including transmitted
 unused symbols, arbitrary legal repetitions and 32
 transmitted distance widths. Each token adds at least

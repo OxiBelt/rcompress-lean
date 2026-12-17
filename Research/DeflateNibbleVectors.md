@@ -5,8 +5,8 @@ Each spelling lifts to arbitrary window and history, so a
 zlib writer may use any valid CMF and FLG satisfying the
 preset condition. This theorem assumes the correct DICTID
 and output check values are written. See
-[RFC 1950 §2.2](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2)
-and the [gzip member format](https://www.rfc-editor.org/rfc/rfc1952.html#section-2.3).
+[RFC 1950 §2.2](https://www.rfc-editor.org/rfc/rfc1950.html#page-4)
+and the [gzip member format](https://www.rfc-editor.org/rfc/rfc1952.html#page-5).
 
 [KNWireStudy](../KNWireStudy.lean) exports w0 through w241 for all origins plus h0
 through h65 for the legal zlib settings. Each preset file

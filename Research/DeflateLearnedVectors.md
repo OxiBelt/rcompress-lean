@@ -4,7 +4,7 @@
 entire [placement family](DeflateLearnedRunMinimum.md), including its interior
 points. Each preset identifier represents the
 original dictionary under
-[RFC 1950 §2.2](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2).
+[RFC 1950 §2.2](https://www.rfc-editor.org/rfc/rfc1950.html#page-4).
 The gzip experiment uses extra data, name, comment and header
 CRC. Its 25-byte header gives 62-byte run members.
 

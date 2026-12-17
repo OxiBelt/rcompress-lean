@@ -29,7 +29,7 @@ history is possible exactly when S = 0. `Repack.requires`
 rules out even a *different* output at empty history
 when S is positive.
 
-The [zlib header](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2)
+The [zlib header](https://www.rfc-editor.org/rfc/rfc1950.html#page-4)
 offers eight windows, 2^(8+i) for 0 ≤ i ≤ 7.
 `choose` finds the smallest covering exponent and `tune`
 recomputes the check field with the requested compression

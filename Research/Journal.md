@@ -23870,3 +23870,11 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ContainerRollingCorpus.md).
 
 **Next.** Map the prefix bound and aggregate charge to the research handoff and preserve the independently generated vector digests.
+
+## 318 · Standards recheck and implementation handoff
+
+**Evidence.** The [source recheck](SourceReview.md) found no change to the seven RFC texts or the 17 relevant errata records. Reconciled the [standards ledger](Standards.md) with packetized container extraction, disjoint continued-channel storage, alternative footer profiles, preset resolution, the HTTP window gate and the scheduled and compact readers. The [proof index](Evidence.md) now gives theorem source ranges. Fifteen distinct HTML fragments that were missing in the RFC Editor editions have been corrected using the actual page and appendix targets. The evidence generator verifies declaration kind and location. It cannot decide whether the English specification has been interpreted correctly.
+
+**Reproduction.** [CheckResearch](../CheckResearch.lean) checks local inline paths, the project's heading and source-range link conventions, closure of fenced examples, study target names and the links into the guide. Development controls included a missing note, an absent heading, an out-of-range line, a nonexistent executable, trailing material on a closing fence, a missing fence and an unlisted page. All seven prevented success. The smaller checks run offline. Corpus reconstruction remains separate and uses the [published protocol](Corpus.md).
+
+**Decision.** Keep [the findings](Findings.md) and [port instructions](Handoff.md) separate from the complete chronological record. They point to the proofs, rejected simplifications and experiments behind the recommendations. Preserve each workload's frontier. The direct parser, credit-aware history, compact transfers, preset projection and dictionary layout decisions have different applicability conditions. Native engineering, hardware validation, external agreements on archive keys and independent end-to-end container interoperability remain outside these results.

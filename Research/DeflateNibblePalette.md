@@ -1,7 +1,7 @@
 # Byte-align the payload with five code-length tables
 
 [NibblePalette](../RCompress/Formats/Deflate/Coupled/NibblePalette.lean) uses the combined width grammar of
-[RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.7).
+[RFC 1951 §3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#page-13).
 There are 241 zero literal positions, a run of 15 live
 literals and a live end symbol, all at width four. Declare
 one unused distance slot of width zero. Always include the

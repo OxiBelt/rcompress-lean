@@ -10,7 +10,7 @@ isolated far match by reading the first three bytes. For a distance
 in the gap, the first copied byte lies inside the run of ones,
 except for the two partial matches next to the old zero prefix.
 For those two the third byte exposes the mismatch.
-The [overlap rule](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.3)
+The [overlap rule](https://www.rfc-editor.org/rfc/rfc1951.html#page-9)
 permits distances one and two to read earlier output positions.
 
 [JGeometryStudy](../JGeometryStudy.lean) directly addresses the concatenated byte array before

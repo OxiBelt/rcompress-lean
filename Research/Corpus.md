@@ -185,3 +185,44 @@ For the two-byte witness, write `AA` without a newline as the raw
 dictionary. Use `Vectors br-copy 1 2` and `Vectors br-copy 2 2` on
 empty stdin. For the nonempty-history pair use `br-cross-vector` and
 `br-cross-control` with dictionaries `xy` and `xyAB` respectively.
+
+## Input identities for the scheduled and compact readers
+
+The [242-file manifest](Data/TransferVectors.sha256) covers the
+[allocation study](ReservationEventCorpus.md) and the
+[full reader grid](ReservationTransferCorpus.md). It contains 11 full
+members, their 11 prefixes, 11 serialized dictionary files, and 209
+codec inputs. Only the digest list and results are committed.
+
+On 2026-12-17 the complete members were compared again with the pinned
+archive. All 2,048-byte prefixes matched. GNU gzip 1.14, pigz 2.8,
+Zstandard 1.5.7 and Brotli CLI 1.2.0 regenerated their respective wires
+byte for byte. Raw DEFLATE was extracted from the gzip members. The
+wrapped and framed inputs were also decoded externally and compared
+with their sources. The Shared Brotli CLI check passed the raw prefix
+as its dictionary. The Lean `Vectors` generator reproduced the serialized
+dictionary file. The external command does not validate its serialization.
+
+After generating the files above, also save the pigz streams from the
+wrapper checks. Run the following from the repository root.
+
+```bash
+set -euo pipefail
+export LC_ALL=C
+(
+  cd .research-cache/corpus
+  for f in *.bin
+  do
+    for level in 1 6 9
+    do
+      pigz -z -n -p 1 -"$level" -c < "$f" > "$f.$level.zz"
+    done
+  done
+  sha256sum --quiet -c ../../Research/Data/TransferVectors.sha256
+)
+```
+
+A different encoder version may generate another valid wire. Keep that
+experiment separate from exact reproduction. The [known crossing
+disagreement](SharedDictionary.md#reproduction-and-interoperability)
+uses additional controls outside this manifest.

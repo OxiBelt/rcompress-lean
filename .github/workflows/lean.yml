@@ -3707,3 +3707,5 @@ jobs:
           .lake/build/bin/ChannelUnionStudy OEFold | cmp - Research/Data/OEFold.csv
           .lake/build/bin/ChannelUnionStudy OEScope | cmp - Research/Data/OEScope.csv
           .lake/build/bin/OEFilesStudy | cmp - Research/Data/OEFiles.csv
+      - name: Check research links, guide coverage and executable references
+        run: lake env lean -DautoImplicit=false -DwarningAsError=true --run CheckResearch.lean

@@ -94,7 +94,7 @@ all symbol buckets would lower setup work. Its implementation and
 a proof that it preserves the rank order are future refinements.
 
 The three generated arrays also match every numerical state in
-[RFC 8878 Appendix A](https://www.rfc-editor.org/rfc/rfc8878.html#appendix-A),
+[RFC 8878 Appendix A](https://www.rfc-editor.org/rfc/rfc8878.html#section-appendix.a),
 after removing the duplicate first row in each table under
 [verified erratum 6441](https://www.rfc-editor.org/rfc/inline-errata/rfc8878.html).
 These are kernel checks against independent fixtures. `lake test`

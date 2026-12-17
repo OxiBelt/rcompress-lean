@@ -2,7 +2,7 @@
 
 This work asks which parts of each entropy state affect the lengths
 of future encodings. The result is specific to the
-[predefined tables in RFC 8878](https://www.rfc-editor.org/rfc/rfc8878.html#appendix-A)
+[predefined tables in RFC 8878](https://www.rfc-editor.org/rfc/rfc8878.html#section-appendix.a)
 and our deterministic choice of the last predecessor. The three original
 states have 64 × 32 × 64 = 131,072 possible triples. A calculation
 of exact update widths needs **12 classes**. Computing the bit patterns

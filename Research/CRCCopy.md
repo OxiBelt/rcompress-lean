@@ -6,7 +6,7 @@ shift runs eight reflected ticks per byte of displacement. This work
 builds fast displacement operators, then collapses a complete copy
 or an interior cut of it to three prefix states and one product
 with a data-independent coefficient. The final checksum follows
-[RFC 1952](https://www.rfc-editor.org/rfc/rfc1952.html#section-2.3.1)
+[RFC 1952](https://www.rfc-editor.org/rfc/rfc1952.html#page-6)
 with the reflected CRC-32 polynomial.
 
 ## Semantics of prefix queries

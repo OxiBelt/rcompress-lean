@@ -14,17 +14,22 @@ No count of passing tests or high-level theorems establishes
 unconditional conformance. Review packet boundaries and diagnostic
 requirements separately from one-shot acceptance.
 
+The [December 17 source recheck](SourceReview.md) covers the seven
+texts and all 17 relevant errata records. The sections below distinguish
+the original readers, their refinements and optional experiments. For a
+shorter implementation path start with the [handoff](Handoff.md).
+
 ## What to use
 
 | Interface | Acceptance and writer scope | Review before porting |
 |---|---|---|
-| Raw DEFLATE | Stored, fixed, dynamic and mixed streams, bit and byte cursors, trained and partitioned writers | Choose the tree rule, shortest length bands and output limit. Reserved leaves are distinct from transmitted widths. |
-| zlib | All eight advertised windows, FCHECK aliases, optional preset, output Adler-32, bounded packet reader and preset-aware writers | The ordinary writer advertises the full window. The [transfer study](WrapperTransfer.md) derives a smaller legal one. Supply original dictionary bytes, including the part outside retained history. |
-| gzip | Nonempty concatenations, optional fields, FHCRC, XLEN skipping, suffix and cumulative credit, header and member writer | The default reader treats XLEN data as opaque. Interpreting subfield semantics and obtaining filesystem metadata are separate tasks. |
-| Zstandard | Standard and skippable frames, all block and literal modes, sequence tables, repeats, dictionary files, checksums and streaming | Use explicit window and repeat policies. The current writer searches stated codebooks and schedules. It need not produce every equivalent entropy spelling. |
-| HTTP Zstandard | Window policy on all standard frames, including single segments and concatenation | The profile applies to the coding, independent of HTTP transport and negotiation. |
+| Raw DEFLATE | Stored, fixed, dynamic and mixed streams, bit and byte cursors, trained and partitioned writers | State the tree policy and output limit. The ordinary band reader uses 285 for length 258. Reserved distance symbols cannot occur in a copy even when the header transmits 32 widths. |
+| zlib | All eight advertised windows, FCHECK aliases, optional preset, output Adler-32, bounded packet reader and preset-aware writers | The ordinary writer uses the full window. [Transfer](WrapperTransfer.md) can lower the declaration. Verify the entire supplied preset before trimming history. [Catalogue ambiguity](ZlibPresetShortestConflict.md) is possible even with two matching checksums. |
+| gzip | Nonempty concatenations, optional fields, FHCRC, XLEN skipping, suffix and cumulative credit, header and member writer | The member reader skips opaque XLEN bytes. Use the [structured profile](GzipExtraWriter.md) separately for subfield interpretation. Filesystem metadata handling belongs to the application. |
+| Zstandard | Standard and skippable frames, all block and literal modes, sequence tables, repeats, dictionary files, checksums and streaming | Keep window, repeat and sequence count policies explicit. [Assignment checks](ZstdCatalogueProfiles.md) take external evidence. Writers search the documented sets of codebooks and schedules. |
+| HTTP Zstandard | Window policy on all standard frames, including single segments and concatenation | Check the advertised window, including when output and history occupancy are zero. HTTP negotiation lies outside the codec. |
 | Brotli | Stored, metadata and compressed blocks, all context modes, switching, static words, transforms, bounded continuations and multiple encoders | The reader admits more layouts than the writer searches. Verify activity cutoffs and the [adjacency correction](BrotliSwitchRule.md) at each specialization. |
-| Shared Brotli | Dictionary serialization, custom transforms, prefix references, large windows, continued decoding, framing and explicit policy alternatives | The whole archive reader takes a resident file. Continuations and the bounded index probes do not constitute a streaming outer parser. External container interoperability and key agreement are open. |
+| Shared Brotli | Dictionary serialization, custom transforms, prefix references, large windows, continued decoding, framing and explicit policy alternatives | [Packet extraction](ContainerPacketExecution.md) consumes framing incrementally. Explicit convention, padding, reference and checksum choices remain necessary. Key agreement and independent whole-container interoperability are open. |
 
 ## Clause families
 
@@ -55,6 +60,29 @@ requirements separately from one-shot acceptance.
 | 9841 §§8.1–8.3 | Container, chunks, codec headers, flags and metadata | [Wire grammar and footer conflict](ContainerWire.md) |
 | 9841 §§8.4.1–8.4.12 | Ordering, resources, continuation, dictionary references, hashes, metadata repeats, directory and footer | [Syntax](ContainerWire.md), [order, directory and footer](ContainerLayout.md). [Explicit-key checksum](Highway.md). [Dictionary resolution and resource effects](ContainerSources.md). [Whole-file extraction, continuation and exact budget](ContainerExecution.md). Profile qualifications apply. [Footer suffix](ContainerFooterMinimum.md), [directory lookup](ContainerDirectoryJump.md), [charge guard](ContainerHintGuard.md) and [reused samples](ContainerChargeCache.md) |
 
+## What the latest refinements preserve
+
+| Boundary | Checked scope | Limits and separate decisions |
+|---|---|---|
+| DEFLATE §3.2.5 | [Ordinary overlap](Replay.md), [strict and alternate 258 spellings](DeflateLengthAlias.md), [alternate streams](DeflateAliasStream.md) and [strict conversion](DeflateStrictTransfer.md) | The experimental 284 plus 31 spelling stays in its own reader. The normal parser rejects it. Conversion optimizes a stated repair menu. |
+| RFCs 1950 and 1952 | [Alternate wrappers](DeflateAliasWrappers.md), [preset set resolution](ZlibPresetFileDecision.md), [one parsed payload](ZlibPresetProjectedFile.md) and [indexed gzip fields](GzipExtraIndex.md) | A set of application-supplied presets can leave more than one distinct accepted output. Never resolve an ambiguous preset by list order. |
+| RFC 8878 §§3, 5–7 | [Selection and packet equivalence](ZstdCatalogueSeries.md), [distribution policies](ZstdCatalogueProfiles.md) and [end-to-end private ID allocation](ZstdAllocationEndToEnd.md) | ID reassignment needs coordinated sender and receiver state. A reserved number passing a local policy does not establish public registration. |
+| RFC 9659 §3 | [Scheduled profile proof](ReservationFrameProfile.md) and [original incremental witness](VerifiedErrata.md#the-http-window) | The upper bound is inclusive at 8,388,608 bytes. Supporting all permitted inputs is distinct from rejecting a larger window under the repository's strict policy. Keep the advertised window separate from allocation. |
+| RFC 7932 §§9–10 and RFC 9841 §§5–7 | [Arbitrary cuts](ReservationGrowDecode.md), [serialized dictionary](ReservationGrowPreset.md), [all 68 width encodings](ReservationGrowWindows.md) and [shortened history](ReservationCompactRecovery.md) | A completed last block can have illegal padding. The one-byte [counterexample](ReservationGrowPadding.md) survives even at zero output. |
+| RFC 9841 §8 | [Incremental extraction](ContainerPacketExecution.md), [exact admission](ContainerPacketCredit.md) and [retained logical data](ContainerPacketRetention.md) | A committed chunk still needs its full encoded body. The decoded bank can retain hidden resources and directory data. Neither parameter alone bounds every allocation. |
+| RFC 9841 §§8.2, 8.4 | [Disjoint channel storage](ContainerRollingUnion.md), [packet refinement](ContainerRollingPackets.md), [reachable prefix bound](ContainerRollingPrefix.md) and [total transfer debit](ContainerRollingInvoice.md) | A keep operation may expose early literals or release committed bytes from an empty compressed input. In the worst case the entire decoded channel prefix is still owed. The [outer containers](ContainerRollingCorpus.md) are generated in Lean. |
+| RFC 9841 §§8.1, 8.4.11–12 | [Translation between conventions](ContainerProfileFlag.md), [four layout tests](ContainerProfileBounded.md) and [one extraction with explicit diagnostics](ContainerProfileArchives.md) | Two convention choices times two placement rules yield [five distinguishable layout reports](ContainerProfileMasks.md) including rejection. Successful interpretations give the same export. Require success under the selected policy. |
+
+The scheduled implementations preserve the ordinary acceptance contracts
+for [raw DEFLATE](ReservationCompactInflate.md),
+[gzip and zlib](ReservationCompactWrappers.md),
+[Zstandard](ReservationCompactFrames.md) and
+[ordinary and Shared Brotli](ReservationCompactRecovery.md).
+Their [complete-member controls](ReservationTransferCorpus.md) complement
+the grammar proofs. A token-array driver, a frame-list driver and an
+incremental compressed-input driver expose different streaming behavior.
+For incremental use, follow the packet and pull results in the clause table.
+
 ## Interpretation choices and remaining work
 
 The [verified errata audit](VerifiedErrata.md) covers all five
@@ -67,8 +95,9 @@ Keep the following qualifications visible in any claim of coverage.
 
 - DEFLATE has explicit tree-completeness and length-code
   interpretations. The broad relation and the wrapper profile
-  are different claims. Audit the optional fields and incomplete
-  alphabets separately when comparing external implementations.
+  make distinct claims. The complete-tree reader admits the stated
+  one-bit singleton and absent-distance exceptions. The canonical
+  profile explores other prefix-free incomplete trees.
 - The original code-31 limit is now an optional column profile.
   The general reader admits arbitrary finite transmitted offset
   alphabets. The packet driver reports specific window, dictionary
@@ -79,11 +108,12 @@ Keep the following qualifications visible in any claim of coverage.
   The RFC 9841 main-format and ordering footer rules conflict.
   The container uses an explicit convention and caller-supplied
   checksum key. No external container interoperability has
-  been established.
-- The section numbers cover codec semantics, not application
-  behavior such as resource filenames, delivery of dictionary
-  files or HTTP negotiation. Validity proofs cover the stated
-  data and resources. No claim about the performance or
+  been established. The [joint result](ContainerProfileComplete.md) asserts
+  full extraction success under a reported profile. It does not settle
+  which conflicting text another implementation selected.
+- The section numbers cover codec semantics. The application determines
+  how to handle resource filenames, dictionary delivery and HTTP negotiation.
+  Validity proofs cover the stated data and resources. No claim about the performance or
   safety of a native port follows from the Lean models.
 
 Use the RFC Editor records for

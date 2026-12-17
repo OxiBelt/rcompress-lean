@@ -1,7 +1,7 @@
 # Canonical codes by subtraction
 
 [NibbleWord](../RCompress/Formats/Deflate/Coupled/NibbleWord.lean) derives the shortcut from the canonical numbering in
-[RFC 1951 §3.2.2](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.2).
+[RFC 1951 §3.2.2](https://www.rfc-editor.org/rfc/rfc1951.html#page-7).
 There are no shorter positive widths, so the base at four
 is zero. Before index i at most 15 earlier symbols can have
 width four. Their count is min(15,max(0,i − a)). On a live

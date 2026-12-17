@@ -1,6 +1,6 @@
 # A separate DEFLATE length-258 reading
 
-The [RFC 1951 length bands](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.5)
+The [RFC 1951 length bands](https://www.rfc-editor.org/rfc/rfc1951.html#page-11)
 give symbol 284 a range of 227 through 257, leaving its
 last extra pattern unused. Symbol 285 represents 258.
 Both gzip and pigz accepted the [extra-31 test](Registry.md).

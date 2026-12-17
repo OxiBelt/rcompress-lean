@@ -15,7 +15,7 @@ bit-level join, a phase-dependent byte law and an optimal
 packing schedule under explicit assumptions. The grammar
 is the [raw stream relation](Deflate.md), with both tree
 policies and the stated [length-code convention](Fixed.md).
-See [RFC 1951 §§3.2.3–3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.3)
+See [RFC 1951 §§3.2.3–3.2.7](https://www.rfc-editor.org/rfc/rfc1951.html#page-9)
 for block headers, alignment and entropy coding.
 
 ## Extract once

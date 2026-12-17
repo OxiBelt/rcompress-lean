@@ -7,7 +7,8 @@ on 2026-12-14 matched the recorded 12,194,805 bytes
 and SHA-256 digest. Local verification of all seven RFC
 texts also matched the manifest. Status is a property of
 that snapshot and can change. Check the current registry
-when updating a profile.
+when updating a profile. The [December 17 recheck](SourceReview.md)
+found a new global digest and the same 17 complete scoped records.
 
 The five [verified entries](VerifiedErrata.md) have individual
 proofs and regression vectors. The following table accounts
@@ -21,7 +22,7 @@ cover several of the decisions.
 
 | Record | Issue and treatment |
 |---|---|
-| [1951 EID 7764](https://www.rfc-editor.org/errata/eid7764) | Extra-bit significance. Use the integer packing rule of [§3.1.1](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.1.1). In consumption order 0111 gives 14 and 1110 gives 7. See `Review.extra14` and [fixed block vectors](Fixed.md). |
+| [1951 EID 7764](https://www.rfc-editor.org/errata/eid7764) | Extra-bit significance. Use the integer packing rule of [§3.1.1](https://www.rfc-editor.org/rfc/rfc1951.html#page-5). In consumption order 0111 gives 14 and 1110 gives 7. See `Review.extra14` and [fixed block vectors](Fixed.md). |
 | [1951 EID 8429](https://www.rfc-editor.org/errata/eid8429) | Treat width zero as absence from the distance alphabet. `Review.no_symbol` shows no distance can be read from an all-zero alphabet. See the [tree profiles](Dynamic.md). |
 | [7932 EID 6977](https://www.rfc-editor.org/errata/eid6977) | Only an explicit distance requests a distance block symbol, following [§10](https://www.rfc-editor.org/rfc/rfc7932.html#section-10). `Review.implicit_category` proves the category stays unchanged on successful implicit references. The [switch rule](BrotliSwitchRule.md) applies separately to actual switches. |
 | [8878 EID 7567](https://www.rfc-editor.org/errata/eid7567) | The two literals headings have similar names. Use section numbers. The [whole section](../RCompress/Formats/Zstd/Literals.lean) contains a [header](../RCompress/Formats/Zstd/LiteralHeader.lean) and data. |
@@ -63,7 +64,7 @@ interpretations. Zstandard accepted the two-byte zero
 but rejected it with an extra byte after it.
 
 The gzip tests also bracket a **separate** issue outside
-the register. The [printed length bands](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.5)
+the register. The [printed length bands](https://www.rfc-editor.org/rfc/rfc1951.html#page-11)
 end symbol 284 at 257 and assign 258 to symbol 285.
 Both external readers additionally accepted symbol 284
 with extra value 31 as length 258. The [strict grammar](Fixed.md)

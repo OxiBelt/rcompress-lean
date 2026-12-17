@@ -10,8 +10,8 @@ writer uses the exact supplied dictionary or no preset,
 adds ten bytes with the dictionary identifier, six without,
 and computes the output checksum independently. These
 contracts are scoped to the selected fixed block and
-the existing header writers. See [RFC 1952 §2.3](https://www.rfc-editor.org/rfc/rfc1952.html#section-2.3)
-and [RFC 1950 §2.2](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2).
+the existing header writers. See [RFC 1952 §2.3](https://www.rfc-editor.org/rfc/rfc1952.html#page-5)
+and [RFC 1950 §2.2](https://www.rfc-editor.org/rfc/rfc1950.html#page-4).
 
 ## Reproduction
 
