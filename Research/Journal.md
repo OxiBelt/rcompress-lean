@@ -16909,3 +16909,102 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliMaskWitness.md).
 
 **Next.** Study the exact information required for the two correlated masks within each stored entry.
+
+## 277 · Recovering the effective incoming counters
+
+**Proof.** The number of leading false flags equals the lesser of the incoming counter and the word length. Equal observations on one fixed source are equivalent to equal clipped states.
+
+**Evidence.** All 177,408 tested state and input combinations agreed. The clipping step changed 20,608 arrivals, including counters outside the physical range.
+[Derivation and limits](BrotliMaskArrival.md).
+
+**Next.** Use the clipped state to eliminate duplicate transitions before recursion.
+
+## 277.01 · At most five distinct successor states
+
+**Proof.** The deduplicated children are exactly those induced by some actual byte. There is at least one and at most five. All remain valid and are fixed by clipping.
+
+**Evidence.** The 396 state and length combinations agreed with direct transition sets from 101,376 individual byte probes.
+[Derivation and limits](BrotliMaskSuccessors.md).
+
+**Next.** Define feasibility against actual byte witnesses and recover the successor from a proposed mask.
+
+## 277.02 · Deciding whether two masks can share a source
+
+**Proof.** The acceptance function returns true exactly when a word of the prescribed length produces both supplied masks. It checks the empty word and rejects unequal extents.
+
+**Evidence.** Through length six all 65,532 candidate pairs matched direct enumeration. Across all states 1,383 were possible and 64,149 were rejected.
+[Derivation and limits](BrotliMaskFeasibility.md).
+
+**Next.** Construct canonical bytes for successful pairs and enumerate the resulting mask language.
+
+## 277.03 · Constructing an actual byte witness
+
+**Proof.** A proposed pair is possible exactly when the constructed word replays to that pair. The language contains precisely the possible pairs.
+
+**Evidence.** Every one of 67,968 enumerated entries through length ten replayed correctly. In 15,348 additional probes the representative differed from the original source.
+[Derivation and limits](BrotliMaskLanguage.md).
+
+**Next.** Prove branch disjointness before using the length of the list as a cardinality.
+
+## 277.04 · Why the branch counts add
+
+**Proof.** The language has no duplicate entries. Any other duplicate-free enumeration with the same byte semantics has exactly the same length.
+
+**Evidence.** At every branch through ten remaining bytes the test checked 179,968 full entries, with no repeated packed pair.
+[Derivation and limits](BrotliMaskDisjoint.md).
+
+**Next.** Use the disjoint sum to derive the cardinality recurrence and test two tempting overcounts.
+
+## 277.05 · An exact recurrence for paired-mask counts
+
+**Proof.** The language at length zero contains one empty pair per arrival. Each subsequent count is a disjoint sum. Extending the source cannot reduce the number of distinct masks.
+
+**Evidence.** On 120 state and length cases, summing all five tags overcounted 113 cases. Merging equal transitions without clipping the tail still overcounted 15.
+[Derivation and limits](BrotliMaskRecurrence.md).
+
+**Next.** Compute all counts using two rows of twelve cells.
+
+## 277.06 · Twelve states replace an exponential oracle
+
+**Proof.** The location 3s+f and its inverse cover exactly twelve physical states. Every cell of each computed row equals its independent mask-language cardinality.
+
+**Evidence.** All 132 cells through length ten matched complete enumeration. The executable reports the grid through length 64.
+[Derivation and limits](BrotliMaskGrid.md).
+
+**Next.** Specialize the recurrence once clipping can no longer change any edge.
+
+## 277.07 · A fixed linear update with sixteen additions
+
+**Proof.** For suffix length at least three clipping is inert. A specific twelve-register linear transformation refines every remaining dynamic-program step.
+
+**Evidence.** The optimized and general rows agreed at every length 0 through 128. The fresh count at length 128 needs 179 bits.
+[Derivation and limits](BrotliMaskGridLinear.md).
+
+**Next.** Certify the physical dictionary thresholds by evaluating the proved register recurrence.
+
+## 277.08 · The exact 31-byte census
+
+**Proof.** At length 31 a fresh word has 4,063,779,142,687 possible mask pairs. The largest count, 5,517,124,793,541, occurs at arrival (0,1). These bound all shorter lengths.
+
+**Evidence.** The state thresholds were replayed at all lengths 0 through 31. The fresh state first exceeds 2³² at length 24 and 2⁴¹ at length 31.
+[Derivation and limits](BrotliMaskGridCeiling.md).
+
+**Next.** Prove the minimum width for arbitrary encoding and decoding functions.
+
+## 277.09 · Exactly 42 bits for fresh words and 43 with arbitrary arrivals
+
+**Proof.** For each length and known incoming state, storage in b bits is possible exactly when the cardinality is at most 2ᵇ. The two uniform dictionary limits are sharp.
+
+**Evidence.** Every state and length through 31 was checked. Exhaustive short-code retrieval covered all 1,383 pairs through length six.
+[Derivation and limits](BrotliMaskIndexLimit.md).
+
+**Next.** Lift the lower bound to an interface that serves one rewrite at a time.
+
+## 277.1 · Different limits for universal and dictionary-specific masks
+
+**Proof.** An index answering individual mask queries can reconstruct the pair. Fresh words through 24 bytes need 33 bits and through 31 need 42. The returned masks suffice for exact edits on the original bytes.
+
+**Evidence.** The built-in 13,504 words gave 100 distinct pairs summed across length rows and 10,756 all-start pairs. The largest row alphabet has only 15 masks.
+[Derivation and limits](BrotliMaskObserved.md).
+
+**Next.** Build reversible rank coding without enumerating the universal mask language, then exploit the smaller observed support.

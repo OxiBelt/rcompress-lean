@@ -2840,3 +2840,16 @@ jobs:
           .lake/build/bin/SharedReuseStudy MHRange | cmp - Research/Data/MHRange.csv
           .lake/build/bin/SharedReuseStudy MHSelect | cmp - Research/Data/MHSelect.csv
           .lake/build/bin/SharedReuseStudy MHObject | cmp - Research/Data/MHObject.csv
+      - name: Compare CSV outputs from MIHead through MIJoint
+        run: |
+          .lake/build/bin/MaskLanguageStudy MIHead | cmp - Research/Data/MIHead.csv
+          .lake/build/bin/MaskLanguageStudy MIEdge | cmp - Research/Data/MIEdge.csv
+          .lake/build/bin/MaskLanguageStudy MIReal | cmp - Research/Data/MIReal.csv
+          .lake/build/bin/MaskLanguageStudy MIList | cmp - Research/Data/MIList.csv
+          .lake/build/bin/MaskLanguageStudy MIUnique | cmp - Research/Data/MIUnique.csv
+          .lake/build/bin/MaskLanguageStudy MICount | cmp - Research/Data/MICount.csv
+          .lake/build/bin/MaskLanguageStudy MIGrid | cmp - Research/Data/MIGrid.csv
+          .lake/build/bin/MaskLanguageStudy MILinear | cmp - Research/Data/MILinear.csv
+          .lake/build/bin/MaskLanguageStudy MIExact | cmp - Research/Data/MIExact.csv
+          .lake/build/bin/MaskLanguageStudy MIWidth | cmp - Research/Data/MIWidth.csv
+          .lake/build/bin/MaskLanguageStudy MIJoint | cmp - Research/Data/MIJoint.csv

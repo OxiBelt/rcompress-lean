@@ -1955,3 +1955,14 @@ import RCompress.Formats.Shared.Masks.InspectionBill
 import RCompress.Formats.Shared.Masks.InspectionRange
 import RCompress.Formats.Shared.Masks.ActivationRule
 import RCompress.Formats.Shared.Masks.MaskCampaign
+import RCompress.Formats.Brotli.Snapshots.FirstFlags
+import RCompress.Formats.Brotli.Snapshots.ClippedEdges
+import RCompress.Formats.Brotli.Snapshots.MaskWitness
+import RCompress.Formats.Brotli.Snapshots.PairLanguage
+import RCompress.Formats.Brotli.Snapshots.DisjointTails
+import RCompress.Formats.Brotli.Snapshots.PairCount
+import RCompress.Formats.Brotli.Snapshots.CountGrid
+import RCompress.Formats.Brotli.Snapshots.LinearColumns
+import RCompress.Formats.Brotli.Snapshots.ExactCardinality
+import RCompress.Formats.Brotli.Snapshots.StandaloneMinimum
+import RCompress.Formats.Brotli.Snapshots.PairCensus

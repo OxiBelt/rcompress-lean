@@ -1863,3 +1863,17 @@ Each study gives its own model, scope and reproducible checks.
 - [A savings interval without inspecting transforms](BrotliMaskForecast.md) proves upper and lower forecasts from group sizes alone.
 - [A minimax decision on whether to index](BrotliMaskDecision.md) bounds regret under explicit per-workload setup charges.
 - [A valid 64-way mask-sharing example](BrotliMaskWitness.md) connects the storage identity and adaptive inspection to full file and stream replay.
+
+## The information content of paired start masks
+
+- [Recovering the effective incoming counters](BrotliMaskArrival.md) finds the canonical state visible in a finite mask.
+- [At most five distinct successor states](BrotliMaskSuccessors.md) collapses repeated successors using the remaining suffix length.
+- [Deciding whether two masks can share a source](BrotliMaskFeasibility.md) uses a deterministic test against existential byte semantics.
+- [Constructing an actual byte witness](BrotliMaskLanguage.md) provides both a canonical representative and an exact finite language.
+- [Why the branch counts add](BrotliMaskDisjoint.md) rules out duplicate mask pairs inside or across branches.
+- [An exact recurrence for paired-mask counts](BrotliMaskRecurrence.md) uses only active successor counts and proves monotonicity with length.
+- [Twelve states replace an exponential oracle](BrotliMaskGrid.md) computes all paired-mask counts without retaining any mask lists.
+- [A fixed linear update with sixteen additions](BrotliMaskGridLinear.md) eliminates repeated edge construction after length three.
+- [The exact 31-byte census](BrotliMaskGridCeiling.md) certifies all twelve count values and a sharp common upper bound.
+- [Exactly 42 bits for fresh words and 43 with arbitrary arrivals](BrotliMaskIndexLimit.md) proves the information bounds even with unrestricted decoding tables.
+- [Different limits for universal and dictionary-specific masks](BrotliMaskObserved.md) compares worst-case fixed-width storage with the observed dictionary image.
