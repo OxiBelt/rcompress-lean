@@ -1,0 +1,5 @@
+case,steps,contentBytes,extracted,turns,maxQueue,checks
+rich,13,56,27,0,0,39
+early,3,5,9,0,0,9
+pending,3,512,1536,0,512,9
+hidden,4,65539,196608,0,0,12

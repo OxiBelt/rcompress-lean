@@ -3678,3 +3678,32 @@ jobs:
           .lake/build/bin/CompactSurveyStudy ODMeasure | cmp - Research/Data/ODMeasure.csv
           .lake/build/bin/CompactSurveyStudy ODSource | cmp - Research/Data/ODSource.csv
           .lake/build/bin/ODCorpusStudy | cmp - Research/Data/ODCorpus.csv
+      - name: Compare CSV outputs from OEQueue through OEDecode
+        run: |
+          .lake/build/bin/ChannelSpanStudy OEQueue | cmp - Research/Data/OEQueue.csv
+          .lake/build/bin/ChannelSpanStudy OEInterval | cmp - Research/Data/OEInterval.csv
+          .lake/build/bin/ChannelSpanStudy OECut | cmp - Research/Data/OECut.csv
+          .lake/build/bin/ChannelSpanStudy OETape | cmp - Research/Data/OETape.csv
+          .lake/build/bin/ChannelSpanStudy OEBase | cmp - Research/Data/OEBase.csv
+          .lake/build/bin/ChannelSpanStudy OECursor | cmp - Research/Data/OECursor.csv
+          .lake/build/bin/ChannelSpanStudy OEBounds | cmp - Research/Data/OEBounds.csv
+          .lake/build/bin/ChannelSpanStudy OEPeek | cmp - Research/Data/OEPeek.csv
+          .lake/build/bin/ChannelClaimStudy OEPipe | cmp - Research/Data/OEPipe.csv
+          .lake/build/bin/ChannelClaimStudy OEServe | cmp - Research/Data/OEServe.csv
+          .lake/build/bin/ChannelClaimStudy OEStep | cmp - Research/Data/OEStep.csv
+          .lake/build/bin/ChannelClaimStudy OEClose | cmp - Research/Data/OEClose.csv
+          .lake/build/bin/ChannelClaimStudy OESpace | cmp - Research/Data/OESpace.csv
+          .lake/build/bin/ChannelClaimStudy OEWork | cmp - Research/Data/OEWork.csv
+          .lake/build/bin/ChannelClaimStudy OEStart | cmp - Research/Data/OEStart.csv
+          .lake/build/bin/ChannelClaimStudy OEDecode | cmp - Research/Data/OEDecode.csv
+      - name: Compare CSV outputs from OETransition through OEFilesStudy
+        run: |
+          .lake/build/bin/ChannelUnionStudy OETransition | cmp - Research/Data/OETransition.csv
+          .lake/build/bin/ChannelUnionStudy OERun | cmp - Research/Data/OERun.csv
+          .lake/build/bin/ChannelUnionStudy OEFile | cmp - Research/Data/OEFile.csv
+          .lake/build/bin/ChannelUnionStudy OEReal | cmp - Research/Data/OEReal.csv
+          .lake/build/bin/ChannelUnionStudy OEReset | cmp - Research/Data/OEReset.csv
+          .lake/build/bin/ChannelUnionStudy OEFee | cmp - Research/Data/OEFee.csv
+          .lake/build/bin/ChannelUnionStudy OEFold | cmp - Research/Data/OEFold.csv
+          .lake/build/bin/ChannelUnionStudy OEScope | cmp - Research/Data/OEScope.csv
+          .lake/build/bin/OEFilesStudy | cmp - Research/Data/OEFiles.csv

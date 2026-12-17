@@ -2729,3 +2729,31 @@ Each study gives its own model, scope and reproducible checks.
 - [Simulate all nonterminal DEFLATE transfers](ReservationTokenMeasurements.md) relates the list of actual transfer records to a length-only forecast.
 - [Reuse a successful DEFLATE parse across the entire settings grid](ReservationTokenReport.md) separates token legality from the choice of schedule and delivery width.
 - [Qualify compact decoding and count useful DEFLATE transfers](ReservationTransferCorpus.md) checks all five codec families and keeps each workload's schedule frontier.
+
+## Scheduled extraction of continued Shared Brotli channels
+
+- [Retain only unread bytes leaving the decoder ring](ContainerRollingQueue.md) separates a continued stream's queue from its still-addressable history.
+- [Use clipped output intervals across preview boundaries](ContainerRollingIntervals.md) defines a single ordering for committed, requested and pending output.
+- [Keep the union of pending output and live history](ContainerRollingSpill.md) proves the update to the overflow queue and its exact logical storage count.
+- [Read a delivery interval without flattening the history](ContainerRollingTape.md) maps chronological interval indices to backward tape addresses.
+- [Show that a coded instruction preserves the oldest readable position](ContainerRollingOrigin.md) distinguishes issue preparation from a history delivery.
+- [Preserve the source interval through a full feed](ContainerRollingFeedOrigin.md) extends the origin proof to headers, metadata, bodies, pauses and termination.
+- [Determine the exact source suffix after delivery](ContainerRollingRetire.md) proves when a live ring must evict bytes and when terminal retirement drops them all.
+- [Preserve pending literal visibility and prior claims](ContainerRollingPreview.md) handles output that is visible before the next parser commit.
+- [Link a scheduled channel to the original full-history cursor](ContainerRollingAccount.md) keeps one absolute allowance over a sequence of container chunks.
+- [Extract the exact new portion and prepare the next queue](ContainerRollingPortion.md) recovers both the bytes returned now and all older bytes needed later.
+- [Execute a scheduled keep-decoder continuation](ContainerRollingStep.md) proves correspondence of successful output, failure and residual budget.
+- [Distinguish completed syntax from a closed channel](ContainerRollingClose.md) keeps surplus bytes, invalid fill and unpaid output observable through retirement.
+- [Count exactly the union of retained history and committed debt](ContainerRollingUnion.md) bounds live payload bytes and spare array capacity separately.
+- [Bound interval reads and reversals across a channel](ContainerRollingQueueWork.md) charges newly extracted bytes and tracks the potential in reversed storage.
+- [Retain the right decoder across resource transitions](ContainerRollingSetup.md) preserves reset, dictionary assembly and repeat metadata restrictions.
+- [Match every content codec and outstanding debit](ContainerRollingCodecs.md) preserves decoded bytes for raw, ordinary, shared and continued content.
+- [Preserve resource collection at every physical chunk](ContainerRollingMachine.md) carries the decoder refinement through the container state machine.
+- [Produce identical archives and remaining credit](ContainerRollingExport.md) refines the checked sink's complete payload fold and export.
+- [Stream Shared Brotli archives with disjoint decoder storage](ContainerRollingPackets.md) preserves all file results, both resource limits and arbitrary input cuts.
+- [Bound the channel at every delivered prefix](ContainerRollingPrefix.md) requires only successful processing through the observed chunk.
+- [Prove that changing channels cannot discard pending claims](ContainerRollingReset.md) carries both queue potentials through codec setup.
+- [Price the transfer work of a physical chunk](ContainerRollingLedger.md) bounds the two observable byte movements independently.
+- [Cancel intermediate transfer debt across the archive](ContainerRollingTotal.md) proves the accounting fold preserves the ordinary machine projection.
+- [Bound successful channel movement by the archive's actual debit](ContainerRollingInvoice.md) connects the amortized charge proof to the packetized entry point.
+- [Test continued delivery with independent Brotli payloads](ContainerRollingCorpus.md) checks the new archive reader under current, window-delayed and completely deferred claims.

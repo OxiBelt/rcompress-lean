@@ -1,0 +1,4 @@
+case,wire,attempts,steps,pauses,preserved
+run,11,49,35,14,35
+echo,1372,63,49,14,49
+shared,10,49,35,14,35

@@ -1,0 +1,9 @@
+fixture,wire,credit,packets,accepted,reads,turns,returned,matched
+keyed,244,56,3,9,9,0,0,9
+keyed,244,63,3,9,9,0,7,9
+stored,534,512,3,9,512,0,0,9
+stored,534,519,3,9,512,0,7,9
+early,27,5,3,9,3,0,0,9
+early,27,12,3,9,3,0,7,9
+hidden,59,4099,3,9,4096,0,0,9
+hidden,59,4106,3,9,4096,0,7,9

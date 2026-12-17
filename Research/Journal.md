@@ -23645,3 +23645,228 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationTransferCorpus.md).
 
 **Next.** Keep the shortened operation as a targeted candidate and use recorded distributions to design independent port experiments.
+
+## 317.3 · Retain only unread bytes leaving the decoder ring
+
+**Proof.** Appending and popping a two-list queue give exactly the chronological concatenation, prefix and suffix. Each rear rotation consumes its saved potential.
+
+**Evidence.** All 1,080 queue probes agreed. Of these 556 moved nonempty reversed storage.
+[Derivation and limits](ContainerRollingQueue.md).
+
+**Next.** Compute the exact interval to move into this queue.
+
+## 317.31 · Use clipped output intervals across preview boundaries
+
+**Proof.** Two adjacent intervals join exactly even when the requested start lies past the join. Cutting at the requested end recovers both the promised bytes and the unclaimed prefix.
+
+**Evidence.** There were 19,455 interval checks, including 3,114 with the caller ahead of the available output.
+[Derivation and limits](ContainerRollingIntervals.md).
+
+**Next.** Maintain a representation disjoint from future history.
+
+## 317.32 · Keep the union of pending output and live history
+
+**Proof.** At committed length n with h readable bytes and s already claimed, overflow plus history has length max(h,n−s), with saturating subtraction.
+
+**Evidence.** All 2,160 interval transfers matched the independent output slice, queue contents and disjoint storage formula.
+[Derivation and limits](ContainerRollingSpill.md).
+
+**Next.** Read the new interval directly across the circular and staged sources.
+
+## 317.33 · Read a delivery interval without flattening the history
+
+**Proof.** Any interval beginning at or beyond the oldest available byte is returned exactly. Its read count is the clipped interval length.
+
+**Evidence.** All 6,912 queries agreed over 144 states. Of these, 351 crossed from committed cells into private output.
+[Derivation and limits](ContainerRollingTape.md).
+
+**Next.** Show that parsing preserves the left endpoint of this interval.
+
+## 317.34 · Show that a coded instruction preserves the oldest readable position
+
+**Proof.** Literal, match, word and shared effects preserve both the physical base and the delivered count. A successful coded command preserves their derived origin.
+
+**Evidence.** On three fixtures, 119 successful steps preserved the origin. There were 42 pauses.
+[Derivation and limits](ContainerRollingOrigin.md).
+
+**Next.** Extend the invariant through arbitrarily many parser steps.
+
+## 317.35 · Preserve the source interval through a full feed
+
+**Proof.** The terminating pump and its validation-first specialization preserve the oldest accessible byte. It equals logical size minus available tape length.
+
+**Evidence.** All 189 feeds preserved the origin, including 63 with an already advanced start. Only drains advanced it.
+[Derivation and limits](ContainerRollingFeedOrigin.md).
+
+**Next.** Predict the oldest byte after the next drain.
+
+## 317.36 · Determine the exact source suffix after delivery
+
+**Proof.** A live delivery keeps min(window, produced) useful bytes. The future origin never precedes the current origin. A terminal delivery advances the origin through all committed bytes.
+
+**Evidence.** All 108 state checks agreed, including 54 terminal observations and 18 before initialization.
+[Derivation and limits](ContainerRollingRetire.md).
+
+**Next.** Resolve claims beyond the committed prefix without requesting a copy prematurely.
+
+## 317.37 · Preserve pending literal visibility and prior claims
+
+**Proof.** The scheduled inspector matches the independent raw and coded preview. Combining it with the committed slice gives exactly the reference release operation.
+
+**Evidence.** Of 4,590 requests, 705 succeeded. Of these, 447 ended beyond the committed position, including 80 zero-count requests.
+[Derivation and limits](ContainerRollingPreview.md).
+
+**Next.** Combine the scheduled flow, claimed position and pending queue.
+
+## 317.38 · Link a scheduled channel to the original full-history cursor
+
+**Proof.** At a chunk boundary the uncommitted array is empty. The queue represents the interval from claimed output to the oldest retained byte. A new feed supplies an exact readable suffix.
+
+**Evidence.** All 500 interval checks matched, including 353 empty ranges.
+[Derivation and limits](ContainerRollingAccount.md).
+
+**Next.** Prove that the next requested output portion agrees before debiting credit.
+
+## 317.39 · Extract the exact new portion and prepare the next queue
+
+**Proof.** Feeding preserves the queued interval. The new gather, queue split and optional preview recover the reference release and the new disjoint overflow interval.
+
+**Evidence.** Of 150 requests, 63 succeeded and 87 were refused. The queue contents matched independently of release success.
+[Derivation and limits](ContainerRollingPortion.md).
+
+**Next.** Make the request and the credit debit a single transition.
+
+## 317.4 · Execute a scheduled keep-decoder continuation
+
+**Proof.** If linked channels start at the same credit, one delivery either fails in both or returns identical bytes of the declared length and new linked channels.
+
+**Evidence.** There were 252 sequences with 372 successful transitions and 168 first refusals. Of the accepted transitions, 72 put the claim ahead of parser commit and 60 left it behind.
+[Derivation and limits](ContainerRollingStep.md).
+
+**Next.** Test completion when no further compressed bytes are available.
+
+## 317.41 · Distinguish completed syntax from a closed channel
+
+**Proof.** The new closure predicate equals the original and a successful delivery yields the original relational cut at the exact debit.
+
+**Evidence.** Of 90 first calls, 78 succeeded and 66 already had terminal fill with output still owed. All 78 extra-byte probes prevented closure.
+[Derivation and limits](ContainerRollingClose.md).
+
+**Next.** Count the channel bytes needed at every linked state.
+
+## 317.42 · Count exactly the union of retained history and committed debt
+
+**Proof.** The logical count is max(used, produced−claimed). Queue length is bounded by remaining credit. Physical cells plus queued bytes cost at most that maximum plus used.
+
+**Evidence.** There were 126 successful continuations. At 65,537 produced and 64,529 claimed, the reader held 1,008 useful bytes with no queued copy.
+[Derivation and limits](ContainerRollingUnion.md).
+
+**Next.** Bound repeated movement between the rear and front lists.
+
+## 317.43 · Bound interval reads and reversals across a channel
+
+**Proof.** The cumulative number of rear elements reversed is bounded by extracted elements. From an empty initial channel, extraction is bounded by the larger of produced and claimed counts.
+
+**Evidence.** The 30 multi-step traces extracted 207,225 bytes and reversed 103,978 list elements. All closed with empty overflow.
+[Derivation and limits](ContainerRollingQueueWork.md).
+
+**Next.** Carry the invariant across codec changes and repetition restrictions.
+
+## 317.44 · Retain the right decoder across resource transitions
+
+**Proof.** The scheduled setup and the reference connection choose matching channels and sizes or reject together.
+
+**Evidence.** The 360 setup probes included 132 accepted connections, 36 of them continuations.
+[Derivation and limits](ContainerRollingSetup.md).
+
+**Next.** Transport the relation through the four content codecs.
+
+## 317.45 · Match every content codec and outstanding debit
+
+**Proof.** The related payload readers accept exactly the same cases. Successful bytes agree, fit credit and yield related active states after charging their actual length.
+
+**Evidence.** All 1,086 operations agreed, with 336 advances and 750 refusals.
+[Derivation and limits](ContainerRollingCodecs.md).
+
+**Next.** Lift the result to collection changes, checksum verification and terminal structure.
+
+## 317.46 · Preserve resource collection at every physical chunk
+
+**Proof.** At matching states, each located chunk either fails on both sides or produces the same remaining credit and collection, with related channels.
+
+**Evidence.** All 480 transition comparisons agreed, including 66 refusals and 189 advances with an active channel.
+[Derivation and limits](ContainerRollingMachine.md).
+
+**Next.** Compare successful exports and failed closures after any list of chunks.
+
+## 317.47 · Produce identical archives and remaining credit
+
+**Proof.** The two consumer folds stay related over every list of located chunks. Their final option-valued archive and credit answers agree.
+
+**Evidence.** Of 432 post-parse controls, 132 succeeded and 300 refused. The overly early and unpaid terminal cases never succeeded.
+[Derivation and limits](ContainerRollingExport.md).
+
+**Next.** Apply the proof beneath the incremental framing parser.
+
+## 317.48 · Stream Shared Brotli archives with disjoint decoder storage
+
+**Proof.** The scheduled extraction equals the original checked sink. Under the full body cap it satisfies the archive relation. A supplied cap preserves the exact credit and body-size invoice.
+
+**Evidence.** Every one of 25,920 combinations agreed. There were 2,376 acceptances across both flag conventions and placement rules.
+[Derivation and limits](ContainerRollingPackets.md).
+
+**Next.** Connect the state bound to arbitrary reachable prefixes.
+
+## 317.49 · Bound the channel at every delivered prefix
+
+**Proof.** Any reached prefix respects archive credit and collection volume. Its active reader has empty staging, exact union storage, bounded spare capacity and no unpaid overflow after closure.
+
+**Evidence.** The 60 completed cases attain the predicted first-cut storage and release all ring and queue bytes at a successful final delivery.
+[Derivation and limits](ContainerRollingPrefix.md).
+
+**Next.** Identify how reset and continuation affect amortized charges.
+
+## 317.5 · Prove that changing channels cannot discard pending claims
+
+**Proof.** A closed channel has no pending or reversed bytes. Fresh setup therefore starts with unchanged zero debt. Continuations preserve the prior lists.
+
+**Evidence.** Of 72 reset and inheritance requests, 24 inherited state, eight started a new stream and 40 failed.
+[Derivation and limits](ContainerRollingReset.md).
+
+**Next.** Charge each accepted chunk against its declared output.
+
+## 317.51 · Price the transfer work of a physical chunk
+
+**Proof.** New interval reads plus old debt fit declared bytes plus new debt. Rear movements plus new reversed storage fit the new reads plus the old reversed storage.
+
+**Evidence.** All 69 transition-level inequalities held on four inputs under three allocation strategies.
+[Derivation and limits](ContainerRollingLedger.md).
+
+**Next.** Prove an archive-wide sum by canceling internal balances.
+
+## 317.52 · Cancel intermediate transfer debt across the archive
+
+**Proof.** The observer returns exactly the original final state wherever it succeeds. Its cumulative charges obey the two potential inequalities over an arbitrary list of chunks.
+
+**Evidence.** All 450 prefix comparisons passed. At completed files the 378,765 interval reads covered 165,036 rear movements over the grid.
+[Derivation and limits](ContainerRollingTotal.md).
+
+**Next.** Remove remaining debt using the final acceptance check.
+
+## 317.53 · Bound successful channel movement by the archive's actual debit
+
+**Proof.** Every accepted input admits an exact charge replay with rear rotations at most interval reads, interval reads at most declared output, and declared output plus returned credit equal to the supplied allowance.
+
+**Evidence.** All 72 complete packet trials passed, including 28 total surplus credit units counted once per fixture and grant.
+[Derivation and limits](ContainerRollingInvoice.md).
+
+**Next.** Test actual independently encoded Brotli payloads under continued delivery.
+
+## 317.54 · Test continued delivery with independent Brotli payloads
+
+**Proof.** The storage formulas compare the exact live-byte union both to the full committed prefix and to independent history and backlog copies. Saturation eliminates spare capacity.
+
+**Evidence.** All 66 continued archive cases agreed on decoded resources, credit and transfer accounting. The 11 ordinary midpoint slices together exposed 1,342,744 committed bytes.
+[Derivation and limits](ContainerRollingCorpus.md).
+
+**Next.** Map the prefix bound and aggregate charge to the research handoff and preserve the independently generated vector digests.

@@ -1,0 +1,5 @@
+# Stream Shared Brotli archives with disjoint decoder storage
+
+[ScheduledExtraction](../RCompress/Formats/Container/Rolling/ScheduledExtraction.lean) composes the new consumer with the original [packet framing and layout checker](ContainerPacketExecution.md). The packet list is folded directly. Flattening belongs to the proof of correspondence. The allowance counts decoded bytes, including hidden resources and metadata. The cap restricts the encoded body of each chunk. A single scalar bound cannot stand in for these two different tests.
+
+The output includes the unspent allowance. Compare the full answer for equal input bytes under different packetizations or schedules with the same profile. [OEFileStudy](../Experiments/OEFileStudy.lean) tests all four combinations of footer convention and placement policy, twelve input shapes under each writer, five grants, six body caps and three packetizations in [OEFile](Data/OEFile.csv). It also tests all three storage schedules. Use the declared policy in production even if another interpretation succeeds. Reproduce with `lake exe ChannelUnionStudy OEFile | cmp - Research/Data/OEFile.csv`.
