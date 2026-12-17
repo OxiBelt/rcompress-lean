@@ -17818,3 +17818,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliOrderOracle.md).
 
 **Next.** Connect additive rewards to actual page widths and isolate the effect of partial final pages.
+
+## 282 · When a page fits in d bits
+
+**Proof.** Given a permutation of all n labels and a page containing only those labels, the page's assigned ranks fit in d bits exactly when all its original labels occur in the first 2ᵈ positions.
+
+**Evidence.** The campaign covered all subsets and all orders through six labels. Of 251,815 width checks 119,847 passed the proposed threshold.
+[Derivation and limits](BrotliOrderRankThreshold.md).
+
+**Next.** Compute the prefix length from the subset mask alone.
+
+## 282.01 · The active threshold of a subset
+
+**Proof.** A valid prefix's mask decodes to a permutation of that prefix. Its cardinality is the number of assigned positions. Threshold d is active exactly when 2ᵈ is below n.
+
+**Evidence.** The 80,698 coverage probes included critical cardinalities around every power of two through 16 labels.
+[Derivation and limits](BrotliOrderPrefixSize.md).
+
+**Next.** Exchange sums over prefixes, pages and thresholds.
+
+## 282.02 · Moving sums through an ordering objective
+
+**Proof.** The prefix objective of a sum of rewards equals the sum of their objectives at the same order. A single indexed indicator contributes at most once. A threshold staircase sums to a saturated difference.
+
+**Evidence.** The test compared three ways of scoring 119 profiles and checked 3,927 finite staircases.
+[Derivation and limits](BrotliOrderIndicators.md).
+
+**Next.** Price a single threshold directly from page membership.
+
+## 282.03 · A single reward for crossing a width threshold
+
+**Proof.** At d below the full rank width, rewarding covered subsets only at size 2ᵈ yields one exactly when the page can be represented in d bits and zero otherwise.
+
+**Evidence.** The complete short-alphabet test checked 150,632 ordered page and threshold combinations. It found 18,664 covered instances.
+[Derivation and limits](BrotliOrderSingleThreshold.md).
+
+**Next.** Sum across thresholds to obtain the exact saving per entry.
+
+## 282.04 · Exact width savings as covered prefixes
+
+**Proof.** The total contribution of a page equals the full rank width minus its actual field width. A subset contributes one only when it is both active and covers the page.
+
+**Evidence.** The tests checked 39,168 whole-order width identities and 456,960 subset prices through sixteen labels.
+[Derivation and limits](BrotliOrderWidthGain.md).
+
+**Next.** Aggregate the rewards for all pages and prove global width minimization.
+
+## 282.05 · The minimum sum of widths over every label order
+
+**Proof.** For P pages the sum of prefix rewards plus the sum of assigned widths equals P times the full label width. Maximizing the reward therefore minimizes the width sum.
+
+**Evidence.** On 96 profiles, 70,968 direct order prices matched the optimizer. It improved on the original order 56 times and tied 40 times.
+[Derivation and limits](BrotliOrderWidthOptimal.md).
+
+**Next.** Compile the required page sets once and bound the resulting rewards.
+
+## 282.06 · Compiled rewards from page masks
+
+**Proof.** A precomputed list of page masks gives the exact same reward at every subset. Its value never exceeds the number of pages. Fewer than 2²⁴ pages therefore fit the per-step bound.
+
+**Evidence.** At fifteen symbols just 7,920 of 32,768 cells needed page scores. On 31 pages this avoids 770,288 containment tests relative to testing every cell.
+[Derivation and limits](BrotliOrderMaskBatch.md).
+
+**Next.** Instantiate the bounded packed solver and check both resource guards.
+
+## 282.07 · A bounded exact solver for page widths
+
+**Proof.** The packed result equals the optimum over all dense label permutations under the admitted limits. The checked interface refuses exactly alphabets above sixteen or page counts at least 2²⁴.
+
+**Evidence.** The 90 tests include five intentional refusals at seventeen labels and independent complete enumeration through seven labels.
+[Derivation and limits](BrotliOrderPackedWidths.md).
+
+**Next.** Transport the sum-of-widths result to the physical directory and payload representation.

@@ -1979,3 +1979,14 @@ Each study gives its own model, scope and reproducible checks.
 - [A safe range for the optimizer cells](BrotliOrderScoreRange.md) bounds values before their conversion to a narrow integer.
 - [A packed 32-bit subset cell](BrotliOrderUInt32.md) stores both the score and the predecessor with exact reconstruction.
 - [Factorial cross-check for the exact subset solution](BrotliOrderOracle.md) proves equality of the optimum values while permitting different maximizing orders.
+
+## From subset rewards to physical layout optimality
+
+- [When a page fits in d bits](BrotliOrderRankThreshold.md) turns a width test into coverage by the first 2ᵈ palette entries.
+- [The active threshold of a subset](BrotliOrderPrefixSize.md) recovers the number of assigned positions and the relevant coverage condition.
+- [Moving sums through an ordering objective](BrotliOrderIndicators.md) separates page contributions without changing the chosen order.
+- [A single reward for crossing a width threshold](BrotliOrderSingleThreshold.md) connects the selected-set event to the independent page width.
+- [Exact width savings as covered prefixes](BrotliOrderWidthGain.md) eliminates all page-scoring work at inactive subset sizes.
+- [The minimum sum of widths over every label order](BrotliOrderWidthOptimal.md) optimizes a single consistent dictionary order for all pages together.
+- [Compiled rewards from page masks](BrotliOrderMaskBatch.md) reduces the variable work to one containment test per page at active cells.
+- [A bounded exact solver for page widths](BrotliOrderPackedWidths.md) checks both exponential state count and integer overflow limits.

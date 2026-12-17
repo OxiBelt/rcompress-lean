@@ -2056,3 +2056,11 @@ import RCompress.Formats.Brotli.Snapshots.Order.CompactInvariant
 import RCompress.Formats.Brotli.Snapshots.Order.RewardBound
 import RCompress.Formats.Brotli.Snapshots.Order.LinkTable
 import RCompress.Formats.Brotli.Snapshots.Order.PermutationOracle
+import RCompress.Formats.Brotli.Snapshots.Order.RankPrefix
+import RCompress.Formats.Brotli.Snapshots.Order.PrefixVolume
+import RCompress.Formats.Brotli.Snapshots.Order.CountIntervals
+import RCompress.Formats.Brotli.Snapshots.Order.SingleThreshold
+import RCompress.Formats.Brotli.Snapshots.Order.OrdinalSavings
+import RCompress.Formats.Brotli.Snapshots.Order.WidthSum
+import RCompress.Formats.Brotli.Snapshots.Order.ActiveRewards
+import RCompress.Formats.Brotli.Snapshots.Order.CompiledRewards

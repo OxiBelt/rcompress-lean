@@ -2925,3 +2925,13 @@ jobs:
           .lake/build/bin/OrderLinksStudy MMBound | cmp - Research/Data/MMBound.csv
           .lake/build/bin/OrderLinksStudy MMCompact | cmp - Research/Data/MMCompact.csv
           .lake/build/bin/OrderLinksStudy MMEval | cmp - Research/Data/MMEval.csv
+      - name: Compare CSV outputs from MNPrefix through MNReward
+        run: |
+          .lake/build/bin/OrderPagesStudy MNPrefix | cmp - Research/Data/MNPrefix.csv
+          .lake/build/bin/OrderPagesStudy MNLevel | cmp - Research/Data/MNLevel.csv
+          .lake/build/bin/OrderPagesStudy MNSum | cmp - Research/Data/MNSum.csv
+          .lake/build/bin/OrderPagesStudy MNHit | cmp - Research/Data/MNHit.csv
+          .lake/build/bin/OrderPagesStudy MNUtility | cmp - Research/Data/MNUtility.csv
+          .lake/build/bin/OrderPagesStudy MNPage | cmp - Research/Data/MNPage.csv
+          .lake/build/bin/OrderPagesStudy MNMasks | cmp - Research/Data/MNMasks.csv
+          .lake/build/bin/OrderPagesStudy MNReward | cmp - Research/Data/MNReward.csv
