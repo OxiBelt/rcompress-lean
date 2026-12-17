@@ -17377,3 +17377,57 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliPaletteGuard.md).
 
 **Next.** Apply the guard before attaching rows to multiple bindings.
+
+## 279.14.1 · Sharing immutable packed arrays
+
+**Proof.** The pool has one descriptor per possible word name. Looking up a name recovers exactly the row constructor at the greatest request for that source.
+
+**Evidence.** There were 6,656 probes across 20 pools including spare names, oversized internal requests and mixed populations.
+[Derivation and limits](BrotliPaletteSharing.md).
+
+**Next.** Restore the logical occurrence order and show that every promised hit remains available.
+
+## 279.14.2 · Preserving the promised mask hits
+
+**Proof.** The projected sources reproduce the original dictionary sequence. Good rows survive attachment, equal keys share rows and each covered legal index can recover the corresponding source masks.
+
+**Evidence.** All 5,832 required hits survived in 11,440 probes. The shared banks actually served 10,436 hits by extending coverage to other bindings at common names.
+[Derivation and limits](BrotliPaletteAttach.md).
+
+**Next.** Combine packed sharing with all complete stream and file entry points.
+
+## 279.14.3 · Complete stream replay through a pooled decoder
+
+**Proof.** The prebuilt decoder agrees with inflation at every budget and input. With a serialized dictionary the entry point is equivalent to the Shared representation and the output bound.
+
+**Evidence.** All 6,144 comparisons passed on an actual 64-binding file. They included 3,072 intended output checks and 3,072 short-budget rejections.
+[Derivation and limits](BrotliPalettePoolDecoder.md).
+
+**Next.** Transfer the independently proved slot bounds to retained byte bounds.
+
+## 279.14.4 · Bounding retained bytes after all binding aliases
+
+**Proof.** A row bound of eight bytes per base word implies a total at most eight times the aggregated slot count. With individual limits bounded by K, at most 14,336K bytes of row payload are retained on a valid file.
+
+**Evidence.** At 2,048 entries per length in the repeated example the four alternatives charged 108,032, 19,744, 5,784 and 5,275 bytes respectively including any ordinal weights.
+[Derivation and limits](BrotliPalettePoolBudget.md).
+
+**Next.** Derive a stronger bound for the standard populations given a small observed support.
+
+## 279.14.5 · A conditional 9,440-byte upper bound
+
+**Proof.** For the standard word counts with at most 16 stamps per row, the guarded packed representation requires at most 9,440 logical payload bytes at full coverage.
+
+**Evidence.** Both classification layouts met the condition at all twelve caps. At full coverage the largest support was 15 and the actual size was 5,275.
+[Derivation and limits](BrotliPaletteCeiling.md).
+
+**Next.** Check full coverage and actual stream replay together under both inspection choices.
+
+## 279.15 · Full coverage of the 64-binding example
+
+**Proof.** The deployment's retained cost equals one covered source. Under the support premise it is at most 9,440 bytes. Complete decoding agrees with the baseline independently of that premise.
+
+**Evidence.** Both layouts at two inspection charges produced a 5,275-byte payload. Each base word was checked in all four configurations for 54,016 mask and reference checks, plus 5,188 complete stream replays.
+[Derivation and limits](BrotliPaletteDeployment.md).
+
+**Next.** Reduce label traffic by exploiting groups of consecutive equal or low-valued ordinals without losing random access.

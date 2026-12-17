@@ -2904,3 +2904,11 @@ jobs:
           .lake/build/bin/PaletteLayoutsStudy MKSource | cmp - Research/Data/MKSource.csv
           .lake/build/bin/PaletteLayoutsStudy MKDecode | cmp - Research/Data/MKDecode.csv
           .lake/build/bin/PaletteLayoutsStudy MKProof | cmp - Research/Data/MKProof.csv
+      - name: Compare CSV outputs from MKAlias through MKAll
+        run: |
+          .lake/build/bin/PaletteSharingStudy MKAlias | cmp - Research/Data/MKAlias.csv
+          .lake/build/bin/PaletteSharingStudy MKAssign | cmp - Research/Data/MKAssign.csv
+          .lake/build/bin/PaletteSharingStudy MKShared | cmp - Research/Data/MKShared.csv
+          .lake/build/bin/PaletteSharingStudy MKLedger | cmp - Research/Data/MKLedger.csv
+          .lake/build/bin/PaletteSharingStudy MKTier | cmp - Research/Data/MKTier.csv
+          .lake/build/bin/PaletteSharingStudy MKAll | cmp - Research/Data/MKAll.csv

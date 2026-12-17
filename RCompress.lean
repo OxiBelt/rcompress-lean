@@ -2007,3 +2007,9 @@ import RCompress.Formats.Brotli.Snapshots.ReadOnlyRows
 import RCompress.Formats.Brotli.Snapshots.WordResolution
 import RCompress.Formats.Brotli.Snapshots.PaletteStream
 import RCompress.Formats.Brotli.Snapshots.FullFootprint
+import RCompress.Formats.Brotli.Snapshots.PooledRows
+import RCompress.Formats.Brotli.Snapshots.PooledSources
+import RCompress.Formats.Brotli.Snapshots.PooledExecution
+import RCompress.Formats.Brotli.Snapshots.PooledCharge
+import RCompress.Formats.Brotli.Snapshots.PaletteCeiling
+import RCompress.Formats.Brotli.Snapshots.DataCensus

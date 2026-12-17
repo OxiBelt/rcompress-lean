@@ -1924,3 +1924,9 @@ Each study gives its own model, scope and reproducible checks.
 - [Static command resolution through packed rows](BrotliPaletteCommands.md) returns the original bytes even on a cache miss.
 - [Ordinary and Shared decoding with packed row choices](BrotliPaletteGrammar.md) transports the alternative action path through the complete stream reader.
 - [An exact raw-storage guard and the sharp small-row exception](BrotliPaletteGuard.md) prevents a successful palette from expanding the retained payload.
+- [Sharing immutable packed arrays](BrotliPaletteSharing.md) avoids repeating the packed data for multiple references to the same source.
+- [Preserving the promised mask hits](BrotliPaletteAttach.md) proves that pool attachment preserves coverage at every binding position.
+- [Complete stream replay through a pooled decoder](BrotliPalettePoolDecoder.md) combines the storage and binding proofs with the grammar.
+- [Bounding retained bytes after all binding aliases](BrotliPalettePoolBudget.md) lifts a local raw-mask guard to the whole pool.
+- [A conditional 9,440-byte upper bound](BrotliPaletteCeiling.md) connects the actual row populations to a cap on distinct mask values.
+- [Full coverage of the 64-binding example](BrotliPaletteDeployment.md) executes the inspected and pooled packed layout with a byte budget.
