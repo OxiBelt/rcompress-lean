@@ -1,0 +1,11 @@
+kind,n,wire,profiles,valid,truncated,wrongTrailer
+plain,0,20,3,3,60,24
+optional,0,40,3,3,120,24
+plain,1,21,3,3,63,24
+optional,1,41,3,3,123,24
+plain,2,22,3,3,66,24
+optional,2,42,3,3,126,24
+plain,7,27,3,3,81,24
+optional,7,47,3,3,141,24
+plain,31,52,3,3,156,24
+optional,31,72,3,3,216,24

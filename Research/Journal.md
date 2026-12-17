@@ -22817,3 +22817,147 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationForecast.md).
 
 **Next.** Use the forecast before choosing a grouping, then transfer the scheduled engine into the wire readers.
+
+## 313 · Growth policies for actual reader adapters
+
+**Proof.** All three give valid histories, satisfy the same 2, 3, 4 limits and use at most log₂(w)+2 events.
+
+**Evidence.** Forty-five controls include zero, format window sizes and the extended Brotli arithmetic limit.
+[Derivation and limits](ReservationStrategies.md).
+
+**Next.** Initialize the selected storage from a preset without executing intervening allocations.
+
+## 313.01 · Presets in one scheduled commit
+
+**Proof.** Direct seeding establishes the initial history contract and preserves the reference retained bytes.
+
+**Evidence.** The 297 calls include dictionaries shorter and longer than the window.
+[Derivation and limits](ReservationSeedOnce.md).
+
+**Next.** Bound each private token group independently of the initial history length.
+
+## 313.02 · Grouping decoded literal and copy commands
+
+**Proof.** Flattening recovers the input exactly. Each legal group's output is bounded by max(1,width) times max(1,maximum match length).
+
+**Evidence.** The 143 runs check empty and boundary-size inputs and a zero batch preference.
+[Derivation and limits](ReservationTokenGroups.md).
+
+**Next.** Avoid writing the last group to history if no future read can occur.
+
+## 313.03 · Eliminating the final history commit
+
+**Proof.** When only bytes or rejection are observable, last-packet elision agrees with projection of the complete reference result.
+
+**Evidence.** The 10,780 controls include 685 successful final packets and 10,095 refusals.
+[Derivation and limits](ReservationLastPacket.md).
+
+**Next.** Compose final elision with normal intermediate commits.
+
+## 313.04 · Intermediate commits and final elision
+
+**Proof.** The result equals the reference feeder's projected bytes for any finite grouping, including empty packets and late errors.
+
+**Evidence.** There were 78,400 comparisons with explicit and computed cuts.
+[Derivation and limits](ReservationInterior.md).
+
+**Next.** Lift this equality over a preset and arbitrary growth strategies.
+
+## 313.05 · Independent scheduled expansion
+
+**Proof.** The output exists exactly for the declarative expansion within credit and is independent of growth strategy and group width.
+
+**Evidence.** All 43,200 trials matched the independent result, including 23,022 invalid cases and 17,550 output-limit cases.
+[Derivation and limits](ReservationPayload.md).
+
+**Next.** Install this expansion behind the DEFLATE byte parser.
+
+## 313.06 · Scheduled expansion behind the DEFLATE wire reader
+
+**Proof.** The new parse operation equals the whole-stream reader for every token refill width, growth strategy, history, output limit and tree rule.
+
+**Evidence.** The raw controls contain 900 parser calls on complete and incomplete byte strings.
+[Derivation and limits](ReservationRaw.md).
+
+**Next.** Transfer the precise accepted syntax and unread byte suffix.
+
+## 313.07 · Strict stream and suffix interfaces
+
+**Proof.** Success at the suffix interface is equivalent to a legal complete prefix within credit. The exact inflater requires no remaining bytes.
+
+**Evidence.** The 3,888 preset and window probes include 432 successful expansions of 285 bytes.
+[Derivation and limits](ReservationRawStream.md).
+
+**Next.** Apply the result to each established writer.
+
+## 313.08 · Writer transfer to the scheduled inflater
+
+**Proof.** An admitted token parse sent through stored, fixed or dynamic selection recovers the intended bytes and leaves the caller's suffix unchanged.
+
+**Evidence.** The 36 writer workloads check 324 complete decodes, 288 insufficient budgets and 324 trailing-byte refusals.
+[Derivation and limits](ReservationRawWriters.md).
+
+**Next.** Apply the prefix form to gzip members.
+
+## 313.09 · Exact gzip member and trailer parsing
+
+**Proof.** Success identifies exactly one bounded member and the remaining input. The header and trailer semantics are unchanged.
+
+**Evidence.** The 30 valid controls include 1,152 truncation checks and 240 single-byte trailer mutations.
+[Derivation and limits](ReservationGzipMember.md).
+
+**Next.** Cover concatenation and full-file refusal.
+
+## 313.1 · Concatenated gzip members and shared credit
+
+**Proof.** Equality to the complete gzip file reader covers empty input, extra data and any admitted member sequence.
+
+**Evidence.** Three hundred queries exercise one through sixteen members, with 180 successes and 120 limit refusals.
+[Derivation and limits](ReservationMembers.md).
+
+**Next.** Check zlib window selection and preset binding.
+
+## 313.11 · Scheduled zlib decoding with exact CINFO limits
+
+**Proof.** The prefix and strict readers are equal to their established zlib counterparts for every supplied dictionary and output limit.
+
+**Evidence.** The tests cover 34 valid header spellings with FDICT across all eight window sizes.
+[Derivation and limits](ReservationZlibRead.md).
+
+**Next.** Transfer dictionary-aware encoding and optional fields to the new readers.
+
+## 313.12 · Dictionary-aware wrapped inversion
+
+**Proof.** For every valid body under a supplied dictionary, the wrapper decodes to the specified bytes under all strategies and group choices.
+
+**Evidence.** The 165 positive trials each include missing-dictionary, low-credit and exact suffix controls.
+[Derivation and limits](ReservationZlibSeed.md).
+
+**Next.** Check every optional flag combination on the gzip path.
+
+## 313.13 · All defined gzip flags under scheduled replay
+
+**Proof.** Wrapping a legal body with any valid header yields a successful file. Appending a valid sequence preserves the concatenation under aggregate credit.
+
+**Evidence.** All 32 flag patterns were exercised, with 384 positive cases and 192 deliberate header-check failures.
+[Derivation and limits](ReservationOptional.md).
+
+**Next.** Transfer the trained dynamic writer across all three byte interfaces.
+
+## 313.14 · Trained dynamic DEFLATE inside all three readers
+
+**Proof.** For every valid token expansion, the trained writer round-trips through the scheduled raw reader and through the applicable gzip and zlib wrappers.
+
+**Evidence.** Across 44 token scripts, 396 raw, 396 zlib and 99 gzip trials all reproduce the output.
+[Derivation and limits](ReservationTrained.md).
+
+**Next.** Cross-check the real byte readers against independently generated streams.
+
+## 313.15 · Reference DEFLATE, gzip and zlib controls
+
+**Proof.** The kernel verifies equality of the raw payloads in all five pairs of externally generated wrappers. End-to-end reference acceptance is executable evidence.
+
+**Evidence.** The study checks 135 decodes, 243 truncation or low-credit refusals and 135 suffix results.
+[Derivation and limits](ReservationExternal.md).
+
+**Next.** Use the same scheduled history contract for Zstandard while keeping dictionary and repeat-state semantics separate.

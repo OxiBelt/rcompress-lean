@@ -1,0 +1,5 @@
+# Scheduled zlib decoding with exact CINFO limits
+
+[GrowthZlib](../RCompress/Algorithms/Reservation/GrowthZlib.lean) keeps the original method, header, optional dictionary-ID and big-endian checksum logic. The selected CINFO window is passed into the [scheduled raw reader](ReservationRaw.md). A complete dictionary is checked before [single-commit seeding](ReservationSeedOnce.md) drops inaccessible bytes. Passing an unsupplied preset when FDICT is set fails.
+
+[NYZlibStudy](../Experiments/NYZlibStudy.lean) checks the legal maximum distance and, where encodable, the first distance beyond the advertised window in [NYZlib](Data/NYZlib.csv). There are 102 accepted boundary cases and 87 deliberate over-window refusals. Missing presets, a changed first dictionary byte outside the retained suffix and a damaged checksum are tested independently. A matching identifier alone does not establish uniqueness of the supplied bytes. Reproduce with `lake exe ScheduledWrapStudy NYZlib | cmp - Research/Data/NYZlib.csv`.

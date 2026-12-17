@@ -3574,3 +3574,21 @@ jobs:
         run: |
           .lake/build/bin/GrowthTransferStudy NXReal | cmp - Research/Data/NXReal.csv
           .lake/build/bin/GrowthTransferStudy NXForecast | cmp - Research/Data/NXForecast.csv
+      - name: Compare CSV outputs from NYPolicy through NYControls
+        run: |
+          .lake/build/bin/ScheduledRawStudy NYPolicy | cmp - Research/Data/NYPolicy.csv
+          .lake/build/bin/ScheduledRawStudy NYSeed | cmp - Research/Data/NYSeed.csv
+          .lake/build/bin/ScheduledRawStudy NYSplit | cmp - Research/Data/NYSplit.csv
+          .lake/build/bin/ScheduledRawStudy NYLast | cmp - Research/Data/NYLast.csv
+          .lake/build/bin/ScheduledRawStudy NYRun | cmp - Research/Data/NYRun.csv
+          .lake/build/bin/ScheduledRawStudy NYExpand | cmp - Research/Data/NYExpand.csv
+          .lake/build/bin/ScheduledRawStudy NYRaw | cmp - Research/Data/NYRaw.csv
+          .lake/build/bin/ScheduledRawStudy NYRead | cmp - Research/Data/NYRead.csv
+          .lake/build/bin/ScheduledRawStudy NYWriter | cmp - Research/Data/NYWriter.csv
+          .lake/build/bin/ScheduledWrapStudy NYGzip | cmp - Research/Data/NYGzip.csv
+          .lake/build/bin/ScheduledWrapStudy NYMany | cmp - Research/Data/NYMany.csv
+          .lake/build/bin/ScheduledWrapStudy NYZlib | cmp - Research/Data/NYZlib.csv
+          .lake/build/bin/ScheduledWrapStudy NYPreset | cmp - Research/Data/NYPreset.csv
+          .lake/build/bin/ScheduledWrapStudy NYMetadata | cmp - Research/Data/NYMetadata.csv
+          .lake/build/bin/ScheduledWrapStudy NYDynamic | cmp - Research/Data/NYDynamic.csv
+          .lake/build/bin/ScheduledWrapStudy NYControls | cmp - Research/Data/NYControls.csv

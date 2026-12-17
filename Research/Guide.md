@@ -2622,3 +2622,22 @@ Each study gives its own model, scope and reproducible checks.
 - [Continuation after a fused sequence](ReservationResumeBatch.md) certify later operations from the post-sequence history.
 - [A cost bound tied to the decoded stream](ReservationActualBatch.md) recover the actual chunk boundaries from decoder execution.
 - [A payload-independent price forecast](ReservationForecast.md) calculate exact transfer costs from packet lengths and current occupancy.
+
+## The scheduled DEFLATE, gzip and zlib readers
+
+- [Growth policies for actual reader adapters](ReservationStrategies.md) attach three independently justified allocation strategies to the reader interface.
+- [Presets in one scheduled commit](ReservationSeedOnce.md) load the legally addressable suffix before the first token group.
+- [Grouping decoded literal and copy commands](ReservationTokenGroups.md) split any token stream into bounded nonempty groups.
+- [Eliminating the final history commit](ReservationLastPacket.md) return final bytes without writing them back to a ring.
+- [Intermediate commits and final elision](ReservationInterior.md) execute a grouped stream with one less release.
+- [Independent scheduled expansion](ReservationPayload.md) combine one-commit seeding, bounded grouping and final elision.
+- [Scheduled expansion behind the DEFLATE wire reader](ReservationRaw.md) integrate staged growth into a byte-level stream decoder.
+- [Strict stream and suffix interfaces](ReservationRawStream.md) preserve the accepted DEFLATE stream relation under the scheduled adapter.
+- [Writer transfer to the scheduled inflater](ReservationRawWriters.md) prove inversion of stored and selected payloads including arbitrary valid history.
+- [Exact gzip member and trailer parsing](ReservationGzipMember.md) retain all optional fields and trailer integrity checks around the scheduled reader.
+- [Concatenated gzip members and shared credit](ReservationMembers.md) reset history at each member while preserving the aggregate output limit.
+- [Scheduled zlib decoding with exact CINFO limits](ReservationZlibRead.md) validate the complete preset identifier before using its addressable suffix.
+- [Dictionary-aware wrapped inversion](ReservationZlibSeed.md) transfer selected payloads using the supplied preset as initial history.
+- [All defined gzip flags under scheduled replay](ReservationOptional.md) preserve a valid optional header and a complete following member sequence.
+- [Trained dynamic DEFLATE inside all three readers](ReservationTrained.md) preserve trained payloads, metadata and dictionary-aware wrapper checks.
+- [Reference DEFLATE, gzip and zlib controls](ReservationExternal.md) cross-check the new readers with independently generated fixed and dynamic byte streams.
