@@ -2417,3 +2417,44 @@ Each study gives its own model, scope and reproducible checks.
 - [No coordinate can improve at the exact price](ReservationEfficient.md) certify efficient triples whenever the price is exactly representable.
 - [The entire rational Pareto frontier for replacement arrays](ReservationCurve.md) classify all efficient uniform budgets across arbitrary refinements.
 - [Window controls for online growth](ReservationControls.md) construct schedules at the minimum uniform rate on a specified grid.
+
+## Exact planning at a finite decoder ceiling
+
+- [Two numbers per achievable capacity](ReservationRows.md) represent all optimal prefixes by a cost and a parent.
+- [Permanently dropping infeasible predecessors](ReservationProbe.md) replace enumeration of histories ending at a given capacity by one price probe.
+- [Exact cost of the first feasible hit](ReservationSeek.md) implement a bounded forward scan that carries the winning cost.
+- [Growing the optimum table by one row](ReservationAppend.md) accept an exact optimum or certify the absence of any further feasible predecessor.
+- [One cursor for all finite targets](ReservationCursor.md) charge each failed predecessor once across successive solves.
+- [Reporting the first impossible ceiling](ReservationStop.md) return a precise impossibility certificate and release the table on failure.
+- [Exact incremental requests](ReservationResume.md) resume the table from any successful earlier request without changing the answer.
+- [A sharp linear probe bound](ReservationAccounting.md) account for the actual search on either result of the planner.
+- [Worst cases for the scan and for actual replacement](ReservationSharpScan.md) construct successful and rejecting examples that attain the probe bound.
+- [From a single table to chronological growth events](ReservationRecover.md) recover any earlier optimum by following its parents.
+- [The finite planner equals the exhaustive optimum](ReservationExact.md) prove the solver returns exactly the same option and history as global enumeration.
+- [Bounding the storage of each planner entry](ReservationRowBits.md) derive a checked mixed-radix encoding of the two table fields.
+- [Realized prices at fixed decoder ceilings](ReservationWindow.md) compare the global finite optimum with admissible online rules.
+- [A matched full-rescan baseline](ReservationRestart.md) account for the exact saving on every successful or failed search.
+- [Whole intervals with one optimal predecessor](ReservationBands.md) identify the last consecutive target sharing an optimal prefix.
+- [When clipping preserves an optimal solution](ReservationReuse.md) test exact reuse at any earlier positive ceiling by comparing parents.
+- [The first conflict between terminal optima](ReservationIncompatible.md) exclude simultaneous optimality at every earlier stopping length.
+
+## Exact backward growth and direct binary indexing
+
+- [Invert both memory limits](ReservationInverse.md) derive the least possible predecessor with two divisions.
+- [The exact inverse contraction](ReservationContraction.md) bound the preceding capacity and the extra slot permitted by the peak constraint.
+- [A backward walk with chronological output](ReservationBackwards.md) avoid intermediate tables by taking the least possible predecessor repeatedly.
+- [Exact inversion with an optional fallback](ReservationFallback.md) accept a valid memory-only guess immediately and recover from an invalid one.
+- [Two objectives minimized at once](ReservationFewest.md) prove minimum replacement count as well as minimum terminal writes.
+- [How many inverse steps are needed](ReservationLogWalk.md) bound the backward walk directly by the forward growth envelope.
+- [A sufficient write budget for direct inversion](ReservationInvoices.md) bound the full history bill while preserving the one-slot peak slack.
+- [When inversion alone suffices](ReservationDirect.md) remove the table and the price scan under a symbolic condition.
+- [A chronological generator for codec windows](ReservationGenerate.md) use the symbolic guard before checked guessing or exact fallback.
+- [A lower bound from all the memory invoices](ReservationSumLower.md) relate cumulative writes to event count for every valid schedule.
+- [The final bill of an underpriced inverse plan](ReservationLast.md) bound the horizon of a successful underpriced inversion linearly in event count.
+- [A finite obstruction to underpriced inversion](ReservationWall.md) construct a ceiling guaranteed to defeat the direct rule above doubling.
+- [Necessary and sufficient conditions for universal inversion](ReservationExactGuard.md) classify the shortcut separately from general policy feasibility.
+- [The smallest false refusal of a memory-only rule](ReservationFirstMiss.md) prove that the first possible conflict over uniformly feasible budgets occurs at five.
+- [Exact depth at the doubling budgets](ReservationBinary.md) derive the length of the joint optimum by halving the shifted capacity.
+- [Random access to each optimal growth event](ReservationEvent.md) read the exact chronological plan in constant scalar storage.
+- [A closed formula for optimal terminal writes](ReservationPrice.md) replace summation of all events by population count and integer logarithm.
+- [Formula controls at adjacent power boundaries](ReservationPowerControls.md) prove the exact bit corrections and instantiate standard window sizes in the kernel.

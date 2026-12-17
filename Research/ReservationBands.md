@@ -1,0 +1,5 @@
+# Whole intervals with one optimal predecessor
+
+[PredecessorInterval](../RCompress/Algorithms/Reservation/PredecessorInterval.lean) considers the optimal history y followed by xs in newest-first order. Write j for the largest capacity in xs or zero, S for its bill and U for the affordability limit at (j,S). Every z ≥ y has optimum z followed by xs exactly when z ≤ U. Earlier candidates cannot return, and any other feasible optimum after U has a strictly larger parent. No ordering hypothesis about individual reach values is needed.
+
+[NNBeltStudy](../Experiments/NNBeltStudy.lean) verifies the implied affine form F(z) = z+S at every row of every interval in [NNBelt](Data/NNBelt.csv). Factors 8, 10, 10 give uniform intervals of eight at 32,768. Factors 2, 3, 4 give intervals of two. Unit growth forces singletons. An interval representation needs endpoints and prior prices or references. Count that metadata before inferring a net space benefit. Reproduce with `lake exe GrowthRecoveryStudy NNBelt | cmp - Research/Data/NNBelt.csv`.

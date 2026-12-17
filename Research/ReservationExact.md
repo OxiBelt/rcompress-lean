@@ -1,0 +1,5 @@
+# The finite planner equals the exhaustive optimum
+
+[ExactPlanner](../RCompress/Algorithms/Reservation/ExactPlanner.lean) connects the [table construction](ReservationResume.md) and [chronological walk](ReservationRecover.md) to the independent [oracle](ReservationOracle.md). The specification tests every possible stopping length of every increasing history. The implementation scans inexpensive local transitions. Equality uses strict cost growth and uniqueness to remove any dependence on enumeration order. The empty ceiling is a successful empty plan.
+
+[NNSolveStudy](../Experiments/NNSolveStudy.lean) checks 6,278 positive and 5,272 negative results in [NNSolve](Data/NNSolve.csv). The loop visits 1,050 budget settings, with duplicate values possible after rounding small grids. The general proof includes non-rational monotone budgets. For unit-cost caps, arithmetic and array operations the solver has linear work and linear auxiliary storage. Theorems count probes, table entries and output events separately. Reproduce with `lake exe GrowthRecoveryStudy NNSolve | cmp - Research/Data/NNSolve.csv`.

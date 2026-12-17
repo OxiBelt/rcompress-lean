@@ -1,0 +1,5 @@
+# Bounding the storage of each planner entry
+
+[PlannerCosts](../RCompress/Algorithms/Reservation/PlannerCosts.lean) bounds a history ending at i by i(i+1)/2 writes using strict capacity order. For a table through v a single price limit L is the smaller of v(v+1)/2 and the allowed writes at v. The parent is below B = max(1,v). Encode a row as parent + B·spent. Division and remainder recover both fields, and every code is strictly below B(L+1).
+
+[NNTrialStudy](../Experiments/NNTrialStudy.lean) records fixed-width payloads in [NNTrial](Data/NNTrial.csv). For 32,768 positions and factors 2, 3, 4 this code requires 33 bits and a densely packed table with the seed takes 135,173 bytes. At 8,388,608 positions it takes 49 bits per entry or 51,380,231 bytes. These are sufficient widths for this representation. They include neither indexing overhead nor scratch for unpacking. Symbolic rows have zero checked entries. Guard all intermediate products before narrowing. Reproduce with `lake exe GrowthRecoveryStudy NNTrial | cmp - Research/Data/NNTrial.csv`.

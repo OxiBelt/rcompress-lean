@@ -1,0 +1,5 @@
+# Necessary and sufficient conditions for universal inversion
+
+[UniversalInversion](../RCompress/Algorithms/Reservation/UniversalInversion.lean) combines the [obstruction above doubling](ReservationWall.md) with equivalence to [general feasibility through doubling](ReservationDirect.md). The direct factor is A = min(h/d,p/d−1). It has no upper clamp. The exact universal price of this particular algorithm is A²/(A−1) when A > 1. It grows again above two. An existence test that permits slower growth instead uses min(2,A).
+
+[NOClassificationStudy](../Experiments/NOClassificationStudy.lean) checks 351,489 pairs of memory limits at nine resolutions in [NOClassification](Data/NOClassification.csv). At write rate four a direct policy is universally valid exactly at effective factor two. Higher factors still permit some schedule at every ceiling. The exact lower rate for universal feasibility therefore cannot justify the direct policy at these larger factors. Reproduce with `lake exe GrowthBinaryStudy NOClassification | cmp - Research/Data/NOClassification.csv`.

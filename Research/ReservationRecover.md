@@ -1,0 +1,5 @@
+# From a single table to chronological growth events
+
+[RecoverSchedule](../RCompress/Algorithms/Reservation/RecoverSchedule.lean) starts at the chosen ceiling and prepends each positive capacity to an accumulator while descending to its parent. The output is already chronological. Each hop reads one parent and consumes one unit of fuel. The proof uses the optimality of every parent history to show that the result is exactly the reverse of the specified newest-first list. A decoder can consume the chronological result directly.
+
+[NNRecoverStudy](../Experiments/NNRecoverStudy.lean) checks order endpoints and bills in [NNRecover](Data/NNRecover.csv) and consults exhaustive solutions through eleven. Large forced-unit cases sample five positions to avoid quadratic output volume. Traversal takes one step per event with at most v output nodes. For large windows the preceding table construction can dominate these costs. Reproduce with `lake exe GrowthRecoveryStudy NNRecover | cmp - Research/Data/NNRecover.csv`.

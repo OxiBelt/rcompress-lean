@@ -1,0 +1,6 @@
+unit,profiles,targets,accepted,infeasiblePath,admissibleHistories,eventTies,bothTies
+1,30,360,267,93,23205,592,267
+2,30,360,266,94,20864,564,266
+3,30,360,263,97,20058,557,263
+4,30,360,262,98,19779,532,262
+7,30,360,257,103,19588,513,257

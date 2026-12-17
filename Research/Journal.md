@@ -21215,3 +21215,318 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationControls.md).
 
 **Next.** Compare the realized writes against an exact finite-ceiling optimizer.
+
+## 303 · Two numbers per achievable capacity
+
+**Proof.** Lean proves cost ordering and strict parent descent from the exact history specification.
+
+**Evidence.** There are 140 integer budget settings with prefixes through at most eleven.
+[Derivation and limits](ReservationRows.md).
+
+**Next.** Price one possible edge from the compressed row.
+
+## 303.01 · Permanently dropping infeasible predecessors
+
+**Proof.** The global existence of an extension is equivalent to testing the least cost at an in-range row.
+
+**Evidence.** All 3,088 predecessor queries agreed with the enumerated alternatives.
+[Derivation and limits](ReservationProbe.md).
+
+**Next.** Find the first successful candidate with an exact read count.
+
+## 303.02 · Exact cost of the first feasible hit
+
+**Proof.** Lean proves the earliest feasible result, the exhaustion sentinel and the exact probe count.
+
+**Evidence.** Synthetic tables cover 5,644 starting positions including empty suffixes.
+[Derivation and limits](ReservationSeek.md).
+
+**Next.** Use the winning entry to extend the optimal table.
+
+## 303.03 · Growing the optimum table by one row
+
+**Proof.** Lean proves old entries unchanged and the appended entry globally optimal. Exhaustion excludes every possible history.
+
+**Evidence.** The cross-check covers 74 extensions and 477 older cell comparisons.
+[Derivation and limits](ReservationAppend.md).
+
+**Next.** Track the search origin and cumulative work as state.
+
+## 303.04 · One cursor for all finite targets
+
+**Proof.** The table, skipped range, live cursor and cumulative probe equation form an inductive invariant.
+
+**Evidence.** At 32,768 slots with factors 2, 3 and 4 the forward method examines 49,151 predecessors.
+[Derivation and limits](ReservationCursor.md).
+
+**Next.** Extend the accounting to the first failed target.
+
+## 303.05 · Reporting the first impossible ceiling
+
+**Proof.** Lean proves the immediately preceding capacity feasible and every capacity at or above the obstruction infeasible.
+
+**Evidence.** Of the 150 controls, 141 reject by target thirty and 129 have small independently checked boundaries.
+[Derivation and limits](ReservationStop.md).
+
+**Next.** Prove exact composition of successive planning requests.
+
+## 303.06 · Exact incremental requests
+
+**Proof.** Lean proves completion or the first obstruction and an exact composition law for any split.
+
+**Evidence.** All 3,410 splits agree, including 2,017 ending in failure.
+[Derivation and limits](ReservationResume.md).
+
+**Next.** Relate total probe work to the returned parent.
+
+## 303.07 · A sharp linear probe bound
+
+**Proof.** The success count is v plus the final parent. Failure at f costs 2f−1 probes. Both are bounded by 2v−1 using natural subtraction.
+
+**Evidence.** The 180 discontinuous-budget cases include 97 successes and 83 failures.
+[Derivation and limits](ReservationAccounting.md).
+
+**Next.** Construct workloads that attain both bounds.
+
+## 303.07.1 · Worst cases for the scan and for actual replacement
+
+**Proof.** Unit growth attains the success bound for every ceiling and the rejection bound at every positive even ceiling.
+
+**Evidence.** At 131,072 slots both cases take 262,143 probes while successful materialization writes 8,590,000,128 slots.
+[Derivation and limits](ReservationSharpScan.md).
+
+**Next.** Recover the chosen schedule without storing histories in every row.
+
+## 303.08 · From a single table to chronological growth events
+
+**Proof.** Lean proves the entire output list, length bound and expenditure at every available row.
+
+**Evidence.** The 111,908 recovery queries returned 1,152,689 events across the workloads.
+[Derivation and limits](ReservationRecover.md).
+
+**Next.** Compare the end-to-end solver with the independent oracle.
+
+## 303.09 · The finite planner equals the exhaustive optimum
+
+**Proof.** Lean establishes full option equality, feasibility, optimality, rejection completeness and resource bounds.
+
+**Evidence.** The two algorithms agree on 11,550 queries covering 1,075,200 enumerated histories before filtering.
+[Derivation and limits](ReservationExact.md).
+
+**Next.** Bound the representation of the table itself.
+
+## 303.1 · Bounding the storage of each planner entry
+
+**Proof.** The packing theorem gives an exact round trip below a capacity-dependent code limit.
+
+**Evidence.** The experiment checks 492,402 concrete rows, with larger limits priced symbolically.
+[Derivation and limits](ReservationRowBits.md).
+
+**Next.** Compare the optimal terminal policy with two simpler growth rules.
+
+## 303.11 · Realized prices at fixed decoder ceilings
+
+**Proof.** A feasible competitor has strictly higher cumulative writes unless it equals the optimum.
+
+**Evidence.** Of 90 controls, 89 improve on the rounded policy and one ties. All 45 admissible power-of-two controls are strictly more expensive.
+[Derivation and limits](ReservationWindow.md).
+
+**Next.** Prove the restart comparison and quantify reuse between adjacent targets.
+
+## 303.12 · A matched full-rescan baseline
+
+**Proof.** Restarting at zero always finds the same result and pays precisely the incoming cursor in extra probes.
+
+**Evidence.** The 48 matched runs charged 23,182 incremental probes and 5,780,446 restart probes.
+[Derivation and limits](ReservationRestart.md).
+
+**Next.** Compress adjacent targets with the same predecessor.
+
+## 303.13 · Whole intervals with one optimal predecessor
+
+**Proof.** Lean proves a two-way endpoint criterion and strict predecessor advancement at the next feasible target.
+
+**Evidence.** At 32,768 positions the controls include 4,096, 16,384 and 32,768 intervals.
+[Derivation and limits](ReservationBands.md).
+
+**Next.** Determine whether clipping a longer optimum ever gives an optimal shorter plan.
+
+## 303.14 · When clipping preserves an optimal solution
+
+**Proof.** A clipped optimum is optimal exactly at matching parents. A parent gap lower bounds the excess writes.
+
+**Evidence.** Only 16 of the 32,768 positive ceilings retain optimality when clipping the 2, 3, 4 solution at that limit.
+[Derivation and limits](ReservationReuse.md).
+
+**Next.** Find the first provable conflict among unknown stopping lengths.
+
+## 303.15 · The first conflict between terminal optima
+
+**Proof.** Lean proves that a single history under factors 2, 3, 4 can be optimal after every clip only through ceiling two, with a matching construction.
+
+**Evidence.** Enumeration covers 3,263 valid schedules over ceilings zero through fourteen.
+[Derivation and limits](ReservationIncompatible.md).
+
+**Next.** Use separate criteria for known ceilings and online stopping.
+
+## 304 · Invert both memory limits
+
+**Proof.** A predecessor meets the two memory inequalities exactly when it lies above the computed threshold.
+
+**Evidence.** The equivalence held in 1,852,416 edge checks across 27,648 target profiles.
+[Derivation and limits](ReservationInverse.md).
+
+**Next.** Account for rounding and prove that the backward chain descends.
+
+## 304.01 · The exact inverse contraction
+
+**Proof.** For a = min(h,p−d) ≥ d > 0 and y positive, the least predecessor x satisfies ax < dy ≤ a(x+1)+d.
+
+**Evidence.** The controls include 32,737 targets above the simpler bound dy ≤ a(x+1).
+[Derivation and limits](ReservationContraction.md).
+
+**Next.** Build the chronological list with a single descending walk.
+
+## 304.02 · A backward walk with chronological output
+
+**Proof.** Lean proves the walk output for every sufficient fuel and accumulator and strict ordering of its reservations.
+
+**Evidence.** The 48 controls include a forced walk of 131,072 events.
+[Derivation and limits](ReservationBackwards.md).
+
+**Next.** Check whether meeting the write cap suffices for optimality.
+
+## 304.03 · Exact inversion with an optional fallback
+
+**Proof.** Lean proves that the combination is equal to exhaustive search for every ceiling and rational budget.
+
+**Evidence.** In 25,200 calls the fast path accepted 9,075. The table recovered 902 valid histories after a failed guess.
+[Derivation and limits](ReservationFallback.md).
+
+**Next.** Check the allocation count as a second objective.
+
+## 304.04 · Two objectives minimized at once
+
+**Proof.** No valid path to this ceiling or any larger one uses fewer events than the inverse path. On success it also minimizes writes.
+
+**Evidence.** The 1,800 queries examine 103,494 valid competing histories.
+[Derivation and limits](ReservationFewest.md).
+
+**Next.** Bound the required number of inverse steps by a logarithm.
+
+## 304.05 · How many inverse steps are needed
+
+**Proof.** The event count is at most the ceiling and at most B(log₂ v + 1) + 1 for B = ceil(d/(a−d)) with a > d.
+
+**Evidence.** The 77 cases range from zero to a 128-bit positive ceiling.
+[Derivation and limits](ReservationLogWalk.md).
+
+**Next.** Prove the cumulative budget without executing the path.
+
+## 304.06 · A sufficient write budget for direct inversion
+
+**Proof.** The prior bill S satisfies (a−d)S ≤ ax. The resulting write inequality has scaled slack at least d².
+
+**Evidence.** The 71,680 checks include 10,069 extensions using the full extra slot.
+[Derivation and limits](ReservationInvoices.md).
+
+**Next.** Combine the price proof with joint optimality and the depth bound.
+
+## 304.07 · When inversion alone suffices
+
+**Proof.** The sufficient rate implies a valid path, exact oracle result, two objectives minimized and a logarithmic event bound.
+
+**Evidence.** Of 21,696 profiles, 12,307 are uniformly feasible and 9,654 satisfy the direct guard.
+[Derivation and limits](ReservationDirect.md).
+
+**Next.** Use the rule to return the decoder schedule in execution order.
+
+## 304.08 · A chronological generator for codec windows
+
+**Proof.** The generated option equals both the chronological oracle answer and the chronological dynamic program.
+
+**Evidence.** All 48 direct window controls accept. The 24 smaller ones also agree with separately built optimum tables.
+[Derivation and limits](ReservationGenerate.md).
+
+**Next.** Prove that the direct guard cannot be weakened for arbitrary ceilings.
+
+## 304.09 · A lower bound from all the memory invoices
+
+**Proof.** Summing the edge bounds yields av ≤ (a−d)S + (a+d)L for ceiling v, total writes S and L events.
+
+**Evidence.** The enumeration checks 25,039 valid histories including twelve equalities.
+[Derivation and limits](ReservationSumLower.md).
+
+**Next.** Combine the lower bound with the final step of an inverse history.
+
+## 304.1 · The final bill of an underpriced inverse plan
+
+**Proof.** If a² exceeds r(a−d) then a successful inverse plan must satisfy v ≤ ar(a−d) + Lad(a+d).
+
+**Evidence.** There are 2,330 returns to feasibility after an invalid guess across the sampled scans.
+[Derivation and limits](ReservationLast.md).
+
+**Next.** Choose an explicit ceiling where the linear upper bound cannot hold.
+
+## 304.11 · A finite obstruction to underpriced inversion
+
+**Proof.** The exponential witness violates the linear bound in the number of possible events.
+
+**Evidence.** All twenty generated witnesses failed the final invoice.
+[Derivation and limits](ReservationWall.md).
+
+**Next.** Close both directions of the universal guard.
+
+## 304.12 · Necessary and sufficient conditions for universal inversion
+
+**Proof.** For positive d, all direct paths are valid and exactly optimal if and only if d < a and a² ≤ r(a−d).
+
+**Evidence.** At rate four the grid has 198,102 uniformly feasible settings and just 1,551 universally safe direct settings.
+[Derivation and limits](ReservationExactGuard.md).
+
+**Next.** Find the earliest concrete failure and preserve it as a regression.
+
+## 304.13 · The smallest false refusal of a memory-only rule
+
+**Proof.** Every such policy accepts through four. At five the shortcut can fail, and at six it can succeed again.
+
+**Evidence.** The 325 checks compare the guess, its first budget violation and the optimum from the table.
+[Derivation and limits](ReservationFirstMiss.md).
+
+**Next.** Specialize the direct rule to the doubling point for random access.
+
+## 304.14 · Exact depth at the doubling budgets
+
+**Proof.** The parent at positive v is floor((v−1)/2) and the number of events is floor(log₂(v+1)).
+
+**Evidence.** The depth check covers 4,566 ceilings and 54,579 predecessor transitions.
+[Derivation and limits](ReservationBinary.md).
+
+**Next.** Use the shifted recurrence to access any event independently.
+
+## 304.15 · Random access to each optimal growth event
+
+**Proof.** The checked indexer agrees with the list at every valid and out-of-range position.
+
+**Evidence.** The 2,786 queries include 255 deliberate out-of-range indices.
+[Derivation and limits](ReservationEvent.md).
+
+**Next.** Eliminate the traversal when only the total price is needed.
+
+## 304.16 · A closed formula for optimal terminal writes
+
+**Proof.** Lean proves the exact price plus a matching lower bound on writes and event count for all feasible histories.
+
+**Evidence.** All 131,073 entries through the 128 KiB control agree with the dynamic program.
+[Derivation and limits](ReservationPrice.md).
+
+**Next.** Check the values immediately at and below powers of two.
+
+## 304.17 · Formula controls at adjacent power boundaries
+
+**Proof.** Lean proves the power formulas and reduces prices at 32,768 and 8,388,608 directly.
+
+**Evidence.** Forty controls include both sides of twenty power boundaries.
+[Derivation and limits](ReservationPowerControls.md).
+
+**Next.** Evaluate lower-storage planning for arbitrary monotone budgets outside the shortcut.

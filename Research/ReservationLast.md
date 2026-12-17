@@ -1,0 +1,5 @@
+# The final bill of an underpriced inverse plan
+
+[LastInvoice](../RCompress/Algorithms/Reservation/LastInvoice.lean) uses the previous [sum bound](ReservationSumLower.md) together with Sd ≤ r(x+1) at the start of the last allocation. Its predecessor satisfies ax < vd. Multiplying the sum inequality by ad and substituting twice puts a²vd on the left and r(a−d)vd plus ar(a−d) and Lad(a+d) on the right. The positive integer deficit is at least one and d is positive. Dropping these factors gives the displayed bound.
+
+[NOFinalStudy](../Experiments/NOFinalStudy.lean) scans through 4,096 at each of 48 parameter choices in [NOFinal](Data/NOFinal.csv). At factors 3, 4, 4 the first failure is 24, yet the guess succeeds again at 25 and the last observed success is 37. The direct path may fail and then revive because its preceding history changes. The full solver's permanent rejection theorem applies to exhaustion of all candidates. Reproduce with `lake exe GrowthBinaryStudy NOFinal | cmp - Research/Data/NOFinal.csv`.

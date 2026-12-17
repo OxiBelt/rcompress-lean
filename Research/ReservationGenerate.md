@@ -1,0 +1,5 @@
+# A chronological generator for codec windows
+
+[InverseWindows](../RCompress/Algorithms/Reservation/InverseWindows.lean) evaluates the [direct guard](ReservationDirect.md) once. On success run the tail-recursive backward walk without any write scan. Otherwise retain the [checked guess and fallback](ReservationFallback.md). A negative result means the global constraints fail. A table allocation failure on a real machine would be a separate resource outcome.
+
+[NOWinStudy](../Experiments/NOWinStudy.lean) compares the same set of budgets separately at six ceilings in [NOWin](Data/NOWin.csv). The 2, 3, 4 policy needs 15 entries at 32,768, 23 at 8,388,608 and 61 at 2^62−16. The table-rows column counts the logical v+1 cells that a successful forward solver would use. Large control windows and reference tables are never physically constructed. Window sizes label growth workloads. They do not replace format-level validation or checked allocation. Reproduce with `lake exe GrowthInverseStudy NOWin | cmp - Research/Data/NOWin.csv`.

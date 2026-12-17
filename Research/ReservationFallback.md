@@ -1,0 +1,5 @@
+# Exact inversion with an optional fallback
+
+[InverseOptimum](../RCompress/Algorithms/Reservation/InverseOptimum.lean) proves optimality by induction on the target. A valid inverse history has a valid prefix at the least possible parent. By induction that prefix has the least cumulative cost. No smaller predecessor even fits in memory, so the [earliest feasible extension](ReservationEarliest.md) theorem applies. If the assumptions or the write cap fail, execute the [exact planner](ReservationExact.md). A failed inverse guess alone does not justify rejecting a budget.
+
+[NOFirstStudy](../Experiments/NOFirstStudy.lean) compares all results with the planner in [NOFirst](Data/NOFirst.csv) and independently enumerates 10,080 small queries. Of 8,925 failed guesses 8,023 were impossible. Another 7,200 calls required the initial guard fallback. The transparent newest-first acceptance test may repeatedly sum suffixes. In a streaming implementation accumulate writes along the forward list and charge the entire check plus any fallback. Reproduce with `lake exe GrowthInverseStudy NOFirst | cmp - Research/Data/NOFirst.csv`.

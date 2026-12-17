@@ -3366,3 +3366,44 @@ jobs:
           .lake/build/bin/ReservationCurveStudy NMOptimal | cmp - Research/Data/NMOptimal.csv
           .lake/build/bin/ReservationCurveStudy NMSharp | cmp - Research/Data/NMSharp.csv
           .lake/build/bin/ReservationCurveStudy NMControl | cmp - Research/Data/NMControl.csv
+      - name: Compare CSV outputs from NNCell through NNChange
+        run: |
+          .lake/build/bin/GrowthTableStudy NNCell | cmp - Research/Data/NNCell.csv
+          .lake/build/bin/GrowthTableStudy NNProbe | cmp - Research/Data/NNProbe.csv
+          .lake/build/bin/GrowthTableStudy NNScan | cmp - Research/Data/NNScan.csv
+          .lake/build/bin/GrowthTableStudy NNAppend | cmp - Research/Data/NNAppend.csv
+          .lake/build/bin/GrowthTableStudy NNCursor | cmp - Research/Data/NNCursor.csv
+          .lake/build/bin/GrowthTableStudy NNCarry | cmp - Research/Data/NNCarry.csv
+          .lake/build/bin/GrowthTableStudy NNRun | cmp - Research/Data/NNRun.csv
+          .lake/build/bin/GrowthTableStudy NNWork | cmp - Research/Data/NNWork.csv
+          .lake/build/bin/GrowthTableStudy NNSharp | cmp - Research/Data/NNSharp.csv
+          .lake/build/bin/GrowthRecoveryStudy NNRecover | cmp - Research/Data/NNRecover.csv
+          .lake/build/bin/GrowthRecoveryStudy NNSolve | cmp - Research/Data/NNSolve.csv
+          .lake/build/bin/GrowthRecoveryStudy NNTrial | cmp - Research/Data/NNTrial.csv
+          .lake/build/bin/GrowthRecoveryStudy NNWindow | cmp - Research/Data/NNWindow.csv
+          .lake/build/bin/GrowthRecoveryStudy NNReset | cmp - Research/Data/NNReset.csv
+          .lake/build/bin/GrowthRecoveryStudy NNBelt | cmp - Research/Data/NNBelt.csv
+          .lake/build/bin/GrowthRecoveryStudy NNChange | cmp - Research/Data/NNChange.csv
+      - name: Compare CSV outputs from NNConflict through NODouble
+        run: |
+          .lake/build/bin/GrowthRecoveryStudy NNConflict | cmp - Research/Data/NNConflict.csv
+          .lake/build/bin/GrowthInverseStudy NOParent | cmp - Research/Data/NOParent.csv
+          .lake/build/bin/GrowthInverseStudy NOSlope | cmp - Research/Data/NOSlope.csv
+          .lake/build/bin/GrowthInverseStudy NOPath | cmp - Research/Data/NOPath.csv
+          .lake/build/bin/GrowthInverseStudy NOFirst | cmp - Research/Data/NOFirst.csv
+          .lake/build/bin/GrowthInverseStudy NOCount | cmp - Research/Data/NOCount.csv
+          .lake/build/bin/GrowthInverseStudy NOLog | cmp - Research/Data/NOLog.csv
+          .lake/build/bin/GrowthInverseStudy NOCharge | cmp - Research/Data/NOCharge.csv
+          .lake/build/bin/GrowthInverseStudy NOSafe | cmp - Research/Data/NOSafe.csv
+          .lake/build/bin/GrowthInverseStudy NOWin | cmp - Research/Data/NOWin.csv
+          .lake/build/bin/GrowthBinaryStudy NOBase | cmp - Research/Data/NOBase.csv
+          .lake/build/bin/GrowthBinaryStudy NOFinal | cmp - Research/Data/NOFinal.csv
+          .lake/build/bin/GrowthBinaryStudy NOBarrier | cmp - Research/Data/NOBarrier.csv
+          .lake/build/bin/GrowthBinaryStudy NOClassification | cmp - Research/Data/NOClassification.csv
+          .lake/build/bin/GrowthBinaryStudy NOFailure | cmp - Research/Data/NOFailure.csv
+          .lake/build/bin/GrowthBinaryStudy NODouble | cmp - Research/Data/NODouble.csv
+      - name: Compare CSV outputs from NOClosed through NOSweep
+        run: |
+          .lake/build/bin/GrowthBinaryStudy NOClosed | cmp - Research/Data/NOClosed.csv
+          .lake/build/bin/GrowthBinaryStudy NOOnes | cmp - Research/Data/NOOnes.csv
+          .lake/build/bin/GrowthBinaryStudy NOSweep | cmp - Research/Data/NOSweep.csv
