@@ -1919,3 +1919,14 @@ import RCompress.Formats.Brotli.Segmentation.TransferAddresses
 import RCompress.Formats.Brotli.Segmentation.HeaderLookup
 import RCompress.Formats.Brotli.Segmentation.TileReadback
 import RCompress.Formats.Brotli.Segmentation.CompactQueries
+import RCompress.Formats.Brotli.Segmentation.PaddedQuartets
+import RCompress.Formats.Brotli.Segmentation.WholeWordFlags
+import RCompress.Formats.Brotli.Segmentation.SafeTail
+import RCompress.Formats.Brotli.Segmentation.ShortPrefixCost
+import RCompress.Formats.Brotli.Segmentation.StoredMasks
+import RCompress.Formats.Brotli.Segmentation.PerWordFlags
+import RCompress.Formats.Brotli.Segmentation.PreparedEngines
+import RCompress.Formats.Brotli.Segmentation.ReadbackArrays
+import RCompress.Formats.Brotli.Segmentation.CompleteTable
+import RCompress.Formats.Brotli.Segmentation.PreparedCopy
+import RCompress.Formats.Brotli.Segmentation.PreparedStream

@@ -16585,3 +16585,102 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliQuartetFlatLayout.md).
 
 **Next.** Handle incomplete quartets without damaging final-unit semantics.
+
+## 275 · Padding the classifier safely
+
+**Proof.** Splitting n source bytes creates ceil(n/4) complete quartets with at most three trailing zeroes. Trimming their scalar start flags to n preserves all original flags.
+
+**Evidence.** There were zero flag mismatches in 32,768 trials. Rewriting padded bytes first produced 1,010 wrong outputs at Shift 64 and 764 at Shift 32768.
+[Derivation and limits](BrotliQuartetTail.md).
+
+**Next.** Feed the padded classification records to the parallel counter scan.
+
+## 275.01 · Reassembling starts from an exclusive scan
+
+**Proof.** For either layout and any legal starting counter the assembled, trimmed flags equal the entire scalar trace. There is exactly one retained flag per original byte.
+
+**Evidence.** Both tables matched scalar execution in 57,344 mask comparisons at lengths 0 through 31.
+[Derivation and limits](BrotliQuartetCarry.md).
+
+**Next.** Connect the flags to edits on the original payload.
+
+## 275.02 · Applying starts to original bytes
+
+**Proof.** Both engines refine scalar execution for any action parameter and either activation mode. For all-unit application, flattening staged edits yields exactly the required word with unchanged length.
+
+**Evidence.** Six operations, 32 lengths, 64 patterns, two activation modes and two layouts gave 98,304 output comparisons across the two engines.
+[Derivation and limits](BrotliQuartetEdits.md).
+
+**Next.** Separate prefix-scan depth from the costs of table traffic and edits.
+
+## 275.03 · Four fewer counter-scan stages
+
+**Proof.** Replacing n leaves by ceil(n/4) reduces height by two with saturation at zero. Prefix depth drops by exactly four for n at least five under the balanced scan model.
+
+**Evidence.** At length 31 the model goes from 26 merges, 30 digit reads and nine stages to four merges, seven digit reads and five stages.
+[Derivation and limits](BrotliQuartetDepth.md).
+
+**Next.** Store both finished masks together for repeated transformations of a word.
+
+## 275.04 · Two masks in one machine word
+
+**Proof.** The low n bits contain Shift starts and the next n bits contain Ferment starts. Every dictionary word of at most 31 bytes uses at most 62 significant bits.
+
+**Evidence.** The table layouts agreed on 8,448 snapshots. Four operations gave 33,792 successful mask reads.
+[Derivation and limits](BrotliQuartetSnapshot.md).
+
+**Next.** Reuse the record across all parameter values, keeping the source bytes intact.
+
+## 275.05 · Reusing flags across the complete Shift field
+
+**Proof.** Applying a compiled record to any transform returns the scalar result. Mapping a whole transform array preserves order and reads at every index, including missing entries.
+
+**Evidence.** All 65,536 Shift fields matched at four lengths and two layouts, for 524,288 comparisons including the length-33 fallback.
+[Derivation and limits](BrotliQuartetReuse.md).
+
+**Next.** Store just the flags across dictionary calls and fetch source bytes on demand.
+
+## 275.06 · A capped mask bank for one length
+
+**Proof.** The bank contains exactly the lesser of the slot limit and row population. Every valid or invalid dictionary lookup agrees with the original lookup for every cap.
+
+**Evidence.** All 158,760 probes matched the reference across two layouts and two transform arrays. Of these, 72,144 resolved to a stored base index.
+[Derivation and limits](BrotliQuartetBank.md).
+
+**Next.** Compose all 28 base-length rows and bound their total storage.
+
+## 275.07 · All dictionary rows under two simultaneous bounds
+
+**Proof.** The page holds exactly 28 rows. Total slots are bounded by 28 times the cap and, for valid word lists, by one quarter of the source byte count.
+
+**Evidence.** The built-in row populations total 13,504 words. The full page occupies 108,032 logical mask bytes beside 122,784 source bytes. All 12,320 lookups agreed.
+[Derivation and limits](BrotliSnapshotRows.md).
+
+**Next.** Reorder multiple dictionaries by context without disturbing page identity.
+
+## 275.08 · Preserving context order with prepared pages
+
+**Proof.** The optional context map commutes with preparing every page. The resolved bytes are exactly those admitted by the inductive Static relation.
+
+**Evidence.** All 86,184 lookups matched, including 12,708 successful results, with repeated and empty bindings and out-of-range context selectors.
+[Derivation and limits](BrotliSnapshotSelection.md).
+
+**Next.** Expose the operation as a replaceable command resolver.
+
+## 275.08.1 · The exact contract for replacing a static lookup
+
+**Proof.** Pointwise agreement on context, length and ordinal implies equality of the copy and command functions at the matching environment.
+
+**Evidence.** Among 19,008 probes the baseline accepted 1,296 local copies, 2,424 prefix copies and 960 static references. The new path preserved all results including 14,328 failures.
+[Derivation and limits](BrotliSnapshotResolver.md).
+
+**Next.** Install the prepared lookup once per source set and lift command agreement to streams.
+
+## 275.08.2 · Reusing a prepared source across complete streams
+
+**Proof.** Any faithful resolver yields the same full decode function. The installed ordinary and serialized Shared entry points are equivalent to their respective declarative stream relations.
+
+**Evidence.** The 800 comparisons include 40 accepted stored streams across ordinary and extended window headers. Malformed files, missing tails, extra input and short output limits agreed with baseline.
+[Derivation and limits](BrotliSnapshotDecoder.md).
+
+**Next.** Measure setup against reuse at the actual whole-word request boundary.

@@ -2796,3 +2796,16 @@ jobs:
           .lake/build/bin/BrotliTilesStudy MFBuild | cmp - Research/Data/MFBuild.csv
           .lake/build/bin/BrotliTilesStudy MFRead | cmp - Research/Data/MFRead.csv
           .lake/build/bin/BrotliTilesStudy MFForm | cmp - Research/Data/MFForm.csv
+      - name: Compare CSV outputs from MGBlock through MGDecode
+        run: |
+          .lake/build/bin/BrotliSnapshotsStudy MGBlock | cmp - Research/Data/MGBlock.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGCarries | cmp - Research/Data/MGCarries.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGMasked | cmp - Research/Data/MGMasked.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGWork | cmp - Research/Data/MGWork.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGRecord | cmp - Research/Data/MGRecord.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGWord | cmp - Research/Data/MGWord.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGDispatch | cmp - Research/Data/MGDispatch.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGCopy | cmp - Research/Data/MGCopy.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGBits | cmp - Research/Data/MGBits.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGIssue | cmp - Research/Data/MGIssue.csv
+          .lake/build/bin/BrotliSnapshotsStudy MGDecode | cmp - Research/Data/MGDecode.csv

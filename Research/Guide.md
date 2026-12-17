@@ -1824,3 +1824,14 @@ Each study gives its own model, scope and reproducible checks.
 - [Reconstructing the forced prefix](BrotliQuartetForcedBits.md) stores twelve variable mask bits in a two-byte entry.
 - [A 1,215-byte split layout](BrotliQuartetSplitLayout.md) combines a byte-indexed exit and a directly addressed mask.
 - [One load or three](BrotliQuartetFlatLayout.md) retains both table layouts on the footprint and access frontier.
+- [Padding the classifier safely](BrotliQuartetTail.md) proves the exact scope of zero padding and exhibits a failed rewrite.
+- [Reassembling starts from an exclusive scan](BrotliQuartetCarry.md) composes four-byte transitions and reads a local mask after each carry arrives.
+- [Applying starts to original bytes](BrotliQuartetEdits.md) proves a full rewrite engine and a first-unit bypass.
+- [Four fewer counter-scan stages](BrotliQuartetDepth.md) bounds merges, digit reads and synchronization depth on a shorter sequence.
+- [Two masks in one machine word](BrotliQuartetSnapshot.md) proves exact readback through 32 bytes using an externally known length.
+- [Reusing flags across the complete Shift field](BrotliQuartetReuse.md) retains a fallback outside the packed domain.
+- [A capped mask bank for one length](BrotliQuartetBank.md) separates the within-row word address from the transformation rank.
+- [All dictionary rows under two simultaneous bounds](BrotliSnapshotRows.md) indexes by length and controls retained payload relative to the original dictionary.
+- [Preserving context order with prepared pages](BrotliSnapshotSelection.md) lifts one dictionary lookup to an ordered family of bindings.
+- [The exact contract for replacing a static lookup](BrotliSnapshotResolver.md) retains literal, local-history and shared-prefix behavior under a different dictionary path.
+- [Reusing a prepared source across complete streams](BrotliSnapshotDecoder.md) transports exact stream acceptance and output limits to cached decoding.
