@@ -2754,3 +2754,17 @@ jobs:
           .lake/build/bin/BrotliPhasesStudy MCOrient | cmp - Research/Data/MCOrient.csv
           .lake/build/bin/BrotliPhasesStudy MCClass | cmp - Research/Data/MCClass.csv
           .lake/build/bin/BrotliPhasesStudy MCRank | cmp - Research/Data/MCRank.csv
+      - name: Compare CSV outputs from MDFlags through MDReplay
+        run: |
+          .lake/build/bin/BrotliLanesStudy MDFlags | cmp - Research/Data/MDFlags.csv
+          .lake/build/bin/BrotliLanesStudy MDOwner | cmp - Research/Data/MDOwner.csv
+          .lake/build/bin/BrotliLanesStudy MDBody | cmp - Research/Data/MDBody.csv
+          .lake/build/bin/BrotliLanesStudy MDMeaning | cmp - Research/Data/MDMeaning.csv
+          .lake/build/bin/BrotliLanesStudy MDGather | cmp - Research/Data/MDGather.csv
+          .lake/build/bin/BrotliLanesStudy MDVector | cmp - Research/Data/MDVector.csv
+          .lake/build/bin/BrotliLanesStudy MDPass | cmp - Research/Data/MDPass.csv
+          .lake/build/bin/BrotliLanesStudy MDTree | cmp - Research/Data/MDTree.csv
+          .lake/build/bin/BrotliLanesStudy MDStats | cmp - Research/Data/MDStats.csv
+          .lake/build/bin/BrotliLanesStudy MDExact | cmp - Research/Data/MDExact.csv
+          .lake/build/bin/BrotliLanesStudy MDApply | cmp - Research/Data/MDApply.csv
+          .lake/build/bin/BrotliLanesStudy MDReplay | cmp - Research/Data/MDReplay.csv

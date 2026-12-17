@@ -1782,3 +1782,18 @@ Each study gives its own model, scope and reproducible checks.
 - [A cyclic-order constraint explains the exceptional region](BrotliJointOrder.md) certifies a structured membership formula against exact bitsets.
 - [A direct membership test for an arbitrary pair of summaries](BrotliJointCriterion.md) eliminates search after the initial length threshold.
 - [An impossible pair with two genuine marginal witnesses](BrotliJointDeficit.md) quantifies exactly how independent counting overestimates joint reach.
+
+## Parallel prefix decoding and exact transform ownership
+
+- [Carry boundary flags across arbitrary byte cuts](BrotliSegmentMarks.md) keeps packet boundaries separate from true word endings.
+- [Find the nearest leader with three flag tests](BrotliSegmentOwner.md) avoids a reverse search over the entire word.
+- [An isolated unit with explicit first-only control](BrotliSegmentUnits.md) identifies the scalar operation on a complete or final fragment.
+- [A local semantic witness for every transformed output byte](BrotliSegmentOwnership.md) proves exhaustive and unique ownership without reading the transformed bytes first.
+- [A bounded array gather for each output position](BrotliSegmentGather.md) restricts source access to the owning unit.
+- [A vector result with sharp private-gather bounds](BrotliSegmentVector.md) assembles independent lane values and quantifies redundant reads.
+- [Boundary flags from exclusive counter prefixes](BrotliSegmentPrefixes.md) translates the byte recurrence into a table-scan problem.
+- [Prune the terminal merge from an exclusive prefix network](BrotliSegmentNetwork.md) uses ordered pair contraction and expansion for every input size.
+- [Exact work and stage counts for the prefix network](BrotliSegmentNetworkCost.md) relates the removed merges to the population count of n−1.
+- [Match both scalar rewrites and bypass unused interior flags](BrotliSegmentEquivalence.md) establishes exact whole-word output for every operation.
+- [Route any verified transform engine through dictionary lookup](BrotliSegmentLookups.md) separates action execution from selection by word ID.
+- [Integrate the engine into the complete stream reader](BrotliSegmentDecoder.md) preserves ordinary and shared acceptance and output limits.

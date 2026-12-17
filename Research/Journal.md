@@ -16261,3 +16261,111 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliJointDeficit.md).
 
 **Next.** Build a parallel decoder that consumes the actual boundary information and handles incomplete words.
+
+## 272 · Carry boundary flags across arbitrary byte cuts
+
+**Proof.** The flag list composes using the first part's exact outgoing state. A complete or final short group has exactly one leading mark. The incoming counter skips the stated number of positions.
+
+**Evidence.** All 270,336 cuts over 16,384 words preserved the flags with the carried state. Resetting the counter caused 61,728 mismatches.
+[Derivation and limits](BrotliSegmentMarks.md).
+
+**Next.** Recover a marked leader from bounded lookback at an arbitrary output index.
+
+## 272.01 · Find the nearest leader with three flag tests
+
+**Proof.** If a marked leader owns a position within its four-byte neighborhood, testing the current and two preceding flags determines its index. Appending a prefix translates ownership by the prefix length.
+
+**Evidence.** An exhaustive preceding-mark scan matched all 126,976 queries. Of these, 1,362 needed a three-byte lookback.
+[Derivation and limits](BrotliSegmentOwner.md).
+
+**Next.** Prove that every actual byte has an owner even when a final group is incomplete.
+
+## 272.02 · An isolated unit with explicit first-only control
+
+**Proof.** Every nonempty word decomposes into a nonempty first piece and a strictly shorter suffix. A short piece must end the word. Executing one piece and continuing with the first flag cleared reproduces scalar execution.
+
+**Evidence.** All 24,576 cases agreed, including 1,088 short endings. Every short ending kept its bytes.
+[Derivation and limits](BrotliSegmentUnits.md).
+
+**Next.** Describe the exact output byte at any index by its owning piece.
+
+## 272.03 · A local semantic witness for every transformed output byte
+
+**Proof.** At any valid index the input splits into a prefix, owning piece and suffix. The scalar output at that index is exactly the corresponding byte of the isolated result.
+
+**Evidence.** Across 190,464 positions, 5,244 belonged to partial groups and 28,619 bytes changed. All local values matched the scalar walker.
+[Derivation and limits](BrotliSegmentOwnership.md).
+
+**Next.** Turn the witness into an executable random-access gather.
+
+## 272.04 · A bounded array gather for each output position
+
+**Proof.** Each live lane obtains a real byte equal to the scalar result. Its fragment has at most four bytes, lies entirely inside the array and reads at most three positions away on either side.
+
+**Evidence.** All 2,928 lane comparisons passed. In a run of 31 four-byte leaders the Shift gather fetched 121 fragment bytes per mode.
+[Derivation and limits](BrotliSegmentGather.md).
+
+**Next.** Assemble all lanes and quantify the cost of repeated fragment reads.
+
+## 272.05 · A vector result with sharp private-gather bounds
+
+**Proof.** Supplying the proven flag array gives exact whole-word output. The sum of fragment lengths fetched lies between n and 4n. Both bounds are attained on 28-byte words.
+
+**Evidence.** The 462 mode, pattern and length cases covered 5,376 source bytes and charged 9,976 private fragment reads.
+[Derivation and limits](BrotliSegmentVector.md).
+
+**Next.** Compute the required mask using exclusive prefixes of transition tables.
+
+## 272.06 · Boundary flags from exclusive counter prefixes
+
+**Proof.** Applying the sequence of singleton tables to any valid incoming state reproduces the byte walker's flags. At position i the flag tests the state after the first i bytes.
+
+**Evidence.** Every one of 55,552 positions agreed with direct prefix simulation, including all possible incoming counters.
+[Derivation and limits](BrotliSegmentPrefixes.md).
+
+**Next.** Replace the serial table walk by an order-preserving tree.
+
+## 272.07 · Prune the terminal merge from an exclusive prefix network
+
+**Proof.** Pairing, recursively scanning the shorter list and weaving the odd positions back gives the exact incoming states. A height h suffices for any length through 2^h.
+
+**Evidence.** All 20,640 network comparisons through 128 positions matched serial execution, including odd lengths, four counter sizes and every entering state.
+[Derivation and limits](BrotliSegmentNetwork.md).
+
+**Next.** Derive exact counts for the retained compositions and digit reads.
+
+## 272.08 · Exact work and stage counts for the prefix network
+
+**Proof.** For n positions, digit reads are n−1 and compositions are n−1 minus the number of set bits in n−1. Stages are twice the ceiling binary logarithm less one for n≥2. Subtraction saturates at zero.
+
+**Evidence.** The 257 sizes through 256 matched explicit per-level pair counts. Through 31 positions the maxima are 26 compositions, 30 digit reads and nine stages.
+[Derivation and limits](BrotliSegmentNetworkCost.md).
+
+**Next.** Apply the network to both complete scalar operations and specialize first-only execution.
+
+## 272.09 · Match both scalar rewrites and bypass unused interior flags
+
+**Proof.** Vector evaluation equals applyUnits for all words and modes. Shift additionally satisfies the independent Rewrites relation. A first-only request can process at most four original bytes before reusing the remaining suffix.
+
+**Evidence.** All 57,344 executable cases matched the scalar reference and shortcut. There were 33,676 changed words.
+[Derivation and limits](BrotliSegmentEquivalence.md).
+
+**Next.** Lift the engine proof through transforms, affixes and dictionary bindings.
+
+## 272.1 · Route any verified transform engine through dictionary lookup
+
+**Proof.** Every correct replacement preserves transformed words, local dictionary lookup and ordered multi-dictionary lookup. Selecting between correct engines by any input-dependent predicate is safe.
+
+**Evidence.** The integrated lane engine matched all 1,633,984 built-in word and transform combinations, including 50,176 empty results. All 84 out-of-range checks failed as required.
+[Derivation and limits](BrotliSegmentLookups.md).
+
+**Next.** Connect the lookup engine to general ordinary and Shared Brotli decoding.
+
+## 272.11 · Integrate the engine into the complete stream reader
+
+**Proof.** Substituting any correct rewrite engine into reference execution preserves the complete stream decoder, including local and prefix copies, dictionary parse failures and rejected streams.
+
+**Evidence.** For 420 known-good streams plus short budgets, truncations and bit flips, all 1,680 comparisons returned the same optional output. Both interpreters accepted 384 of the mutated streams.
+[Derivation and limits](BrotliSegmentDecoder.md).
+
+**Next.** Compute each unit once and compare the traffic of private and shared results.

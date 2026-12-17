@@ -1883,3 +1883,15 @@ import RCompress.Formats.Brotli.Segmentation.StateRectangle
 import RCompress.Formats.Brotli.Segmentation.CyclicOrder
 import RCompress.Formats.Brotli.Segmentation.JointClassification
 import RCompress.Formats.Brotli.Segmentation.ComponentProducts
+import RCompress.Formats.Brotli.Segmentation.UnitStarts
+import RCompress.Formats.Brotli.Segmentation.LastLeader
+import RCompress.Formats.Brotli.Segmentation.UnitFragment
+import RCompress.Formats.Brotli.Segmentation.OwnedRewrite
+import RCompress.Formats.Brotli.Segmentation.GatherByte
+import RCompress.Formats.Brotli.Segmentation.VectorWords
+import RCompress.Formats.Brotli.Segmentation.CarryScan
+import RCompress.Formats.Brotli.Segmentation.TreePrefixes
+import RCompress.Formats.Brotli.Segmentation.PrefixBudget
+import RCompress.Formats.Brotli.Segmentation.ScalarAgreement
+import RCompress.Formats.Brotli.Segmentation.DictionaryLanes
+import RCompress.Formats.Brotli.Segmentation.JointExecution
