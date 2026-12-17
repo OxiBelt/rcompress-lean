@@ -1,0 +1,15 @@
+fixture,limit,tests,advanced,paused,agreed
+literal,0,36,3,33,36
+literal,4,36,3,33,36
+literal,5,36,33,3,36
+literal,67,36,33,3,36
+literal,133,36,33,3,36
+literal,134,36,33,3,36
+literal,2048,36,33,3,36
+copy,0,246,3,243,246
+copy,4,246,3,243,246
+copy,5,246,3,243,246
+copy,67,246,213,33,246
+copy,133,246,213,33,246
+copy,134,246,243,3,246
+copy,2048,246,243,3,246

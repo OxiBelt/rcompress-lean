@@ -1,0 +1,4 @@
+fixture,length,partitions,legalLimits,identical,shortChanged,bothFailedDifferent
+single,1,6,24,24,6,6
+coded,5,12,48,48,12,12
+raw,7,12,48,48,12,12

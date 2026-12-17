@@ -2679,3 +2679,22 @@ Each study gives its own model, scope and reproducible checks.
 - [Recover exact Brotli streams across packet and strategy choices](ReservationGrowDecode.md) proves equality with the complete reader and exact recovery for any certified stream.
 - [Bind scheduled history to serialized Shared Brotli dictionaries](ReservationGrowPreset.md) preserves the dictionary grammar, table compilation and stream semantics.
 - [Recover every valid ordinary and extended window writer](ReservationGrowWindows.md) bounds the schedule independently of the advertised width when credit is smaller.
+
+## Predict scheduled history costs from one decode
+
+- [Separate packet observations from history charges](ReservationEventLog.md) defines the observable events of a scheduled reader and an independent full-history source.
+- [Identify exactly what changes when the schedule changes](ReservationEventIdentity.md) proves packet-level equivalence including byte contents and the complete unread suffix.
+- [Infer a history transfer charge from lengths](ReservationEventFee.md) distinguishes growth, destination slots, writes, live cells and transient cells.
+- [Reprice a live delivery from another policy's event](ReservationEventQuote.md) proves exact single-step prediction including the zero charge at either inactive endpoint.
+- [Reconstruct a complete delivery log](ReservationEventSeries.md) proves one observation per packet across arbitrary successful and unsuccessful inputs.
+- [Evaluate alternative policies from one packet log](ReservationEventReplay.md) proves exact policy substitution on ordered delivery records.
+- [Combine costs at serial packet boundaries](ReservationEventFold.md) adds events and requests while taking maxima for peak and retained space.
+- [Select exactly the nondominated reader policies](ReservationEventFront.md) certifies the frontier over three schedules with all five charges retained.
+- [Vary credit without moving successful packet boundaries](ReservationEventCredit.md) proves a sufficient condition for reusing every prefix observation at a new budget.
+- [Compute a different budget's full frontier](ReservationEventBudgets.md) lifts accepted-event stability to each candidate's history charge.
+- [Move coded-output validation before mutation](ReservationEventValidate.md) extends the checked speculative reader to banks with partial occupancy.
+- [Carry a single opening flag through the step](ReservationEventOpening.md) separates initialization from the general commit-after-validation path.
+- [Refine a validation-first loop to the simple pump](ReservationEventDriver.md) proves termination and exact result equality of the executable fast path.
+- [Record output and allocation charges in one pass](ReservationEventMeter.md) proves the instrument cannot alter the returned output or projected log.
+- [Certify the per-workload menu from one accepted meter run](ReservationEventMenus.md) connects the observable recording's success to the credit and policy substitution theorems.
+- [When output credit changes the preferred Brotli schedule](ReservationEventCorpus.md) compares separately certified allocation frontiers on complete Canterbury workloads.

@@ -23249,3 +23249,147 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationGrowWindows.md).
 
 **Next.** Measure useful allocation tradeoffs against independent corpus vectors.
+
+## 316 · Separate packet observations from history charges
+
+**Proof.** The active horizon, delivered count and new output length are determined by the reference stage and the previously delivered prefix.
+
+**Evidence.** The 207 events included 153 live states, 18 closed states and nine accepting states.
+[Derivation and limits](ReservationEventLog.md).
+
+**Next.** Compare the entire suffix and output across independently scheduled runs.
+
+## 316.01 · Identify exactly what changes when the schedule changes
+
+**Proof.** Two scheduled readers tracking one resumption state and the same delivered prefix have identical pending arrays, unread bits and events. A common packet preserves this at equal credit.
+
+**Evidence.** All 1,440 paired steps agreed. Retained capacities differed after 342 steps and pending schedules after 692.
+[Derivation and limits](ReservationEventIdentity.md).
+
+**Next.** Price the operations whose counts differ.
+
+## 316.02 · Infer a history transfer charge from lengths
+
+**Proof.** For an aligned bank, observing the cell counts before and after a transfer yields the same charge as a calculation from the event and policy.
+
+**Evidence.** There were 125 growth and 169 stable transfers. All measurements agreed with the predictor.
+[Derivation and limits](ReservationEventFee.md).
+
+**Next.** Handle inactive phases and compare a different policy without executing it.
+
+## 316.03 · Reprice a live delivery from another policy's event
+
+**Proof.** Use the other flow's policy and this flow's event to reproduce its physical delivery charge at equal credit.
+
+**Evidence.** All 588 predictions matched. Of these, 63 differed from the charge observed under the source policy.
+[Derivation and limits](ReservationEventQuote.md).
+
+**Next.** Lift a step to an ordered list of packets.
+
+## 316.04 · Reconstruct a complete delivery log
+
+**Proof.** The instrumented reader returns exactly the reference event stream paired with the predictions for its chosen settings.
+
+**Evidence.** For 1,005 streams and 5,025 packet reports all events and prices agreed.
+[Derivation and limits](ReservationEventSeries.md).
+
+**Next.** Replace a full alternate decode by map over the report.
+
+## 316.05 · Evaluate alternative policies from one packet log
+
+**Proof.** For fixed credit, changing the policy on the recorded events produces the entire alternate log. Applying two changes leaves only the final change observable.
+
+**Evidence.** The 1,800 projections agreed with 600 independently executed logs. The new prices differed in 436 comparisons.
+[Derivation and limits](ReservationEventReplay.md).
+
+**Next.** Aggregate charges over serial cuts.
+
+## 316.06 · Combine costs at serial packet boundaries
+
+**Proof.** The aggregate is associative with a zero identity. Folding predictions directly equals aggregating an independently executed alternate policy.
+
+**Evidence.** All 378 tested split positions recombined to the same charge.
+[Derivation and limits](ReservationEventFold.md).
+
+**Next.** Identify nondominated schedules separately within each workload.
+
+## 316.07 · Select exactly the nondominated reader policies
+
+**Proof.** Membership is equivalent to the absence of a componentwise improvement by any offered policy. Exact ties remain visible and the source recording policy is immaterial.
+
+**Evidence.** The independent vector comparison agreed on 378 decisions. Among 42 settings, 29 frontiers had one policy and 13 had two.
+[Derivation and limits](ReservationEventFront.md).
+
+**Next.** Determine whether credit changes also permit reusing one recording.
+
+## 316.08 · Vary credit without moving successful packet boundaries
+
+**Proof.** A successful continuation under the original credit and enough new credit for its output preserve every prefix cursor and event.
+
+**Evidence.** The 120 sufficient changes agreed. All 30 malformed cases exhibited different logs for two failing allowances.
+[Derivation and limits](ReservationEventCredit.md).
+
+**Next.** Transfer complete charge reports and policy frontiers between budgets.
+
+## 316.09 · Compute a different budget's full frontier
+
+**Proof.** A successful recording and a new allowance covering output suffice for exact repricing, including frontier membership at the new allowance.
+
+**Evidence.** All 165 substituted logs matched direct runs. Of these, 100 differed from the log recorded at exact credit with powers of two.
+[Derivation and limits](ReservationEventBudgets.md).
+
+**Next.** Use the validation-first command reader to collect full-file measurements.
+
+## 316.1 · Move coded-output validation before mutation
+
+**Proof.** Executing the validated transition equals the simple read and gate on every live state.
+
+**Evidence.** All 1,974 projected decisions agreed, including 882 pauses.
+[Derivation and limits](ReservationEventValidate.md).
+
+**Next.** Limit what must be carried across the speculative operation.
+
+## 316.11 · Carry a single opening flag through the step
+
+**Proof.** An advancing motion contains the exact read result, progress facts and correct next controller. A pause recovers the original state and input.
+
+**Evidence.** The 1,170 motions included 363 advances, 807 pauses and 165 window initializations.
+[Derivation and limits](ReservationEventOpening.md).
+
+**Next.** Turn this relation into a terminating executable loop.
+
+## 316.12 · Refine a validation-first loop to the simple pump
+
+**Proof.** Every next motion decreases the same lexicographic measure. A wait returns exactly the original pump result.
+
+**Evidence.** All 2,205 comparisons matched event, full bank, unread bits and controller.
+[Derivation and limits](ReservationEventDriver.md).
+
+**Next.** Combine byte recovery and the measurement stream in a single pass.
+
+## 316.13 · Record output and allocation charges in one pass
+
+**Proof.** A single left fold produces both the same final output and every row of the separate measurement definition.
+
+**Evidence.** The 240 sessions yielded 2,160 events. All 120 terminal cursors had released the ring, including those with invalid fill.
+[Derivation and limits](ReservationEventMeter.md).
+
+**Next.** Prove which inferences can be made directly from an accepted recording.
+
+## 316.14 · Certify the per-workload menu from one accepted meter run
+
+**Proof.** For any sufficient credit, the alternate meter's rows, aggregate and exact nondominated policy membership follow from one accepted recording.
+
+**Evidence.** Eight recordings generated 72 forecasts checked against full reruns. Seven of 24 menus contained multiple policies.
+[Derivation and limits](ReservationEventMenus.md).
+
+**Next.** Cross-check against a public corpus and retain the per-workload results.
+
+## 316.15 · When output credit changes the preferred Brotli schedule
+
+**Proof.** The fixed-width packet splitter preserves all wire bytes and bounds every nonempty packet. The accepted meter theorem licenses both budgets from a single recording.
+
+**Evidence.** All 176 recordings reproduced all input bytes and the earlier packet metrics. Budget changes altered 131 frontiers, including 126 switches between unique policies.
+[Derivation and limits](ReservationEventCorpus.md).
+
+**Next.** Eliminate stable-ring updates that a large packet overwrites before the next read.

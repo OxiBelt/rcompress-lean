@@ -3628,3 +3628,21 @@ jobs:
           .lake/build/bin/GrowingStreamStudy OAWire | cmp - Research/Data/OAWire.csv
           .lake/build/bin/GrowingStreamStudy OAShared | cmp - Research/Data/OAShared.csv
           .lake/build/bin/GrowingStreamStudy OAStore | cmp - Research/Data/OAStore.csv
+      - name: Compare CSV outputs from OBEvent through OBTrialsStudy
+        run: |
+          .lake/build/bin/GrowthQuoteStudy OBEvent | cmp - Research/Data/OBEvent.csv
+          .lake/build/bin/GrowthQuoteStudy OBUniform | cmp - Research/Data/OBUniform.csv
+          .lake/build/bin/GrowthQuoteStudy OBBill | cmp - Research/Data/OBBill.csv
+          .lake/build/bin/GrowthQuoteStudy OBTick | cmp - Research/Data/OBTick.csv
+          .lake/build/bin/GrowthQuoteStudy OBTrace | cmp - Research/Data/OBTrace.csv
+          .lake/build/bin/GrowthQuoteStudy OBSame | cmp - Research/Data/OBSame.csv
+          .lake/build/bin/GrowthQuoteStudy OBFold | cmp - Research/Data/OBFold.csv
+          .lake/build/bin/GrowthQuoteStudy OBPlan | cmp - Research/Data/OBPlan.csv
+          .lake/build/bin/GrowthMeterStudy OBRaise | cmp - Research/Data/OBRaise.csv
+          .lake/build/bin/GrowthMeterStudy OBLimits | cmp - Research/Data/OBLimits.csv
+          .lake/build/bin/GrowthMeterStudy OBAdvance | cmp - Research/Data/OBAdvance.csv
+          .lake/build/bin/GrowthMeterStudy OBMove | cmp - Research/Data/OBMove.csv
+          .lake/build/bin/GrowthMeterStudy OBFast | cmp - Research/Data/OBFast.csv
+          .lake/build/bin/GrowthMeterStudy OBSession | cmp - Research/Data/OBSession.csv
+          .lake/build/bin/GrowthMeterStudy OBView | cmp - Research/Data/OBView.csv
+          .lake/build/bin/OBTrialsStudy | cmp - Research/Data/OBTrials.csv

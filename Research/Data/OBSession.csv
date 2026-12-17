@@ -1,0 +1,5 @@
+source,output,input,tests,rows,success,terminal,emptyRing
+coded,5,11,60,216,18,24,24
+word,6,9,60,192,18,24,24
+invalid,0,1,60,96,0,48,48
+stored,127,131,60,1656,18,24,24
