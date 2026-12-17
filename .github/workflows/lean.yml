@@ -2933,3 +2933,13 @@ jobs:
           .lake/build/bin/LabelMenuStudy MLCache | cmp - Research/Data/MLCache.csv
           .lake/build/bin/LabelMenuStudy MLFloor | cmp - Research/Data/MLFloor.csv
           .lake/build/bin/LabelMenuStudy MLProof | cmp - Research/Data/MLProof.csv
+      - name: Compare CSV outputs from MLArray through MLSteps
+        run: |
+          .lake/build/bin/LabelEndpointsStudy MLArray | cmp - Research/Data/MLArray.csv
+          .lake/build/bin/LabelEndpointsStudy MLSize | cmp - Research/Data/MLSize.csv
+          .lake/build/bin/LabelEndpointsStudy MLStart | cmp - Research/Data/MLStart.csv
+          .lake/build/bin/LabelEndpointsStudy MLRead | cmp - Research/Data/MLRead.csv
+          .lake/build/bin/LabelEndpointsStudy MLTotalCost | cmp - Research/Data/MLTotalCost.csv
+          .lake/build/bin/LabelEndpointsStudy MLComb | cmp - Research/Data/MLComb.csv
+          .lake/build/bin/LabelEndpointsStudy MLTogether | cmp - Research/Data/MLTogether.csv
+          .lake/build/bin/LabelEndpointsStudy MLSteps | cmp - Research/Data/MLSteps.csv

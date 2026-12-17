@@ -1950,3 +1950,11 @@ Each study gives its own model, scope and reproducible checks.
 - [A failure-safe storage envelope](BrotliLabelProtection.md) returns the original masks if optimization cannot supply a smaller or equal payload.
 - [A direct comparison with the previous guard](BrotliLabelNoGrowth.md) proves the page selector cannot grow retained bytes in the intended domain.
 - [Full stream decoding from selected label pages](BrotliLabelStreamReplay.md) reuses the original grammar and the shared-source cost model.
+- [Widths as a cumulative directory](BrotliLabelEndpoints.md) recovers each starting count and width using neighboring packed endpoints.
+- [Scaling width prefixes to byte addresses](BrotliLabelScaling.md) derives exact physical starts and identifies the exception at the final end.
+- [A directory of packed endpoints and label bytes](BrotliLabelScaledStart.md) builds the two concrete arrays and recovers each live header.
+- [Recovering labels from cumulative widths](BrotliLabelScaledRead.md) proves both in-range access and rejection at the original end.
+- [A uniform saving of at least one byte per page](BrotliLabelDirectoryCost.md) bounds the endpoint width and includes the directory in the comparison.
+- [A single window for adjacent fields](BrotliLabelFieldFusion.md) reconstructs two arbitrary contiguous fields by one read and a split.
+- [Fusing the directory dependency](BrotliLabelEndpointPair.md) substitutes one contiguous pair read in the complete label reader.
+- [Exactly one shared byte at an unaligned boundary](BrotliLabelEndpointTraffic.md) derives the merged access charge and a sharp five-byte bound.

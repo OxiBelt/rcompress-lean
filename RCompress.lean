@@ -2030,3 +2030,11 @@ import RCompress.Formats.Brotli.Snapshots.Pages.PageMenu
 import RCompress.Formats.Brotli.Snapshots.Pages.PreferredStorage
 import RCompress.Formats.Brotli.Snapshots.Pages.RowMinimum
 import RCompress.Formats.Brotli.Snapshots.Pages.PagedDecoder
+import RCompress.Formats.Brotli.Snapshots.Pages.ThinHeader
+import RCompress.Formats.Brotli.Snapshots.Pages.RelativeOffset
+import RCompress.Formats.Brotli.Snapshots.Pages.ScaledStart
+import RCompress.Formats.Brotli.Snapshots.Pages.ScaledReader
+import RCompress.Formats.Brotli.Snapshots.Pages.UnitsCost
+import RCompress.Formats.Brotli.Snapshots.Pages.ReadConsecutive
+import RCompress.Formats.Brotli.Snapshots.Pages.EndpointPair
+import RCompress.Formats.Brotli.Snapshots.Pages.CombinedTraffic

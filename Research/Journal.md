@@ -17584,3 +17584,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliLabelStreamReplay.md).
 
 **Next.** Replace the three-byte descriptor with cumulative field widths.
+
+## 280.11 · Widths as a cumulative directory
+
+**Proof.** The prefix sum through page i is stored at the corresponding endpoint. Adjacent differences recover all original widths. Directory stride is the significant width of their total.
+
+**Evidence.** All 97,656 width strings through seven entries and 659,180 adjacent differences passed, including repeated zero-width pages.
+[Derivation and limits](BrotliLabelEndpoints.md).
+
+**Next.** Show why accumulated widths imply physical addresses when the page size is a multiple of eight.
+
+## 280.12 · Scaling width prefixes to byte addresses
+
+**Proof.** If the page size is eight times a positive unit u, every page preceding a live page is full and contributes u times its width in bytes. Their sum gives the next page's exact start.
+
+**Evidence.** All 721 page starts were recovered. With 256 words per page and 769 labels one nominal final endpoint exceeded the physical length by 127 bytes.
+[Derivation and limits](BrotliLabelScaling.md).
+
+**Next.** Use actual length at the tail and retain exact storage for both arrays.
+
+## 280.12.1 · A directory of packed endpoints and label bytes
+
+**Proof.** A live header has the exact byte start of its label segment and the segment's original stride. The size of both arrays is given by their independently defined rounding equations.
+
+**Evidence.** The 80 cases compared 9,675 headers, using 15,140 endpoint bytes against 29,025 explicit directory bytes in aggregate.
+[Derivation and limits](BrotliLabelScaledStart.md).
+
+**Next.** Read each label directly from the scaled page origin.
+
+## 280.12.2 · Recovering labels from cumulative widths
+
+**Proof.** For every positive page unit, reading index i agrees with optional access to the uncompressed label list. No 16-bit absolute offset is needed.
+
+**Evidence.** The 28,378 comparisons checked two independently implemented directory readers against the original positions and required identical underlying label bytes.
+[Derivation and limits](BrotliLabelScaledRead.md).
+
+**Next.** Bound the index width over all modeled row populations and compare both headers.
+
+## 280.12.3 · A uniform saving of at least one byte per page
+
+**Proof.** Up to 32,768 labels below 16 and any positive unit, cumulative width is at most 16,384. Each endpoint fits in 15 bits. A packed directory uses at most twice the page count in bytes.
+
+**Evidence.** All 210 configurations held the cost inequality and the exact break-even equivalence. The bound also covers empty and constant rows.
+[Derivation and limits](BrotliLabelDirectoryCost.md).
+
+**Next.** Combine adjacent cumulative values in one extraction window.
+
+## 280.12.31 · A single window for adjacent fields
+
+**Proof.** Given sufficient bits, a combined extraction equals the low field plus the high field multiplied by the low field's radix. Reading adjacent entries of a narrow array recovers the original pair.
+
+**Evidence.** The 89,600 checks varied both widths and all eight initial alignments. The two separate reads spanned 342,720 logical bytes compared with 264,320 combined.
+[Derivation and limits](BrotliLabelFieldFusion.md).
+
+**Next.** Replace the two endpoint accesses by the proved pair read.
+
+## 280.12.32 · Fusing the directory dependency
+
+**Proof.** The merged reader gives the same header as two independent endpoint accesses and returns the same optional label at every index.
+
+**Evidence.** All 108,032 live readings and 336 additional absent positions agreed over eight page sizes and 21 standard lengths.
+[Derivation and limits](BrotliLabelEndpointPair.md).
+
+**Next.** Find the exact byte savings of the merged operation and the largest window needed.
+
+## 280.12.33 · Exactly one shared byte at an unaligned boundary
+
+**Proof.** Separate windows span exactly one additional byte when their internal boundary is unaligned. At endpoint widths up to 15 the merged span is at most five bytes. Width 15 at page index two attains five.
+
+**Evidence.** Testing 135,168 width and index pairs gave 720,816 logical bytes before fusion and 630,704 afterwards across widths through 32.
+[Derivation and limits](BrotliLabelEndpointTraffic.md).
+
+**Next.** Integrate the merged reader directly with the compressed support array.
