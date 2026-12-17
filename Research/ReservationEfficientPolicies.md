@@ -1,0 +1,5 @@
+# Two-way Pareto characterization
+
+[PolicyFrontier](../RCompress/Algorithms/Reservation/PolicyFrontier.lean) defines efficiency by the two costs of every valid competitor. When neither coordinate is greater, neither can be strictly smaller. The definition does not assume path uniqueness. A constrained minimum is efficient because any competitor that dominated it would be another cheapest history under the same cap. Conversely an efficient path must be the cheapest attainable one at its own loss. This proves the [constrained solver](ReservationSolveBoth.md) covers every efficient history.
+
+[NUFrontStudy](../Experiments/NUFrontStudy.lean) directly compares all pairs of admissible histories through thirteen in [NUFront](Data/NUFront.csv) and checks membership against the generated choices. Duplicate candidate indices are allowed at this point. There were no distinct histories tied on both costs at any efficient point. Reproduce with `lake exe GrowthFrontierStudy NUFront | cmp - Research/Data/NUFront.csv`.

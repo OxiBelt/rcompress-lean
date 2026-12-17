@@ -22178,3 +22178,336 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationFlatReach.md).
 
 **Next.** Seek the complete frontier between known and unknown stopping objectives under the proved shape conditions.
+
+## 309 · One more slot of terminal demand
+
+**Proof.** For a strict reach geometry the chain price is strictly increasing and each jump lies between one and the new depth.
+
+**Evidence.** The 4,096 marginal differences reconstruct the endpoint prices exactly.
+[Derivation and limits](ReservationMarginal.md).
+
+**Next.** Determine which capacities have price differences greater than one.
+
+## 309.01 · Price jumps greater than one
+
+**Proof.** D(H(x)) = D(x)+1 while D(y) = 1 if y is outside the image.
+
+**Evidence.** The controls include 533 nonimage capacities and 3,563 image capacities.
+[Derivation and limits](ReservationImages.md).
+
+**Next.** Compose the growth operators to locate higher increments efficiently.
+
+## 309.02 · Composing the two growth maps
+
+**Proof.** Lean proves P^k(x) ≤ y exactly when x ≤ H^k(y), and P^k(H^k(y)) = y.
+
+**Evidence.** All 12,384 round trips and 99,072 threshold checks agree.
+[Derivation and limits](ReservationIterate.md).
+
+**Next.** Locate the first predecessor whose jump meets a requested allowance.
+
+## 309.03 · All capacities with a large jump
+
+**Proof.** A price jump of at least k+1 is equivalent to membership in the image of H^k and to H^k(P^k(x)) = x.
+
+**Evidence.** Of 69,632 incidence checks, 47,770 pass the tested minimum jump.
+[Derivation and limits](ReservationJumpSet.md).
+
+**Next.** Round any predecessor to the first qualifying capacity.
+
+## 309.04 · The least qualifying predecessor
+
+**Proof.** The formula chooses the least j ≥ P(v) with D(j) ≥ k+1 and detects exactly when two thresholds coincide.
+
+**Evidence.** The controls compare 18,432 direct queries against 343,136 smaller candidate positions.
+[Derivation and limits](ReservationPivot.md).
+
+**Next.** Identify the range of k for which this parent is strictly below v.
+
+## 309.05 · One legal schedule per feasible jump threshold
+
+**Proof.** For k < L(v), J(v,k) lies in [P(v),v) and has depth L(v)−1. Its optimal prefix extends to v.
+
+**Evidence.** The twenty workloads generate 192 candidate positions but only 109 distinct parents across the separate profiles.
+[Derivation and limits](ReservationCandidate.md).
+
+**Next.** Prove that none of the earlier stopping lengths defeats a candidate's final cost.
+
+## 309.06 · Why the last allocation is decisive
+
+**Proof.** The optimum ending at j meets every stopping threshold j+1−D(j).
+
+**Evidence.** The study checks 131,584 actual stopping positions across 1,028 prefixes.
+[Derivation and limits](ReservationPrefixBound.md).
+
+**Next.** Derive the exact worst excess of an arbitrary valid final edge from this prefix.
+
+## 309.07 · Exact excess at a chosen parent
+
+**Proof.** Extending an optimal prefix at j to any feasible v > j gives loss exactly v−D(j).
+
+**Evidence.** For 8,236 histories, checking the final onset agrees with 643,836 stopping-position comparisons.
+[Derivation and limits](ReservationLastExcess.md).
+
+**Next.** Find the cheapest schedule for a caller-specified allowance.
+
+## 309.08 · Cheapest schedule under a stopping constraint
+
+**Proof.** The least feasible parent under g is J(v,max(0,v−g−1)). Its optimal chain followed by v minimizes terminal writes.
+
+**Evidence.** Of 114 allowance queries across positive horizons through twelve, 64 are feasible.
+[Derivation and limits](ReservationConstraintAnswer.md).
+
+**Next.** Return exact negative decisions and prove uniqueness at every cap.
+
+## 309.09 · An exact constrained solver with no full table
+
+**Proof.** On applicable shapes the option is present exactly for a cheapest schedule satisfying the cap. Absence means the minimum possible excess exceeds the cap.
+
+**Evidence.** The study checks 975 requests including 853 direct comparisons with ordinary transformed-budget planning.
+[Derivation and limits](ReservationSolveBoth.md).
+
+**Next.** Classify the policies that are efficient on both axes.
+
+## 309.1 · Two-way Pareto characterization
+
+**Proof.** Every candidate is efficient, and every efficient nonempty history is a candidate at one of the depth indices.
+
+**Evidence.** All 23 efficient histories in the small controls were recovered, after 1,080,687 direct pair comparisons.
+[Derivation and limits](ReservationEfficientPolicies.md).
+
+**Next.** Remove duplicate representations without inspecting earlier output histories.
+
+## 309.11 · One representative per efficient policy
+
+**Proof.** Filtering k by D(J(v,k)) = k+1 preserves and completely covers the efficient set, including the empty target.
+
+**Evidence.** The 23 sampled workloads retained 115 histories out of 122 generated entries.
+[Derivation and limits](ReservationCanonical.md).
+
+**Next.** Prove a bound on the number of representatives and the ordering of their costs.
+
+## 309.12 · Strictly sorted cost pairs
+
+**Proof.** The canonical sequence has strictly increasing terminal writes and strictly decreasing worst excess. No history repeats.
+
+**Evidence.** The 85 controls examine 1,936 distinct frontier entries through depth 127.
+[Derivation and limits](ReservationOrder.md).
+
+**Next.** Retain compact descriptors without materializing every policy.
+
+## 309.13 · A compact representation of the frontier
+
+**Proof.** The descriptor sequence equals observation of the entire list of efficient schedules in order.
+
+**Evidence.** The 129 descriptors include all fifteen intermediate and endpoint choices at 32,768.
+[Derivation and limits](ReservationDescriptor.md).
+
+**Next.** Reconstruct only the selected policy.
+
+## 309.13.1 · Exact recovery of a selected policy
+
+**Proof.** For every member of the frontier, taking the inverse chain at its parent and appending the requested ceiling returns that history.
+
+**Evidence.** The controls compare 793 compact records against 54,033 events in fully expanded lists.
+[Derivation and limits](ReservationRetrieve.md).
+
+**Next.** Show that arbitrary feasible competitors admit at least one dominating record.
+
+## 309.13.2 · Dominating every admissible history
+
+**Proof.** There is a point under a terminal budget if and only if any valid schedule fits that budget.
+
+**Evidence.** The controls include 3,263 valid histories of which 3,238 are strictly dominated.
+[Derivation and limits](ReservationCover.md).
+
+**Next.** Choose a history with the smallest loss permitted by the terminal allowance.
+
+## 309.14 · Minimum excess at a fixed terminal budget
+
+**Proof.** Among all schedules under a total write limit, the selected history has the least worst excess and is cheapest on ties. The proof also covers impossibility.
+
+**Evidence.** The 392 budget checks include 255 successes and 137 refusals.
+[Derivation and limits](ReservationReverseBudget.md).
+
+**Next.** Compare both directions for pairs of limits on actual window profiles.
+
+## 309.15 · Joint feasibility through either frontier query
+
+**Proof.** A qualifying record exists precisely when a legal policy fits both limits. Both directional queries recover a witness whenever one exists.
+
+**Evidence.** Across eight profiles, 372 pairs of limits were feasible and 294 impossible.
+[Derivation and limits](ReservationDuality.md).
+
+**Next.** Specialize to binary growth for direct descriptor access and exact cardinality.
+
+## 310 · Binary growth as two shifts
+
+**Proof.** The upward composition satisfies H^k(x)+2 = (x+2)2^k. The downward composition satisfies P^k(v)+1 = floor((v+1)/2^k) for k ≤ L(v).
+
+**Evidence.** The 85 horizon controls cover 2,410 iterations and inversions.
+[Derivation and limits](ReservationShift.md).
+
+**Next.** Substitute these formulas into the constrained predecessor.
+
+## 310.01 · Index a policy without walking the chain
+
+**Proof.** For k < L(v), the adjusted binary formula exactly equals the general optimal pivot.
+
+**Evidence.** The 54,022 indexed queries replace 342,620 individual ascent steps and the corresponding descents.
+[Derivation and limits](ReservationShiftIndex.md).
+
+**Next.** Characterize adjacent candidate indices using the shifted bits.
+
+## 310.02 · How the next candidate moves
+
+**Proof.** The parent difference from k to k+1 is zero if bit k+1 of v+1 is one, and 2^k otherwise.
+
+**Evidence.** There are 10,752 examples of each transition.
+[Derivation and limits](ReservationBitStep.md).
+
+**Next.** Determine the indices to retain without computing any prices.
+
+## 310.03 · A one-bit membership test
+
+**Proof.** Lean proves a retained rank is exactly the final rank or a place followed by a larger parent. At doubling one bit decides this.
+
+**Evidence.** The controls classify 187,670 positions, retaining 164,900.
+[Derivation and limits](ReservationKeep.md).
+
+**Next.** Read the complete ordered set of retained indices.
+
+## 310.04 · Direct extraction of all retained indices
+
+**Proof.** The retained positions and their parents agree as ordered lists with the general procedure.
+
+**Evidence.** The 4,735 controls check 164,866 possible positions and retain 147,840.
+[Derivation and limits](ReservationMask.md).
+
+**Next.** Derive the size without traversing all candidate indices.
+
+## 310.05 · Interior bits count the skipped choices
+
+**Proof.** The retained count plus the number of set bits strictly between bit zero and the leading bit equals L(v).
+
+**Evidence.** All 131,070 positive ceilings through depth sixteen satisfy the partition.
+[Derivation and limits](ReservationInteriorBits.md).
+
+**Next.** Express the count with a single population operation.
+
+## 310.06 · A closed expression for the number of choices
+
+**Proof.** For v positive, let n = v+1 and L = floor(log₂ n). The count is L+1+(n mod 2)−popcount(n). At zero there is one empty history.
+
+**Evidence.** All 2,124 controls agree with the enumerator, which returned 11,691 schedules.
+[Derivation and limits](ReservationCardinality.md).
+
+**Next.** Determine where a depth range attains its largest and smallest size.
+
+## 310.07 · Sharp frontier cardinality at every depth
+
+**Proof.** At the lowest positive ceiling 2^k−1 of depth k the frontier size is k. At the highest ceiling 2^(k+1)−2 it is one.
+
+**Evidence.** The study checks 102,815 individual ceilings in selected small depth ranges and endpoints through exponent 255.
+[Derivation and limits](ReservationExtrema.md).
+
+**Next.** Read all cost fields directly for each retained position.
+
+## 310.08 · Exact prices without inverse chains
+
+**Proof.** The complete direct descriptor sequence equals the general Pareto frontier observations.
+
+**Evidence.** At 95 workloads the control compares 1,887 records in order.
+[Derivation and limits](ReservationFields.md).
+
+**Next.** Expose a checked single-index operation for streaming the frontier.
+
+## 310.09 · Streaming efficient choices
+
+**Proof.** Filtering the checked operation over the depth interval gives the complete ordered profile at every positive ceiling.
+
+**Evidence.** Across 1,976 positions the operation emits 1,483 descriptors and skips 493.
+[Derivation and limits](ReservationQuote.md).
+
+**Next.** Support callers requesting an arbitrary excess allowance.
+
+## 310.1 · Answer an excess constraint directly
+
+**Proof.** The parent lookup followed by reconstruction equals the complete constrained solver, with exact rejection.
+
+**Evidence.** There are 35,210 queries, including 34,968 below the minimum feasible allowance.
+[Derivation and limits](ReservationBudgetIndex.md).
+
+**Next.** Index the selected history chronologically without materializing it.
+
+## 310.11 · Index each event in a constrained policy
+
+**Proof.** Every query agrees with indexing the optimal list, including rejection and end of sequence.
+
+**Evidence.** Of 24,449 requests, 744 are infeasible, 1,149 have an out-of-range event and 22,556 return a capacity.
+[Derivation and limits](ReservationIndexEvent.md).
+
+**Next.** Compute the price difference between consecutive distinct choices.
+
+## 310.12 · A universal marginal cost for a changed parent
+
+**Proof.** Whenever bit k+1 is clear and the next threshold exists, the next policy adds exactly 2^(k+1)−1 terminal writes.
+
+**Evidence.** The 5,120 tests include 2,559 strict changes and 2,561 duplicates.
+[Derivation and limits](ReservationMarginalPrice.md).
+
+**Next.** Relate the exact increase to the possible improvement in stopping excess.
+
+## 310.13 · Exact exchange rates between efficient choices
+
+**Proof.** Between consecutive retained ranks i and j the write increase is 2^(i+1)−1 and the excess reduction is j−i.
+
+**Evidence.** There are 79 adjacent pairs across eight example ceilings.
+[Derivation and limits](ReservationAdjacent.md).
+
+**Next.** Determine when varying a linear objective misses efficient choices.
+
+## 310.14 · Efficient policies unreachable by weighted sums
+
+**Proof.** The kernel checks a three-choice witness at 119 and classifies two invisible middle points at 2^24−16.
+
+**Evidence.** A small grid visits 1,088 nonzero weight pairs for each of seventeen horizons.
+[Derivation and limits](ReservationUnsupported.md).
+
+**Next.** Disentangle actual exclusions from inadequate sampling of coefficient ratios.
+
+## 310.14.1 · Exact ordering of weight ratios
+
+**Proof.** The comparison is transitive through every nonzero intermediate weight. Both orientations of a price trade reduce to the same order relation.
+
+**Evidence.** The 20,808 controls include 743 ties, including the zero-weight arithmetic controls.
+[Derivation and limits](ReservationWeightOrder.md).
+
+**Next.** Construct a finite list of possible witnesses for any proposed point.
+
+## 310.14.2 · A finite certificate for arbitrary rational weights
+
+**Proof.** Any supporting pair admits a nonzero candidate no higher in ratio that dominates all necessary lower bounds.
+
+**Evidence.** The controls recover witnesses for all 5,188 sampled optimal incidences.
+[Derivation and limits](ReservationWitnessWeights.md).
+
+**Next.** Verify the replacement witness against every competitor and characterize rejection.
+
+## 310.14.3 · Exact support without a coefficient cutoff
+
+**Proof.** Lean proves equivalence between the finite endpoint test and existential support over all coefficient pairs.
+
+**Evidence.** Across 93 efficient records, 87 were supported. The small grid missed 28 of these and six were genuinely unsupported.
+[Derivation and limits](ReservationSupportTest.md).
+
+**Next.** Lift the decision from the compact records to all legal schedules.
+
+## 310.15 · A support test over all legal histories
+
+**Proof.** The global support theorem uses the projection of arbitrary feasible policies to no-worse descriptors.
+
+**Evidence.** Among 106,497 efficient records at 16,383 ceilings, 7,848 are invisible to all allowed linear scores.
+[Derivation and limits](ReservationGlobalScores.md).
+
+**Next.** Integrate the retained policy into an executable decoder ring and test physical history semantics.

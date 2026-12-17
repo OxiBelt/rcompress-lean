@@ -1,0 +1,5 @@
+family,increase,targets,stops,attained,slackTotal,worstSlack
+double,2,257,32896,129,248,7
+fixed,1,257,32896,257,0,0
+fixed,3,257,32896,255,2,1
+fixed,31,257,32896,227,30,1

@@ -1,0 +1,5 @@
+# An exact constrained solver with no full table
+
+[ConstrainedOptimum](../RCompress/Algorithms/Reservation/ConstrainedOptimum.lean) first returns an empty policy at zero. For positive ceilings it applies the [threshold and price proof](ReservationConstraintAnswer.md). Uniqueness follows by turning the loss cap into an [additional cumulative budget](ReservationThresholdLaw.md) with a faithful offline curve. The reference table is a proof device and is absent from this candidate. Computing a single answer takes at most O(L(v)+1) growth and parent applications, plus the same order of output work under unit-cost arithmetic.
+
+[NUPlanStudy](../Experiments/NUPlanStudy.lean) compares with the dynamic program through 32,768 and checks rejection boundaries on larger horizons in [NUPlan](Data/NUPlan.csv). This procedure may still perform linear work for unit growth. A fixed multiplicative growth margin above one gives logarithmic depth. Reproduce with `lake exe GrowthFrontierStudy NUPlan | cmp - Research/Data/NUPlan.csv`.

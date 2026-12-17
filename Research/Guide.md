@@ -2542,3 +2542,43 @@ Each study gives its own model, scope and reproducible checks.
 - [The rounded rule is minimax](ReservationRoundedBill.md) derive the exact terminal bill of the unknown-stop policy at doubling.
 - [Known horizon and uncertain stopping compared directly](ReservationHorizon.md) certify the two cost endpoints over decoder-window controls.
 - [A successful greedy policy can lose on both costs](ReservationFlatReach.md) disprove unrestricted use of the largest-step shortcut.
+
+## The entire frontier of terminal writes and worst stopping excess
+
+- [One more slot of terminal demand](ReservationMarginal.md) define the price jump and prove exact natural subtraction.
+- [Price jumps greater than one](ReservationImages.md) characterize all jumps by membership in the maximum-growth image.
+- [Composing the two growth maps](ReservationIterate.md) invert k growth steps by composing the predecessor k times.
+- [All capacities with a large jump](ReservationJumpSet.md) identify D(x) ≥ k+1 by a repeated inverse-and-growth test.
+- [The least qualifying predecessor](ReservationPivot.md) compute a constrained parent by a composition of growth maps.
+- [One legal schedule per feasible jump threshold](ReservationCandidate.md) bound all candidate parents and their event count.
+- [Why the last allocation is decisive](ReservationPrefixBound.md) bound the earlier charges of a cheapest prefix by its next price jump.
+- [Exact excess at a chosen parent](ReservationLastExcess.md) compute the whole worst cost from the last price difference.
+- [Cheapest schedule under a stopping constraint](ReservationConstraintAnswer.md) reduce a caller's excess limit to a single jump requirement.
+- [An exact constrained solver with no full table](ReservationSolveBoth.md) handle every allowance, including zero ceilings and unattainable requests.
+- [Two-way Pareto characterization](ReservationEfficientPolicies.md) prove soundness and completeness against a nondominance definition that permits cost ties.
+- [One representative per efficient policy](ReservationCanonical.md) retain the last threshold using each predecessor.
+- [Strictly sorted cost pairs](ReservationOrder.md) bound the number of distinct efficient histories by the optimal event depth.
+- [A compact representation of the frontier](ReservationDescriptor.md) retain just the parent, total writes and excess at each point.
+- [Exact recovery of a selected policy](ReservationRetrieve.md) reconstruct the unique efficient history belonging to a descriptor.
+- [Dominating every admissible history](ReservationCover.md) project every possible schedule to a descriptor with neither objective worse.
+- [Minimum excess at a fixed terminal budget](ReservationReverseBudget.md) invert the frontier in the other direction.
+- [Joint feasibility through either frontier query](ReservationDuality.md) decide simultaneous bounds by scanning a single frontier.
+- [Binary growth as two shifts](ReservationShift.md) replace repeated ascent and descent by word-scale arithmetic.
+- [Index a policy without walking the chain](ReservationShiftIndex.md) calculate the constrained parent by a right shift and a left shift.
+- [How the next candidate moves](ReservationBitStep.md) read a successor jump from one bit of the shifted ceiling.
+- [A one-bit membership test](ReservationKeep.md) retain only the last threshold for each optimal predecessor.
+- [Direct extraction of all retained indices](ReservationMask.md) filter the index range by the interior bits of the ceiling.
+- [Interior bits count the skipped choices](ReservationInteriorBits.md) derive a counting identity for all nonempty binary horizons.
+- [A closed expression for the number of choices](ReservationCardinality.md) count efficient policies without enumerating them.
+- [Sharp frontier cardinality at every depth](ReservationExtrema.md) locate ceiling sizes requiring one versus all possible choices.
+- [Exact prices without inverse chains](ReservationFields.md) calculate all three descriptor fields by shifts and bit counts.
+- [Streaming efficient choices](ReservationQuote.md) emit a record precisely at a valid retained index.
+- [Answer an excess constraint directly](ReservationBudgetIndex.md) compute a single parent and terminal price even for noncanonical query indices.
+- [Index each event in a constrained policy](ReservationIndexEvent.md) return a chronological event with separate allowance and index validity.
+- [A universal marginal cost for a changed parent](ReservationMarginalPrice.md) derive how much each distinct transition costs independent of the absolute horizon.
+- [Exact exchange rates between efficient choices](ReservationAdjacent.md) derive both coordinate differences without evaluating intermediate paths.
+- [Efficient policies unreachable by weighted sums](ReservationUnsupported.md) exhibit efficient histories that cannot minimize any nonnegative nonzero rational combination of the costs.
+- [Exact ordering of weight ratios](ReservationWeightOrder.md) compare admissible score regions by cross multiplication.
+- [A finite certificate for arbitrary rational weights](ReservationWitnessWeights.md) replace the continuum of slopes by extreme lower endpoints.
+- [Exact support without a coefficient cutoff](ReservationSupportTest.md) decide whether some nonzero nonnegative rational weighting can select a point.
+- [A support test over all legal histories](ReservationGlobalScores.md) certify exactly which efficient choices a weighted score can reach.

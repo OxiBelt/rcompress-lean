@@ -1,0 +1,5 @@
+# Exact support without a coefficient cutoff
+
+[ExactSupport](../RCompress/Algorithms/Reservation/ExactSupport.lean) tests the [finite candidate list](ReservationWitnessWeights.md) against all records. The selected threshold still defeats every cheaper competitor by construction. For a dearer competitor with better excess, lowering the ratio preserves the original preference. If the proposed choice is better on both coordinates no threshold is needed. This proves completeness as well as soundness. With N choices this reference test uses at most N+1 candidate pairs and N comparisons each for a single query.
+
+[NVLinesStudy](../Experiments/NVLinesStudy.lean) compares the bounded grid with the exact test in [NVLines](Data/NVLines.csv). At 32,768 all fifteen choices are supported, although only seven occur in the grid. At 8,388,608 all twenty-three are supported. The two tested Brotli window controls each admit just their endpoints. These are conclusions about growth policies under factors 2, 3 and 4, independent of any empirical workload frequency. Reproduce with `lake exe GrowthWeightsStudy NVLines | cmp - Research/Data/NVLines.csv`.

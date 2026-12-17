@@ -1,0 +1,5 @@
+family,stride,queries,offImage,onImage,recursiveJumps,maximum
+binary,2,1024,513,511,255,10
+linear,1,1024,1,1023,1022,1024
+linear,3,1024,3,1021,1018,342
+linear,16,1024,16,1008,992,64

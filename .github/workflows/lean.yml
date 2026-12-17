@@ -3491,3 +3491,46 @@ jobs:
           .lake/build/bin/GrowthDirectStudy NTPower | cmp - Research/Data/NTPower.csv
           .lake/build/bin/GrowthDirectStudy NTWindow | cmp - Research/Data/NTWindow.csv
           .lake/build/bin/GrowthDirectStudy NTFailure | cmp - Research/Data/NTFailure.csv
+      - name: Compare CSV outputs from NUJump through NUCover
+        run: |
+          .lake/build/bin/GrowthJumpsStudy NUJump | cmp - Research/Data/NUJump.csv
+          .lake/build/bin/GrowthJumpsStudy NUStep | cmp - Research/Data/NUStep.csv
+          .lake/build/bin/GrowthJumpsStudy NUPower | cmp - Research/Data/NUPower.csv
+          .lake/build/bin/GrowthJumpsStudy NURecord | cmp - Research/Data/NURecord.csv
+          .lake/build/bin/GrowthJumpsStudy NURound | cmp - Research/Data/NURound.csv
+          .lake/build/bin/GrowthJumpsStudy NUParent | cmp - Research/Data/NUParent.csv
+          .lake/build/bin/GrowthJumpsStudy NUCost | cmp - Research/Data/NUCost.csv
+          .lake/build/bin/GrowthJumpsStudy NUActual | cmp - Research/Data/NUActual.csv
+          .lake/build/bin/GrowthJumpsStudy NUCap | cmp - Research/Data/NUCap.csv
+          .lake/build/bin/GrowthFrontierStudy NUPlan | cmp - Research/Data/NUPlan.csv
+          .lake/build/bin/GrowthFrontierStudy NUFront | cmp - Research/Data/NUFront.csv
+          .lake/build/bin/GrowthFrontierStudy NUList | cmp - Research/Data/NUList.csv
+          .lake/build/bin/GrowthFrontierStudy NUSize | cmp - Research/Data/NUSize.csv
+          .lake/build/bin/GrowthFrontierStudy NUMatch | cmp - Research/Data/NUMatch.csv
+          .lake/build/bin/GrowthFrontierStudy NURead | cmp - Research/Data/NURead.csv
+          .lake/build/bin/GrowthFrontierStudy NUCover | cmp - Research/Data/NUCover.csv
+      - name: Compare CSV outputs from NUShort through NVPair
+        run: |
+          .lake/build/bin/GrowthFrontierStudy NUShort | cmp - Research/Data/NUShort.csv
+          .lake/build/bin/GrowthFrontierStudy NUCases | cmp - Research/Data/NUCases.csv
+          .lake/build/bin/GrowthShiftStudy NVPower | cmp - Research/Data/NVPower.csv
+          .lake/build/bin/GrowthShiftStudy NVPivot | cmp - Research/Data/NVPivot.csv
+          .lake/build/bin/GrowthShiftStudy NVMove | cmp - Research/Data/NVMove.csv
+          .lake/build/bin/GrowthShiftStudy NVChange | cmp - Research/Data/NVChange.csv
+          .lake/build/bin/GrowthShiftStudy NVFilter | cmp - Research/Data/NVFilter.csv
+          .lake/build/bin/GrowthShiftStudy NVCount | cmp - Research/Data/NVCount.csv
+          .lake/build/bin/GrowthShiftStudy NVFormula | cmp - Research/Data/NVFormula.csv
+          .lake/build/bin/GrowthShiftStudy NVPeak | cmp - Research/Data/NVPeak.csv
+          .lake/build/bin/GrowthShiftStudy NVFinal | cmp - Research/Data/NVFinal.csv
+          .lake/build/bin/GrowthWeightsStudy NVTariff | cmp - Research/Data/NVTariff.csv
+          .lake/build/bin/GrowthWeightsStudy NVLookup | cmp - Research/Data/NVLookup.csv
+          .lake/build/bin/GrowthWeightsStudy NVPath | cmp - Research/Data/NVPath.csv
+          .lake/build/bin/GrowthWeightsStudy NVEdge | cmp - Research/Data/NVEdge.csv
+          .lake/build/bin/GrowthWeightsStudy NVPair | cmp - Research/Data/NVPair.csv
+      - name: Compare CSV outputs from NVWindow through NVTest
+        run: |
+          .lake/build/bin/GrowthWeightsStudy NVWindow | cmp - Research/Data/NVWindow.csv
+          .lake/build/bin/GrowthWeightsStudy NVSlope | cmp - Research/Data/NVSlope.csv
+          .lake/build/bin/GrowthWeightsStudy NVWitness | cmp - Research/Data/NVWitness.csv
+          .lake/build/bin/GrowthWeightsStudy NVLines | cmp - Research/Data/NVLines.csv
+          .lake/build/bin/GrowthWeightsStudy NVTest | cmp - Research/Data/NVTest.csv
