@@ -1930,3 +1930,15 @@ Each study gives its own model, scope and reproducible checks.
 - [Bounding retained bytes after all binding aliases](BrotliPalettePoolBudget.md) lifts a local raw-mask guard to the whole pool.
 - [A conditional 9,440-byte upper bound](BrotliPaletteCeiling.md) connects the actual row populations to a cap on distinct mask values.
 - [Full coverage of the 64-binding example](BrotliPaletteDeployment.md) executes the inspected and pooled packed layout with a byte budget.
+
+## Page-local label widths and a smaller index
+
+- [Directly addressing a page and its local ordinal](BrotliLabelSlices.md) partitions the word index into a quotient and a remainder.
+- [Exact coverage with no empty pages](BrotliLabelExtent.md) certifies the total length and the partially filled tail.
+- [Bounded label bytes for independent pages](BrotliLabelSlabs.md) checks the byte-addressed directory before any lookup.
+- [A three-byte descriptor for each label page](BrotliLabelWire.md) proves all optional reads and the physical size formula.
+- [Separating the support table from local ordinal widths](BrotliLabelPalette.md) makes a second dependent lookup recover the original mask value.
+- [Exactly when paging earns back the header](BrotliLabelBalance.md) accounts separately for saved field bits and additional alignment.
+- [The exact header returned at each position](BrotliLabelHeader.md) isolates the packed byte start and stride of every label page.
+- [When a page touches two label bytes](BrotliLabelTraffic.md) bounds the second stage of a random mask lookup.
+- [Choosing the zero label](BrotliLabelZero.md) characterizes the only pages whose ordinal payload can be skipped completely.

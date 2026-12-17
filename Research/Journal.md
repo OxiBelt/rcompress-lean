@@ -17431,3 +17431,84 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliPaletteDeployment.md).
 
 **Next.** Reduce label traffic by exploiting groups of consecutive equal or low-valued ordinals without losing random access.
+
+## 280 · Directly addressing a page and its local ordinal
+
+**Proof.** For positive period p and every index in range, page ⌊i/p⌋ and local position i modulo p recover the exact input label. The final page may be shorter.
+
+**Evidence.** The test compares 437,697 optional positions at thirteen page sizes, including two missing indices after every row.
+[Derivation and limits](BrotliLabelSlices.md).
+
+**Next.** Prove the assembled volume and give the smallest sufficient number of pages.
+
+## 280.01 · Exact coverage with no empty pages
+
+**Proof.** Flattening returns exactly the original labels. Each emitted page has between one and p items and their total count is N. A page budget K suffices exactly when N ≤ pK.
+
+**Evidence.** The 121 configurations reconstructed 774,982 labels, including sizes 32,767 and 32,768.
+[Derivation and limits](BrotliLabelExtent.md).
+
+**Next.** Show that independently packed label pages satisfy the resident directory bounds.
+
+## 280.02 · Bounded label bytes for independent pages
+
+**Proof.** For a row of labels below 256 the combined packed data occupies at most the original entry count. A positive page size and fewer than 65,536 entries guarantee representable offsets.
+
+**Evidence.** The 165 profiles include 65,536 labels at multiple widths. A full eight-bit payload at that size fails the offset guard, while a four-bit payload still fits.
+[Derivation and limits](BrotliLabelSlabs.md).
+
+**Next.** Connect each extracted page to the byte-level random access reader.
+
+## 280.03 · A three-byte descriptor for each label page
+
+**Proof.** The index reader returns the original label or failure on a missing position. The retained arrays cost three bytes per page plus the sum of rounded payload costs.
+
+**Evidence.** The study recovered 73,344 live labels, correctly handled 432 missing positions and rejected all attempted zero periods.
+[Derivation and limits](BrotliLabelWire.md).
+
+**Next.** Restore the paired mask behind each label at an arbitrary table order.
+
+## 280.04 · Separating the support table from local ordinal widths
+
+**Proof.** Any duplicate-free covering order supports exact recovery. The cost is the directory plus rounded ordinal fields plus a single packed table of mask values.
+
+**Evidence.** All 324,096 label and mask requests matched on 504 layouts. Among the fixed policies the frequency order at 64 entries per page used 2,063 bytes including mask values.
+[Derivation and limits](BrotliLabelPalette.md).
+
+**Next.** Derive the exact condition under which the directory earns back its cost.
+
+## 280.05 · Exactly when paging earns back the header
+
+**Proof.** Paging reduces retained size exactly when the gross bit saving plus original padding exceeds the directory bits plus the sum of page paddings.
+
+**Evidence.** Of 715 synthetic configurations, 59 improved and 153 saved field bits without a net reduction. One row saved 387 bits against 384 header bits yet ended in a tie.
+[Derivation and limits](BrotliLabelBalance.md).
+
+**Next.** Recover the actual header and isolate its per-lookup charge.
+
+## 280.06 · The exact header returned at each position
+
+**Proof.** The header encodes the byte length of all prior data and the precise field width of the current page. Fetching it spans exactly three bytes.
+
+**Evidence.** The 6,625 header checks include 2,221 zero-width pages and an aggregate 19,875 logical directory bytes read.
+[Derivation and limits](BrotliLabelHeader.md).
+
+**Next.** Bound the next field window and classify the zero-read case.
+
+## 280.07 · When a page touches two label bytes
+
+**Proof.** A page's declared width equals the true local maximum and cannot exceed the global width. Under sixteen labels a field touches at most two bytes and touches none exactly at stride zero.
+
+**Evidence.** With 64-word pages and frequency ordering, 9,056 of 13,504 entries required no label bytes. The other entries used 4,736 bytes, alongside 40,512 logical header bytes.
+[Derivation and limits](BrotliLabelTraffic.md).
+
+**Next.** Determine which symbol must occupy the first table entry to obtain zero-width pages.
+
+## 280.08 · Choosing the zero label
+
+**Proof.** A nonempty page has zero stride exactly when every selected value equals the first representative. The early return is equivalent to the normal lookup at every position.
+
+**Evidence.** Each most frequent value attained the highest zero-width coverage in the 105 standard row and period combinations tested. There were 500 choices of the first entry.
+[Derivation and limits](BrotliLabelZero.md).
+
+**Next.** Check whether frequency order is universally optimal even for this restricted objective.

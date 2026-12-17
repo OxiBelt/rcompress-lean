@@ -2912,3 +2912,14 @@ jobs:
           .lake/build/bin/PaletteSharingStudy MKLedger | cmp - Research/Data/MKLedger.csv
           .lake/build/bin/PaletteSharingStudy MKTier | cmp - Research/Data/MKTier.csv
           .lake/build/bin/PaletteSharingStudy MKAll | cmp - Research/Data/MKAll.csv
+      - name: Compare CSV outputs from MLBands through MLWord
+        run: |
+          .lake/build/bin/LabelPagesStudy MLBands | cmp - Research/Data/MLBands.csv
+          .lake/build/bin/LabelPagesStudy MLTotal | cmp - Research/Data/MLTotal.csv
+          .lake/build/bin/LabelPagesStudy MLCodec | cmp - Research/Data/MLCodec.csv
+          .lake/build/bin/LabelPagesStudy MLLoad | cmp - Research/Data/MLLoad.csv
+          .lake/build/bin/LabelPagesStudy MLMap | cmp - Research/Data/MLMap.csv
+          .lake/build/bin/LabelPagesStudy MLPrice | cmp - Research/Data/MLPrice.csv
+          .lake/build/bin/LabelPagesStudy MLFew | cmp - Research/Data/MLFew.csv
+          .lake/build/bin/LabelPagesStudy MLProbe | cmp - Research/Data/MLProbe.csv
+          .lake/build/bin/LabelPagesStudy MLWord | cmp - Research/Data/MLWord.csv

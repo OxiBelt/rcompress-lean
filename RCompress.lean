@@ -2013,3 +2013,12 @@ import RCompress.Formats.Brotli.Snapshots.PooledExecution
 import RCompress.Formats.Brotli.Snapshots.PooledCharge
 import RCompress.Formats.Brotli.Snapshots.PaletteCeiling
 import RCompress.Formats.Brotli.Snapshots.DataCensus
+import RCompress.Formats.Brotli.Snapshots.Pages.RowSlices
+import RCompress.Formats.Brotli.Snapshots.Pages.SliceBudget
+import RCompress.Formats.Brotli.Snapshots.Pages.BitSlabs
+import RCompress.Formats.Brotli.Snapshots.Pages.FieldDirectory
+import RCompress.Formats.Brotli.Snapshots.Pages.GroupedRow
+import RCompress.Formats.Brotli.Snapshots.Pages.PageCharge
+import RCompress.Formats.Brotli.Snapshots.Pages.SampleWindows
+import RCompress.Formats.Brotli.Snapshots.Pages.PageFootprint
+import RCompress.Formats.Brotli.Snapshots.Pages.ConstantRow
