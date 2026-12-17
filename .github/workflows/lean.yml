@@ -2611,3 +2611,21 @@ jobs:
           .lake/build/bin/LVLowerStudy | cmp - Research/Data/LVLower.csv
           .lake/build/bin/LVEqualStudy | cmp - Research/Data/LVEqual.csv
           .lake/build/bin/LVSwitchStudy | cmp - Research/Data/LVSwitch.csv
+      - name: Compare CSV outputs from LWScore through LWCost
+        run: |
+          .lake/build/bin/BrotliSearchStudy LWScore | cmp - Research/Data/LWScore.csv
+          .lake/build/bin/BrotliSearchStudy LWSparse | cmp - Research/Data/LWSparse.csv
+          .lake/build/bin/BrotliSearchStudy LWFrame | cmp - Research/Data/LWFrame.csv
+          .lake/build/bin/BrotliSearchStudy LWClass | cmp - Research/Data/LWClass.csv
+          .lake/build/bin/BrotliSearchStudy LWBank | cmp - Research/Data/LWBank.csv
+          .lake/build/bin/BrotliSearchStudy LWMask | cmp - Research/Data/LWMask.csv
+          .lake/build/bin/BrotliSearchStudy LWIndex | cmp - Research/Data/LWIndex.csv
+          .lake/build/bin/BrotliSearchStudy LWTight | cmp - Research/Data/LWTight.csv
+          .lake/build/bin/BrotliSearchStudy LWForward | cmp - Research/Data/LWForward.csv
+          .lake/build/bin/BrotliSearchStudy LWReverse | cmp - Research/Data/LWReverse.csv
+          .lake/build/bin/BrotliSearchStudy LWTable | cmp - Research/Data/LWTable.csv
+          .lake/build/bin/BrotliSearchStudy LWBack | cmp - Research/Data/LWBack.csv
+          .lake/build/bin/BrotliSearchStudy LWDual | cmp - Research/Data/LWDual.csv
+          .lake/build/bin/BrotliSearchStudy LWCode | cmp - Research/Data/LWCode.csv
+          .lake/build/bin/BrotliSearchStudy LWBrute | cmp - Research/Data/LWBrute.csv
+          .lake/build/bin/BrotliSearchStudy LWCost | cmp - Research/Data/LWCost.csv

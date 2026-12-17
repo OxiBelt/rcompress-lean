@@ -15271,3 +15271,147 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliReferenceOrderWitness.md).
 
 **Next.** Use the exact online mask algebra to search real transform entries in source order.
+
+## 265 · An exact interface for returning only the smallest address
+
+**Proof.** A result satisfying Minimum is absent exactly for an empty relation. A present result is a witness and no larger than any other witness. Monotone address transformations preserve the threshold property.
+
+**Evidence.** All 4,096 optional-score cases agreed with filtering and taking the minimum in both input orders.
+[Derivation and limits](BrotliSearchMinimum.md).
+
+**Next.** Give sparse directories the same specification for each key.
+
+## 265.01 · Sparse minimum positions with exact keys
+
+**Proof.** Each directory cell gives the minimum numeric value occurring with that key in the input rows. The occupied key set is exact and its cardinality cannot exceed the number of input rows.
+
+**Evidence.** A direct scan agreed with ordinary hashing and a deliberately constant hash on each of 10,240 queries, with input reversed for the latter.
+[Derivation and limits](BrotliSearchDirectory.md).
+
+**Next.** Determine the exact core required between fixed affixes.
+
+## 265.02 · Strip only disjoint prefix and suffix matches
+
+**Proof.** Peeling a target returns exactly the core whose concatenation with both affixes gives that target. Insufficient space rejects.
+
+**Evidence.** The 57,375 binary target and affix combinations included 142 simultaneous prefix and suffix hits that improperly overlapped.
+[Derivation and limits](BrotliSearchAffixes.md).
+
+**Next.** Classify actions independently of the varying parameter.
+
+## 265.03 · Factor transforms by affix, action and output extent
+
+**Proof.** Rebuilding a transform from its class and field returns the original. The output length depends only on the class and original word length. Matching factors through exact affix removal.
+
+**Evidence.** The 1,184 cases covered all 23 shared operation numbers, lengths zero through 31 and both legal and out-of-range internal shift values.
+[Derivation and limits](BrotliSearchFamily.md).
+
+**Next.** Partition actual arrays while preserving the numeric position of each transform.
+
+## 265.04 · Organize real transform arrays without changing ranks
+
+**Proof.** Membership in the class rows is equivalent to having the corresponding classified transform at the original rank. Shapes are unique and the total number of rows equals the array size.
+
+**Evidence.** All 121 built-in entries formed separate classes. Eight 255-entry shift banks ranged from one class to 255 and recovered each rank exactly once.
+[Derivation and limits](BrotliSearchPartition.md).
+
+**Next.** Transpose parameter membership so that a source-word probe can address a single table cell.
+
+## 265.05 · Transpose 67,714 decision masks into four writes per field
+
+**Proof.** A parameter belongs to exactly four masks. Their distinct codes are the unrestricted row, low-seven residue, low-eleven residue and singleton. These codes characterize membership in both directions.
+
+**Evidence.** The full 65,536-field run produced 262,144 writes. Each low-seven key had 512 owners, each low-eleven key 32 and each exact key one.
+[Derivation and limits](BrotliSearchSelectors.md).
+
+**Next.** Build an index that stores just the least owner of each query.
+
+## 265.06 · The earliest matching transform in one logical lookup
+
+**Proof.** The cell addressed by the word and core mask gives the exact least successful rank. Construction emits four postings per row and occupancy is at most that count.
+
+**Evidence.** All 677,140 queries over ten banks agreed with direct filtering and minimization. The two 255-entry banks used 639 and 35 occupied keys.
+[Derivation and limits](BrotliSearchPostings.md).
+
+**Next.** Derive a sharp upper bound on the number of stored keys.
+
+## 265.07 · A sharp sparse-directory size at every admissible rank count
+
+**Proof.** For nonempty classes with n ≤ 255 rows the maximum is 1 + min(n,128) + 2n. The empty class stores zero. Consecutive fields attain the bound for every such n.
+
+**Evidence.** All 256 sizes matched the formula. At 255 rows consecutive fields required 639 keys, stride 128 required 273, stride 2048 required 35 and repetition required four.
+[Derivation and limits](BrotliSearchSpace.md).
+
+**Next.** Use the rank index to avoid the word by transform product.
+
+## 265.08 · Search by source word with a common rank directory
+
+**Proof.** The minimum rank compatible with each word yields the same minimum mixed-radix address as evaluating every word and rank pair. The statement includes empty banks, repeated fields and noncontiguous ranks.
+
+**Evidence.** All 2,160 queries matched, with 400 successes. The model counts 20,880 directory queries and 1,900,080 explicit pair evaluations on the same cases.
+[Derivation and limits](BrotliSearchByWord.md).
+
+**Next.** Invert the search when the word population exceeds the number of ranks.
+
+## 265.09 · Request the missing original phase directly
+
+**Proof.** A stored source key equals the computed request exactly when that rank's action produces the desired core. A source key consists of the projected bytes and a value below 2^21.
+
+**Evidence.** All 786,432 parameter queries recovered the source descriptor. Signed negation failed once on each of three wide cases.
+[Derivation and limits](BrotliSearchByPhase.md).
+
+**Next.** Store the first position for every source key and bound its footprint.
+
+## 265.1 · A sparse word directory with a byte charge
+
+**Proof.** Each query returns the smallest position yielding the requested core under the given parameter. A uniform population of W words of length n has at most W entries and at most Wn stored key bytes before metadata.
+
+**Evidence.** Across 13,504 built-in words per family, both shift modes kept 122,784 string bytes each. Omitting four final bytes collapsed 5,223 entries and retained 57,127 bytes.
+[Derivation and limits](BrotliSearchPositions.md).
+
+**Next.** Use the inverse lookup to score every transform without scanning all words.
+
+## 265.11 · Reverse the loops and preserve the smallest global ID
+
+**Proof.** For every input bank, family, rank list and core, the rank-driven answer equals both the word-driven answer and the explicit product. An earlier rank dominates every later one at fixed population.
+
+**Evidence.** The three methods agreed on 1,350 queries. There were 675 successes, with 439 earlier IDs than the generating example. The logical counts were 6,750 rank probes, 763,200 word probes and 3,816,000 direct pairs.
+[Derivation and limits](BrotliSearchByRank.md).
+
+**Next.** Choose the direction independently for each class and strip affixes just once.
+
+## 265.12 · Choose a direction independently per transform class
+
+**Proof.** For each class the compiled query succeeds precisely on the minimum address satisfying both affixes and the actual transform. Combining class answers retains the minimum of all successful occurrences.
+
+**Evidence.** All three policies agreed on 8,415 queries over eleven populations and one 255-entry bank. At size 32 the smaller-side rule used both directions.
+[Derivation and limits](BrotliSearchPlan.md).
+
+**Next.** Connect the compiled query to the declarative dictionary semantics.
+
+## 265.13 · A complete minimum-ID search for one dictionary and length
+
+**Proof.** For any dictionary, base length and policy, the result is absent exactly when every direct get fails to yield the target. A returned ID is in range, decodes to the requested bytes and is the first such ID.
+
+**Evidence.** Every one of the 21,930 positions across four serialized 255-recipe files recovered an equal or smaller matching address. These included 1,548 empty outputs and 13,883 earlier aliases.
+[Derivation and limits](BrotliSearchDictionary.md).
+
+**Next.** Compare the whole optimized search with a completely independent ascending-ID implementation.
+
+## 265.14 · An oracle in the original address order
+
+**Proof.** The adaptive search is extensionally equal to finding the first original numeric ID whose dictionary get returns the target. The direct comparison count is bounded by dictionary capacity and reaches it on a miss.
+
+**Evidence.** The 126 built-in queries consumed 4,103,028 direct get attempts in the ascending reference scan. The 21 absent targets alone account for 1,633,984.
+[Derivation and limits](BrotliSearchOriginalScan.md).
+
+**Next.** Derive a tight probe budget for the prepared plans and test it independently.
+
+## 265.15 · The best directory-probe budget for the two join directions
+
+**Proof.** Charging one per directory probe, choosing the smaller side independently minimizes the sum over classes. It is bounded by the number of ranks and by population times class count. Removing affix misses cannot increase it.
+
+**Evidence.** On the five-class fixture at population 64 the minimum was 191, versus 320 word-driven or 255 rank-driven probes. All 32 assignments were checked. The six-class grid checked all 64.
+[Derivation and limits](BrotliSearchProbes.md).
+
+**Next.** Include table construction, shared projections, physical key length and query frequency before selecting a policy.

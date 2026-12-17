@@ -1,0 +1,9 @@
+count,rows,empty,firstMinimum,ordered
+0,512,512,0,true
+1,512,270,242,true
+2,512,235,195,true
+4,512,94,108,true
+16,512,73,20,true
+64,512,73,8,true
+128,512,73,4,true
+255,512,73,3,true

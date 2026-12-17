@@ -1651,3 +1651,22 @@ Each study gives its own model, scope and reproducible checks.
 - [Lower bounds conditional on a context map](BrotliReferenceMappedBounds.md) adds a compulsory 64 bytes to both dictionary minima.
 - [Achieve both bounds with a nonconstant map](BrotliReferenceMapped.md) tests the same payload on full and context-specialized files.
 - [A lookup that no map-free source can preserve across contexts](BrotliReferenceOrderWitness.md) proves a sharp limitation of single-context specialization.
+
+## Bidirectional search of Shared Brotli dictionary words
+
+- [An exact interface for returning only the smallest address](BrotliSearchMinimum.md) retains every threshold decision while discarding later hits.
+- [Sparse minimum positions with exact keys](BrotliSearchDirectory.md) supports repeated fields and duplicate words.
+- [Strip only disjoint prefix and suffix matches](BrotliSearchAffixes.md) preserves the distinction between a missing and an empty core.
+- [Factor transforms by affix, action and output extent](BrotliSearchFamily.md) turns shared shifts into reusable classes.
+- [Organize real transform arrays without changing ranks](BrotliSearchPartition.md) keeps every original position including duplicate operations.
+- [Transpose 67,714 decision masks into four writes per field](BrotliSearchSelectors.md) derives a compact posting rule.
+- [The earliest matching transform in one logical lookup](BrotliSearchPostings.md) avoids candidate expansion for each base word.
+- [A sharp sparse-directory size at every admissible rank count](BrotliSearchSpace.md) bounds occupied keys and supplies matching constructions.
+- [Search by source word with a common rank directory](BrotliSearchByWord.md) removes the inner loop over transform ranks.
+- [Request the missing original phase directly](BrotliSearchByPhase.md) solves the inverse without invoking a signed inverse transformation.
+- [A sparse word directory with a byte charge](BrotliSearchPositions.md) prepares one family for rank-driven search.
+- [Reverse the loops and preserve the smallest global ID](BrotliSearchByRank.md) proves the symmetry of both directory searches.
+- [Choose a direction independently per transform class](BrotliSearchPlan.md) supports arbitrary policies with the same exact answer.
+- [A complete minimum-ID search for one dictionary and length](BrotliSearchDictionary.md) connects both optimized loops to the original static word relation.
+- [An oracle in the original address order](BrotliSearchOriginalScan.md) checks early termination and impossible targets.
+- [The best directory-probe budget for the two join directions](BrotliSearchProbes.md) bounds prepared queries by 255 probes per dictionary and base length.
