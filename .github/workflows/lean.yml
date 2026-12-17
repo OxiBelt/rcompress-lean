@@ -2829,3 +2829,14 @@ jobs:
           .lake/build/bin/SharedPoolStudy MHPlan | cmp - Research/Data/MHPlan.csv
           .lake/build/bin/SharedPoolStudy MHMatch | cmp - Research/Data/MHMatch.csv
           .lake/build/bin/SharedPoolStudy MHFrame | cmp - Research/Data/MHFrame.csv
+      - name: Compare CSV outputs from MHCharge through MHObject
+        run: |
+          .lake/build/bin/SharedReuseStudy MHCharge | cmp - Research/Data/MHCharge.csv
+          .lake/build/bin/SharedReuseStudy MHMin | cmp - Research/Data/MHMin.csv
+          .lake/build/bin/SharedReuseStudy MHAlias | cmp - Research/Data/MHAlias.csv
+          .lake/build/bin/SharedReuseStudy MHOp | cmp - Research/Data/MHOp.csv
+          .lake/build/bin/SharedReuseStudy MHFlags | cmp - Research/Data/MHFlags.csv
+          .lake/build/bin/SharedReuseStudy MHInspect | cmp - Research/Data/MHInspect.csv
+          .lake/build/bin/SharedReuseStudy MHRange | cmp - Research/Data/MHRange.csv
+          .lake/build/bin/SharedReuseStudy MHSelect | cmp - Research/Data/MHSelect.csv
+          .lake/build/bin/SharedReuseStudy MHObject | cmp - Research/Data/MHObject.csv

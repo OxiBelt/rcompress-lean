@@ -1946,3 +1946,12 @@ import RCompress.Formats.Shared.Masks.WordKeys
 import RCompress.Formats.Shared.Masks.SourcePool
 import RCompress.Formats.Shared.Masks.StagedBindings
 import RCompress.Formats.Shared.Masks.FrameDecoder
+import RCompress.Formats.Shared.Masks.SlotLedger
+import RCompress.Formats.Shared.Masks.CoverLowerBound
+import RCompress.Formats.Shared.Masks.ReuseIdentity
+import RCompress.Formats.Shared.Masks.ActiveBindings
+import RCompress.Formats.Shared.Masks.ActiveTable
+import RCompress.Formats.Shared.Masks.InspectionBill
+import RCompress.Formats.Shared.Masks.InspectionRange
+import RCompress.Formats.Shared.Masks.ActivationRule
+import RCompress.Formats.Shared.Masks.MaskCampaign

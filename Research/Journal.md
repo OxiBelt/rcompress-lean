@@ -16828,3 +16828,84 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliMaskInstallation.md).
 
 **Next.** Relate actual array lengths to the aggregate charge and find a lower bound.
+
+## 276.08 · From real arrays to a slot ledger
+
+**Proof.** Summing the lengths of all actual UInt64 rows gives the sum of the clipped prefix counts at the aggregated capacities. Each per-source charge is monotone and at most 28 times its cap.
+
+**Evidence.** The 112 pool configurations agreed with the analytic charge at both layouts, including a cap of 2,048 on the built-in row family.
+[Derivation and limits](BrotliMaskLedger.md).
+
+**Next.** Allow different caps at every individual length when proving the lower bound.
+
+## 276.09 · A least matrix of prefix capacities
+
+**Proof.** Every feasible matrix must contain at least the clipped maximum at each name and length. The constructed pool realizes that bound in every cell and in total.
+
+**Evidence.** The exact small oracle tried 291,600 matrices for 1,296 request profiles. Of 7,744 feasible candidates, precisely 1,296 were minimizing witnesses.
+[Derivation and limits](BrotliMaskCoverage.md).
+
+**Next.** Derive a closed accounting identity for the overlap eliminated by pooling.
+
+## 276.1 · Exactly which entries pooling saves
+
+**Proof.** Summing the overlaps with the largest later need for the same key gives the precise difference between separate and pooled slots. File-derived requests under cap K retain at most 1,792K entries.
+
+**Evidence.** The 168 scenarios compare one to 64 word names, four policies and six binding counts. All identities held in both forward and reverse order.
+[Derivation and limits](BrotliMaskOverlap.md).
+
+**Next.** Suppress requests whose transform lists cannot use a stored mask.
+
+## 276.11 · Excluding inactive transform groups
+
+**Proof.** Eligibility is equivalent to the existence of an all-unit transform. For any ineligible binding the execution is independent of its mask array. Filtering cannot increase storage or lower requested active coverage.
+
+**Evidence.** Nine mixed-list workloads gave 2,248 rank probes. The final workload retained 336 entries after filtering and 2,016 before.
+[Derivation and limits](BrotliMaskActive.md).
+
+**Next.** Avoid rescanning a repeated transform list for each binding.
+
+## 276.11.1 · Caching transform eligibility by selector
+
+**Proof.** The transform-name table has at most 65 entries. Every referenced flag agrees with a fresh eligibility scan and every binding obtains the original filtered request.
+
+**Evidence.** The study checked 80 arrangements of group counts, binding lengths and strides, including the built-in fallback and completely unused groups.
+[Derivation and limits](BrotliMaskEligibility.md).
+
+**Next.** Account for predicate evaluations saved by the grouped inspector.
+
+## 276.11.2 · An exact count of avoided predicate checks
+
+**Proof.** The logical scan returns the eligibility predicate and uses at most the array length in tests. Grouped work plus the tests at every repeated occurrence equals direct work.
+
+**Evidence.** The 100 workloads range from zero bindings to 64 and from immediate matches to total misses. One shared 255-entry array saved between 63 and 16,065 tests at 64 bindings.
+[Derivation and limits](BrotliMaskInspections.md).
+
+**Next.** Bound the savings from selector counts and lengths before reading transform contents.
+
+## 276.11.21 · A savings interval without inspecting transforms
+
+**Proof.** A nonempty group needs at least one predicate evaluation and at most its length. Applying those counts just to repeated occurrences bounds the saving of grouping.
+
+**Evidence.** Across 20 group-size configurations and 1,112 possible first-hit locations, both endpoints were attained in every configuration.
+[Derivation and limits](BrotliMaskForecast.md).
+
+**Next.** Choose an inspection strategy under a stated additional indexing charge.
+
+## 276.11.3 · A minimax decision on whether to index
+
+**Proof.** The direct and grouped strategies have exact worst regret on the forecast interval. The dispatcher minimizes that bound and produces the same filtered plan on either branch.
+
+**Evidence.** The independent sweep tried 331,576 possible savings across 336 configurations. The minimax rule selected grouped inspection 48 times under the supplied charges.
+[Derivation and limits](BrotliMaskDecision.md).
+
+**Next.** Demonstrate both choices on one valid maximum-multiplicity dictionary file.
+
+## 276.12 · A valid 64-way mask-sharing example
+
+**Proof.** The 64 bindings select the same built-in words and 255 custom Shift transforms. The chosen demand is independent of inspection charge. A full prefix uses 13,504 pooled slots and 864,256 separate slots.
+
+**Evidence.** The 1,414-byte dictionary round-tripped and all 15,360 references matched the original interpreter. Short output budgets were rejected. Direct inspection handled 5,120 cases and grouped inspection handled 10,240.
+[Derivation and limits](BrotliMaskWitness.md).
+
+**Next.** Study the exact information required for the two correlated masks within each stored entry.

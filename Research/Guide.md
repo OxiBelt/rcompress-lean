@@ -1854,3 +1854,12 @@ Each study gives its own model, scope and reproducible checks.
 - [One physical bank per requested name](BrotliMaskPool.md) avoids building masks for names with zero demand.
 - [Sharing rows and preserving every occurrence](BrotliMaskBinding.md) allows a different requested cap for each occurrence of a binding.
 - [Full decoding after source pooling](BrotliMaskInstallation.md) proves exact stream behavior even when a policy requests no masks.
+- [From real arrays to a slot ledger](BrotliMaskLedger.md) accounts for retained mask payload before the bindings reference it.
+- [A least matrix of prefix capacities](BrotliMaskCoverage.md) proves optimality even against layouts with independently chosen row lengths.
+- [Exactly which entries pooling saves](BrotliMaskOverlap.md) charges every repeated prefix once against the remaining requests.
+- [Excluding inactive transform groups](BrotliMaskActive.md) omits reservations that can never provide a whole-word mask hit.
+- [Caching transform eligibility by selector](BrotliMaskEligibility.md) checks only referenced transform groups and returns exactly the direct filtered plan.
+- [An exact count of avoided predicate checks](BrotliMaskInspections.md) isolates the benefit of inspecting each referenced transform group once.
+- [A savings interval without inspecting transforms](BrotliMaskForecast.md) proves upper and lower forecasts from group sizes alone.
+- [A minimax decision on whether to index](BrotliMaskDecision.md) bounds regret under explicit per-workload setup charges.
+- [A valid 64-way mask-sharing example](BrotliMaskWitness.md) connects the storage identity and adaptive inspection to full file and stream replay.
