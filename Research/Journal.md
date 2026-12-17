@@ -18918,3 +18918,84 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](BrotliRootStandard.md).
 
 **Next.** Keep the measured per-row choices separate from the synthetic counterexamples and from a future native evaluation.
+
+## 290 · Observable history at the DEFLATE window
+
+**Proof.** Two retained histories agree exactly when all backward positions within the window agree as optional bytes. This suffices for equality of both raw readers at every budget.
+
+**Evidence.** 145,161 comparisons on binary histories through length six agreed with position-wise inspection.
+[Derivation and limits](ZlibPresetLanguage.md).
+
+**Next.** Construct a legal input exposing any position that differs.
+
+## 290.01 · A separating token at every legal distance
+
+**Proof.** For any distance from one through 32,768, both tree rules parse the same single-copy token. Its raw size lies between three and five bytes.
+
+**Evidence.** All 32,768 distances were reparsed. Sixteen probes used three bytes, 4,080 used four and 28,672 used five.
+[Derivation and limits](ZlibPresetProbe.md).
+
+**Next.** Recover the initiating byte and the presence of history from that block.
+
+## 290.02 · Reading one backward position through a legal block
+
+**Proof.** For a position inside a legal window, reading the first byte of the three-byte result is exactly the corresponding optional history byte. This holds even for distances one and two.
+
+**Evidence.** 15,555 executions included 4,302 overlapping successes, 3,510 unavailable positions inside the window and 2,295 distances outside it.
+[Derivation and limits](ZlibPresetObservation.md).
+
+**Next.** Derive the byte budget needed to make each position observable.
+
+## 290.02.1 · Exact byte tiers for fixed distance probes
+
+**Proof.** A three-byte probe reaches distances through 16, four reaches 4,096 and five reaches 32,768. Below three bytes no probe can be emitted. A smaller window further limits reach.
+
+**Evidence.** 456,960 distance and input-budget checks over the eight advertised windows matched the predicted initial intervals.
+[Derivation and limits](ZlibPresetTiers.md).
+
+**Next.** Prove that alternative tokens and blocks cannot exceed these thresholds.
+
+## 290.02.2 · A lower bound on every fixed copy
+
+**Proof.** Every fixed copy costs at least as many bits as length three at the same distance. If the token plus framing fits, its distance is bounded by both the wire tier and the declared window.
+
+**Evidence.** All 256 legal lengths at 21 boundary distances were emitted. The 5,376 cases respected the lower bound.
+[Derivation and limits](ZlibPresetFixedCost.md).
+
+**Next.** Transport the entire fixed block and deal with the other block types.
+
+## 290.02.3 · Short-block substitution through all block types
+
+**Proof.** One block within a byte budget preserves its interpretation under replacement of the predicted suffix. Both supported tree policies are covered.
+
+**Evidence.** Forty-four compressed and mixed wires were checked under each tree rule, including a five-byte external suffix.
+[Derivation and limits](ZlibPresetBlockTransfer.md).
+
+**Next.** Extend the result to arbitrary multi-block words and short output budgets.
+
+## 290.02.4 · An input and output budget for the full raw language
+
+**Proof.** At output credit below three no preset bytes are needed. Otherwise the minimum of advertised window and input tier is sufficient. The one-shot reader agrees on all inputs up to the budget.
+
+**Evidence.** 339,520 cases agreed, including 339,164 rejections and 26 successful results with trailing bytes.
+[Derivation and limits](ZlibPresetRawBudget.md).
+
+**Next.** Prove that no smaller view preserves the full budgeted language.
+
+## 290.03 · Every visible difference has a small witness
+
+**Proof.** A difference strictly within budgeted reach yields a legal witness on at least one side and no interpretation of that same wire and result on the other.
+
+**Evidence.** Twenty-four boundary positions distinguished a missing byte and a changed value. The CSV contains the complete raw test words.
+[Derivation and limits](ZlibPresetSeparator.md).
+
+**Next.** Derive the exact equivalence relation and a bounded complete test set.
+
+## 290.04 · Five raw bytes and three output bytes suffice
+
+**Proof.** For any window through 32,768 the exact raw language and the executable suffix reader agree for all capped inputs precisely when their budgeted suffixes agree. Full equivalence is equivalent to the five-byte, three-output-credit case.
+
+**Evidence.** The finite separating family and direct retained histories agreed in 1,032,256 comparisons on short binary histories.
+[Derivation and limits](ZlibPresetFiniteBasis.md).
+
+**Next.** Lift the criterion through both zlib integrity fields.

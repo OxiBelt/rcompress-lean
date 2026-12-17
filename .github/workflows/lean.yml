@@ -3068,3 +3068,14 @@ jobs:
           .lake/build/bin/RootCostStudy MTMeter | cmp - Research/Data/MTMeter.csv
           .lake/build/bin/RootCostStudy MTTrade | cmp - Research/Data/MTTrade.csv
           .lake/build/bin/RootCostStudy MTBench | cmp - Research/Data/MTBench.csv
+      - name: Compare CSV outputs from NAView through NAIff
+        run: |
+          .lake/build/bin/PresetReachStudy NAView | cmp - Research/Data/NAView.csv
+          .lake/build/bin/PresetReachStudy NAFixed | cmp - Research/Data/NAFixed.csv
+          .lake/build/bin/PresetReachStudy NAGet | cmp - Research/Data/NAGet.csv
+          .lake/build/bin/PresetReachStudy NARadius | cmp - Research/Data/NARadius.csv
+          .lake/build/bin/PresetReachStudy NACost | cmp - Research/Data/NACost.csv
+          .lake/build/bin/PresetReachStudy NAStep | cmp - Research/Data/NAStep.csv
+          .lake/build/bin/PresetReachStudy NARaw | cmp - Research/Data/NARaw.csv
+          .lake/build/bin/PresetReachStudy NADiff | cmp - Research/Data/NADiff.csv
+          .lake/build/bin/PresetReachStudy NAIff | cmp - Research/Data/NAIff.csv

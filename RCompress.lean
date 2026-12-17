@@ -2178,3 +2178,12 @@ import RCompress.Formats.Brotli.Snapshots.Order.MaskTotals
 import RCompress.Formats.Brotli.Snapshots.Order.GatherLedger
 import RCompress.Formats.Brotli.Snapshots.Order.GatherTrade
 import RCompress.Formats.Brotli.Snapshots.Order.MaskFrontiers
+import RCompress.Formats.Zlib.Preset.ExposedHistory
+import RCompress.Formats.Zlib.Preset.ProbeWire
+import RCompress.Formats.Zlib.Preset.FirstObservation
+import RCompress.Formats.Zlib.Preset.ProbeThreshold
+import RCompress.Formats.Zlib.Preset.ProbeLower
+import RCompress.Formats.Zlib.Preset.BoundedCopy
+import RCompress.Formats.Zlib.Preset.ShortStreams
+import RCompress.Formats.Zlib.Preset.HistorySeparation
+import RCompress.Formats.Zlib.Preset.UniversalReplacement

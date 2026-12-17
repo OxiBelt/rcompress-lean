@@ -2124,3 +2124,15 @@ Each study gives its own model, scope and reproducible checks.
 - [Charging actual admitted candidates](BrotliRootMeter.md) instruments the live cursor without changing its decisions.
 - [A gather frontier for one realized workload](BrotliRootFrontier.md) keeps both memory and work in the constrained oracle.
 - [Complete gather charges on the standard dictionary](BrotliRootStandard.md) checks exact immediate traffic and per-row descriptor peaks on every supported prefix.
+
+## Exact preset equivalence for bounded DEFLATE and zlib
+
+- [Observable history at the DEFLATE window](ZlibPresetLanguage.md) defines preset substitution by equality of accepted wire and output pairs.
+- [A separating token at every legal distance](ZlibPresetProbe.md) encodes the shortest possible copy in a final fixed block.
+- [Reading one backward position through a legal block](ZlibPresetObservation.md) proves the byte observation including overlap and missing history.
+- [Exact byte tiers for fixed distance probes](ZlibPresetTiers.md) identifies the boundaries between three, four and five bytes.
+- [A lower bound on every fixed copy](ZlibPresetFixedCost.md) compares a legal match of any length to the minimum witness at its distance.
+- [Short-block substitution through all block types](ZlibPresetBlockTransfer.md) combines fixed token bounds, a dynamic declaration floor and stored-block independence.
+- [An input and output budget for the full raw language](ZlibPresetRawBudget.md) preserves every block sequence, failure and unused byte suffix.
+- [Every visible difference has a small witness](ZlibPresetSeparator.md) proves the converse by using an actual separating DEFLATE word.
+- [Five raw bytes and three output bytes suffice](ZlibPresetFiniteBasis.md) proves a finite complete basis for universal history replacement.
