@@ -2660,3 +2660,22 @@ Each study gives its own model, scope and reproducible checks.
 - [Count the arrays transferred between blocks](ReservationFrameTraffic.md) extracts a successful execution trace and bounds its cumulative charges.
 - [Decode independent Zstandard vectors with and without a content size](ReservationFrameSamples.md) checks fixed external inputs including a three-block stream under two headers.
 - [Compose independently scheduled frame series](ReservationFrameSeries.md) preserves heterogeneous strategy choices and arbitrary packetization under a common wire policy.
+
+## Scheduled rolling history for ordinary and Shared Brotli
+
+- [Retain delivered bytes under a fixed Brotli budget](ReservationGrowPrior.md) connects scheduled cells to logical history and both context bytes.
+- [Cross a dictionary boundary with spare ring cells](ReservationGrowCross.md) preserves the split between a shared source, earlier output and self-overlap.
+- [Preserve recent distances and transformed words](ReservationGrowEffects.md) proves that committing a prepared effect preserves the full alignment relation.
+- [Commit one batch at an output boundary](ReservationGrowFlush.md) returns a fresh controller and bank while preserving history and delivered length.
+- [Retire Brotli history at terminal syntax](ReservationGrowRetire.md) proves when history, recent distances and pending reservations may all be dropped.
+- [Create a schedule from the parsed window](ReservationGrowEnter.md) starts the controller once and carries the same schedule through later syntax states.
+- [Read coded instructions without reconstructing the prefix](ReservationGrowInstructions.md) establishes context, command and bit-remainder agreement for scheduled banks.
+- [Match every Brotli parser step and progress gate](ReservationGrowSteps.md) transports complete rolling transitions to the independent resumption semantics.
+- [Terminate the scheduled packet pump](ReservationGrowPump.md) proves a strict decrease for every recursive read and gates tentative output by credit.
+- [Separate end-of-block syntax from accepted fill](ReservationGrowPadding.md) gives a one-byte counterexample to accepting terminal syntax alone.
+- [Release terminal history without losing the final decision](ReservationGrowDeliver.md) combines scheduled batch transfer with terminal retirement in one delivery operation.
+- [Bound live ring cells and schedule metadata](ReservationGrowSpace.md) separates output-history capacity, logical occupancy, controller metadata and private output.
+- [Fuse an output consumer with the scheduled decoder](ReservationGrowConsumer.md) allows a consumer to process delivered chunks without reassembling the full prefix.
+- [Recover exact Brotli streams across packet and strategy choices](ReservationGrowDecode.md) proves equality with the complete reader and exact recovery for any certified stream.
+- [Bind scheduled history to serialized Shared Brotli dictionaries](ReservationGrowPreset.md) preserves the dictionary grammar, table compilation and stream semantics.
+- [Recover every valid ordinary and extended window writer](ReservationGrowWindows.md) bounds the schedule independently of the advertised width when credit is smaller.

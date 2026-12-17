@@ -3610,3 +3610,21 @@ jobs:
           .lake/build/bin/ScheduledZstdStudy NZCost | cmp - Research/Data/NZCost.csv
           .lake/build/bin/ScheduledZstdStudy NZCases | cmp - Research/Data/NZCases.csv
           .lake/build/bin/ScheduledZstdStudy NZStream | cmp - Research/Data/NZStream.csv
+      - name: Compare CSV outputs from OABank through OAStore
+        run: |
+          .lake/build/bin/GrowingBankStudy OABank | cmp - Research/Data/OABank.csv
+          .lake/build/bin/GrowingBankStudy OACopy | cmp - Research/Data/OACopy.csv
+          .lake/build/bin/GrowingBankStudy OACommit | cmp - Research/Data/OACommit.csv
+          .lake/build/bin/GrowingBankStudy OAFlush | cmp - Research/Data/OAFlush.csv
+          .lake/build/bin/GrowingBankStudy OAEnd | cmp - Research/Data/OAEnd.csv
+          .lake/build/bin/GrowingBankStudy OAState | cmp - Research/Data/OAState.csv
+          .lake/build/bin/GrowingBankStudy OARead | cmp - Research/Data/OARead.csv
+          .lake/build/bin/GrowingBankStudy OAHead | cmp - Research/Data/OAHead.csv
+          .lake/build/bin/GrowingStreamStudy OAPump | cmp - Research/Data/OAPump.csv
+          .lake/build/bin/GrowingStreamStudy OAGuard | cmp - Research/Data/OAGuard.csv
+          .lake/build/bin/GrowingStreamStudy OAFeed | cmp - Research/Data/OAFeed.csv
+          .lake/build/bin/GrowingStreamStudy OASpace | cmp - Research/Data/OASpace.csv
+          .lake/build/bin/GrowingStreamStudy OASplit | cmp - Research/Data/OASplit.csv
+          .lake/build/bin/GrowingStreamStudy OAWire | cmp - Research/Data/OAWire.csv
+          .lake/build/bin/GrowingStreamStudy OAShared | cmp - Research/Data/OAShared.csv
+          .lake/build/bin/GrowingStreamStudy OAStore | cmp - Research/Data/OAStore.csv

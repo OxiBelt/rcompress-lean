@@ -23105,3 +23105,147 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationFrameSeries.md).
 
 **Next.** Apply scheduled history to rolling Brotli while preserving context and source semantics.
+
+## 315 · Retain delivered bytes under a fixed Brotli budget
+
+**Proof.** For every aligned state, the bank reports the correct logical size. Every prior-byte lookup within the requested horizon agrees with the full history, including zero fill.
+
+**Evidence.** Across 3,456 states, 22,941 reads agreed. Spare cells were present in 404 states.
+[Derivation and limits](ReservationGrowPrior.md).
+
+**Next.** Separate the logical window from physical lookback in shared copies.
+
+## 315.01 · Cross a dictionary boundary with spare ring cells
+
+**Proof.** For history effects the scheduled tape supplies the whole source. For a shared reference the tape appends the dictionary head and then a scalar continuation at the same distance.
+
+**Evidence.** There were 4,680 ordinary probes and 9,072 shared probes, including 3,780 that continued beyond the dictionary slice.
+[Derivation and limits](ReservationGrowCross.md).
+
+**Next.** Transport the result through the prepared command interface.
+
+## 315.02 · Preserve recent distances and transformed words
+
+**Proof.** The proof covers insertion alone, ordinary copies, shared copies and transformed static words. Literal insertion precedes copy validation at its adjusted position.
+
+**Evidence.** All 24,192 effect queries agreed. They included 5,130 ordinary copies, 3,060 shared copies, 1,872 word lookups and 14,130 refusals.
+[Derivation and limits](ReservationGrowEffects.md).
+
+**Next.** Drain private output into the scheduled history at a packet cut.
+
+## 315.03 · Commit one batch at an output boundary
+
+**Proof.** A flush after the total size passes credit reestablishes the relation for the enlarged delivered prefix. The pending array becomes empty.
+
+**Evidence.** The 2,016 boundaries covered 141,750 delivered bytes and 353 capacity changes. Every suffix and charge matched the independent prefix calculation.
+[Derivation and limits](ReservationGrowFlush.md).
+
+**Next.** Avoid the entire transfer when the syntax has reached its terminal state.
+
+## 315.04 · Retire Brotli history at terminal syntax
+
+**Proof.** Both the full and retired terminal states refuse every further read. Retirement preserves delivered bytes through the external consumer and the bank's size.
+
+**Evidence.** All 480 terminal states retained zero cells after retirement, and 2,880 trailing-input probes produced no read step.
+[Derivation and limits](ReservationGrowRetire.md).
+
+**Next.** Keep the unread suffix until the separate end-fill test.
+
+## 315.05 · Create a schedule from the parsed window
+
+**Proof.** A relation covers start, header, payload, coded body and completion. It preserves produced size, demand and the secondary progress rank.
+
+**Evidence.** All 1,428 setup cases left the ring empty. Credit reduced the ceiling in 1,272 cases.
+[Derivation and limits](ReservationGrowEnter.md).
+
+**Next.** Prove the instruction reader correct with the new bank relation.
+
+## 315.06 · Read coded instructions without reconstructing the prefix
+
+**Proof.** Both literal contexts, recent distances and the coding description agree before the read. Successful and unsuccessful body steps correspond and successful steps leave identical bits.
+
+**Evidence.** Of 2,970 coded probes, 918 returned a step and 2,052 did not.
+[Derivation and limits](ReservationGrowInstructions.md).
+
+**Next.** Extend correspondence to every meta-block kind.
+
+## 315.07 · Match every Brotli parser step and progress gate
+
+**Proof.** A read returns corresponding states with the same suffix or both readers produce no step. The progress predicates agree after the transition.
+
+**Evidence.** Thirty-three prefix cases gave 65 successful steps and 33 pauses, including metadata and malformed trailing input.
+[Derivation and limits](ReservationGrowSteps.md).
+
+**Next.** Use the progress proof to justify a terminating pump.
+
+## 315.08 · Terminate the scheduled packet pump
+
+**Proof.** The first measure is residual credit plus remaining bits. Syntax rank breaks ties. A refused or non-progressing step leaves the previous cursor and input intact.
+
+**Evidence.** The 594 prefix and budget cases agreed with the resuming reader and repeated empty feeds preserved pending bytes and suffixes.
+[Derivation and limits](ReservationGrowPump.md).
+
+**Next.** Prove which terminal suffixes actually signal success.
+
+## 315.09 · Separate end-of-block syntax from accepted fill
+
+**Proof.** All pump exits correspond to resumption exits. A terminal state accepts exactly a suffix of fewer than eight zero bits.
+
+**Evidence.** Across 4,608 checks, 1,188 ended at terminal syntax and only 96 were accepted. The other 1,092 failed the suffix test.
+[Derivation and limits](ReservationGrowPadding.md).
+
+**Next.** Preserve the suffix and decision through ring retirement.
+
+## 315.1 · Release terminal history without losing the final decision
+
+**Proof.** Drain preserves the resumption relation and end decision, clears staged output and retires the queue and ring in a terminal state.
+
+**Evidence.** All 27 echo runs delivered both halves and finished with zero retained cells. All 81 additional-byte probes were refused.
+[Derivation and limits](ReservationGrowDeliver.md).
+
+**Next.** Bound the stored state in the presence of spare capacity and deferred growth.
+
+## 315.11 · Bound live ring cells and schedule metadata
+
+**Proof.** Every flow has at most twice the useful cells, capped by credit and the requested horizon. Serial peak and replacement writes have factors three and four. The queue is logarithmic.
+
+**Evidence.** The 168 drains covered seven echo sizes, three strategies and multiple cuts per run. Every terminal ring was empty.
+[Derivation and limits](ReservationGrowSpace.md).
+
+**Next.** Prove that an output consumer can replace a full delivered prefix.
+
+## 315.12 · Fuse an output consumer with the scheduled decoder
+
+**Proof.** Any consumer respecting byte concatenation returns the projection of the reference output on success and none on failure. Every ordered byte fold satisfies the law.
+
+**Evidence.** In 144 trials, counts and order-sensitive folds matched. Both late trailing-byte and short-credit controls failed as expected.
+[Derivation and limits](ReservationGrowConsumer.md).
+
+**Next.** Specialize to complete output arrays and count-only execution.
+
+## 315.13 · Recover exact Brotli streams across packet and strategy choices
+
+**Proof.** The output array and count-only specializations agree on success, length and refusal. Every certified stream recovers at adequate credit and fails below it.
+
+**Evidence.** Across 21 stored or coded inputs there were 381 exact recoveries and 381 count agreements. All 375 shortages and 381 extra-byte cases were refused.
+[Derivation and limits](ReservationGrowDecode.md).
+
+**Next.** Bind the same engine to a serialized Shared Brotli dictionary.
+
+## 315.14 · Bind scheduled history to serialized Shared Brotli dictionaries
+
+**Proof.** Success is equivalent to the bounded shared representation relation. An invalid serialized dictionary prevents stream execution.
+
+**Evidence.** Six transformed-word and six crossing-reference fixtures passed all 489 recoveries. All 489 insufficient-credit and 489 truncated-dictionary queries failed.
+[Derivation and limits](ReservationGrowPreset.md).
+
+**Next.** Test the full window range independently of the dictionary size mode.
+
+## 315.15 · Recover every valid ordinary and extended window writer
+
+**Proof.** Both the stored writer and the shared window writer return their input exactly at sufficient credit and refuse shortages. A window covering the allowance yields the schedule for that allowance alone.
+
+**Evidence.** All 1,632 positive and 1,224 short-credit checks passed across 68 width encodings. Ordinary mode refused all 636 probes of extended encodings.
+[Derivation and limits](ReservationGrowWindows.md).
+
+**Next.** Measure useful allocation tradeoffs against independent corpus vectors.

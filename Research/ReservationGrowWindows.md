@@ -1,0 +1,5 @@
+# Recover every valid ordinary and extended window writer
+
+[GrowingWindows](../RCompress/Algorithms/Reservation/GrowingWindows.lean) supplies the full stream witness from the stored writer or the legal-window theorem. The ordinary and extended width fields can describe windows many orders of magnitude larger than a short input. For such inputs, constructing a schedule from the smaller caller budget avoids scaling its length with the declared width.
+
+The original field still controls stream interpretation. The dictionary reader's large-prefix permission remains separate from enabling extended stream syntax. [OAStoreStudy](../Experiments/OAStoreStudy.lean) varies both settings, three strategies and four output lengths through an exponent of 62. At most seven plan entries were needed for the tested budgets in [OAStore](Data/OAStore.csv). The proof does not require physical allocation of a maximum-size input. Reproduce with `lake exe GrowingStreamStudy OAStore | cmp - Research/Data/OAStore.csv`.
