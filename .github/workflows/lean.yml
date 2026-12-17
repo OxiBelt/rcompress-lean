@@ -3015,3 +3015,20 @@ jobs:
           .lake/build/bin/ScreenTotalsStudy MQStandard | cmp - Research/Data/MQStandard.csv
           .lake/build/bin/ScreenTotalsStudy MQDeploy | cmp - Research/Data/MQDeploy.csv
           .lake/build/bin/ScreenTotalsStudy MQEvaluate | cmp - Research/Data/MQEvaluate.csv
+      - name: Compare CSV outputs from MRJoin through MRRows
+        run: |
+          .lake/build/bin/RangeMasksStudy MRJoin | cmp - Research/Data/MRJoin.csv
+          .lake/build/bin/RangeMasksStudy MRRange | cmp - Research/Data/MRRange.csv
+          .lake/build/bin/RangeMasksStudy MRCover | cmp - Research/Data/MRCover.csv
+          .lake/build/bin/RangeMasksStudy MRInit | cmp - Research/Data/MRInit.csv
+          .lake/build/bin/RangeMasksStudy MRStep | cmp - Research/Data/MRStep.csv
+          .lake/build/bin/RangeMasksStudy MRScan | cmp - Research/Data/MRScan.csv
+          .lake/build/bin/RangeMasksStudy MRTwin | cmp - Research/Data/MRTwin.csv
+          .lake/build/bin/RangeMasksStudy MRSmall | cmp - Research/Data/MRSmall.csv
+          .lake/build/bin/RangeRowsStudy MRShort | cmp - Research/Data/MRShort.csv
+          .lake/build/bin/RangeRowsStudy MRGuard | cmp - Research/Data/MRGuard.csv
+          .lake/build/bin/RangeRowsStudy MRMerge | cmp - Research/Data/MRMerge.csv
+          .lake/build/bin/RangeRowsStudy MRNext | cmp - Research/Data/MRNext.csv
+          .lake/build/bin/RangeRowsStudy MRFold | cmp - Research/Data/MRFold.csv
+          .lake/build/bin/RangeRowsStudy MRWrite | cmp - Research/Data/MRWrite.csv
+          .lake/build/bin/RangeRowsStudy MRRows | cmp - Research/Data/MRRows.csv

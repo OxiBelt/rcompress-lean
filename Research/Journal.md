@@ -18502,3 +18502,138 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliPeriodSchedules.md).
 
 **Next.** Reduce repeated page-mask scans using reusable range summaries.
+
+## 287 · Exact support over overlapping fragments
+
+**Proof.** The ordinal-set key of a concatenation is the bitwise union of its two keys. Two intervals of width w separated by a start offset s ≤ w cover exactly the prefix of size s+w, truncated at the row end.
+
+**Evidence.** All binary words through length ten contributed 137,215 interval cases. XOR and addition each disagreed with the direct key 127,634 times.
+[Derivation and limits](BrotliRangeOverlap.md).
+
+**Next.** Group ordinals into eight-position units to shrink the support index.
+
+## 287.01 · Eight-position range semantics
+
+**Proof.** A page of unit u at index i is exactly the span of u groups starting at group u times i. Adjacent equal spans compose to twice their width. All masks of an admitted n-symbol row are below 2^n.
+
+**Evidence.** 3,477 direct comparisons included 929 partial and 939 empty spans.
+[Derivation and limits](BrotliRangeGroups.md).
+
+**Next.** Use one selected scale to cover every permitted page width.
+
+## 287.02 · Two reads at one scale for any positive unit
+
+**Proof.** For w ≤ u < 2w, use spans starting at j and j+u−w. They give the exact u-group support. One read suffices at equality, and increasing u by one changes the scale only at 2w.
+
+**Evidence.** 1,393 page comparisons used 529 single reads and 864 read pairs. The left span alone missed 408 masks.
+[Derivation and limits](BrotliRangeTwin.md).
+
+**Next.** Specify the exact representation of the first level.
+
+## 287.03 · Counter-coded initial masks with zero extension
+
+**Proof.** The initial array contains the exact encoding of each eight-position group. With capacity through 2^n−1 its decoded lookup equals the logical span at every natural index.
+
+**Evidence.** All 74,436 tested 16-bit reads in the supported alphabet range agreed. Seventeen labels produced 5,821 word mismatches in the above-bound controls.
+[Derivation and limits](BrotliRangeSeed.md).
+
+**Next.** Prove the synchronous doubling operation.
+
+## 287.04 · A simultaneous doubling pass for aligned masks
+
+**Proof.** Combining the previous level at j and j+w pointwise yields the exact 2w-group support at j. Iterating from the seed produces the requested power-of-two level.
+
+**Evidence.** Ninety-nine levels were compared with support computed directly on the input. The experiment also counted right partners outside the stored group range.
+[Derivation and limits](BrotliRangeDouble.md).
+
+**Next.** Remove the second array without forwarding younger values into earlier spans.
+
+## 287.05 · Ascending writes preserve every source
+
+**Proof.** At every prefix of a sweep, all reached positions equal the simultaneous result and every remaining slot retains its original value. The completed array is exactly equal for any codec and any input.
+
+**Evidence.** All 88,176 intermediate position checks passed. A decreasing scan changed 709 final entries, including one in a three-element array at width one.
+[Derivation and limits](BrotliRangeOverwrite.md).
+
+**Next.** Maintain the whole period-dependent range invariant.
+
+## 287.06 · A moving support level for sequential periods
+
+**Proof.** Given a valid level for period u, asking for page i returns its exact original support. Updating the level at the boundary preserves readiness for u+1.
+
+**Evidence.** 4,203 comparisons included 1,100 beyond-end page queries and 45 doubling steps.
+[Derivation and limits](BrotliRangeRefresh.md).
+
+**Next.** Specialize the mask array to unsigned 16-bit words.
+
+## 287.07 · Sharp mask-word limit and an eight-kibibyte ceiling
+
+**Proof.** Uniform capacity through the maximum n-label mask is equivalent to n ≤ 16. A ready table uses exactly two bytes per group and at most 8,192 bytes for the supported rows.
+
+**Evidence.** 477,936 query checks included every useful period for 32,768-position rows. One ordinal numbered 16 is already a counterexample to widening the alphabet without widening the word.
+[Derivation and limits](BrotliRangeStorage.md).
+
+**Next.** Recover the prior widths and terminal cost directly from the stored level.
+
+## 287.08 · Reconstructing the screening price from one mask level
+
+**Proof.** The sum of independent support widths and the terminal width agree with the direct estimator. The derived byte charge is identical, so the same incumbent rejection remains sound.
+
+**Evidence.** 1,260 cases spanning 5,924 group charges included 1,220 short terminal groups. Every cached price matched the original formula.
+[Derivation and limits](BrotliRangeCharge.md).
+
+**Next.** Avoid constructing any rejected candidate's family.
+
+## 287.09 · Lazy construction after the range test
+
+**Proof.** Within the ready interval, both the full decision event and the subsequent incumbent and counter state match the prior filter for every supplied price.
+
+**Evidence.** All 2,224 decisions agreed, including 1,383 rejected and 537 solved trials.
+[Derivation and limits](BrotliRangeReject.md).
+
+**Next.** Integrate the test with a rolling scale and incumbent.
+
+## 287.1 · Combined period, support and incumbent state
+
+**Proof.** A ready cursor remains ready after an increment, its scale is the power of two indicated by the doubling counter, and its output state equals one ordinary filter transition.
+
+**Evidence.** 1,145 intermediate prefixes in 45 workloads had identical decisions, charges and selected orders.
+[Derivation and limits](BrotliRangeCursor.md).
+
+**Next.** Prove all prefix states and the exact number of scale changes.
+
+## 287.11 · Exact number of level changes
+
+**Proof.** The natural-number fold through k units agrees with a scan over 1 through k. It performs exactly floor(log₂ k) doubling passes for positive k and zero when k is zero.
+
+**Evidence.** 120 combinations reached the expected scale, slot count and incumbent. The test deliberately crosses the 127, 128 and 129 boundaries.
+[Derivation and limits](BrotliRangeProgress.md).
+
+**Next.** Connect the final cursor to the global physical optimum.
+
+## 287.12 · An exact complete scan with one rolling mask array
+
+**Proof.** The rolling scan produces the identical solver state and emitted fields as the increasing independent-support scan. Lookup and optimality over all legal books and integer units follow.
+
+**Evidence.** Sixty cases passed 9,306 positional checks. The scan retained its exact scale count and fixed table size.
+[Derivation and limits](BrotliRangeWinner.md).
+
+**Next.** Carry this equality through the bounded installer.
+
+## 287.13 · Installation and support-size fallback
+
+**Proof.** For every input, the bounded installer equals the screened installer, including raw fallback. Its charge never exceeds eight bytes per entry. Supported rows retain the all-period minimum.
+
+**Evidence.** 42 cases through 32,769 positions included nine raw fallback cases and 199,194 lookup checks.
+[Derivation and limits](BrotliRangeInstall.md).
+
+**Next.** Transfer the refinement to ordinary and pooled dictionary decoding.
+
+## 287.14 · Range-assisted ordinary and Shared decoding
+
+**Proof.** For every selected layout and rate policy, each decoder succeeds precisely under its independent representation relation and output limit. Pooled storage stays within the original footprint bound.
+
+**Evidence.** At full dictionary capacity the 1,276-byte layout passed 826 ordinary and 826 Shared decodes. At 257 entries the complete search used 256 bytes and passed 848 of each.
+[Derivation and limits](BrotliRangeStreams.md).
+
+**Next.** Charge every query over all periods rather than extrapolating from a typical page size.

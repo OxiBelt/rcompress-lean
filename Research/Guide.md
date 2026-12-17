@@ -2070,3 +2070,21 @@ Each study gives its own model, scope and reproducible checks.
 - [Observable equality with the list-based installer](BrotliPeriodInstall.md) avoids keeping one emitted compressed row for every period.
 - [Complete period optimization at the decoder boundary](BrotliPeriodStreams.md) preserves ordinary and Shared stream acceptance including the output budget.
 - [Stable promotion and per-length setup frontiers](BrotliPeriodSchedules.md) isolates search-order effects from final byte cost.
+
+## One-level range summaries for ascending periods
+
+- [Exact support over overlapping fragments](BrotliRangeOverlap.md) derives the idempotent operation needed to reuse overlapping page summaries.
+- [Eight-position range semantics](BrotliRangeGroups.md) defines exact group masks, including the end of the input.
+- [Two reads at one scale for any positive unit](BrotliRangeTwin.md) proves exact page queries without a separate summary for every period.
+- [Counter-coded initial masks with zero extension](BrotliRangeSeed.md) separates array validity and mask capacity from page counting.
+- [A simultaneous doubling pass for aligned masks](BrotliRangeDouble.md) builds a reference level suitable for parallel reads.
+- [Ascending writes preserve every source](BrotliRangeOverwrite.md) proves one-array equivalence to the frozen reference and checks the reverse order.
+- [A moving support level for sequential periods](BrotliRangeRefresh.md) links one-level masks to direct physical page queries.
+- [Sharp mask-word limit and an eight-kibibyte ceiling](BrotliRangeStorage.md) proves exact 16-bit support words under the installer contract.
+- [Reconstructing the screening price from one mask level](BrotliRangeCharge.md) derives the exact prior, terminal and directory charges without revisiting the ordinal lists.
+- [Lazy construction after the range test](BrotliRangeReject.md) defers splitting until the incumbent can still be improved.
+- [Combined period, support and incumbent state](BrotliRangeCursor.md) advances the cached support pass and the price scan together.
+- [Exact number of level changes](BrotliRangeProgress.md) proves a logarithmic pass count without constructing a list of periods.
+- [An exact complete scan with one rolling mask array](BrotliRangeWinner.md) proves output equality for the full set of useful periods.
+- [Installation and support-size fallback](BrotliRangeInstall.md) places the size checks before constructing the narrow mask row.
+- [Range-assisted ordinary and Shared decoding](BrotliRangeStreams.md) proves full stream equivalence and the aggregate retained-payload bound.
