@@ -1,0 +1,5 @@
+# A necessary and sufficient test for three uniform limits
+
+[UniformFrontier](../RCompress/Algorithms/Reservation/UniformFrontier.lean) sets a = min(2d, h, p−d) using numerators h for held capacity, p for simultaneous old and new capacity, and r for cumulative materialized writes. With denominator d positive the exact criterion is a > d and a² ≤ r(a−d). Necessity uses the finite [obstruction](ReservationObstacle.md). Sufficiency supplies a single growth rule with clipping at the known ceiling. Budgets apply at every positive stopping length. Holding at most the demand or allowing at most twice the demand at replacement precludes any finite uniform rate.
+
+At r = 4d the memory thresholds simplify to h ≥ 2d and p ≥ 3d. [NMUniversalStudy](../Experiments/NMUniversalStudy.lean) exercises those boundaries in [NMUniversal](Data/NMUniversal.csv), including the negative control r = 4d−1. Individual fixed ceilings can admit much tighter limits. Applying this uniform result to such a ceiling can waste capacity. Reproduce with `lake exe ReservationCurveStudy NMUniversal | cmp - Research/Data/NMUniversal.csv`.

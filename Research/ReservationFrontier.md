@@ -1,0 +1,5 @@
+# Separate finite frontiers for each ceiling
+
+[ReservationCases](../RCompress/Algorithms/Reservation/ReservationCases.lean) computes the componentwise maximum over every possible stopping demand, applying integer ceiling to each rate at a fixed resolution. Dominance requires being no worse in all three dimensions and strictly better in at least one. Equal bills are retained by the theorem and collapsed for display. The final total column gives the least full-horizon work among tied plans.
+
+[NLParetoStudy](../Experiments/NLParetoStudy.lean) enumerates each ceiling zero through twelve on five grids in [NLPareto](Data/NLPareto.csv). At ceiling twelve the sixteenth grid includes a traffic ratio 44/16 with held and transient ratios 32/16 and 43/16. Its traffic ratio below four is consistent with the uniform lower bound, which quantifies over arbitrarily large ceilings. No averaging across workloads is used. Reproduce with `lake exe ReservationGrowthStudy NLPareto | cmp - Research/Data/NLPareto.csv`.

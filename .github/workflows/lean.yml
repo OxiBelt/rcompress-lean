@@ -3323,3 +3323,46 @@ jobs:
           .lake/build/bin/ProfileArchiveStudy NKRead | cmp - Research/Data/NKRead.csv
           .lake/build/bin/ProfileArchiveStudy NKCost | cmp - Research/Data/NKCost.csv
           .lake/build/bin/ProfileArchiveStudy NKVectors | cmp - Research/Data/NKVectors.csv
+      - name: Compare CSV outputs from NLBid through NLIndex
+        run: |
+          .lake/build/bin/ReservationLimitsStudy NLBid | cmp - Research/Data/NLBid.csv
+          .lake/build/bin/ReservationLimitsStudy NLSem | cmp - Research/Data/NLSem.csv
+          .lake/build/bin/ReservationLimitsStudy NLAll | cmp - Research/Data/NLAll.csv
+          .lake/build/bin/ReservationLimitsStudy NLScale | cmp - Research/Data/NLScale.csv
+          .lake/build/bin/ReservationLimitsStudy NLReach | cmp - Research/Data/NLReach.csv
+          .lake/build/bin/ReservationLimitsStudy NLClip | cmp - Research/Data/NLClip.csv
+          .lake/build/bin/ReservationLimitsStudy NLDominance | cmp - Research/Data/NLDominance.csv
+          .lake/build/bin/ReservationLimitsStudy NLTriple | cmp - Research/Data/NLTriple.csv
+          .lake/build/bin/ReservationLimitsStudy NLOracle | cmp - Research/Data/NLOracle.csv
+          .lake/build/bin/ReservationGrowthStudy NLNegative | cmp - Research/Data/NLNegative.csv
+          .lake/build/bin/ReservationGrowthStudy NLCompare | cmp - Research/Data/NLCompare.csv
+          .lake/build/bin/ReservationGrowthStudy NLUnit | cmp - Research/Data/NLUnit.csv
+          .lake/build/bin/ReservationGrowthStudy NLDouble | cmp - Research/Data/NLDouble.csv
+          .lake/build/bin/ReservationGrowthStudy NLFactor | cmp - Research/Data/NLFactor.csv
+          .lake/build/bin/ReservationGrowthStudy NLPotential | cmp - Research/Data/NLPotential.csv
+          .lake/build/bin/ReservationGrowthStudy NLIndex | cmp - Research/Data/NLIndex.csv
+      - name: Compare CSV outputs from NLLower through NMWinner
+        run: |
+          .lake/build/bin/ReservationGrowthStudy NLLower | cmp - Research/Data/NLLower.csv
+          .lake/build/bin/ReservationGrowthStudy NLTight | cmp - Research/Data/NLTight.csv
+          .lake/build/bin/ReservationGrowthStudy NLPareto | cmp - Research/Data/NLPareto.csv
+          .lake/build/bin/ReservationJointStudy NMPrice | cmp - Research/Data/NMPrice.csv
+          .lake/build/bin/ReservationJointStudy NMNext | cmp - Research/Data/NMNext.csv
+          .lake/build/bin/ReservationJointStudy NMInvariant | cmp - Research/Data/NMInvariant.csv
+          .lake/build/bin/ReservationJointStudy NMPath | cmp - Research/Data/NMPath.csv
+          .lake/build/bin/ReservationJointStudy NMLog | cmp - Research/Data/NMLog.csv
+          .lake/build/bin/ReservationJointStudy NMEvents | cmp - Research/Data/NMEvents.csv
+          .lake/build/bin/ReservationJointStudy NMClamp | cmp - Research/Data/NMClamp.csv
+          .lake/build/bin/ReservationJointStudy NMGap | cmp - Research/Data/NMGap.csv
+          .lake/build/bin/ReservationJointStudy NMProgress | cmp - Research/Data/NMProgress.csv
+          .lake/build/bin/ReservationCurveStudy NMIndex | cmp - Research/Data/NMIndex.csv
+          .lake/build/bin/ReservationCurveStudy NMImpossible | cmp - Research/Data/NMImpossible.csv
+          .lake/build/bin/ReservationCurveStudy NMUniversal | cmp - Research/Data/NMUniversal.csv
+          .lake/build/bin/ReservationCurveStudy NMWinner | cmp - Research/Data/NMWinner.csv
+      - name: Compare CSV outputs from NMTariff through NMControl
+        run: |
+          .lake/build/bin/ReservationCurveStudy NMTariff | cmp - Research/Data/NMTariff.csv
+          .lake/build/bin/ReservationCurveStudy NMSlope | cmp - Research/Data/NMSlope.csv
+          .lake/build/bin/ReservationCurveStudy NMOptimal | cmp - Research/Data/NMOptimal.csv
+          .lake/build/bin/ReservationCurveStudy NMSharp | cmp - Research/Data/NMSharp.csv
+          .lake/build/bin/ReservationCurveStudy NMControl | cmp - Research/Data/NMControl.csv

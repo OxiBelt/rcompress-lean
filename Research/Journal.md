@@ -20882,3 +20882,336 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ContainerProfileComplete.md).
 
 **Next.** Keep the reporting interface separate from the default consumer and retain explicit key and resolver assumptions.
+
+## 301 · Reserve a decoder history before knowing its final length
+
+**Proof.** Strictly increasing reservations through v use at most v allocations. Every resident capacity is positive, and total materialization writes are at least v at full demand.
+
+**Evidence.** All 95,044 four-event lists agree with direct chronological comparisons. There are 1,751 legal lists on the tested capacity alphabets.
+[Derivation and limits](ReservationSteps.md).
+
+**Next.** Separate occupancy, coexistence cost and cumulative rebuild writes.
+
+## 301.01 · Three prices at every stopping point
+
+**Proof.** Each positive demand through the ceiling uniquely enters a capacity interval. Its logical holding size, previous-plus-new peak and cumulative materialization bill satisfy the prescribed bounds.
+
+**Evidence.** At demand 32 the unit schedule costs 528 rebuild writes, doubling 63 and eager allocation 32. Their other costs differ.
+[Derivation and limits](ReservationDemand.md).
+
+**Next.** Check an entire unknown-horizon contract using only resize locations.
+
+## 301.02 · Check the first request in each capacity interval
+
+**Proof.** For arbitrary nondecreasing component budgets, checking each new reservation at the previous capacity plus one is necessary and sufficient for all positive stopping requests.
+
+**Evidence.** The 32,752 schedules require 360,448 exhaustive comparisons versus 196,600 individual event conditions before early exit. All acceptance decisions agree.
+[Derivation and limits](ReservationThreshold.md).
+
+**Next.** Express ratio budgets exactly with integers.
+
+## 301.03 · Use rational limits without approximate rounding
+
+**Proof.** Integer flooring of allowed bytes is equivalent to cross multiplication by the positive denominator. Increasing all three limits preserves every feasible plan.
+
+**Evidence.** The 108 rate combinations compare 97,524 bills with exact products, including thirds and sevenths.
+[Derivation and limits](ReservationRatios.md).
+
+**Next.** Compute the highest admissible next destination from residual budget.
+
+## 301.04 · Affordable capacities form an interval
+
+**Proof.** After capacity x and cost S, a new y is feasible exactly when x < y and y is at most the minimum of the next held cap, peak cap minus x and work cap minus S.
+
+**Evidence.** Among 348 previous-state controls, 87 permit no next event. Each explicit enumeration equals the derived interval.
+[Derivation and limits](ReservationExtension.md).
+
+**Next.** Use closure under clipping to prove a strict cost order.
+
+## 301.05 · Minimum cumulative traffic grows strictly
+
+**Proof.** All smaller ceilings remain feasible. Reducing the final target from y to n removes at least y−n writes. An optimal smaller plan is strictly cheaper whenever n < y.
+
+**Evidence.** All 43,265 subtargets of 3,262 feasible schedules agree with the clipping and cost bounds.
+[Derivation and limits](ReservationClipping.md).
+
+**Next.** Certify the earliest predecessor and prove uniqueness of the minimum.
+
+## 301.06 · The earliest affordable predecessor is optimal
+
+**Proof.** A minimum predecessor schedule suffices to test reachability from its endpoint. The earliest feasible endpoint gives minimum total writes. That optimum is unique.
+
+**Evidence.** Of 84 budget and target pairs, 77 have a solution. In every feasible case the earliest predecessor is used by exactly one minimum plan.
+[Derivation and limits](ReservationEarliest.md).
+
+**Next.** Build a second oracle that makes no use of predecessor dominance.
+
+## 301.07 · Enumerate every reservation path
+
+**Proof.** The generator emits precisely the strictly increasing schedules ending at v. The number before filtering is 2^(v−1) with saturated subtraction at zero.
+
+**Evidence.** Enumeration through ceiling sixteen reaches 32,768 candidates and 278,528 total resize positions at the largest ceiling.
+[Derivation and limits](ReservationEnumeration.md).
+
+**Next.** Minimize the independent all-demand charge over these shapes.
+
+## 301.08 · Exact small-instance reservation oracle
+
+**Proof.** The oracle returns a plan exactly when it is the global minimum. It returns no value exactly when no valid plan exists.
+
+**Evidence.** The 98 controls enumerate 57,344 schedules, with 12,361 satisfying every demand. The independent and edge-based filters agree on each full candidate list.
+[Derivation and limits](ReservationOracle.md).
+
+**Next.** Measure and challenge a forward largest-step heuristic.
+
+## 301.09 · Largest affordable next step
+
+**Proof.** Every returned schedule is valid and costs at least as much as the exact oracle. This theorem grants no completeness for failure.
+
+**Evidence.** In 2,640 tests the heuristic is optimal 1,229 times, more expensive 952 times and agrees on 459 infeasible requests.
+[Derivation and limits](ReservationForward.md).
+
+**Next.** Construct certified minimum counterexamples for expense or false refusal.
+
+## 301.1 · A sharp three-byte false refusal
+
+**Proof.** At ceiling three a monotone budget accepts the schedule one then three, yet the forward policy is stuck at two. Every ceiling through two has exact agreement for every monotone budget.
+
+**Evidence.** At ceiling four, ratios 1.5, 2 and 2.5 produce schedules 1,3,4 and 1,2,4 costing eight and seven. Kernel evaluation checks both this pair and the three-byte refusal.
+[Derivation and limits](ReservationFailure.md).
+
+**Next.** Characterize the other extreme of a policy without spare capacity.
+
+## 301.11 · Exact space forces quadratic initialization traffic
+
+**Proof.** If the capacity allowance never exceeds demand, every feasible reservation must grow one byte at a time. The sum is n(n+1)/2. With peak factor two, traffic factor r works exactly at zero or when n+1 ≤ 2r.
+
+**Evidence.** At 32,768 slots the plan incurs 536,887,296 initialization writes. The least integer ratio is 16,385.
+[Derivation and limits](ReservationUnit.md).
+
+**Next.** Compare with geometric capacity schedules and prove every-prefix guarantees.
+
+## 301.12 · A uniform two, three, four guarantee
+
+**Proof.** The schedule clipped from powers of two meets all three limits. It has at most floor(log₂ v)+2 events using the total natural logarithm convention at zero.
+
+**Evidence.** For a 32,768-byte window the schedule has sixteen events and 65,535 materialization writes. Its final transient peak is 49,152 slots.
+[Derivation and limits](ReservationDoubling.md).
+
+**Next.** Compare other integer multipliers and investigate a lower bound for arbitrary schedules.
+
+## 301.13 · Generalize doubling to any integer factor
+
+**Proof.** For integer a at least two the held and transient ratios are bounded by a and a+1. The cumulative ratio is bounded by a²/(a−1), which has its unique integer minimum at two.
+
+**Evidence.** The 96 controls cover six multipliers through sixteen and sixteen depths. All interval checks pass.
+[Derivation and limits](ReservationMultipliers.md).
+
+**Next.** Prove a lower bound independent of geometric shape.
+
+## 301.13.1 · A sub-four allowance forces a rising potential
+
+**Proof.** For a rational write allowance r/d below four and old capacity x at least 8d, any affordable next step raises cumulative writes per capacity by at least 1/(8d).
+
+**Evidence.** The 38,085 selected transitions verify the cross-multiplied inequality near the edge of feasibility.
+[Derivation and limits](ReservationPotential.md).
+
+**Next.** Turn local growth of the potential into a finite obstruction.
+
+## 301.13.2 · Bound capacity by the number of large extensions
+
+**Proof.** Every valid plan with a uniform sub-four allowance has an index i satisfying i v ≤ 8d S and v+1 ≤ 32d·4^i at its endpoint v and total work S.
+
+**Evidence.** The 60 controls include coefficients as close to four as 511/128 with arbitrarily large mathematical counters.
+[Derivation and limits](ReservationGrowth.md).
+
+**Next.** Eliminate the index using the final write budget.
+
+## 301.13.3 · A finite adversary for every rational factor below four
+
+**Proof.** With r < 4d, capacity v must satisfy v < 32d·4^(8r). No valid plan reaches that explicit bound under the stated write tariff, even with unrelated storage limits.
+
+**Evidence.** Forty-five rate settings reproduce the exact power and its bit width.
+[Derivation and limits](ReservationObstruction.md).
+
+**Next.** Combine this necessary condition with the verified doubling upper bound.
+
+## 301.13.4 · The uniform factor four is exact
+
+**Proof.** For held and transient ratios at least two and three respectively, a valid schedule exists at every ceiling exactly when the traffic ratio is at least four. Allowing arbitrary other caps cannot make a sub-four uniform schedule possible.
+
+**Evidence.** All 130 boundary schedules pass at four. At one grid step below four, only 54 of those same schedules still pass.
+[Derivation and limits](ReservationUniformThreshold.md).
+
+**Next.** Retain exact finite frontiers instead of treating a uniform factor as a finite optimum.
+
+## 301.14 · Separate finite frontiers for each ceiling
+
+**Proof.** Rounding required rates upward matches each cross-multiplied budget exactly. A point is retained precisely when some valid shape attains it and no other shape dominates it.
+
+**Evidence.** There are 266 distinct rows across the tested ceiling and denominator pairs. A 12-byte ceiling at denominator sixteen has seventeen undominated choices.
+[Derivation and limits](ReservationFrontier.md).
+
+**Next.** Derive the uniform optimum when storage is tighter than the usual doubling allowance.
+
+## 302 · Joint uniform budgets for reservation, overlap and traffic
+
+**Proof.** For common denominator d the effective numerator a is min(2d,h,p−d). The proposed curve reduces to the factor-four criterion when h ≥ 2d and p ≥ 3d.
+
+**Evidence.** The grid of 194 memory settings includes both binding resources, the doubling corner and infeasible cases.
+[Derivation and limits](ReservationJoint.md).
+
+**Next.** Construct a schedule by rounded growth and prove the sufficient direction.
+
+## 302.01 · Rounding down preserves the required growth
+
+**Proof.** The destination y = floor(a(x+1)/d) strictly exceeds x and satisfies ax ≤ dy ≤ a(x+1). The new and simultaneous capacities fit the held and peak contracts.
+
+**Evidence.** Of 282,693 requests, 222,105 have nonintegral ideal destinations. All rounded results satisfy the two-sided bounds.
+[Derivation and limits](ReservationRound.md).
+
+**Next.** Prove the cumulative work invariant across replacements.
+
+## 302.02 · A scaled potential for cumulative work
+
+**Proof.** At capacity x and prior cumulative writes S the invariant S(a−d) ≤ ax survives an untruncated replacement. The curve inequality yields the allowed total at demand x+1.
+
+**Evidence.** All 468 test points use the largest integer prior work admitted by the potential and pass the next-step constraints.
+[Derivation and limits](ReservationCredit.md).
+
+**Next.** Handle the last truncated allocation separately and derive a complete online policy.
+
+## 302.03 · A bounded executable schedule for every ceiling
+
+**Proof.** Every parameter tuple satisfying the proposed relation yields a valid plan at every ceiling. A finite fuel proof covers early return at zero and termination by strict growth.
+
+**Evidence.** All 750 schedules pass the executable budget test through 2^24−16, including cases where either limit binds alone.
+[Derivation and limits](ReservationConstruct.md).
+
+**Next.** Replace the elementary linear call bound with a logarithmic event count.
+
+## 302.04 · Bound the number of events per doubling
+
+**Proof.** In B = ceil(d/(a−d)) untruncated steps any positive old capacity at least doubles. In Bn steps it grows by a factor of at least 2^n.
+
+**Evidence.** All 306 start and multiplier cases meet the step bound, including ratios very close to one.
+[Derivation and limits](ReservationLayers.md).
+
+**Next.** Account for the first positive reservation and possible final clipping.
+
+## 302.05 · Logarithmic event bound with explicit coefficients
+
+**Proof.** The schedule length is bounded by the smaller of v and 1+B(floor(log₂ v)+1) for positive ceilings, with zero handled directly.
+
+**Evidence.** The 338 controls include tiny and very large windows, with 18,352 actual events in total versus 29,166 allowed by the bound.
+[Derivation and limits](ReservationDepth.md).
+
+**Next.** Address necessity when a storage allowance prevents full doubling.
+
+## 302.06 · Bound every possible next capacity under a deficit
+
+**Proof.** When r ≥ 4d but the proposed condition fails, a < 2d, 2a ≤ r and ra+1 ≤ a²+rd. Every legal step satisfies dy ≤ ax+3d.
+
+**Evidence.** The 717 settings include 8,230 affordable trial edges with either storage limit binding.
+[Derivation and limits](ReservationConstraint.md).
+
+**Next.** Quantify the effect of integer slack on a necessary rise in work.
+
+## 302.07 · A quadratic deficit remains after integer slack
+
+**Proof.** At scaled destination t = dy, the gap implies rxt+x² ≤ t²+rdx²+3rdx. Above x ≥ 12rd, every legal destination is at most 3x.
+
+**Evidence.** The 1,680 sampled inequalities hold through denominator 32, including destinations at the coarse rounding cap.
+[Derivation and limits](ReservationDeficit.md).
+
+**Next.** Convert this bound to progress of the earlier work potential.
+
+## 302.08 · A positive potential increment under constrained memory
+
+**Proof.** Every legal step meeting the deficit hypotheses above the anchor satisfies 6d²Sy+xy ≤ 6d²(S+y)x. Thus the work ratio rises by at least 1/(6d²).
+
+**Evidence.** Of 4,200 proposed edges, 3,248 pass the local tests. Each passing edge meets the scaled increment bound.
+[Derivation and limits](ReservationProgress.md).
+
+**Next.** Accumulate progress along a complete schedule and bound its final capacity.
+
+## 302.09 · A certificate for every admissible allocation history
+
+**Proof.** Lean bounds the endpoint of each valid path by a power of four and bounds its exponent by scaled traffic.
+
+**Evidence.** All 66 largest-step samples reached a dead end within the search budget.
+[Derivation and limits](ReservationIndex.md).
+
+**Next.** Use the cumulative constraint at the terminal demand to eliminate the exponent.
+
+## 302.1 · An explicit unreachable ceiling under simultaneous limits
+
+**Proof.** Lean proves every admissible ceiling is strictly below the obstruction when r ≥ 4d and the joint inequality fails.
+
+**Evidence.** The 112 cases record the size of each witness without materializing the histories.
+[Derivation and limits](ReservationObstacle.md).
+
+**Next.** Combine this obstruction with the rounded construction.
+
+## 302.11 · A necessary and sufficient test for three uniform limits
+
+**Proof.** Lean proves the complete rational feasibility criterion including equality and the exact factor-four case.
+
+**Evidence.** Of 17,293 budget profiles at four, 1,549 worked and all 1,549 passed the construction checks.
+[Derivation and limits](ReservationExactCurve.md).
+
+**Next.** Solve the inequality for the smallest cumulative budget on a chosen grid.
+
+## 302.12 · Minimum cumulative budget on an integer grid
+
+**Proof.** A returned numerator is feasible and every smaller one fails. Absence rules out all numerators at the given scale.
+
+**Evidence.** The 34,432 profiles divide into 5,787 finite minima and 28,645 impossible memory pairs.
+[Derivation and limits](ReservationGrid.md).
+
+**Next.** Measure the price of rounding on a coarse grid.
+
+## 302.13 · Attaining an exact rational write rate
+
+**Proof.** Lean proves equivalence at every positive refinement and exact attainability with multiplier a−d.
+
+**Evidence.** The 519 comparisons include profiles only one unit away from doubling.
+[Derivation and limits](ReservationRational.md).
+
+**Next.** Prove that a smaller live bound forces a strictly higher write rate along the curve.
+
+## 302.13.1 · Strict tradeoffs through the doubling point
+
+**Proof.** Lean proves the strict cross product inequality and excludes a smaller effective factor at the exact price.
+
+**Evidence.** All 43,934 ordered pairs on the sampled grids had positive differences.
+[Derivation and limits](ReservationSlope.md).
+
+**Next.** Use the strict inequality to prove no feasible coordinated improvement.
+
+## 302.13.2 · No coordinate can improve at the exact price
+
+**Proof.** Lean excludes every distinct feasible triple bounded coordinatewise by an exact curve point at the same scale.
+
+**Evidence.** The 30 sample points resisted 114,057 coordinate checks.
+[Derivation and limits](ReservationEfficient.md).
+
+**Next.** Allow competitors to choose arbitrary rational resolutions.
+
+## 302.13.3 · The entire rational Pareto frontier for replacement arrays
+
+**Proof.** Lean proves both directions and constructs a dominating exact point for every feasible budget off the curve.
+
+**Evidence.** Among 2,602 minimum-rate settings, 47 were efficient over the rationals and 61 required refinement to see the improvement.
+[Derivation and limits](ReservationCurve.md).
+
+**Next.** Compare individual clipped schedules at representative decoder ceilings.
+
+## 302.14 · Window controls for online growth
+
+**Proof.** The executable combines feasibility, minimum rate, validity at each stopping length and a logarithmic bound on the number of events.
+
+**Evidence.** Eighty controls range from 256 slots to the large-window arithmetic limit.
+[Derivation and limits](ReservationControls.md).
+
+**Next.** Compare the realized writes against an exact finite-ceiling optimizer.

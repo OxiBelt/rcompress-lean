@@ -2374,3 +2374,46 @@ Each study gives its own model, scope and reproducible checks.
 - [Extract once and answer all profile queries](ContainerProfileArchives.md) specializes the product to the complete archive machine and its cumulative credit.
 - [Price the actual payload handler through its first refusal](ContainerProfileCalls.md) shows the joint invocation count equals the maximum individual count even on payload failure.
 - [Separate layout success from complete extraction](ContainerProfileComplete.md) certifies that the diagnostic never carries an archive with an empty profile set.
+
+## Online decoder reservations and exact growth schedules
+
+- [Reserve a decoder history before knowing its final length](ReservationSteps.md) represents a fixed online growth schedule by its successive capacity thresholds.
+- [Three prices at every stopping point](ReservationDemand.md) identifies the exact transition paid when a request first fits.
+- [Check the first request in each capacity interval](ReservationThreshold.md) reduces per-demand budget checks to monotone edge tests.
+- [Use rational limits without approximate rounding](ReservationRatios.md) prices held bytes, simultaneous capacity and cumulative writes independently.
+- [Affordable capacities form an interval](ReservationExtension.md) combines the three edge restrictions with saturating arithmetic.
+- [Minimum cumulative traffic grows strictly](ReservationClipping.md) clips any feasible reservation sequence to a smaller final requirement.
+- [The earliest affordable predecessor is optimal](ReservationEarliest.md) reduces global allocation search to a first-feasible query over exact prefix optima.
+- [Enumerate every reservation path](ReservationEnumeration.md) constructs the exact admissible shape space independently of budget logic.
+- [Exact small-instance reservation oracle](ReservationOracle.md) selects an admissible schedule using the independent all-demand specification.
+- [Largest affordable next step](ReservationForward.md) evaluates a tempting forward heuristic against exhaustive search.
+- [A sharp three-byte false refusal](ReservationFailure.md) disproves completeness and cost optimality of largest-step growth.
+- [Exact space forces quadratic initialization traffic](ReservationUnit.md) derives the unique plan and exact feasibility threshold without spare positions.
+- [A uniform two, three, four guarantee](ReservationDoubling.md) bounds held, concurrent and initialized capacity at every stopping length.
+- [Generalize doubling to any integer factor](ReservationMultipliers.md) derives exact geometric sums and a uniform ratio for each growth factor.
+- [A sub-four allowance forces a rising potential](ReservationPotential.md) bounds the change of the ratio of accumulated writes to current capacity.
+- [Bound capacity by the number of large extensions](ReservationGrowth.md) connects the local ratio to an integral growth certificate.
+- [A finite adversary for every rational factor below four](ReservationObstruction.md) rules out uniform improvements even if the ceiling is known during planning.
+- [The uniform factor four is exact](ReservationUniformThreshold.md) integrates the upper and lower bounds under a common quantified statement.
+- [Separate finite frontiers for each ceiling](ReservationFrontier.md) computes the complete attainable nondominated set on a rational grid.
+
+## A sharp joint frontier for history growth
+
+- [Joint uniform budgets for reservation, overlap and traffic](ReservationJoint.md) states the rational criterion and shows why the smaller storage allowance controls growth.
+- [Rounding down preserves the required growth](ReservationRound.md) uses the next requested byte as the multiplier base.
+- [A scaled potential for cumulative work](ReservationCredit.md) bounds every later rebuild without summing the earlier schedule.
+- [A bounded executable schedule for every ceiling](ReservationConstruct.md) certifies the rational construction and its final clip.
+- [Bound the number of events per doubling](ReservationLayers.md) compounds the exact integer growth floor.
+- [Logarithmic event bound with explicit coefficients](ReservationDepth.md) prices the construction by actual replacements and arithmetic steps.
+- [Bound every possible next capacity under a deficit](ReservationConstraint.md) separates insufficient memory from an unconstrained traffic shortage.
+- [A quadratic deficit remains after integer slack](ReservationDeficit.md) derives a cross-multiplied inequality for arbitrary candidate extensions.
+- [A positive potential increment under constrained memory](ReservationProgress.md) forces cumulative work per current capacity to rise on every large extension.
+- [A certificate for every admissible allocation history](ReservationIndex.md) bound attainable capacity by the price of an arbitrary history.
+- [An explicit unreachable ceiling under simultaneous limits](ReservationObstacle.md) construct finite witnesses against every insufficient uniform budget.
+- [A necessary and sufficient test for three uniform limits](ReservationExactCurve.md) decide whether every ceiling admits a valid replacement plan.
+- [Minimum cumulative budget on an integer grid](ReservationGrid.md) invert the uniform inequality with upward rounding.
+- [Attaining an exact rational write rate](ReservationRational.md) remove the integral ceiling by refining the common denominator.
+- [Strict tradeoffs through the doubling point](ReservationSlope.md) prove strict improvement in write rate as effective growth rises to two.
+- [No coordinate can improve at the exact price](ReservationEfficient.md) certify efficient triples whenever the price is exactly representable.
+- [The entire rational Pareto frontier for replacement arrays](ReservationCurve.md) classify all efficient uniform budgets across arbitrary refinements.
+- [Window controls for online growth](ReservationControls.md) construct schedules at the minimum uniform rate on a specified grid.

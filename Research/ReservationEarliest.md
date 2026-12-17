@@ -1,0 +1,5 @@
+# The earliest affordable predecessor is optimal
+
+[EarliestExtension](../RCompress/Algorithms/Reservation/EarliestExtension.lean) charges the same final destination y to every last transition. The smaller feasible predecessor has strictly smaller optimal prefix work by clipping. Its minimum cost can only improve affordability. Any globally optimal sequence must itself have an optimal prefix, since replacing an expensive prefix improves the total while preserving all remaining constraints. Strict monotonicity forces identical predecessors and recursion forces identical schedules.
+
+[NLDominanceStudy](../Experiments/NLDominanceStudy.lean) checks 28,161 admitted paths across six profiles in [NLDominance](Data/NLDominance.csv). A predecessor search works backwards from a specified ceiling. Choosing the largest possible destination forwards is a different algorithm, with counterexamples below. Reproduce with `lake exe ReservationLimitsStudy NLDominance | cmp - Research/Data/NLDominance.csv`.

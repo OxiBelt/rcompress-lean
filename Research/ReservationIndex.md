@@ -1,0 +1,5 @@
+# A certificate for every admissible allocation history
+
+[CapacityCertificate](../RCompress/Algorithms/Reservation/CapacityCertificate.lean) counts consecutive large replacements in the final segment. Each step has y+1 ≤ 4(x+1). After a predecessor below 12rd the new endpoint plus one is at most 48rd. Thereafter the [potential increment](ReservationProgress.md) allows a new unit of index. For a history ending at v with total writes S this gives a witness i with i·v ≤ 6d²S and v+1 ≤ 48rd·4ⁱ. The assumptions are r ≥ 4d, d positive and failure of the proposed joint criterion.
+
+[NMIndexStudy](../Experiments/NMIndexStudy.lean) computes this certificate at every visited prefix in [NMIndex](Data/NMIndex.csv), with a cutoff of 256 growth events. Sampling the maximum possible step gives convenient long histories. It cannot prove impossibility for other policies. The induction in Lean covers every valid history. Reproduce with `lake exe ReservationCurveStudy NMIndex | cmp - Research/Data/NMIndex.csv`.

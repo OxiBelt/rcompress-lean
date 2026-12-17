@@ -1,0 +1,7 @@
+# Reserve a decoder history before knowing its final length
+
+[Reservation](../RCompress/Algorithms/Reservation/Reservation.lean) studies an initially empty decoder that appends one byte at a time until its policy window is reached. On the next byte beyond capacity x it can allocate any larger y up to the window. At saturation it switches to a normal ring. Reserving y means constructing a fully initialized y-slot destination. It contains the existing prefix and initialized space for future writes. Charge y logical materialization writes, then charge ordinary output and ring puts separately. The latter are identical across these schedules.
+
+This is a constrained instance of deterministic [online bidding](https://www.cs.ucr.edu/~neal/Chrobak08Online.pdf). The reference relates cumulative bids to an unknown stopping value. The additional questions here concern simultaneous resident and transient bounds and exact integer schedules for a known ceiling. The proofs and executable searches are independent. The model excludes in-place extension, lazy backing, pooling, sparse pages, delayed writes, compressed histories and migration during another operation. Those change the charge.
+
+For construction, store newest capacity first. The chronological plan is the reverse. [NLBidStudy](../Experiments/NLBidStudy.lean) verifies ordering, count and total in [NLBid](Data/NLBid.csv). The byte counts make no claim about allocator behavior. Reproduce with `lake exe ReservationLimitsStudy NLBid | cmp - Research/Data/NLBid.csv`.
