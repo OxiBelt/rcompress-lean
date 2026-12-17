@@ -19422,3 +19422,156 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](ZlibPresetCatalogueExternal.md).
 
 **Next.** Resolve message-specific fallback with one raw parse and at most one final output reconstruction.
+
+## 293 · One complete tokenization for many presets
+
+**Proof.** The parser succeeds exactly when the final four bytes are present and the preceding field spells a complete token list. Its result is unique and independent of the refill width.
+
+**Evidence.** 126 framing cases passed six alternate refill widths. Forty-two had a structural parse, including some with an intentionally incorrect checksum.
+[Derivation and limits](ZlibPresetParseOnce.md).
+
+**Next.** Characterize a subsequent candidate test by token replay alone.
+
+## 293.01 · Payload validity through a shared trace
+
+**Proof.** The same token trace admits a result exactly when the original payload does. Every valid payload exposes a trace. Failure to parse rules out every history.
+
+**Evidence.** 140 preset and credit trials agreed with direct decoding, including 106 absent results.
+[Derivation and limits](ZlibPresetTokenTest.md).
+
+**Next.** Decide these obligations without constructing a full output.
+
+## 293.02 · Checking a candidate in the token domain
+
+**Proof.** The scheduled checksum projection equals expanding the tokens and taking the output digest, including all length, history and budget failures. The Boolean gate therefore characterizes existence of an admitted output.
+
+**Evidence.** 1,344 expansion cases and 4,032 trailer checks agreed with direct reconstruction. The valid digest gate fired 240 times.
+[Derivation and limits](ZlibPresetChecksumGate.md).
+
+**Next.** Determine which accepted candidates produce the same bytes.
+
+## 293.03 · Exact reconstruction from touched initial positions
+
+**Proof.** For any admitted candidate, scattering its selected history values into a surrogate and replaying the unchanged tokens returns the original output. Two admitted candidates have the same key exactly when their outputs agree.
+
+**Evidence.** The 84 samples produced 8,208 output bytes and used 2,482 key bytes. A distance of 512 with a length-three copy needed only three values.
+[Derivation and limits](ZlibPresetKeyRestore.md).
+
+**Next.** Prove a bijection between all accepted keys and the possible output set.
+
+## 293.04 · A bijection between accepted keys and outputs
+
+**Proof.** Every accepted key reconstructs a permitted result and every result comes from such a key. Equal reconstructions of accepted keys imply equal keys.
+
+**Evidence.** 9,216 history trials gave 1,601 successful interpretations. Their 42 distinct keys across the test cases restored exactly the 42 distinct outputs.
+[Derivation and limits](ZlibPresetKeyClasses.md).
+
+**Next.** Bound the amount of independent information in one key.
+
+## 293.05 · A key fits in the regenerated data length
+
+**Proof.** Every successful key has at most the output length, the history size and the effective window in bytes. It is consequently bounded by the granted credit.
+
+**Evidence.** All 32 constructed cases attain the minimum of output length and advertised window, through 32,768 touched positions.
+[Derivation and limits](ZlibPresetKeySize.md).
+
+**Next.** Prepare one bounded list of addresses for every candidate.
+
+## 293.06 · One bounded address plan for all accepted histories
+
+**Proof.** The stopped marker equals the exact touched-index list on every admitted interpretation. It inspects at most the smaller of token count and window and marks at most a window of candidate positions.
+
+**Evidence.** Forty cases covered 42,602 commands and 818,856 regenerated positions. Direct image extraction agreed with independent reverse-history projection.
+[Derivation and limits](ZlibPresetKeyAddress.md).
+
+**Next.** Classify only the keys of candidates passing the checksum predicate.
+
+## 293.07 · A reducer over accepted projections
+
+**Proof.** The key-producing callback returns a word exactly for a valid candidate with that projection. Its summary counts zero, one or more distinct accepted keys with a proven successful-key bound.
+
+**Evidence.** 810 candidate opportunities yielded 250 viable entries and 74 distinct accepted keys across 90 cases.
+[Derivation and limits](ZlibPresetKeyScreen.md).
+
+**Next.** Transfer the key classification back to the output language.
+
+## 293.08 · Reconstruction commutes with conflict classification
+
+**Proof.** Totality on admitted keys, coverage of every output and injectivity on admitted keys suffice to transfer the three-way answer through an optional reader.
+
+**Evidence.** 21,845 synthetic lists gave 741 unique keys requiring materialization. A deliberately noninjective map failed on 21,096 conflicts.
+[Derivation and limits](ZlibPresetDeferred.md).
+
+**Next.** Instantiate this criterion at the actual preset reconstruction function.
+
+## 293.09 · At most one final expansion
+
+**Proof.** The key reducer followed by deferred expansion equals the direct output reducer on any correctly parsed task. A final expansion occurs exactly for a single distinct output.
+
+**Evidence.** 84 cases contained 102 successful candidate occurrences and needed only 24 final reconstructions. The conflicting groups reconstructed none.
+[Derivation and limits](ZlibPresetSingleExpansion.md).
+
+**Next.** Check cheap structural limits before marking any addresses.
+
+## 293.09.1 · A preset-independent feasibility gate
+
+**Proof.** The preflight passes exactly when some history allows the legal tokens within the granted output and window. On a pass, plan length and construction work have bounds even if every actual preset fails.
+
+**Evidence.** 6,400 two-token tests gave 310 feasible and 6,090 impossible combinations. Reusing one reference history per window reproduced the original table byte for byte.
+[Derivation and limits](ZlibPresetTokenGuard.md).
+
+**Next.** Combine structural refusal, checksum and projection with the complete-file parser.
+
+## 293.1 · Exact rejection before candidate analysis
+
+**Proof.** At any refill width, a missing parse or denied token envelope permits an absent answer. All other cases reduce by the key method. The resulting fallback equals direct candidate evaluation on arbitrary payloads.
+
+**Evidence.** Of 270 truncation and boundary cases, 255 stopped on syntax, nine stopped on feasibility, and six reached candidate work.
+[Derivation and limits](ZlibPresetGuarded.md).
+
+**Next.** Apply the result to complete zlib files and packetized references.
+
+## 293.11 · Transfer to complete catalogue decoding
+
+**Proof.** The projected complete-file decoder equals the existing catalogue decoder for the same index. For valid indexes it also agrees with the abstract allowed-output relation and arbitrary packet partitions.
+
+**Evidence.** 1,992 byte and budget combinations passed at three different refill widths. There were 1,920 absent, 64 unique and eight ambiguous answers.
+[Derivation and limits](ZlibPresetProjectedFile.md).
+
+**Next.** Compare the work of the two short-circuiting strategies at exactly the same stopping point.
+
+## 293.12 · Exact short-circuit effort
+
+**Proof.** The instrumented fold produces the same answer. Its counts satisfy positives ≤ called ≤ length. A nonconflicting final result requires visiting the full input. Matching conflict decisions at every prefix imply equal call counts.
+
+**Evidence.** 21,845 lists matched an independent search for the earliest prefix with two distinct results. In 20,376 cases the fold ended before the final candidate.
+[Derivation and limits](ZlibPresetStopping.md).
+
+**Next.** Show that direct and projected reducers agree on every conflict prefix.
+
+## 293.12.1 · Equal stopping points for direct and projected readers
+
+**Proof.** On a shared parse, both reductions make exactly the same number of calls and classify the same number of those as successful. Neither obtains an earlier conflict by changing the output representation.
+
+**Evidence.** 250 workloads produced 1,570 calls on each side and 620 positive candidate results. Only 25 final reconstructions were necessary.
+[Derivation and limits](ZlibPresetSameWork.md).
+
+**Next.** Derive the break-even region under a variable checksum tariff.
+
+## 293.12.2 · A crossover for shared token analysis
+
+**Proof.** The projected path wins precisely when its setup, successful key extraction and final restoration cost less than the sum of avoided per-attempt charges. If inspection alone costs at least parsing plus direct expansion, it cannot win.
+
+**Evidence.** 60 of 180 profile and workload combinations favored projection. At the two highest inspection tariffs none did.
+[Derivation and limits](ZlibPresetProjectionCost.md).
+
+**Next.** Measure the actual projections on independent encoded words.
+
+## 293.13 · Measured projection volumes for external zlib frames
+
+**Proof.** The synchronized comparison bounds total accepted key bytes by total accepted output bytes. It also bounds the key width by the lesser of regenerated length and effective window.
+
+**Evidence.** For the 52 fallback cases, 143 successful attempts produced 270,171 candidate output bytes directly versus 429 projected key bytes. The projected result reconstructed 49,122 final output bytes in 26 cases.
+[Derivation and limits](ZlibPresetProjectionExternal.md).
+
+**Next.** Compare direct and sparse history initialization with explicit continuation requirements.

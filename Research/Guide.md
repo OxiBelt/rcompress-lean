@@ -2189,3 +2189,23 @@ Each study gives its own model, scope and reproducible checks.
 - [The common parse behind distinct successful outputs](ZlibPresetCommonWord.md) shows why output checksum and length alone cannot identify a catalogue result.
 - [Comparing complete files to packetized preset replays](ZlibPresetCataloguePackets.md) lifts arbitrary input segmentation through the catalogue oracle.
 - [Independent fixed and dynamic ambiguity fixtures](ZlibPresetCatalogueExternal.md) checks complete and restricted catalogue behavior against external reference vectors.
+
+## One-parse fallback and exact history projections
+
+- [One complete tokenization for many presets](ZlibPresetParseOnce.md) isolates the raw DEFLATE word and mandatory output checksum.
+- [Payload validity through a shared trace](ZlibPresetTokenTest.md) proves the exact per-preset obligations after a successful structural parse.
+- [Checking a candidate in the token domain](ZlibPresetChecksumGate.md) substitutes an Adler-only summary for candidate output materialization.
+- [Exact reconstruction from touched initial positions](ZlibPresetKeyRestore.md) proves output equality precisely matches equality of a projected key.
+- [A bijection between accepted keys and outputs](ZlibPresetKeyClasses.md) identifies the exact multiplicity test without comparing regenerated strings.
+- [A key fits in the regenerated data length](ZlibPresetKeySize.md) bounds the logical projection independently of the allocated history extent.
+- [One bounded address plan for all accepted histories](ZlibPresetKeyAddress.md) separates reusable marking from candidate-specific byte collection.
+- [A reducer over accepted projections](ZlibPresetKeyScreen.md) connects checksum admission and sparse key extraction to the result classifier.
+- [Reconstruction commutes with conflict classification](ZlibPresetDeferred.md) makes the conditions for deferring output expansion explicit.
+- [At most one final expansion](ZlibPresetSingleExpansion.md) proves exact reconstruction counts for the fallback.
+- [A preset-independent feasibility gate](ZlibPresetTokenGuard.md) rejects structurally impossible traces before allocating the address plan.
+- [Exact rejection before candidate analysis](ZlibPresetGuarded.md) combines structural failure and address feasibility with deferred reconstruction.
+- [Transfer to complete catalogue decoding](ZlibPresetProjectedFile.md) keeps all header decisions and changes only the multi-candidate fallback.
+- [Exact short-circuit effort](ZlibPresetStopping.md) counts both paid calls and successful candidates instead of charging every list slot.
+- [Equal stopping points for direct and projected readers](ZlibPresetSameWork.md) aligns the work comparison across algorithms.
+- [A crossover for shared token analysis](ZlibPresetProjectionCost.md) compares the same attempted candidates under explicit per-stage charges.
+- [Measured projection volumes for external zlib frames](ZlibPresetProjectionExternal.md) checks actual trial counts, reconstructed results and key bytes on both kinds of compressed DEFLATE.

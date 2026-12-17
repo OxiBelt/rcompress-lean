@@ -3134,3 +3134,24 @@ jobs:
           .lake/build/bin/CatalogueDecisionStudy NCAligned | cmp - Research/Data/NCAligned.csv
           .lake/build/bin/CatalogueDecisionStudy NCSplit | cmp - Research/Data/NCSplit.csv
           .lake/build/bin/CatalogueDecisionStudy NCCorpus | cmp - Research/Data/NCCorpus.csv
+      - name: Compare CSV outputs from NDTask through NDTrade
+        run: |
+          .lake/build/bin/ProjectTraceStudy NDTask | cmp - Research/Data/NDTask.csv
+          .lake/build/bin/ProjectTraceStudy NDWire | cmp - Research/Data/NDWire.csv
+          .lake/build/bin/ProjectTraceStudy NDDigest | cmp - Research/Data/NDDigest.csv
+          .lake/build/bin/ProjectTraceStudy NDRecover | cmp - Research/Data/NDRecover.csv
+          .lake/build/bin/ProjectTraceStudy NDClass | cmp - Research/Data/NDClass.csv
+          .lake/build/bin/ProjectTraceStudy NDBound | cmp - Research/Data/NDBound.csv
+          .lake/build/bin/ProjectTraceStudy NDMark | cmp - Research/Data/NDMark.csv
+          .lake/build/bin/ProjectResultStudy NDScreen | cmp - Research/Data/NDScreen.csv
+          .lake/build/bin/ProjectResultStudy NDTransfer | cmp - Research/Data/NDTransfer.csv
+          .lake/build/bin/ProjectResultStudy NDSelect | cmp - Research/Data/NDSelect.csv
+          .lake/build/bin/ProjectResultStudy NDReady | cmp - Research/Data/NDReady.csv
+          .lake/build/bin/ProjectResultStudy NDReject | cmp - Research/Data/NDReject.csv
+          .lake/build/bin/ProjectResultStudy NDEnd | cmp - Research/Data/NDEnd.csv
+          .lake/build/bin/ProjectFeeStudy NDCost | cmp - Research/Data/NDCost.csv
+          .lake/build/bin/ProjectFeeStudy NDCalls | cmp - Research/Data/NDCalls.csv
+          .lake/build/bin/ProjectFeeStudy NDTrade | cmp - Research/Data/NDTrade.csv
+      - name: External projection results
+        run: |
+          .lake/build/bin/ProjectFeeStudy NDCheck | cmp - Research/Data/NDCheck.csv
