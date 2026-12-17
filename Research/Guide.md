@@ -2641,3 +2641,22 @@ Each study gives its own model, scope and reproducible checks.
 - [All defined gzip flags under scheduled replay](ReservationOptional.md) preserve a valid optional header and a complete following member sequence.
 - [Trained dynamic DEFLATE inside all three readers](ReservationTrained.md) preserve trained payloads, metadata and dictionary-aware wrapper checks.
 - [Reference DEFLATE, gzip and zlib controls](ReservationExternal.md) cross-check the new readers with independently generated fixed and dynamic byte streams.
+
+## Scheduled Zstandard frame and block decoding
+
+- [Bound frame credit before decoding the first block](ReservationFrameAllowance.md) intersects the caller's output allowance with an optional frame content size.
+- [Refuse impossible output before dictionary lookup](ReservationOversizedFrame.md) proves when a declared size alone rules out every successful answer.
+- [Intersect backward reach with the frame budget](ReservationFrameReach.md) keeps only the usable part of the output history while keeping dictionary addressing separate.
+- [Read compressed and plain blocks with spare capacity](ReservationScheduledPart.md) refines the independent block interpreter including repeat offsets and persistent entropy tables.
+- [Carry a frame allowance across history transfers](ReservationFrameCursor.md) preserves a fixed ring ceiling while charging the exact length of each accepted block.
+- [Skip the final Zstandard history update](ReservationLastFrameBlock.md) recurses through arbitrary block lists while preserving final tracks and all failure cases.
+- [Schedule a standard frame under arbitrary policy](ReservationScheduledSingle.md) preserves window admission, dictionary lookup, checksums and exact size validation.
+- [Decode mixed Zstandard frame series](ReservationScheduledFile.md) proves bounded file decoding and strategy independence for arbitrary input bytes.
+- [Keep the HTTP window gate independent of occupancy](ReservationFrameProfile.md) separates the transport window from both output credit and measured ring occupancy.
+- [Recover raw and run-length writer output](ReservationFramePlain.md) transfers the plain writer theorem and rules out successful shorter decodings.
+- [Recover grouped entropy writer output](ReservationFrameEntropy.md) transfers sufficient and insufficient credit results to every certified grouped engine.
+- [Recover formatted dictionary frames](ReservationFramePreset.md) preserves dictionary loading and conditional recovery for every successful echo construction.
+- [Bound scheduled cells at every live frame position](ReservationFrameLimits.md) certifies occupancy, allocation and serial growth charges under a fixed frame allowance.
+- [Count the arrays transferred between blocks](ReservationFrameTraffic.md) extracts a successful execution trace and bounds its cumulative charges.
+- [Decode independent Zstandard vectors with and without a content size](ReservationFrameSamples.md) checks fixed external inputs including a three-block stream under two headers.
+- [Compose independently scheduled frame series](ReservationFrameSeries.md) preserves heterogeneous strategy choices and arbitrary packetization under a common wire policy.

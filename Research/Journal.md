@@ -22961,3 +22961,147 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationExternal.md).
 
 **Next.** Use the same scheduled history contract for Zstandard while keeping dictionary and repeat-state semantics separate.
+
+## 314 · Bound frame credit before decoding the first block
+
+**Proof.** For every standard frame, changing the credit to the smaller allowance preserves the complete option result.
+
+**Evidence.** All 648 outcomes agreed, including 240 strictly smaller allowances.
+[Derivation and limits](ReservationFrameAllowance.md).
+
+**Next.** Move the impossible-size rejection before dictionary lookup.
+
+## 314.01 · Refuse impossible output before dictionary lookup
+
+**Proof.** Every successful bounded output implies admission, independently of the lookup result and the block syntax.
+
+**Evidence.** Of 1,000 queries, 450 exceeded credit and all failed in the reference decoder.
+[Derivation and limits](ReservationOversizedFrame.md).
+
+**Next.** Bound retained history independently of dictionary addressing.
+
+## 314.02 · Intersect backward reach with the frame budget
+
+**Proof.** The minimum of the initial context reach and the frame allowance suffices at every legal prior position.
+
+**Evidence.** The bound shrank in 928 of 1,680 scenarios under two reach conventions.
+[Derivation and limits](ReservationFrameReach.md).
+
+**Next.** Transport this sufficiency result through literal and sequence decoding.
+
+## 314.03 · Read compressed and plain blocks with spare capacity
+
+**Proof.** The buffered block result equals the scalar result mapped to an array in its output component, with every track and refusal unchanged.
+
+**Evidence.** The byte comparison agreed on 4,032 probes, including 2,648 refusals.
+[Derivation and limits](ReservationScheduledPart.md).
+
+**Next.** Keep the proof valid across charged transfers.
+
+## 314.04 · Carry a frame allowance across history transfers
+
+**Proof.** Creation establishes a live state. Successful execution followed by a batch transfer preserves both the suffix invariant and the credit inequality.
+
+**Evidence.** Of 908 attempted steps, 776 succeeded. Each accepted step matched the reference suffix and the remaining allowance.
+[Derivation and limits](ReservationFrameCursor.md).
+
+**Next.** Elide the last block's history transfer.
+
+## 314.05 · Skip the final Zstandard history update
+
+**Proof.** For every live state, the scheduled run equals the list interpreter. This includes empty and singleton block lists.
+
+**Evidence.** All 10,692 comparisons agreed under three allocation strategies, including 6,876 refusals.
+[Derivation and limits](ReservationLastFrameBlock.md).
+
+**Next.** Install the run beneath frame policy and checksum checks.
+
+## 314.06 · Schedule a standard frame under arbitrary policy
+
+**Proof.** The frame decoder is equal as a function to the reference and succeeds exactly for a bounded frame output.
+
+**Evidence.** The frame controls agreed in 6,048 cases with 624 successes.
+[Derivation and limits](ReservationScheduledSingle.md).
+
+**Next.** Lift the refinement to complete wire inputs and mixed series.
+
+## 314.07 · Decode mixed Zstandard frame series
+
+**Proof.** Equality with the reference lifts the stream relation and concatenation theorem to the scheduled decoder.
+
+**Evidence.** All 16 skippable tags were exercised across 3,456 checks, with 1,200 successes.
+[Derivation and limits](ReservationScheduledFile.md).
+
+**Next.** Exercise HTTP policy boundaries and encoder round trips.
+
+## 314.08 · Keep the HTTP window gate independent of occupancy
+
+**Proof.** Under a base policy admitting the HTTP maximum, restricted success is equivalent to base success together with the header predicate. Incremental packets give the same answer.
+
+**Evidence.** For each strategy, 105 of the 256 descriptors passed on empty frames. The 7,680 packet splits agreed.
+[Derivation and limits](ReservationFrameProfile.md).
+
+**Next.** Transfer the small raw and run-length writer.
+
+## 314.09 · Recover raw and run-length writer output
+
+**Proof.** Every plain encoding decodes with sufficient credit. Once any stream succeeds, every smaller-than-output allowance must fail under the same policy.
+
+**Evidence.** The 108 exact-credit checks and 102 one-byte-short checks passed, including lengths across 128 KiB.
+[Derivation and limits](ReservationFramePlain.md).
+
+**Next.** Check compressed blocks from the grouped entropy writer.
+
+## 314.1 · Recover grouped entropy writer output
+
+**Proof.** An arbitrary grouped writer and block size round-trip under either reach convention and each scheduled strategy.
+
+**Evidence.** The 80 generated frames contained 374 compressed, 38 raw and eight run-length blocks. All 480 recoveries and 432 shortage checks passed.
+[Derivation and limits](ReservationFrameEntropy.md).
+
+**Next.** Exercise dictionary-dependent output and crossing copies.
+
+## 314.11 · Recover formatted dictionary frames
+
+**Proof.** Recovery agrees with packet-based dictionary decoding. For an echo witness the target is returned exactly when its length fits.
+
+**Evidence.** For 250 constructed pairs, 1,500 recoveries, 1,500 shortage checks and 750 absent-dictionary refusals passed.
+[Derivation and limits](ReservationFramePreset.md).
+
+**Next.** Account for the ring's private capacity separately from preset bytes.
+
+## 314.12 · Bound scheduled cells at every live frame position
+
+**Proof.** For n useful prior bytes the ring uses exactly n cells and holds at most twice n. Scheduled peak is at most three times n and serial replacement work at most four times n.
+
+**Evidence.** All 828 transitions across 252 parameter settings satisfied the live bounds.
+[Derivation and limits](ReservationFrameLimits.md).
+
+**Next.** Price the transfers that remain after batching and terminal elision.
+
+## 314.13 · Count the arrays transferred between blocks
+
+**Proof.** A run with b blocks transfers exactly b minus one arrays with saturating subtraction. Slot and peak bounds use the smaller of the history ceiling and total output.
+
+**Evidence.** For 276 successful runs, the length forecast and materialized charges agreed. Terminal elision skipped history updates for 210,480 output bytes in aggregate.
+[Derivation and limits](ReservationFrameTraffic.md).
+
+**Next.** Check externally generated wire streams as well as Lean writers.
+
+## 314.14 · Decode independent Zstandard vectors with and without a content size
+
+**Proof.** The samples use the proved scheduled reader. The external encoder and the fixture provenance are experimental inputs.
+
+**Evidence.** All 21 decodes matched source bytes. All 18 short-budget, 21 truncated and 21 checksum-damaged cases failed.
+[Derivation and limits](ReservationFrameSamples.md).
+
+**Next.** Test joined streams and distinguish frame cuts from packet cuts.
+
+## 314.15 · Compose independently scheduled frame series
+
+**Proof.** Success of both files implies joined output at sufficient total credit and refusal below that sum. Every packetization gives the same final answer.
+
+**Evidence.** Twenty-nine pairs passed 87 exact and 84 short-credit checks, 87 damaged-checksum refusals and 200 packet checks. Maximum output was 537,600 bytes.
+[Derivation and limits](ReservationFrameSeries.md).
+
+**Next.** Apply scheduled history to rolling Brotli while preserving context and source semantics.

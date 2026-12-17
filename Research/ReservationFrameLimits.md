@@ -1,0 +1,5 @@
+# Bound scheduled cells at every live frame position
+
+[ScheduledCeiling](../RCompress/Algorithms/Reservation/ScheduledCeiling.lean) uses n equal to the smaller of initial context reach and logical output position. The physical cell count also respects both the original advertised window and the tightened frame limit. For n zero the plan is still uncharged. For positive n, the controller invariant exposes the strategy's every-prefix bound.
+
+These are counts for fully materialized replacement arrays and a serial upper envelope. Exclude output delivery, staged block bytes, dictionaries, entropy tables, queue metadata and allocator overhead. [NZCreditStudy](../Experiments/NZCreditStudy.lean) constructs contexts directly, including a synthetic window of 2^40 with small output credit. [NZCredit](Data/NZCredit.csv) demonstrates that the test need not allocate such a window and makes no claim that this value is a legal wire descriptor. Reproduce with `lake exe ScheduledZstdStudy NZCredit | cmp - Research/Data/NZCredit.csv`.

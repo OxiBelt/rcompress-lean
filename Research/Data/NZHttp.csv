@@ -1,0 +1,4 @@
+strategy,descriptors,admitted,refused,zeroOutput,splits,wideAccepted
+RCompress.LZ.Reservation.Scheduled.Strategy.terminal,256,105,151,105,2560,256
+RCompress.LZ.Reservation.Scheduled.Strategy.minimax,256,105,151,105,2560,256
+RCompress.LZ.Reservation.Scheduled.Strategy.powers,256,105,151,105,2560,256

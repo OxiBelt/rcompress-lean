@@ -3592,3 +3592,21 @@ jobs:
           .lake/build/bin/ScheduledWrapStudy NYMetadata | cmp - Research/Data/NYMetadata.csv
           .lake/build/bin/ScheduledWrapStudy NYDynamic | cmp - Research/Data/NYDynamic.csv
           .lake/build/bin/ScheduledWrapStudy NYControls | cmp - Research/Data/NYControls.csv
+      - name: Compare CSV outputs from NZCap through NZStream
+        run: |
+          .lake/build/bin/ScheduledFrameStudy NZCap | cmp - Research/Data/NZCap.csv
+          .lake/build/bin/ScheduledFrameStudy NZOmit | cmp - Research/Data/NZOmit.csv
+          .lake/build/bin/ScheduledFrameStudy NZRing | cmp - Research/Data/NZRing.csv
+          .lake/build/bin/ScheduledFrameStudy NZPart | cmp - Research/Data/NZPart.csv
+          .lake/build/bin/ScheduledFrameStudy NZNext | cmp - Research/Data/NZNext.csv
+          .lake/build/bin/ScheduledFrameStudy NZReplay | cmp - Research/Data/NZReplay.csv
+          .lake/build/bin/ScheduledFrameStudy NZFrame | cmp - Research/Data/NZFrame.csv
+          .lake/build/bin/ScheduledFrameStudy NZFile | cmp - Research/Data/NZFile.csv
+          .lake/build/bin/ScheduledZstdStudy NZHttp | cmp - Research/Data/NZHttp.csv
+          .lake/build/bin/ScheduledZstdStudy NZPlain | cmp - Research/Data/NZPlain.csv
+          .lake/build/bin/ScheduledZstdStudy NZFSE | cmp - Research/Data/NZFSE.csv
+          .lake/build/bin/ScheduledZstdStudy NZHistory | cmp - Research/Data/NZHistory.csv
+          .lake/build/bin/ScheduledZstdStudy NZCredit | cmp - Research/Data/NZCredit.csv
+          .lake/build/bin/ScheduledZstdStudy NZCost | cmp - Research/Data/NZCost.csv
+          .lake/build/bin/ScheduledZstdStudy NZCases | cmp - Research/Data/NZCases.csv
+          .lake/build/bin/ScheduledZstdStudy NZStream | cmp - Research/Data/NZStream.csv
