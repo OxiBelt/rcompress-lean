@@ -15757,3 +15757,93 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliSearchHeldOut.md).
 
 **Next.** Keep nondominated construction, lookup and storage tradeoffs for each workload separately.
+
+## 269 · Three separate charges for a resident dictionary plan
+
+**Proof.** Componentwise comparison is reflexive, transitive and antisymmetric. Common additive continuations preserve the comparison and preserve incomparability.
+
+**Evidence.** Of 4,096 ordered pairs in the synthetic grid, 2,160 were incomparable and 64 equal. All four continuations preserved every comparison.
+[Derivation and limits](BrotliParetoBill.md).
+
+**Next.** Remove dominated points without losing an attainable witness.
+
+## 269.01 · Insert one cost witness into an antichain
+
+**Proof.** Every retained witness belongs to the input. Surviving points are pairwise incomparable and each input has a surviving point at least as good on every axis.
+
+**Evidence.** Forty-five list families and sizes, including chains, ties and entirely incomparable rows, matched the direct dominance definition in both traversal orders.
+[Derivation and limits](BrotliParetoInsert.md).
+
+**Next.** Prove that early pruning is safe before taking a Cartesian product.
+
+## 269.02 · Prune before crossing two independent choices
+
+**Proof.** Each summary contains only feasible points and weakly improves on every feasible alternative. These properties survive pruning, concatenating alternatives and combining independent decisions.
+
+**Evidence.** Across 48 tests, full Cartesian products had 33,528 rows. Early pruning reduced the pairs to 1,479 with the same 612 final efficient bills counted across workloads.
+[Derivation and limits](BrotliParetoProduct.md).
+
+**Next.** Represent a whole decision problem as a composition of these operations.
+
+## 269.03 · Exact frontier synthesis for choice expressions
+
+**Proof.** An expression has a declarative leaf, choice or series relation. Full expansion enumerates that relation. Incremental evaluation returns exactly its efficient bills with one representative apiece.
+
+**Evidence.** All ternary products through eight classes matched. The largest synthetic expression had 6,561 assignments and 294 efficient bills.
+[Derivation and limits](BrotliParetoExpression.md).
+
+**Next.** Distinguish costs of actual shared policies from charges inside a convenient search expression.
+
+## 269.04 · Charge setup only when a projection is used
+
+**Proof.** A model must cover every assignment at its true charge, identify exactly which jobs a trace describes and bound the reconstruction's charge by the proposed bill. Independent models compose additively.
+
+**Evidence.** The 116 client-count cases included 64 simultaneous users. Charging all 64 for the same 32-row setup overcounted 2,016 construction events.
+[Derivation and limits](BrotliParetoPolicy.md).
+
+**Next.** Generate local assignments with or without permission to use projection.
+
+## 269.05 · Condition on the availability of one table
+
+**Proof.** With projection disabled, every assignment using only scans and postings has a proposal at its exact variable cost. With projection enabled every assignment does. Every trace identifies the jobs in order.
+
+**Evidence.** The eight-class example had 256 closed and 6,561 enabled assignments. Its conditional frontiers retained 29 and one respectively.
+[Derivation and limits](BrotliParetoLocal.md).
+
+**Next.** Compare the closed expression to an expression that pays a single opening charge.
+
+## 269.06 · Allow redundant prepaid paths without changing the optimum
+
+**Proof.** The family expression covers every actual cost. Every trace can be executed at a weakly smaller bill. A prepaid trace with no projected user can discard its entire setup fee.
+
+**Evidence.** The independent enumeration contained 39,364 actual assignments across 36 cases. The factored expression admitted 41,408 proposals, with exactly the same efficient costs.
+[Derivation and limits](BrotliParetoOpening.md).
+
+**Next.** Compose the independent families and prove job identity is preserved.
+
+## 269.07 · Combine all action families without duplicating jobs
+
+**Proof.** The full expression models every selector. Each proposed route contains exactly one decision per original job, using the transform partition's uniqueness.
+
+**Evidence.** Four family counts and up to seven classes passed complete trace checks. The seven-class four-family case had 10,985 proposals with 59 survivors.
+[Derivation and limits](BrotliParetoForest.md).
+
+**Next.** Recover a concrete selector from a retained trace and prove its charge is exact.
+
+## 269.08 · Recover an executable selector at the exact surviving cost
+
+**Proof.** Every frontier point reconstructs a selection with exactly its bill. Every possible selection is covered by a frontier point.
+
+**Evidence.** The readback experiment reproduced all 293 retained prices and 2,993 individual job choices in seventeen family-size cases.
+[Derivation and limits](BrotliParetoReadback.md).
+
+**Next.** Characterize the frontier against selectors, independent of the expression compiler.
+
+## 269.09 · Characterize the true selector frontier
+
+**Proof.** A bill is returned exactly when it is efficient among actual selectors. Setup and work alone identify a survivor, so caps U and V on those axes bound the survivor count by (U+1)(V+1).
+
+**Evidence.** The seven-class control enumerated 2,187 selectors, 1,196 distinct bills and six efficient triples. The projected pair test found no duplicate.
+[Derivation and limits](BrotliParetoExact.md).
+
+**Next.** Set concrete field widths and derive safe key-storage reservations.

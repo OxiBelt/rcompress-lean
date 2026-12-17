@@ -1717,3 +1717,16 @@ Each study gives its own model, scope and reproducible checks.
 - [Derive workload rates from repeated byte targets](BrotliSearchBatch.md) transfers the activation analysis to the actual gate predicate.
 - [A 73-byte dictionary that realizes the exceptional gap](BrotliSearchGapFile.md) makes the workload counterexample executable at the wire boundary.
 - [Byte-identical policies under different training data](BrotliSearchHeldOut.md) separates cost adaptation from the validity of a query.
+
+## Exact Pareto frontiers for resident dictionary plans
+
+- [Three separate charges for a resident dictionary plan](BrotliParetoBill.md) retains construction, target work and key storage as independent objectives.
+- [Insert one cost witness into an antichain](BrotliParetoInsert.md) covers every discarded bill with an actual survivor.
+- [Prune before crossing two independent choices](BrotliParetoProduct.md) proves closure of witness coverage under union and addition.
+- [Exact frontier synthesis for choice expressions](BrotliParetoExpression.md) separates an independent specification, full expansion and an incremental solver.
+- [Charge setup only when a projection is used](BrotliParetoPolicy.md) defines actual assignment prices and a proof obligation for approximate search spaces.
+- [Condition on the availability of one table](BrotliParetoLocal.md) exposes the permitted paths as independent class choices.
+- [Allow redundant prepaid paths without changing the optimum](BrotliParetoOpening.md) accounts for an unused opening by a matching closed path.
+- [Combine all action families without duplicating jobs](BrotliParetoForest.md) preserves unique labels and costs through regrouping.
+- [Recover an executable selector at the exact surviving cost](BrotliParetoReadback.md) eliminates speculative overcharges from returned plans.
+- [Characterize the true selector frontier](BrotliParetoExact.md) gives an exact membership theorem and a finite storage bound for surviving bills.

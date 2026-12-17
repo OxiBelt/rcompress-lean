@@ -1827,3 +1827,13 @@ import RCompress.Formats.Shared.Search.Share.StableOpening
 import RCompress.Formats.Shared.Search.Share.JointThreshold
 import RCompress.Formats.Shared.Search.Share.ActivationOracle
 import RCompress.Formats.Shared.Search.Share.PricedWriter
+import RCompress.Formats.Shared.Search.Trade.DirectoryCost
+import RCompress.Formats.Shared.Search.Trade.CostAntichain
+import RCompress.Formats.Shared.Search.Trade.ChoiceCover
+import RCompress.Formats.Shared.Search.Trade.PolicyExpression
+import RCompress.Formats.Shared.Search.Trade.CostLanguage
+import RCompress.Formats.Shared.Search.Trade.LocalPolicies
+import RCompress.Formats.Shared.Search.Trade.FamilyAlternatives
+import RCompress.Formats.Shared.Search.Trade.AllProjections
+import RCompress.Formats.Shared.Search.Trade.PlanWitness
+import RCompress.Formats.Shared.Search.Trade.ExactPolicySet

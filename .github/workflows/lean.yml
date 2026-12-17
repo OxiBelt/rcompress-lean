@@ -2673,3 +2673,15 @@ jobs:
           .lake/build/bin/BrotliFileStudy LZBoth | cmp - Research/Data/LZBoth.csv
           .lake/build/bin/BrotliFileStudy LZTest | cmp - Research/Data/LZTest.csv
           .lake/build/bin/BrotliFileStudy LZPayload | cmp - Research/Data/LZPayload.csv
+      - name: Compare CSV outputs from MAAxis through MAProof
+        run: |
+          .lake/build/bin/BrotliChoicesStudy MAAxis | cmp - Research/Data/MAAxis.csv
+          .lake/build/bin/BrotliChoicesStudy MAInsert | cmp - Research/Data/MAInsert.csv
+          .lake/build/bin/BrotliChoicesStudy MACover | cmp - Research/Data/MACover.csv
+          .lake/build/bin/BrotliChoicesStudy MATree | cmp - Research/Data/MATree.csv
+          .lake/build/bin/BrotliChoicesStudy MAPrice | cmp - Research/Data/MAPrice.csv
+          .lake/build/bin/BrotliChoicesStudy MASelect | cmp - Research/Data/MASelect.csv
+          .lake/build/bin/BrotliChoicesStudy MAGroup | cmp - Research/Data/MAGroup.csv
+          .lake/build/bin/BrotliChoicesStudy MAAll | cmp - Research/Data/MAAll.csv
+          .lake/build/bin/BrotliChoicesStudy MARead | cmp - Research/Data/MARead.csv
+          .lake/build/bin/BrotliChoicesStudy MAProof | cmp - Research/Data/MAProof.csv
