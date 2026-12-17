@@ -18637,3 +18637,14 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliRangeStreams.md).
 
 **Next.** Charge every query over all periods rather than extrapolating from a typical page size.
+
+## 287.99 · A direct arithmetic proof for the staircase evaluator
+
+[StairCount](../RCompress/Core/StairCount.lean) proves exact division by simultaneous row and column induction. [StairBinomial](../RCompress/Core/StairBinomial.lean) independently derives agreement with the pinned mathlib binomial coefficient and checks the six-layer formula. The root library retains both proofs for the axiom audit and kernel replay. The recurrence, DEFLATE price tables and Brotli population computations are unchanged. See the [derivation](CurveRank.md).
+
+A local Linux Lean build measured 2,220,617,616 bytes across 16 affected study executables before separating the proof import and 125,982,032 bytes after. These are sums of executable file sizes under the pinned toolchain. The full test executable still imports both proofs. The counts say nothing about native codec performance or resident decoder memory. Recheck the same targets with the following command at either revision.
+
+```sh
+lake build
+stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build/bin/DZRankStudy .lake/build/bin/KCOracleStudy .lake/build/bin/KCProfitStudy .lake/build/bin/KCWitnessStudy .lake/build/bin/RangeMasksStudy .lake/build/bin/RangeRowsStudy .lake/build/bin/ScreenOffersStudy .lake/build/bin/ScreenTotalsStudy .lake/build/bin/StairStudy .lake/build/bin/TailLayoutsStudy .lake/build/bin/TailObjectivesStudy .lake/build/bin/TailSearchStudy .lake/build/bin/TailWitnessStudy .lake/build/bin/ZetaSetupStudy | awk '{s+=$1} END{print s}'
+```

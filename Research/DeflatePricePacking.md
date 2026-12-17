@@ -24,7 +24,7 @@ real price table.
 For a given t there are 2,227−77t choices of a.
 Five weakly decreasing differences in 0…t give
 binomial(t+5,5) possible tails by [the existing
-count proof](../RCompress/Core/StairCount.lean).
+count proof](../RCompress/Core/StairBinomial.lean).
 Let V(t) be this binomial and O(t) the sum of
 (2,227−77j)V(j) over j from zero to t−1.
 

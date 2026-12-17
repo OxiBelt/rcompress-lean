@@ -26,10 +26,10 @@ theorem rowMono (d : Nat) {n m : Nat} (low : n ≤ m) :
   | zero => simp [empty]
   | succ d ih =>
     induction m with
-    | zero => rw [show n = 0 by omega]
+    | zero => rw [show n = 0 by omega];exact Nat.le_refl _
     | succ m last =>
       by_cases endAt : n = m+1
-      · rw [endAt]
+      · rw [endAt];exact Nat.le_refl _
       have prev := last (by omega)
       rw [step];omega
 
@@ -41,10 +41,10 @@ theorem next (n d : Nat) : volume n d ≤ volume n (d+1) := by
 theorem colMono (n : Nat) {d e : Nat} (le : d ≤ e) :
     volume n d ≤ volume n e := by
   induction e with
-  | zero => rw [show d = 0 by omega]
+  | zero => rw [show d = 0 by omega];exact Nat.le_refl _
   | succ e ih =>
     by_cases same : d = e+1
-    · rw [same]
+    · rw [same];exact Nat.le_refl _
     exact Nat.le_trans (ih (by omega)) (next ..)
 
 theorem fits {w cap n d : Nat} (narrow : volume cap 6 < 2^w) (factor : 5*(cap+6) < 2^w)

@@ -23,7 +23,9 @@ def trail := List.range 9
 theorem length : row.length = 260 ∧ specimen.pages = 17 := by decide +kernel
 
 theorem split : family 2 row = specimen := by
-  apply congrArg₂ Family.mk
+  have mk {a b : List (List Nat)} {x y : List Nat} (p : a = b) (q : x = y) :
+      Family.mk a x = Family.mk b y := by rw [p,q]
+  apply mk
   · decide +kernel
   · decide +kernel
 

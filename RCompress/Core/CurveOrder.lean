@@ -18,10 +18,10 @@ variable {i j t v : Nat}
 
 theorem mono (le : i ≤ j) : offset i ≤ offset j := by
   induction j with
-  | zero => rw [show i = 0 by omega]
+  | zero => rw [show i = 0 by omega];exact Nat.le_refl _
   | succ j ih =>
     by_cases exact : i = j+1
-    · rw [exact]
+    · rw [exact];exact Nat.le_refl _
     · rw [offset];have := ih (by omega);omega
 
 theorem choose (cap : t ≤ j) (lo : offset t ≤ v) (hi : v < offset (t+1)) :

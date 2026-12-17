@@ -20,9 +20,29 @@ there are V(x,d−1) completions. Thus
     V(n,d) = binomial(n+d,d).
 
 [StairCount](../RCompress/Core/StairCount.lean)
-defines an executable multiplicative recurrence and
-uses the pinned mathlib `Nat.choose` identities to
-prove Pascal’s rule and the product identity.
+defines the multiplicative recurrence and proves
+Pascal’s rule, exact division and the six-layer
+product directly in natural arithmetic.
+[StairBinomial](../RCompress/Core/StairBinomial.lean)
+also proves the binomial identity against the pinned
+mathlib `Nat.choose` and independently derives the
+six-layer product from descending factorials.
+The root library imports both proofs. An executable
+that needs just the recurrence imports StairCount.
+
+To see why the division is exact, fix column d and
+assume (n+1)V(n+1,d) = (n+d+1)V(n,d) throughout it.
+This holds at d = 0. Induct along n to prove
+(n+d+1)V(n,d) = (d+1)V(n,d+1). At the successor,
+the dividend factors as
+(d+1)(V(n+1,d) + V(n,d+1)) by the column assumption
+and the preceding product. This proves the next
+entry without a divisibility oracle. Multiplying
+the desired next column assumption by d+1 reduces
+it to the established products and the previous
+column. Cancellation is valid because d+1 is positive.
+The same factorization gives Pascal’s rule.
+
 [StairOptimal](../RCompress/Cost/StairOptimal.lean)
 proves a lower bound of V(C,6) labels for every such
 query scheme. It injects the entire number range into

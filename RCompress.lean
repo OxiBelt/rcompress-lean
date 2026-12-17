@@ -1,5 +1,6 @@
 import RCompress.StudyBase
 import RCompress.Core.StairCount
+import RCompress.Core.StairBinomial
 import RCompress.Core.StairMultiply
 import RCompress.Core.StairPart
 import RCompress.Algorithms.StairSearch

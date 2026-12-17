@@ -20,10 +20,10 @@ theorem interval (n d : Nat) : below (n+1) d = below n d + volume n d := by
 
 theorem mono {i j : Nat} (d : Nat) (le : i ≤ j) : below i d ≤ below j d := by
   induction j with
-  | zero => rw [show i = 0 by omega]
+  | zero => rw [show i = 0 by omega];exact Nat.le_refl _
   | succ j ih =>
     by_cases same : i = j+1
-    · rw [same]
+    · rw [same];exact Nat.le_refl _
     rw [interval]
     have := ih (by omega)
     omega
