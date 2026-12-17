@@ -1877,3 +1877,13 @@ Each study gives its own model, scope and reproducible checks.
 - [The exact 31-byte census](BrotliMaskGridCeiling.md) certifies all twelve count values and a sharp common upper bound.
 - [Exactly 42 bits for fresh words and 43 with arbitrary arrivals](BrotliMaskIndexLimit.md) proves the information bounds even with unrestricted decoding tables.
 - [Different limits for universal and dictionary-specific masks](BrotliMaskObserved.md) compares worst-case fixed-width storage with the observed dictionary image.
+
+## Executable mask ranks and exact lookup work
+
+- [Reversible child intervals](BrotliMaskIntervals.md) turns counts into a partition of a consecutive rank space.
+- [Matching the enumeration order exactly](BrotliMaskIndexOrder.md) proves the interval decoder returns the oracle entry at the original position.
+- [Ranking from the original bytes](BrotliMaskNumber.md) avoids constructing the exponential mask language.
+- [Exact inversion without a mask list](BrotliMaskInverse.md) recovers both masks at one index and rejects every excess value.
+- [A bijection for supplied masks](BrotliMaskOrdinal.md) accepts arbitrary proposals only if they correspond to a real word.
+- [One reusable row per suffix length](BrotliMaskBoard.md) builds the rank table in increasing order with one update per new length.
+- [Finite-width tables and rank conversion](BrotliMaskFinite.md) proves UInt64 conversion is exact on the dictionary domain.

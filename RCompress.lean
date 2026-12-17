@@ -1966,3 +1966,10 @@ import RCompress.Formats.Brotli.Snapshots.LinearColumns
 import RCompress.Formats.Brotli.Snapshots.ExactCardinality
 import RCompress.Formats.Brotli.Snapshots.StandaloneMinimum
 import RCompress.Formats.Brotli.Snapshots.PairCensus
+import RCompress.Formats.Brotli.Snapshots.Intervals
+import RCompress.Formats.Brotli.Snapshots.IndexedLanguage
+import RCompress.Formats.Brotli.Snapshots.MaskRank
+import RCompress.Formats.Brotli.Snapshots.MaskUnrank
+import RCompress.Formats.Brotli.Snapshots.OrdinalBijection
+import RCompress.Formats.Brotli.Snapshots.WeightTable
+import RCompress.Formats.Brotli.Snapshots.SmallWeight

@@ -17008,3 +17008,66 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliMaskObserved.md).
 
 **Next.** Build reversible rank coding without enumerating the universal mask language, then exploit the smaller observed support.
+
+## 278 · Reversible child intervals
+
+**Proof.** Locating an offset within a listed branch returns that branch and its residual. Every in-range rank is covered, all larger ranks fail and each successful lookup recovers its position under distinct keys.
+
+**Evidence.** The exhaustive test covered 1,365 width profiles of zero to five branches. It checked 9,558 valid positions and 2,730 out-of-range probes, including 1,593 zero-width intervals.
+[Derivation and limits](BrotliMaskIntervals.md).
+
+**Next.** Relate the partition to direct indexing of the full mask language.
+
+## 278.01 · Matching the enumeration order exactly
+
+**Proof.** A weight table accurate on shorter suffixes reproduces the total parent mass. Locating a child and reading its residual position yields exactly the indexed parent item.
+
+**Evidence.** The 25,651 valid positions and 324 invalid indices through length nine agreed with direct language arrays.
+[Derivation and limits](BrotliMaskIndexOrder.md).
+
+**Next.** Compute an ordinal directly from the bytes with one transition per position.
+
+## 278.02 · Ranking from the original bytes
+
+**Proof.** The source-directed ordinal equals the position of the observed masks in the independent language. Equal ranks characterize mask equality at a fixed length and arrival.
+
+**Evidence.** All 234,372 canonical word and state combinations through length six matched explicit list search. The occupied ranks covered all 1,383 relevant pairs.
+[Derivation and limits](BrotliMaskNumber.md).
+
+**Next.** Invert a rank by descending the same ordered intervals.
+
+## 278.03 · Exact inversion without a mask list
+
+**Proof.** Unranking equals direct list access. It succeeds precisely below the independent mass. Ranking a source and unranking it yields its complete pair of observed flags.
+
+**Evidence.** The 179,980 legal codes through length eleven matched direct lookup. All 432 excess probes failed, including the largest UInt64. The study also re-ranked 4,958 witnesses.
+[Derivation and limits](BrotliMaskInverse.md).
+
+**Next.** Turn partial inversion into a checked encoder for externally supplied mask pairs.
+
+## 278.04 · A bijection for supplied masks
+
+**Proof.** Encoding a pair succeeds at rank i exactly when unranking i returns that pair. All and only the indices below the independently defined count are used.
+
+**Evidence.** Testing all 262,140 raw pairs through length seven admitted 3,664, rejected 258,476 and left no rank holes.
+[Derivation and limits](BrotliMaskOrdinal.md).
+
+**Next.** Retain a small reusable count board instead of recomputing suffix masses.
+
+## 278.05 · One reusable row per suffix length
+
+**Proof.** A board of height K has K rows. Position j below K contains exactly the proved register calculation for length j. The table supports all words of at most K bytes.
+
+**Evidence.** Twelve board sizes between 0 and 128 passed 27,648 source round trips. All 3,696 stored counts agreed with the independent grid.
+[Derivation and limits](BrotliMaskBoard.md).
+
+**Next.** Prove the conversion of table cells and ranks to finite machine words.
+
+## 278.06 · Finite-width tables and rank conversion
+
+**Proof.** Every row stores twelve counts. At heights through 32 each shorter length fits its cell and the board is sound. A legal length through 31 has a lossless machine-word ordinal.
+
+**Evidence.** A board of 31 rows passed 49,152 comparisons between packed and natural-number ranks, including every incoming state and both ends of the rank interval.
+[Derivation and limits](BrotliMaskFinite.md).
+
+**Next.** Remove the last child lookup without prematurely accepting out-of-range ordinals.

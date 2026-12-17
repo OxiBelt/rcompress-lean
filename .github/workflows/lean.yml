@@ -2853,3 +2853,12 @@ jobs:
           .lake/build/bin/MaskLanguageStudy MIExact | cmp - Research/Data/MIExact.csv
           .lake/build/bin/MaskLanguageStudy MIWidth | cmp - Research/Data/MIWidth.csv
           .lake/build/bin/MaskLanguageStudy MIJoint | cmp - Research/Data/MIJoint.csv
+      - name: Compare CSV outputs from MJGap through MJWord
+        run: |
+          .lake/build/bin/MaskRankStudy MJGap | cmp - Research/Data/MJGap.csv
+          .lake/build/bin/MaskRankStudy MJAt | cmp - Research/Data/MJAt.csv
+          .lake/build/bin/MaskRankStudy MJCode | cmp - Research/Data/MJCode.csv
+          .lake/build/bin/MaskRankStudy MJRead | cmp - Research/Data/MJRead.csv
+          .lake/build/bin/MaskRankStudy MJTotal | cmp - Research/Data/MJTotal.csv
+          .lake/build/bin/MaskRankStudy MJPlan | cmp - Research/Data/MJPlan.csv
+          .lake/build/bin/MaskRankStudy MJWord | cmp - Research/Data/MJWord.csv
