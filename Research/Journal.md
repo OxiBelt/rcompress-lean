@@ -17071,3 +17071,66 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliMaskFinite.md).
 
 **Next.** Remove the last child lookup without prematurely accepting out-of-range ordinals.
+
+## 278.06.1 · The last interval needs no lookup under a validating consumer
+
+**Proof.** The deferred search reads exactly the smaller of the original comparison count and the branch count minus one. Composition with any consumer rejecting excess residuals agrees with checked search.
+
+**Evidence.** Among 13,653 probes omitting the guard changed 4,092 raw selections. After validation there were no discrepancies. Reads fell from 46,650 to 40,512.
+[Derivation and limits](BrotliMaskImplicit.md).
+
+**Next.** Show that the recursive rank inverse itself provides the required consumer.
+
+## 278.06.2 · Checking a rank at its terminal residual
+
+**Proof.** The recursive deferred decoder equals ordinary unranking everywhere. On a sound board it rejects exactly the ranks at least as large as the language.
+
+**Evidence.** The replay checked 30,919 valid and 1,536 invalid ranks through length 31. Invalid probes used 32,528 weight loads under the model.
+[Derivation and limits](BrotliMaskTerminal.md).
+
+**Next.** Charge each valid path independently of its rank value.
+
+## 278.06.3 · Exact read counts along a legal path
+
+**Proof.** The ranker asks for preceding siblings only. Ordinary selection also reads the selected weight. Deferred decoding clips that count to one less than the number of children.
+
+**Evidence.** For 67,968 possible masks through length ten, the predicted rank reads were 506,976. The instrumented inverse used 840,300 versus 1,145,351 for ordinary selection.
+[Derivation and limits](BrotliMaskPathCharges.md).
+
+**Next.** Transport the charge bound to invalid inputs without treating an invalid ordinal as a valid mask.
+
+## 278.06.4 · Bounding failures with legal sources
+
+**Proof.** Even a rejected rank follows the counter path of some byte string of the requested length. The statement concerns the trajectory and the number of reads.
+
+**Evidence.** All 3,072 probes reproduced the charges. The 1,536 excessive probes also followed the same simulated word as the final valid rank.
+[Derivation and limits](BrotliMaskPathSimulation.md).
+
+**Next.** Compute separate maxima over legal paths for each direction.
+
+## 278.06.5 · Two exact read envelopes
+
+**Proof.** For every word and legal starting state, the encoder and deferred decoder charges are bounded by their respective dynamic programs.
+
+**Evidence.** The exhaustive mask comparison checked 67,968 masks. Five of the 132 state and length combinations had no mask attaining both maxima together.
+[Derivation and limits](BrotliMaskEnvelopes.md).
+
+**Next.** Produce independently checkable extremal byte sequences and rank witnesses.
+
+## 278.06.6 · Synthesizing witnesses for both maxima
+
+**Proof.** The selected maximizing successor always exists and is realized by a byte. Recursing constructs a word reaching the requested peak, and the decoder peak occurs at a legal rank.
+
+**Evidence.** The study checked 336 constructed source words across 14 lengths, two sides and twelve arrivals. At length 31 the fresh-state witnesses reached 51 encoder reads and 60 decoder reads respectively.
+[Derivation and limits](BrotliMaskPeakWords.md).
+
+**Next.** Determine whether every oversized rank follows one particular path.
+
+## 278.06.7 · All oversized indices share the last path
+
+**Proof.** With positive child widths, any excess beyond the last index is forwarded to the last child's final index plus the same excess. State paths and weight reads are unchanged.
+
+**Evidence.** Every one of 2,688 oversized attempts matched the final valid path, including a displacement of 2¹²⁸.
+[Derivation and limits](BrotliMaskLastPath.md).
+
+**Next.** Propagate the maximum-cost envelopes to lengths beyond the finite experiment.

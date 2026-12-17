@@ -1973,3 +1973,10 @@ import RCompress.Formats.Brotli.Snapshots.MaskUnrank
 import RCompress.Formats.Brotli.Snapshots.OrdinalBijection
 import RCompress.Formats.Brotli.Snapshots.WeightTable
 import RCompress.Formats.Brotli.Snapshots.SmallWeight
+import RCompress.Formats.Brotli.Snapshots.ImplicitLast
+import RCompress.Formats.Brotli.Snapshots.DeferredRejection
+import RCompress.Formats.Brotli.Snapshots.PrefixWork
+import RCompress.Formats.Brotli.Snapshots.IntervalPaths
+import RCompress.Formats.Brotli.Snapshots.PeakReads
+import RCompress.Formats.Brotli.Snapshots.PathWitness
+import RCompress.Formats.Brotli.Snapshots.WorstRejection

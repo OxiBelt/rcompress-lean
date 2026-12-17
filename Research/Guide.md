@@ -1887,3 +1887,10 @@ Each study gives its own model, scope and reproducible checks.
 - [A bijection for supplied masks](BrotliMaskOrdinal.md) accepts arbitrary proposals only if they correspond to a real word.
 - [One reusable row per suffix length](BrotliMaskBoard.md) builds the rank table in increasing order with one update per new length.
 - [Finite-width tables and rank conversion](BrotliMaskFinite.md) proves UInt64 conversion is exact on the dictionary domain.
+- [The last interval needs no lookup under a validating consumer](BrotliMaskImplicit.md) moves the final range check to a later stage.
+- [Checking a rank at its terminal residual](BrotliMaskTerminal.md) eliminates one possible weight read per byte while retaining exact rejection.
+- [Exact read counts along a legal path](BrotliMaskPathCharges.md) relates digit charges to measured weight accesses inside the abstract interpreter.
+- [Bounding failures with legal sources](BrotliMaskPathSimulation.md) constructs a valid source path with the same charge as any attempted traversal.
+- [Two exact read envelopes](BrotliMaskEnvelopes.md) uses a maximum of sums over child states to bound both directions.
+- [Synthesizing witnesses for both maxima](BrotliMaskPeakWords.md) constructs a real source for each winning counter path.
+- [All oversized indices share the last path](BrotliMaskLastPath.md) proves equality of every selected state and the exact charge.

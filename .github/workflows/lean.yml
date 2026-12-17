@@ -2862,3 +2862,12 @@ jobs:
           .lake/build/bin/MaskRankStudy MJTotal | cmp - Research/Data/MJTotal.csv
           .lake/build/bin/MaskRankStudy MJPlan | cmp - Research/Data/MJPlan.csv
           .lake/build/bin/MaskRankStudy MJWord | cmp - Research/Data/MJWord.csv
+      - name: Compare CSV outputs from MJLast through MJGuard
+        run: |
+          .lake/build/bin/MaskPeakStudy MJLast | cmp - Research/Data/MJLast.csv
+          .lake/build/bin/MaskPeakStudy MJSkip | cmp - Research/Data/MJSkip.csv
+          .lake/build/bin/MaskPeakStudy MJLean | cmp - Research/Data/MJLean.csv
+          .lake/build/bin/MaskPeakStudy MJPath | cmp - Research/Data/MJPath.csv
+          .lake/build/bin/MaskPeakStudy MJMax | cmp - Research/Data/MJMax.csv
+          .lake/build/bin/MaskPeakStudy MJReal | cmp - Research/Data/MJReal.csv
+          .lake/build/bin/MaskPeakStudy MJGuard | cmp - Research/Data/MJGuard.csv
