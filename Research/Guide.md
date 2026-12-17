@@ -1757,3 +1757,14 @@ Each study gives its own model, scope and reproducible checks.
 - [All singular maps and exactly the rotations](BrotliSegmentExact.md) gives sharp saturation thresholds for both operations.
 - [Lift counter summaries back to byte strings](BrotliSegmentPhysical.md) provides actual realizations and compact executable records.
 - [A tight storage bound with one byte of prior context](BrotliSegmentLower.md) proves five and eight bits are necessary for saturated chunks.
+
+## Shared byte classification and the joint transition language
+
+- [Five symbols suffice for both boundary walkers](BrotliJointRequests.md) characterizes the common input of the Shift and Ferment recurrences.
+- [Select one digit in every possible state simultaneously](BrotliJointStripes.md) realizes the arithmetic condition by a periodic mask.
+- [Move a complete bitset by one counter digit](BrotliJointTransfer.md) proves exact image membership even when transitions merge.
+- [Change a run of mixed-radix coordinates in place](BrotliJointSubstitution.md) preserves unrelated upper and lower coordinates.
+- [Fuse the seven coordinate transfers](BrotliJointVector.md) propagates every member of a joint set under one byte class.
+- [Update both transition summaries with one byte](BrotliJointAction.md) connects mixed-radix arithmetic to two actual sequential walkers.
+- [Discover the exact paired byte language](BrotliJointSolver.md) proves that every live bit has a byte witness and every byte witness is represented.
+- [Opposite construction orders give identical sets](BrotliJointDual.md) connects the bitset solver to the independent graph recurrence.

@@ -1861,3 +1861,11 @@ import RCompress.Formats.Brotli.Segmentation.StableLayer
 import RCompress.Formats.Brotli.Segmentation.StateMinimum
 import RCompress.Formats.Brotli.Segmentation.LegalStates
 import RCompress.Formats.Brotli.Segmentation.BoundaryWitness
+import RCompress.Formats.Brotli.Segmentation.BothWidths
+import RCompress.Formats.Brotli.Segmentation.PeriodicBitplanes
+import RCompress.Formats.Brotli.Segmentation.OneDigitTransfer
+import RCompress.Formats.Brotli.Segmentation.MixedRadixStep
+import RCompress.Formats.Brotli.Segmentation.WholeDigitPass
+import RCompress.Formats.Brotli.Segmentation.ProductAction
+import RCompress.Formats.Brotli.Segmentation.VerifiedReachPass
+import RCompress.Formats.Brotli.Segmentation.PairedGraphs

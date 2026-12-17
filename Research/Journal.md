@@ -16063,3 +16063,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliSegmentLower.md).
 
 **Next.** Study whether one shared message can serve both rewrites in fewer bits.
+
+## 271 · Five symbols suffice for both boundary walkers
+
+**Proof.** Every byte maps to one of five request pairs and each pair has a canonical realizing byte. The joint integer projects to both independent tables for every shift parameter.
+
+**Evidence.** All 256 leading bytes matched the proposed pairs and paired projection tests with unconventional followers.
+[Derivation and limits](BrotliJointRequests.md).
+
+**Next.** Construct a bitset that can propagate all joint codes in parallel.
+
+## 271.01 · Select one digit in every possible state simultaneously
+
+**Proof.** At position i, the stripe for stride s and radix d is set exactly when floor(i/s) mod d is zero, throughout the covered range. All seven strides tile the 6,912-state domain.
+
+**Evidence.** The 48,384 bit decisions across the seven masks matched direct division and remainder tests.
+[Derivation and limits](BrotliJointStripes.md).
+
+**Next.** Update zero and nonzero digit positions by two shifts.
+
+## 271.02 · Move a complete bitset by one counter digit
+
+**Proof.** The bulk operation contains exactly the positions obtained by applying one countdown update to each live state. No live bit can escape the finite domain.
+
+**Evidence.** All 125 coordinate, request and set-pattern combinations matched direct scalar enumeration.
+[Derivation and limits](BrotliJointTransfer.md).
+
+**Next.** Show that applying the same update at several strides preserves neighboring digits.
+
+## 271.03 · Change a run of mixed-radix coordinates in place
+
+**Proof.** With valid input digits and a bounded request, the arithmetic updates of a block equal mapping the scalar countdown over its packed digits. Adjacent fields survive exactly.
+
+**Evidence.** The 96,768 comparisons tested every joint code, every request and both possible radix orders.
+[Derivation and limits](BrotliJointSubstitution.md).
+
+**Next.** Lift scalar block substitution to whole-set propagation.
+
+## 271.04 · Fuse the seven coordinate transfers
+
+**Proof.** The combined operation is an exact image of the scalar packed transformation for each of the five legal request pairs. Every intermediate image stays within the declared bitset.
+
+**Evidence.** On the full 6,912-code input, two request pairs left 648 possible outputs each, two left 2,187 and one preserved all 6,912 states.
+[Derivation and limits](BrotliJointVector.md).
+
+**Next.** Connect these scalar code changes to actual bytes appended to a chunk.
+
+## 271.05 · Update both transition summaries with one byte
+
+**Proof.** The packed update of a legal trace equals appending the next request pair. The bytewise fold from identity code 6177 agrees with both separate counter tables.
+
+**Evidence.** All 16,384 constructed strings through 31 bytes passed both projections, including unusual follower high bits.
+[Derivation and limits](BrotliJointAction.md).
+
+**Next.** Generate every joint byte-string effect from the seed by set propagation.
+
+## 271.06 · Discover the exact paired byte language
+
+**Proof.** The propagated bitset at length n contains a code exactly when some n-byte string gives that paired summary. Its cumulative union has the corresponding bounded-length property.
+
+**Evidence.** At four bytes the reachable set had 235 states against an independent product of 1,620. At sixteen it had 4,264 against 5,126.
+[Derivation and limits](BrotliJointSolver.md).
+
+**Next.** Cross-check with a graph expanding words from the opposite end.
+
+## 271.07 · Opposite construction orders give identical sets
+
+**Proof.** The graph that prepends requests has the same entire layers and cumulative bitsets as the seven-coordinate solver that appends them. This holds at every length.
+
+**Evidence.** Each of 38 layers matched on all 6,912 possible codes. At maximum fixed-length occupancy the direct graph expands 24,985 edges versus 35 whole-set coordinate transfers.
+[Derivation and limits](BrotliJointDual.md).
+
+**Next.** Count the bits with a separate verified procedure suitable for kernel reduction.
