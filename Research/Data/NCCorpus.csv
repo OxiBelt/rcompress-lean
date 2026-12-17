@@ -1,0 +1,14 @@
+repeats,kind,bytes,output,dictID,adler,unknown,single,distinct,ambiguous,low
+1,1,13,3,22806617,720901,true,true,true,true,true
+2,1,13,6,22806617,2228233,true,true,true,true,true
+3,1,13,9,22806617,4521997,true,true,true,true,true
+5,1,13,15,22806617,11468821,true,true,true,true,true
+16,1,14,48,22806617,105906241,true,true,true,true,true
+32,1,14,96,22806617,413139073,true,true,true,true,true
+64,1,14,192,22806617,1631584513,true,true,true,true,true
+128,1,15,384,22806617,2190410241,true,true,true,true,true
+256,1,17,768,22806617,89785345,true,true,true,true,true
+512,1,22,1536,22806617,191367169,true,true,true,true,true
+1024,2,28,3072,22806617,429920257,true,true,true,true,true
+2048,2,31,6144,22806617,1048584193,true,true,true,true,true
+4096,2,38,12288,22806617,2852143105,true,true,true,true,true

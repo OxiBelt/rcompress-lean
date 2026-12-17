@@ -3116,3 +3116,21 @@ jobs:
         run: |
           .lake/build/bin/PresetGroupStudy NBChunk | cmp - Research/Data/NBChunk.csv
           .lake/build/bin/PresetGroupStudy NBPolicy | cmp - Research/Data/NBPolicy.csv
+      - name: Compare CSV outputs from NCAnswer through NCCorpus
+        run: |
+          .lake/build/bin/CatalogueReferenceStudy NCAnswer | cmp - Research/Data/NCAnswer.csv
+          .lake/build/bin/CatalogueReferenceStudy NCFold | cmp - Research/Data/NCFold.csv
+          .lake/build/bin/CatalogueReferenceStudy NCOracle | cmp - Research/Data/NCOracle.csv
+          .lake/build/bin/CatalogueReferenceStudy NCOpen | cmp - Research/Data/NCOpen.csv
+          .lake/build/bin/CatalogueReferenceStudy NCDemand | cmp - Research/Data/NCDemand.csv
+          .lake/build/bin/CatalogueReferenceStudy NCImage | cmp - Research/Data/NCImage.csv
+          .lake/build/bin/CatalogueReferenceStudy NCIdent | cmp - Research/Data/NCIdent.csv
+          .lake/build/bin/CatalogueReferenceStudy NCRef | cmp - Research/Data/NCRef.csv
+          .lake/build/bin/CatalogueDecisionStudy NCGroup | cmp - Research/Data/NCGroup.csv
+          .lake/build/bin/CatalogueDecisionStudy NCSolo | cmp - Research/Data/NCSolo.csv
+          .lake/build/bin/CatalogueDecisionStudy NCGate | cmp - Research/Data/NCGate.csv
+          .lake/build/bin/CatalogueDecisionStudy NCDecode | cmp - Research/Data/NCDecode.csv
+          .lake/build/bin/CatalogueDecisionStudy NCData | cmp - Research/Data/NCData.csv
+          .lake/build/bin/CatalogueDecisionStudy NCAligned | cmp - Research/Data/NCAligned.csv
+          .lake/build/bin/CatalogueDecisionStudy NCSplit | cmp - Research/Data/NCSplit.csv
+          .lake/build/bin/CatalogueDecisionStudy NCCorpus | cmp - Research/Data/NCCorpus.csv

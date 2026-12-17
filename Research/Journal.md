@@ -19278,3 +19278,147 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](ZlibPresetAgreementCompiler.md).
 
 **Next.** Integrate a catalogue keyed by complete DICTID with exact message-specific fallback.
+
+## 292 · Three observable results of preset selection
+
+**Proof.** The result says exactly whether an output predicate has no witnesses, one distinct value or at least two distinct values. Adding a new optional result preserves this specification, which is functional.
+
+**Evidence.** Across 87,381 candidate lists through length eight the classifier matched explicit collection and deduplication.
+[Derivation and limits](ZlibPresetOutcomes.md).
+
+**Next.** Stop reducing as soon as a second distinct value appears.
+
+## 292.01 · An absorbing conflict state
+
+**Proof.** The early-exit reduction summarizes the same union of results as a full traversal. Any permutation or other enumeration yielding the same possible values gives the identical answer.
+
+**Evidence.** On the full synthetic result space it evaluated 288,228 candidates versus 669,924 without early termination. Reversing every list preserved the total.
+[Derivation and limits](ZlibPresetEarlyExit.md).
+
+**Next.** Connect the result classifier to the zlib grammar rather than a particular input enumeration.
+
+## 292.02 · The independent known-preset catalogue relation
+
+**Proof.** The direct catalogue oracle classifies every allowed output under the budget. Duplicate and reordered entries do not change the result. Supplying exactly one preset yields the explicit-preset decoder's result.
+
+**Evidence.** 512 catalogue inputs gave 300 absent, 200 unique and twelve ambiguous results.
+[Derivation and limits](ZlibPresetOracle.md).
+
+**Next.** Resolve the fixed opening before any candidate evaluation.
+
+## 292.03 · Early elimination by CMF, FLG and DICTID
+
+**Proof.** No valid candidate survives an invalid fixed header or incomplete required identifier. A valid FDICT-clear header reduces the entire catalogue to the bare reader.
+
+**Evidence.** 65,536 header pairs separated into 65,470 invalid, 32 bare and 34 preset cases. All 136 proper prefixes of the required identifier failed.
+[Derivation and limits](ZlibPresetOpening.md).
+
+**Next.** Factor the remaining possible outputs by numeric dictionary identifier.
+
+## 292.04 · Removing irrelevant presets by the declared key
+
+**Proof.** A known FDICT header and 32-bit identifier admit exactly the presets with that identifier and a valid bounded raw word followed by its checksum. Fewer than six bytes after the ID cannot complete a result.
+
+**Evidence.** 144 cases agreed before and after explicit catalogue filtering.
+[Derivation and limits](ZlibPresetPayload.md).
+
+**Next.** Replay the bounded raw field from a precomputed suffix image.
+
+## 292.05 · Reading one payload from a frozen preset
+
+**Proof.** For every legal window, the cached reader returns a byte string exactly on the independently defined payload relation. Given a valid FDICT header and the correct identifier it agrees with complete explicit decoding.
+
+**Evidence.** 1,152 cases included 80 positive and 1,072 negative results. The tests cover short histories, maximum-distance copies and trailer changes.
+[Derivation and limits](ZlibPresetCached.md).
+
+**Next.** Index the cached images by the full public identifier.
+
+## 292.06 · Identifier lookup preserving every permitted candidate
+
+**Proof.** Selecting frozen entries by numeric ID gives exactly the images of the original matching presets. Every returned history satisfies the 32 KiB limit. A missing result is equivalent to no supplied dictionary with that key.
+
+**Evidence.** The test selected every occurrence in twelve catalogues. The largest had 256 entries, 192 IDs and 64 multi-entry buckets.
+[Derivation and limits](ZlibPresetIDGroups.md).
+
+**Next.** Run the independent classifier over just the returned bucket.
+
+## 292.07 · Exact reduction over a matching identifier bucket
+
+**Proof.** For every resolver satisfying the index contract, the candidate reducer returns exactly the direct catalogue classification. An empty bucket for a requested ID implies no allowed result.
+
+**Evidence.** All 648 combinations matched. The reference observed 93 candidate successes among the matching entries.
+[Derivation and limits](ZlibPresetIDOracle.md).
+
+**Next.** Compile the group agreement score for reuse.
+
+## 292.08 · Compiling the agreement of one identifier group
+
+**Proof.** The prepared group code agrees with the original comparison fold. Testing it answers the full universal agreement question for the represented group.
+
+**Evidence.** 135 lookups exercised empty, singleton and repeated groups across short and long common suffixes.
+[Derivation and limits](ZlibPresetBuckets.md).
+
+**Next.** Use the real frame length to grant a single decode.
+
+## 292.09 · One representative under a file-size bound
+
+**Proof.** If the prepared code meets the actual file query, every candidate has the same outcome. The reference reduction equals classifying one representative result.
+
+**Evidence.** The test admitted 471 of 540 queries, including 104 positive and 367 absent outcomes. Another 46 queries outside the guarantee still had a unique result.
+[Derivation and limits](ZlibPresetOneRead.md).
+
+**Next.** Retain full message-specific resolution on a negative preflight.
+
+## 292.1 · Dispatch on a miss, universal agreement or a real trial
+
+**Proof.** For a matching index and any valid FDICT opening, the three-way dispatch equals the exhaustive catalogue result. Absence of an entry characterizes absence of any matching supplied preset.
+
+**Evidence.** 1,440 inputs gave 880 ID misses, 512 single-decode admissions and 48 fallbacks. The latter produced 32 unique results and 16 conflicts.
+[Derivation and limits](ZlibPresetThreeWay.md).
+
+**Next.** Prove the complete byte API with no parsing prerequisites.
+
+## 292.11 · A complete catalogue decoder for zlib
+
+**Proof.** For every valid index, complete-file decoding equals the independent catalogue oracle. A singleton permitted set agrees with the ordinary explicit-preset decoder.
+
+**Evidence.** 13,312 deterministic byte substitutions and output caps all agreed with the oracle. The cases yielded 13,272 absent results and 40 conflicts.
+[Derivation and limits](ZlibPresetFileDecision.md).
+
+**Next.** Establish the minimum file and output sizes that admit ambiguity.
+
+## 292.12 · The first possible ambiguous zlib message
+
+**Proof.** Any ambiguous result requires at least thirteen input bytes and three output slots. Every legal FDICT header admits an example attaining both.
+
+**Evidence.** All 34 headers attained the minimum. The replay checked 2,210 shorter prefix and credit combinations and the two distinct singleton outcomes for each header.
+[Derivation and limits](ZlibPresetShortestConflict.md).
+
+**Next.** Determine which observations can still agree when outputs differ.
+
+## 292.12.1 · The common parse behind distinct successful outputs
+
+**Proof.** Every two successful outputs of one declared preset word have the same length and Adler-32. They share a raw token trace, and equality of the touched preset bytes is necessary and sufficient for equal output.
+
+**Evidence.** Twelve repeated-copy words yielded distinct valid outputs through 1,536 bytes. Their individual history projection needed three bytes.
+[Derivation and limits](ZlibPresetCommonWord.md).
+
+**Next.** Check the result against independent packetized reader executions.
+
+## 292.13 · Comparing complete files to packetized preset replays
+
+**Proof.** The optimized file decoder equals a reduction of the existing incremental decoders on every packet partition. A singleton and an empty catalogue specialize to the usual supplied and bare cases.
+
+**Evidence.** 2,184 split checks produced 1,528 absent, 544 unique and 112 ambiguous results. Single-octet schedules agreed as well.
+[Derivation and limits](ZlibPresetCataloguePackets.md).
+
+**Next.** Cross-check actual fixed and dynamic files generated by a separate codec.
+
+## 292.14 · Independent fixed and dynamic ambiguity fixtures
+
+**Proof.** An exact classification is characterized independently by the number of distinct permitted outputs. A proved conflict persists under increasing credit and addition of permitted presets.
+
+**Evidence.** Thirteen zlib 1.3.2 fixtures produced two valid outputs each, including three dynamic-block inputs. The longest output was 12,288 bytes for a 38-byte file.
+[Derivation and limits](ZlibPresetCatalogueExternal.md).
+
+**Next.** Resolve message-specific fallback with one raw parse and at most one final output reconstruction.

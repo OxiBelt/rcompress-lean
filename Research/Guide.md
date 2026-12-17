@@ -2170,3 +2170,22 @@ Each study gives its own model, scope and reproducible checks.
 - [A frozen identifier and bounded history image](ZlibPresetAgreementImage.md) avoids hashing a retained suffix as though it were the full preset.
 - [Stopping a comparison at the current threshold](ZlibPresetAgreementClip.md) proves that a falling consensus level limits all later suffix comparisons.
 - [Compiling a group to one bounded sample](ZlibPresetAgreementCompiler.md) retains a frozen representative and updates only the consensus score.
+
+## Complete zlib decoding with an application-supplied preset set
+
+- [Three observable results of preset selection](ZlibPresetOutcomes.md) classifies a set of possible byte strings without exposing a guessed dictionary.
+- [An absorbing conflict state](ZlibPresetEarlyExit.md) skips remaining candidates once ambiguity is known.
+- [The independent known-preset catalogue relation](ZlibPresetOracle.md) defines possible output by existential membership in the permitted set and the stream relation.
+- [Early elimination by CMF, FLG and DICTID](ZlibPresetOpening.md) proves the dispatch decisions before consulting a catalogue.
+- [Removing irrelevant presets by the declared key](ZlibPresetPayload.md) factors complete stream acceptance into a full identifier match and a payload relation.
+- [Reading one payload from a frozen preset](ZlibPresetCached.md) preserves bounded decoding including exact trailer placement.
+- [Identifier lookup preserving every permitted candidate](ZlibPresetIDGroups.md) specifies a duplicate-preserving resolver and verifies a frozen reference implementation.
+- [Exact reduction over a matching identifier bucket](ZlibPresetIDOracle.md) proves that filtering by the ID preserves the independent result set.
+- [Compiling the agreement of one identifier group](ZlibPresetBuckets.md) describes the data needed for one representative and a complete fallback.
+- [One representative under a file-size bound](ZlibPresetOneRead.md) proves that a positive consensus test avoids all other candidate decodes.
+- [Dispatch on a miss, universal agreement or a real trial](ZlibPresetThreeWay.md) combines the fast lookup with exact conflict handling.
+- [A complete catalogue decoder for zlib](ZlibPresetFileDecision.md) characterizes the result on every input, including malformed and bare streams.
+- [The first possible ambiguous zlib message](ZlibPresetShortestConflict.md) proves both size lower bounds and realizes them together.
+- [The common parse behind distinct successful outputs](ZlibPresetCommonWord.md) shows why output checksum and length alone cannot identify a catalogue result.
+- [Comparing complete files to packetized preset replays](ZlibPresetCataloguePackets.md) lifts arbitrary input segmentation through the catalogue oracle.
+- [Independent fixed and dynamic ambiguity fixtures](ZlibPresetCatalogueExternal.md) checks complete and restricted catalogue behavior against external reference vectors.
