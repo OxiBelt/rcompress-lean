@@ -1,0 +1,5 @@
+convention,trailing,files,attempts,accepted,onlyWithEdit
+main,false,49,245,72,72
+main,true,49,245,107,107
+ordering,false,49,245,72,72
+ordering,true,49,245,107,107

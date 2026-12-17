@@ -1,0 +1,13 @@
+fixture,bytes,partitions,capacities,profileChecks,accepted
+compact,12,13,8,416,104
+fragment,21,22,8,704,220
+two,19,20,8,640,0
+indexed,36,37,8,1184,222
+earlier,150,151,8,4832,604
+interior,36,37,8,1184,222
+no-index,16,17,8,544,136
+padding,17,18,8,576,72
+echo,43,44,8,1408,176
+duplicate,20,21,8,672,0
+orphan,20,21,8,672,0
+truncated,13,14,8,448,0

@@ -2347,3 +2347,30 @@ Each study gives its own model, scope and reproducible checks.
 - [Enumerate every legal assignment independently](ZstdAllocationEnumeration.md) supplies a finite exact oracle before relying on the sorting implementation.
 - [Return the receiver manifest and wire together](ZstdAllocationPackage.md) adds a checked executable package at the end of the research pipeline.
 - [Certified minimum, valid receiver and complete admission test](ZstdAllocationEndToEnd.md) checks the packaged optimum against actual alternative wires.
+
+## Shared Brotli container interpretation and profile diagnostics
+
+- [Translate between the opposing Shared Brotli footer conventions](ContainerProfileFlag.md) isolates the contradictory bit without choosing a new default.
+- [Preserve the exact chunk stream](ContainerProfileWire.md) proves the flag transformation even on malformed byte lists.
+- [The conventions have disjoint accepted languages](ContainerProfileDisjoint.md) lifts a flag contradiction to the complete structural relation.
+- [Transfer the full layout without moving resources](ContainerProfileClosing.md) proves exact inspection equivalence with the destination profile.
+- [Factor the content machine from the framing profile](ContainerProfilePayload.md) shows that chunk transitions depend on the content policy independently of footer choice.
+- [Preserve extraction at every grant](ContainerProfileExtraction.md) combines layout transport with content execution.
+- [Carry both resource limits across the conversion](ContainerProfileLimits.md) preserves exact charge and maximum encoded chunk size.
+- [Convert the flag without joining packets](ContainerProfileTransport.md) carries a small countdown until the fifth byte arrives.
+- [Inspect at most five byte positions](ContainerProfileWork.md) proves exact byte inspection and the residual operation after a prefix.
+- [Six states for an immediate-output converter](ContainerProfileStates.md) gives a matching upper and lower bound under a stated interface.
+- [Project a physical ending from a tolerant one](ContainerProfileFooter.md) reconstructs a second placement rule without a second full footer state.
+- [The padding distinction costs one bit](ContainerProfileBit.md) builds both ending monitors and proves that the tolerant state alone is insufficient.
+- [Maintain one combined layout state](ContainerProfileMonitor.md) shares the directory debt and ending while keeping both order controls.
+- [Evaluate the directory and footer once](ContainerProfileEvaluation.md) shares the expensive terminal operation between all profile answers.
+- [Exactly five kinds of layout answer](ContainerProfileVerdict.md) represents the accepted profile set with one optional convention and a padding requirement.
+- [Five states are necessary for a layout report](ContainerProfileMasks.md) proves the exact minimum against arbitrary functions from complete files to finite summaries.
+- [One bounded packet parse for four layout tests](ContainerProfileBounded.md) links the shared score to the previously verified outer framing consumer.
+- [Process payloads once for every layout interpretation](ContainerProfileSharing.md) combines the shared framing state with any deterministic sink.
+- [Recognize permanent joint failure](ContainerProfileIrreversible.md) propagates the strongest safe early refusal from the two tolerant readers.
+- [Skip payload work on irreversible rejection](ContainerProfileGuard.md) preserves the final result under an earlier stopping schedule.
+- [Identify the last surviving payload prefix](ContainerProfilePrefix.md) models the number of calls that layout checks alone would allow.
+- [Extract once and answer all profile queries](ContainerProfileArchives.md) specializes the product to the complete archive machine and its cumulative credit.
+- [Price the actual payload handler through its first refusal](ContainerProfileCalls.md) shows the joint invocation count equals the maximum individual count even on payload failure.
+- [Separate layout success from complete extraction](ContainerProfileComplete.md) certifies that the diagnostic never carries an archive with an empty profile set.

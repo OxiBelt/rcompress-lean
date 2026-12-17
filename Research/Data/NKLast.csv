@@ -1,0 +1,9 @@
+prior,flag,attempts,matching,validStrict,validRelaxed
+0,false,6,6,1,1
+0,true,6,6,1,1
+1,false,6,6,0,0
+1,true,6,6,0,0
+2,false,6,6,0,2
+2,true,6,6,0,2
+3,false,6,6,0,0
+3,true,6,6,0,0

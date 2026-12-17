@@ -1,0 +1,5 @@
+# Price the actual payload handler through its first refusal
+
+[DiagnosisCost](../RCompress/Formats/Container/Profiles/DiagnosisCost.lean) first relates the actual push functions to an ordered gate followed by a payload handler. A failed gate costs zero payload calls. A failed payload costs one. Each successful transition advances both prefix lengths, giving the exact clipped maximum. The count concerns positioned chunks already available to the handler. Syntax parsing, the cost per chunk, finalization and the larger monitor are separate.
+
+[NKCostStudy](../Experiments/NKCostStudy.lean) evaluates 480 settings in [NKCost](Data/NKCost.csv). Its first version used only bit two set, making the main convention uniformly longer lived. Including both orientations exposes the cost of diagnostic flexibility. It can exceed a single known-profile pass, here by 1,860 calls in aggregate. Use the simpler selected reader when the caller only wants that interpretation. Reproduce with `lake exe ProfileArchiveStudy NKCost | cmp - Research/Data/NKCost.csv`.

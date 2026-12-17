@@ -3295,3 +3295,31 @@ jobs:
         run: |
           .lake/build/bin/AllocationFileStudy NJBundle | cmp - Research/Data/NJBundle.csv
           .lake/build/bin/AllocationFileStudy NJVerify | cmp - Research/Data/NJVerify.csv
+      - name: Compare CSV outputs from NKFlip through NKTagCount
+        run: |
+          .lake/build/bin/ProfileConversionStudy NKFlip | cmp - Research/Data/NKFlip.csv
+          .lake/build/bin/ProfileConversionStudy NKWire | cmp - Research/Data/NKWire.csv
+          .lake/build/bin/ProfileConversionStudy NKExclusive | cmp - Research/Data/NKExclusive.csv
+          .lake/build/bin/ProfileConversionStudy NKClosing | cmp - Research/Data/NKClosing.csv
+          .lake/build/bin/ProfileConversionStudy NKPolicy | cmp - Research/Data/NKPolicy.csv
+          .lake/build/bin/ProfileConversionStudy NKExtract | cmp - Research/Data/NKExtract.csv
+          .lake/build/bin/ProfileConversionStudy NKCap | cmp - Research/Data/NKCap.csv
+          .lake/build/bin/ProfileConversionStudy NKPacket | cmp - Research/Data/NKPacket.csv
+          .lake/build/bin/ProfileConversionStudy NKProbe | cmp - Research/Data/NKProbe.csv
+          .lake/build/bin/ProfileConversionStudy NKStateMin | cmp - Research/Data/NKStateMin.csv
+          .lake/build/bin/ProfileMonitorStudy NKLast | cmp - Research/Data/NKLast.csv
+          .lake/build/bin/ProfileMonitorStudy NKFoot | cmp - Research/Data/NKFoot.csv
+          .lake/build/bin/ProfileMonitorStudy NKState | cmp - Research/Data/NKState.csv
+          .lake/build/bin/ProfileMonitorStudy NKAnswer | cmp - Research/Data/NKAnswer.csv
+          .lake/build/bin/ProfileMonitorStudy NKTags | cmp - Research/Data/NKTags.csv
+          .lake/build/bin/ProfileMonitorStudy NKTagCount | cmp - Research/Data/NKTagCount.csv
+      - name: Compare CSV outputs from NKCheck through NKVectors
+        run: |
+          .lake/build/bin/ProfileMonitorStudy NKCheck | cmp - Research/Data/NKCheck.csv
+          .lake/build/bin/ProfileArchiveStudy NKJoin | cmp - Research/Data/NKJoin.csv
+          .lake/build/bin/ProfileArchiveStudy NKBlock | cmp - Research/Data/NKBlock.csv
+          .lake/build/bin/ProfileArchiveStudy NKPrune | cmp - Research/Data/NKPrune.csv
+          .lake/build/bin/ProfileArchiveStudy NKPeak | cmp - Research/Data/NKPeak.csv
+          .lake/build/bin/ProfileArchiveStudy NKRead | cmp - Research/Data/NKRead.csv
+          .lake/build/bin/ProfileArchiveStudy NKCost | cmp - Research/Data/NKCost.csv
+          .lake/build/bin/ProfileArchiveStudy NKVectors | cmp - Research/Data/NKVectors.csv

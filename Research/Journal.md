@@ -20666,3 +20666,219 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ZstdAllocationEndToEnd.md).
 
 **Next.** Evaluate dictionary transfer cost and the number of receiver changes before selecting a deployment plan.
+
+## 300 · Translate between the opposing Shared Brotli footer conventions
+
+**Proof.** Changing convention and flipping bit two preserves the footer interpretation for every flags byte. Version and upper bits remain unchanged and the transformation is involutive.
+
+**Evidence.** The 256 flags give 512 successful convention checks, including flags with invalid versions.
+[Derivation and limits](ContainerProfileFlag.md).
+
+**Next.** Show exactly which bytes, offsets and raw syntax survive the edit.
+
+## 300.01 · Preserve the exact chunk stream
+
+**Proof.** Syntax parsing commutes with conversion. The first four and all bytes after position five are identical, file length is preserved and the parsed chunk sequence has the same offsets.
+
+**Evidence.** Of 2,560 inputs, 448 parse and 2,112 fail. Both the positive and malformed sets satisfy exact readback.
+[Derivation and limits](ContainerProfileWire.md).
+
+**Next.** Prove the complete file cannot simultaneously satisfy the opposing profiles.
+
+## 300.02 · The conventions have disjoint accepted languages
+
+**Proof.** If one file has two valid layouts the chosen footer convention must agree, even if their padding policies differ.
+
+**Evidence.** The 2,048 profiles and inputs include 128 accepted only by the main convention and 128 only by the ordering convention. None accepts both.
+[Derivation and limits](ContainerProfileDisjoint.md).
+
+**Next.** Show that the edit transfers the full layout in each direction.
+
+## 300.03 · Transfer the full layout without moving resources
+
+**Proof.** The checked layout decision and full optional inspection commute with the toggle. The padding policy is preserved.
+
+**Evidence.** All 1,920 configurations agree. In the 165 accepted cases both the size and position records are identical.
+[Derivation and limits](ContainerProfileClosing.md).
+
+**Next.** Separate decoded payload effects from outer layout policy.
+
+## 300.04 · Factor the content machine from the framing profile
+
+**Proof.** Changing only the framing profile leaves each content transition and full execution equal. The relational execution statement follows by the executable correspondence.
+
+**Evidence.** Across 58 data and grant settings all four profile choices agree on actual payload execution.
+[Derivation and limits](ContainerProfilePayload.md).
+
+**Next.** Transfer complete archive extraction with every resource and field intact.
+
+## 300.05 · Preserve extraction at every grant
+
+**Proof.** The same archive, including hidden resources and metadata, is extracted after coordinated conversion. Without conversion the opposing convention cannot accept that file at any grant.
+
+**Evidence.** All 980 trials agree. Every one of the 358 successful starts fails under the opposing convention without the edit, despite additional credit.
+[Derivation and limits](ContainerProfileExtraction.md).
+
+**Next.** Preserve the largest encoded chunk and exact amount of consumed output credit as well.
+
+## 300.06 · Carry both resource limits across the conversion
+
+**Proof.** For arbitrary source and destination packetizations related by conversion, bounded decoding returns the same archive and credit. The complete invoice relation holds in both directions.
+
+**Evidence.** The 1,536 tests include 432 successes and 336 inputs short of both limits.
+[Derivation and limits](ContainerProfileLimits.md).
+
+**Next.** Implement the edit directly on packet fragments.
+
+## 300.07 · Convert the flag without joining packets
+
+**Proof.** The transformed packet list has exactly the same length at every position. Its flattening agrees with the whole-file operation and bounded extraction commutes with it.
+
+**Evidence.** All 3,404 partitions, including 10,797 empty packets, preserve packet sizes, transformed bytes and output.
+[Derivation and limits](ContainerProfileTransport.md).
+
+**Next.** Count inspected bytes and distinguish outstanding operations by their future effect.
+
+## 300.08 · Inspect at most five byte positions
+
+**Proof.** The countdown algorithm examines min(5,input length) byte positions. Once a prefix is delivered the remaining work depends only on max(0,5−prefix length).
+
+**Evidence.** Seventy trials include up to 65,536 bytes and 256 leading empty packets. No trial examines more than five positions.
+[Derivation and limits](ContainerProfileWork.md).
+
+**Next.** Prove the smallest number of distinguishable states for immediate output.
+
+## 300.08.1 · Six states for an immediate-output converter
+
+**Proof.** All future transformed bytes require exactly six possible saved state values, or three fixed bits, if output has no delay and the external position is unavailable.
+
+**Evidence.** A common five-zero suffix separates all six consumed-prefix classes. Past position five the residual operation is unchanged.
+[Derivation and limits](ContainerProfileStates.md).
+
+**Next.** Share the physical and padding-tolerant checks in a single diagnostic machine.
+
+## 300.09 · Project a physical ending from a tolerant one
+
+**Proof.** Tracking whether the latest chunk is padding suffices to obtain the strict footer status after every step. Its matching predicate is the tolerant predicate conjoined with a clear pad flag.
+
+**Evidence.** All 48 transitions agree with separate monitoring, including already invalid and duplicate endings.
+[Derivation and limits](ContainerProfileFooter.md).
+
+**Next.** Test whether that one additional bit is necessary.
+
+## 300.1 · The padding distinction costs one bit
+
+**Proof.** The projected state agrees with each separate fold on arbitrary located sequences. Two endings with equal tolerant summaries require opposite strict answers.
+
+**Evidence.** All 49 padding placements pass the tolerant rule. Only the seven placements without a trailing pad pass the physical-last rule.
+[Derivation and limits](ContainerProfileBit.md).
+
+**Next.** Share the rest of the layout state across all four interpretations.
+
+## 300.11 · Maintain one combined layout state
+
+**Proof.** Projection commutes with every located-chunk update and yields exactly the individual layout state at every prefix.
+
+**Evidence.** Across 188 parsed prefixes all 752 state projections match separate execution.
+[Derivation and limits](ContainerProfileMonitor.md).
+
+**Next.** Avoid repeating the final directory comparison when reading out the profiles.
+
+## 300.12 · Evaluate the directory and footer once
+
+**Proof.** A score record recovers each individual final decision for arbitrary states. On well-formed bytes each result agrees with the independent layout relation.
+
+**Evidence.** All 480 profile decisions agree. The controls include 60 extended layouts admitted with tolerant padding and 40 under strict placement.
+[Derivation and limits](ContainerProfileEvaluation.md).
+
+**Next.** Reduce the possible combinations of answers to their exact finite set.
+
+## 300.13 · Exactly five kinds of layout answer
+
+**Proof.** Every parsed file has mutually exclusive compact and extended layout shapes. The collapsed result answers all four interpretive queries exactly.
+
+**Evidence.** The 2,048 generated cases exercise rejection, either convention with both padding choices and either convention requiring trailing-padding tolerance.
+[Derivation and limits](ContainerProfileVerdict.md).
+
+**Next.** Establish a matching lower bound on the state count.
+
+## 300.13.1 · Five states are necessary for a layout report
+
+**Proof.** A summary answering every profile's acceptance question exists exactly when it has at least five possible states. Every state has a concrete byte witness.
+
+**Evidence.** The five fixtures give five distinct vectors of four independent layout answers and round-trip through their own assigned codes.
+[Derivation and limits](ContainerProfileMasks.md).
+
+**Next.** Deliver the profile diagnostic over arbitrary packetization and body caps.
+
+## 300.14 · One bounded packet parse for four layout tests
+
+**Proof.** A selected profile is reported exactly when a structured frame exists with each encoded body inside the cap. All packetizations are covered.
+
+**Evidence.** The 13,280 comparisons include 1,756 accepting answers under eight capacity settings.
+[Derivation and limits](ContainerProfileBounded.md).
+
+**Next.** Combine the layout monitor with a generic payload operation.
+
+## 300.15 · Process payloads once for every layout interpretation
+
+**Proof.** Projecting the shared packet answer to a chosen profile equals running the separately checked sink at that profile, even when the consumer rejects a chunk.
+
+**Evidence.** The 768 comparisons include 98 accepting projections and 670 refusals under cap and intentional consumer controls.
+[Derivation and limits](ContainerProfileSharing.md).
+
+**Next.** Stop before invoking a payload consumer when even the most permissive layouts are permanently invalid.
+
+## 300.15.1 · Recognize permanent joint failure
+
+**Proof.** If both tolerant projected controllers are dead, no suffix can produce an accepting layout, including under the physical-last choices.
+
+**Evidence.** The controls identify two dead prefixes and try ten suffix extensions. None revives a layout.
+[Derivation and limits](ContainerProfileIrreversible.md).
+
+**Next.** Prove that acting on the refusal leaves the result unchanged.
+
+## 300.15.2 · Skip payload work on irreversible rejection
+
+**Proof.** Checking the joint dead condition before the current payload call returns exactly the same optional report for every packet sequence and consumer.
+
+**Evidence.** The 756 paired tests include 180 successes and 576 rejections. Synthetic trailing sequences extend through 256 chunks.
+[Derivation and limits](ContainerProfileGuard.md).
+
+**Next.** Quantify the eligible prefix and the actual number of payload calls.
+
+## 300.15.3 · Identify the last surviving payload prefix
+
+**Proof.** The guarded prefix length is exactly the maximum of the two tolerant individual prefixes. Clipping by a common payload refusal threshold commutes with this maximum.
+
+**Evidence.** Across the fixed-bit controls the joint gate permits 271 chunks versus 306 summed across the two tolerant readers.
+[Derivation and limits](ContainerProfilePrefix.md).
+
+**Next.** Check sharing against the complete archive sink and count the actual payload calls.
+
+## 300.16 · Extract once and answer all profile queries
+
+**Proof.** For every selected profile the projected result equals the separately checked extractor. A successful query has the exact output charge and largest encoded body characterization. Any two successes give identical archive and remaining credit.
+
+**Evidence.** In 3,024 trials, 588 successful extractions supply 1,080 successful projections among 12,096 queries.
+[Derivation and limits](ContainerProfileArchives.md).
+
+**Next.** Compare full handler invocation counts on valid and invalid prefixes.
+
+## 300.17 · Price the actual payload handler through its first refusal
+
+**Proof.** The count in the step model is the minimum of the unguarded handler prefix through first failure and the layout-admitted prefix. The shared count equals the maximum of the two tolerant counts.
+
+**Evidence.** With both flags represented, the joint path performs 4,164 modeled calls compared with 4,608 across both tolerant readers. Each single reader uses 2,304.
+[Derivation and limits](ContainerProfileCalls.md).
+
+**Next.** Distinguish accepted profile reports from payload-ineligible layouts on richer archive fixtures.
+
+## 300.18 · Separate layout success from complete extraction
+
+**Proof.** The joint extractor succeeds exactly when some separately selected profile returns the same archive and credit. A nonempty verdict identifies precisely the accepting profiles.
+
+**Evidence.** Of 420 settings, 96 have an admitted layout and 70 produce a full archive. Every selected result agrees with its separate reader.
+[Derivation and limits](ContainerProfileComplete.md).
+
+**Next.** Keep the reporting interface separate from the default consumer and retain explicit key and resolver assumptions.

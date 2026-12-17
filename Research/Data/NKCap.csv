@@ -1,0 +1,17 @@
+convention,bytes,trials,success,tooSmall,capAndCredit
+main,0,96,48,48,0
+main,1,96,24,72,24
+main,2,96,24,72,24
+main,3,96,24,72,24
+main,8,96,24,72,24
+main,15,96,24,72,24
+main,31,96,24,72,24
+main,64,96,24,72,24
+ordering,0,96,48,48,0
+ordering,1,96,24,72,24
+ordering,2,96,24,72,24
+ordering,3,96,24,72,24
+ordering,8,96,24,72,24
+ordering,15,96,24,72,24
+ordering,31,96,24,72,24
+ordering,64,96,24,72,24

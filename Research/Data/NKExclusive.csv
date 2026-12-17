@@ -1,0 +1,9 @@
+tail,flags,onlyMain,onlyOrdering,both,neither
+empty,256,0,0,0,256
+data,256,32,32,0,192
+two,256,0,0,0,256
+footer,256,32,32,0,192
+directoryless,256,32,32,0,192
+padding,256,32,32,0,192
+double,256,0,0,0,256
+syntax,256,0,0,0,256
