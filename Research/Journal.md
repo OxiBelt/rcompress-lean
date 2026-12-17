@@ -18999,3 +18999,120 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](ZlibPresetFiniteBasis.md).
 
 **Next.** Lift the criterion through both zlib integrity fields.
+
+## 290.05 · Separate the preset identifier from the active history
+
+**Proof.** After the header the file consists of the full preset's big-endian Adler-32, a complete bounded-window raw word, and the output Adler-32. At fixed output, equality of bodies determines both the identifier and raw bytes.
+
+**Evidence.** All 34 possible preset header pairs succeeded with the correct preset and rejected the suffix supplied as a replacement identifier source.
+[Derivation and limits](ZlibPresetIdentifier.md).
+
+**Next.** Identify the minimum file that can observe a preset ID.
+
+## 290.05.1 · An empty message observes the identifier
+
+**Proof.** Fewer than two raw bytes cannot complete a word. A two-byte fixed empty block distinguishes different preset IDs even at zero output credit. The full minimum with FDICT is twelve bytes.
+
+**Evidence.** 34 exact empty files passed with the correct preset and with an equal-ID alternative. Every one of 408 strict truncations was rejected.
+[Derivation and limits](ZlibPresetMinimum.md).
+
+**Next.** Give sufficient replacement conditions including the header and both integrity fields.
+
+## 290.05.2 · When two supplied presets are interchangeable
+
+**Proof.** Equal full IDs and equal budgeted suffixes imply equal complete zlib results. With FDICT clear, the optional preset cannot change the reader or its returned suffix.
+
+**Evidence.** All 66 valid two-byte header combinations preserved a known result and a three-byte external suffix. The 32 clear-FDICT headers also accepted an absent dictionary.
+[Derivation and limits](ZlibPresetTransfer.md).
+
+**Next.** Prove necessity by placing distinguishing raw words between valid fields.
+
+## 290.05.3 · A separating raw probe survives wrapper integrity checks
+
+**Proof.** A complete FDICT acceptance of a given body and result fixes its raw interpretation. Each observed slot difference therefore yields a distinguishing file of at most fifteen bytes.
+
+**Evidence.** 68 equal-ID examples reached different decoder outcomes across the advertised windows. Each file fit the predicted bound.
+[Derivation and limits](ZlibPresetWholeWitness.md).
+
+**Next.** Combine identifier and history necessity into a complete decision theorem.
+
+## 290.06 · The exact budgeted zlib substitution test
+
+**Proof.** Below two raw bytes both decoders always reject. Otherwise exact compatibility is equivalent to equal DICTID and equal histories through the budgeted reach. A cap of fifteen file bytes and three output bytes already determines universal compatibility.
+
+**Evidence.** 392 header, identifier and budget cases agreed with a constructed witness menu. The experiment found 186 separations.
+[Derivation and limits](ZlibPresetSignature.md).
+
+**Next.** Compute the first suffix difference once for many queries.
+
+## 290.07 · Computing the exact agreement boundary
+
+**Proof.** The capped common count is at most the cap. Every shorter prefix agrees and the first uncounted position, if one exists, differs as an optional byte.
+
+**Evidence.** 161,290 pair comparisons agreed with an independent search. Tests also included 32,768 equal bytes and a missing final visible slot.
+[Derivation and limits](ZlibPresetFirstDifference.md).
+
+**Next.** Share the boundary across all advertised windows and resource levels.
+
+## 290.08 · A reusable comparison for all CINFO values
+
+**Proof.** A precomputed pair record answers every valid FDICT compatibility decision by identifying the required reach and testing it against the agreement length. Compatibility persists under window reduction.
+
+**Evidence.** Sixty-eight pairs through length 32,768 were checked across 19,040 window and budget combinations.
+[Derivation and limits](ZlibPresetReuse.md).
+
+**Next.** Identify the first budget where a failed replacement can be observed.
+
+## 290.08.1 · The smallest separating input budget
+
+**Proof.** For incompatible IDs the first raw allowance is two bytes. For a visible differing position and at least three output slots the answer is its probe length. Without either condition no finite cap distinguishes the pair.
+
+**Evidence.** 768 scenarios were compared with 6,912 explicit raw-cap decisions. All earlier complete inputs agree by theorem.
+[Derivation and limits](ZlibPresetEarliest.md).
+
+**Next.** Emit the predicted optimum while selecting the history that actually has the byte.
+
+## 290.08.2 · An executable shortest-file constructor
+
+**Proof.** An empty block observes an identifier mismatch. For an in-window disagreement the chosen match is valid on the source side and cannot reproduce that same result on the other side.
+
+**Evidence.** 100 cases produced 47 files. Nine required the alternate history, including cases where a checksum-preserving prefix provided otherwise missing bytes.
+[Derivation and limits](ZlibPresetEmit.md).
+
+**Next.** Prove the complete constructor's minimality and the meaning of no result.
+
+## 290.08.3 · Global minimality of a separating zlib file
+
+**Proof.** Every produced witness distinguishes at the fixed header and output credit. Its length is no greater than that of any distinguishing file. No witness is returned precisely when all complete files agree.
+
+**Evidence.** 132 cases included 88 separable pairs. In both orientations the predicted file lengths were attained.
+[Derivation and limits](ZlibPresetOptimal.md).
+
+**Next.** Cross-check a case where the two decoders both accept but disagree on content.
+
+## 290.09 · A thirteen-byte file with two valid outputs
+
+**Proof.** For every valid preset header, any two three-byte presets with the same ID share an echo word that decodes to each supplied preset. An explicit pair yields different successful outputs.
+
+**Evidence.** All 102 Lean positive vectors matched external zlib 1.3.2 with exact input consumption. These include both three-byte results at each of 34 valid FDICT headers.
+[Derivation and limits](ZlibPresetDualResult.md).
+
+**Next.** Construct such equal-ID histories at every suffix cutoff.
+
+## 290.1 · Realizing every suffix cutoff at equal identifiers
+
+**Proof.** For any common suffix t, prepending 01 02 01 on one side and 02 00 02 on the other gives equal IDs. Their retained suffixes agree exactly through the length of t.
+
+**Evidence.** Sixty-six deterministic cases included zeros, a repeated nonzero byte and varying data up to 32,769 common bytes.
+[Derivation and limits](ZlibPresetEqualID.md).
+
+**Next.** Address the case where the first differing observation is absence of history.
+
+## 290.11 · Distinct amounts of equally identified history
+
+**Proof.** Prepending 65,521 zero bytes preserves the complete Adler state. The new and original histories agree exactly through the original length. A separate impossibility theorem rules out a function reproducing both caller choices on the three-byte pair.
+
+**Evidence.** 136 advertised window comparisons matched the retained-length rule. Forty-nine were interchangeable for all complete inputs at that window.
+[Derivation and limits](ZlibPresetAmbiguity.md).
+
+**Next.** Compress the reusable decision record by quotienting the possible queries.

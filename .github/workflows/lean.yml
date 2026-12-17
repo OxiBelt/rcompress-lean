@@ -3079,3 +3079,18 @@ jobs:
           .lake/build/bin/PresetReachStudy NARaw | cmp - Research/Data/NARaw.csv
           .lake/build/bin/PresetReachStudy NADiff | cmp - Research/Data/NADiff.csv
           .lake/build/bin/PresetReachStudy NAIff | cmp - Research/Data/NAIff.csv
+      - name: Compare CSV outputs from NAHeader through NAStrict
+        run: |
+          .lake/build/bin/PresetEquivalenceStudy NAHeader | cmp - Research/Data/NAHeader.csv
+          .lake/build/bin/PresetEquivalenceStudy NAShort | cmp - Research/Data/NAShort.csv
+          .lake/build/bin/PresetEquivalenceStudy NASwap | cmp - Research/Data/NASwap.csv
+          .lake/build/bin/PresetEquivalenceStudy NAProbe | cmp - Research/Data/NAProbe.csv
+          .lake/build/bin/PresetEquivalenceStudy NAWrap | cmp - Research/Data/NAWrap.csv
+          .lake/build/bin/PresetEquivalenceStudy NAFind | cmp - Research/Data/NAFind.csv
+          .lake/build/bin/PresetEquivalenceStudy NAClass | cmp - Research/Data/NAClass.csv
+          .lake/build/bin/PresetWitnessStudy NAFirst | cmp - Research/Data/NAFirst.csv
+          .lake/build/bin/PresetWitnessStudy NABuild | cmp - Research/Data/NABuild.csv
+          .lake/build/bin/PresetWitnessStudy NABest | cmp - Research/Data/NABest.csv
+          .lake/build/bin/PresetWitnessStudy NAWire | cmp - Research/Data/NAWire.csv
+          .lake/build/bin/PresetWitnessStudy NAGen | cmp - Research/Data/NAGen.csv
+          .lake/build/bin/PresetWitnessStudy NAStrict | cmp - Research/Data/NAStrict.csv

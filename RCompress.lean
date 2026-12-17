@@ -2187,3 +2187,16 @@ import RCompress.Formats.Zlib.Preset.BoundedCopy
 import RCompress.Formats.Zlib.Preset.ShortStreams
 import RCompress.Formats.Zlib.Preset.HistorySeparation
 import RCompress.Formats.Zlib.Preset.UniversalReplacement
+import RCompress.Formats.Zlib.Preset.PresetEnvelope
+import RCompress.Formats.Zlib.Preset.SmallestMessage
+import RCompress.Formats.Zlib.Preset.HeaderReplacement
+import RCompress.Formats.Zlib.Preset.ObservedBody
+import RCompress.Formats.Zlib.Preset.PresetSeparation
+import RCompress.Formats.Zlib.Preset.FirstDifference
+import RCompress.Formats.Zlib.Preset.WindowClass
+import RCompress.Formats.Zlib.Preset.EarliestSeparator
+import RCompress.Formats.Zlib.Preset.SeparatorWriter
+import RCompress.Formats.Zlib.Preset.OptimalSeparator
+import RCompress.Formats.Zlib.Preset.ExampleClasses
+import RCompress.Formats.Zlib.Preset.CutoffFamily
+import RCompress.Formats.Zlib.Preset.AmbiguousStream

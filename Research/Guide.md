@@ -2136,3 +2136,16 @@ Each study gives its own model, scope and reproducible checks.
 - [An input and output budget for the full raw language](ZlibPresetRawBudget.md) preserves every block sequence, failure and unused byte suffix.
 - [Every visible difference has a small witness](ZlibPresetSeparator.md) proves the converse by using an actual separating DEFLATE word.
 - [Five raw bytes and three output bytes suffice](ZlibPresetFiniteBasis.md) proves a finite complete basis for universal history replacement.
+- [Separate the preset identifier from the active history](ZlibPresetIdentifier.md) identifies the complete zlib body following one valid FDICT header.
+- [An empty message observes the identifier](ZlibPresetMinimum.md) distinguishes the minimum preset file size from the minimum copy size.
+- [When two supplied presets are interchangeable](ZlibPresetTransfer.md) lifts the raw replacement theorem through exact wrapper decoding.
+- [A separating raw probe survives wrapper integrity checks](ZlibPresetWholeWitness.md) proves that the output trailer cannot restore equivalence when raw interpretations differ.
+- [The exact budgeted zlib substitution test](ZlibPresetSignature.md) characterizes all complete-file results under a fixed valid FDICT header.
+- [Computing the exact agreement boundary](ZlibPresetFirstDifference.md) extracts a reusable suffix length including unavailable positions.
+- [A reusable comparison for all CINFO values](ZlibPresetReuse.md) compiles full identifier equality and backward agreement into two fields.
+- [The smallest separating input budget](ZlibPresetEarliest.md) computes the first possible distinguishing size from the precomputed signature.
+- [An executable shortest-file constructor](ZlibPresetEmit.md) orients the match to the dictionary that can actually supply the first differing position.
+- [Global minimality of a separating zlib file](ZlibPresetOptimal.md) rules out every shorter input and proves completeness of the failure case.
+- [A thirteen-byte file with two valid outputs](ZlibPresetDualResult.md) shows why a successful checksum cannot determine the intended preset.
+- [Realizing every suffix cutoff at equal identifiers](ZlibPresetEqualID.md) demonstrates the need for a history comparison even with matching IDs.
+- [Distinct amounts of equally identified history](ZlibPresetAmbiguity.md) separates a missing source position from a changed value.
