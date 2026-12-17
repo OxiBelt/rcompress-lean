@@ -2923,3 +2923,13 @@ jobs:
           .lake/build/bin/LabelPagesStudy MLFew | cmp - Research/Data/MLFew.csv
           .lake/build/bin/LabelPagesStudy MLProbe | cmp - Research/Data/MLProbe.csv
           .lake/build/bin/LabelPagesStudy MLWord | cmp - Research/Data/MLWord.csv
+      - name: Compare CSV outputs from MLOrder through MLProof
+        run: |
+          .lake/build/bin/LabelMenuStudy MLOrder | cmp - Research/Data/MLOrder.csv
+          .lake/build/bin/LabelMenuStudy MLBad | cmp - Research/Data/MLBad.csv
+          .lake/build/bin/LabelMenuStudy MLBuild | cmp - Research/Data/MLBuild.csv
+          .lake/build/bin/LabelMenuStudy MLSelect | cmp - Research/Data/MLSelect.csv
+          .lake/build/bin/LabelMenuStudy MLChoice | cmp - Research/Data/MLChoice.csv
+          .lake/build/bin/LabelMenuStudy MLCache | cmp - Research/Data/MLCache.csv
+          .lake/build/bin/LabelMenuStudy MLFloor | cmp - Research/Data/MLFloor.csv
+          .lake/build/bin/LabelMenuStudy MLProof | cmp - Research/Data/MLProof.csv

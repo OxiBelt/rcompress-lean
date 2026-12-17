@@ -2022,3 +2022,11 @@ import RCompress.Formats.Brotli.Snapshots.Pages.PageCharge
 import RCompress.Formats.Brotli.Snapshots.Pages.SampleWindows
 import RCompress.Formats.Brotli.Snapshots.Pages.PageFootprint
 import RCompress.Formats.Brotli.Snapshots.Pages.ConstantRow
+import RCompress.Formats.Brotli.Snapshots.Pages.PermutedBook
+import RCompress.Formats.Brotli.Snapshots.Pages.FrequencyFailure
+import RCompress.Formats.Brotli.Snapshots.Pages.PageSelection
+import RCompress.Formats.Brotli.Snapshots.Pages.ChosenLayout
+import RCompress.Formats.Brotli.Snapshots.Pages.PageMenu
+import RCompress.Formats.Brotli.Snapshots.Pages.PreferredStorage
+import RCompress.Formats.Brotli.Snapshots.Pages.RowMinimum
+import RCompress.Formats.Brotli.Snapshots.Pages.PagedDecoder

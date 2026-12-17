@@ -1942,3 +1942,11 @@ Each study gives its own model, scope and reproducible checks.
 - [The exact header returned at each position](BrotliLabelHeader.md) isolates the packed byte start and stride of every label page.
 - [When a page touches two label bytes](BrotliLabelTraffic.md) bounds the second stage of a random mask lookup.
 - [Choosing the zero label](BrotliLabelZero.md) characterizes the only pages whose ordinal payload can be skipped completely.
+- [What a label permutation can change](BrotliLabelPermutation.md) proves that only page-local prices and reads can distinguish consistent orders at fixed page size.
+- [Two counterexamples to greedy frequency ordering](BrotliLabelFrequencyFailure.md) separates the most frequent symbol, free-page coverage and minimum stored bytes.
+- [Choosing period and order by exact byte cost](BrotliLabelMenu.md) prices every page candidate and the unpaged fallback analytically.
+- [One reader for unpaged and paged labels](BrotliLabelPhysical.md) unifies optional lookup and storage accounting across both physical layouts.
+- [Building only the chosen representation](BrotliLabelRealization.md) certifies the retained minimum against realized alternatives.
+- [A failure-safe storage envelope](BrotliLabelProtection.md) returns the original masks if optimization cannot supply a smaller or equal payload.
+- [A direct comparison with the previous guard](BrotliLabelNoGrowth.md) proves the page selector cannot grow retained bytes in the intended domain.
+- [Full stream decoding from selected label pages](BrotliLabelStreamReplay.md) reuses the original grammar and the shared-source cost model.

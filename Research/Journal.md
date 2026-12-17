@@ -17512,3 +17512,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliLabelZero.md).
 
 **Next.** Check whether frequency order is universally optimal even for this restricted objective.
+
+## 280.08.1 · What a label permutation can change
+
+**Proof.** Every offered order preserves the exact support. The global label width and packed representative charge are invariant under a permutation.
+
+**Evidence.** All 63 standard order and length combinations agreed on global costs. Direct per-value frequency counting visited 90,048 input entries over the standard rows.
+[Derivation and limits](BrotliLabelPermutation.md).
+
+**Next.** Exhibit failures of frequency-based ordering on real mask classes.
+
+## 280.08.2 · Two counterexamples to greedy frequency ordering
+
+**Proof.** Three real four-byte words induce the required masks. The most frequent symbol can lose all free pages. Holding that first choice fixed can still miss the lowest stored byte count.
+
+**Evidence.** All six orders were replayed on both patterns at six page sizes. On the 32-word clustered input the best directory plus labels took 31 bytes and frequency order used 35.
+[Derivation and limits](BrotliLabelFrequencyFailure.md).
+
+**Next.** Optimize over an explicit menu including the unpaged fallback.
+
+## 280.08.3 · Choosing period and order by exact byte cost
+
+**Proof.** The selected offer is a member of the stated finite menu and minimizes the directory plus ordinal charge there. For P listed periods the menu has 3(P+1) entries.
+
+**Evidence.** The minimum matched physical construction on 105 row and cap profiles. At full coverage 19 of 21 rows chose paging. Labels and headers totaled 1,644 bytes.
+[Derivation and limits](BrotliLabelMenu.md).
+
+**Next.** Prove byte and symbol recovery for a single representation covering either mode.
+
+## 280.08.4 · One reader for unpaged and paged labels
+
+**Proof.** A covering order of at most 256 entries on fewer than 65,536 values admits both forms. Every successfully assembled candidate has its predicted byte charge and recovers the source stamps.
+
+**Evidence.** The study covered 264 layouts and 37,272 lookups from empty rows through 256-entry supports.
+[Derivation and limits](BrotliLabelPhysical.md).
+
+**Next.** Prove optimality directly against all physically realized competitors.
+
+## 280.09 · Building only the chosen representation
+
+**Proof.** The winner is constructible in the admitted domain, its byte count equals its quoted price plus the common mask charge, and no offered realized competitor costs less.
+
+**Evidence.** There were 1,008 materialized configurations and 54,016 successful selected-row reads across standard data, including empty and duplicate period menus.
+[Derivation and limits](BrotliLabelRealization.md).
+
+**Next.** Add an explicit guard for size, support overflow and directory admission.
+
+## 280.09.1 · A failure-safe storage envelope
+
+**Proof.** All requested entries are recovered through the cache abstraction, including missing positions. The retained data never exceeds eight bytes per original word.
+
+**Evidence.** Of 180 synthetic configurations 100 reduced storage. All 31,530 lookup checks agreed with the reference array.
+[Derivation and limits](BrotliLabelProtection.md).
+
+**Next.** Compare the protected selector with the existing unpaged palette under its own guard.
+
+## 280.09.2 · A direct comparison with the previous guard
+
+**Proof.** With a support cap at most 256 and fewer than 65,536 words, the guarded page builder costs no more payload than the guarded compact palette. Overflow and successful selection are covered separately.
+
+**Evidence.** All 94,528 lookups agreed across seven support caps. The full standard result at caps 16 and 256 was 1,935 bytes versus 5,275 without paging.
+[Derivation and limits](BrotliLabelNoGrowth.md).
+
+**Next.** Transport the comparison to a complete standard dictionary and pooled streams.
+
+## 280.1 · Full stream decoding from selected label pages
+
+**Proof.** Ordinary and Shared entry points agree with baseline functions. The pooled raw budget and conditional 9,440-byte ceiling survive. The page builder cannot grow the earlier eligible source cost at the given prefix bounds.
+
+**Evidence.** The experiment checked all 13,504 word masks, 570 ordinary streams, 570 shared streams and 1,140 rejected budgets. The shared deployment took 1,935 payload bytes.
+[Derivation and limits](BrotliLabelStreamReplay.md).
+
+**Next.** Replace the three-byte descriptor with cumulative field widths.
