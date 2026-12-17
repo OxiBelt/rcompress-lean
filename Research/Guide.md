@@ -1843,3 +1843,14 @@ Each study gives its own model, scope and reproducible checks.
 - [All useful capacities for each workload](BrotliSnapshotFrontier.md) returns the first representative of every efficient bill once the cap covers every row.
 - [An efficient one-slot choice that no linear price selects](BrotliSnapshotCounterexample.md) proves two failure modes on a valid four-word source.
 - [Minimal one-reference streams with a cached decoder](BrotliSnapshotStreams.md) proves an end-to-end writer and prepared decoder result under the original spelling constraints.
+
+## Sharing mask storage across Shared Brotli bindings
+
+- [Unequal mask limits under one dictionary order](BrotliMaskPageInvariant.md) separates the validity of each page from its position in the binding list.
+- [Source-bound decoding with different page sizes](BrotliMaskOrderRefinement.md) proves that arbitrary legal page capacities preserve the full decoder.
+- [The least covering request per source](BrotliMaskUnion.md) combines different binding requirements by a pointwise maximum.
+- [A bounded scatter of maxima](BrotliMaskScatter.md) computes all requested capacities with one traversal of the bindings.
+- [Sixty-five names for at most sixty-four bindings](BrotliMaskNames.md) resolves the built-in sentinel independently of the selected transforms.
+- [One physical bank per requested name](BrotliMaskPool.md) avoids building masks for names with zero demand.
+- [Sharing rows and preserving every occurrence](BrotliMaskBinding.md) allows a different requested cap for each occurrence of a binding.
+- [Full decoding after source pooling](BrotliMaskInstallation.md) proves exact stream behavior even when a policy requests no masks.

@@ -2819,3 +2819,13 @@ jobs:
           .lake/build/bin/BrotliCapStudy MGPick | cmp - Research/Data/MGPick.csv
           .lake/build/bin/BrotliCapStudy MGHard | cmp - Research/Data/MGHard.csv
           .lake/build/bin/BrotliCapStudy MGCampaign | cmp - Research/Data/MGCampaign.csv
+      - name: Compare CSV outputs from MHValid through MHFrame
+        run: |
+          .lake/build/bin/SharedPoolStudy MHValid | cmp - Research/Data/MHValid.csv
+          .lake/build/bin/SharedPoolStudy MHFaith | cmp - Research/Data/MHFaith.csv
+          .lake/build/bin/SharedPoolStudy MHMerge | cmp - Research/Data/MHMerge.csv
+          .lake/build/bin/SharedPoolStudy MHIndex | cmp - Research/Data/MHIndex.csv
+          .lake/build/bin/SharedPoolStudy MHKeys | cmp - Research/Data/MHKeys.csv
+          .lake/build/bin/SharedPoolStudy MHPlan | cmp - Research/Data/MHPlan.csv
+          .lake/build/bin/SharedPoolStudy MHMatch | cmp - Research/Data/MHMatch.csv
+          .lake/build/bin/SharedPoolStudy MHFrame | cmp - Research/Data/MHFrame.csv

@@ -16756,3 +16756,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliSnapshotStreams.md).
 
 **Next.** Reuse identical word metadata across different Shared bindings without collapsing the logical dictionary order.
+
+## 276 · Unequal mask limits under one dictionary order
+
+**Proof.** Legal pages may have distinct prefix limits. Projecting away their masks recovers dictionary order, and promotion of any indexed occurrence preserves alignment.
+
+**Evidence.** The two layouts matched 19,600 rank queries including 15,232 successful ones on seven positions with repeated dictionaries and empty transforms.
+[Derivation and limits](BrotliMaskPageInvariant.md).
+
+**Next.** Lift the positional invariant to complete stream acceptance.
+
+## 276.01 · Source-bound decoding with different page sizes
+
+**Proof.** The aligned resolver agrees on every context, length and ordinal. This entails equality of the complete stream functions at every input and limit.
+
+**Evidence.** Four usable selector settings gave 112 successful cases. Two invalid settings rejected all 64 probes. Together the study checked 192 exact and 192 short-budget cases.
+[Derivation and limits](BrotliMaskOrderRefinement.md).
+
+**Next.** Choose which prefix to retain when several logical pages share the same words.
+
+## 276.02 · The least covering request per source
+
+**Proof.** A key's demand is bounded by u exactly when all its requests are. Each positive maximum is witnessed, reordering is immaterial and concatenation takes the pointwise maximum.
+
+**Evidence.** Across 66,430 request lists there were 265,720 coordinates, 140,466 positive maxima and 227,409 rejected smaller limits.
+[Derivation and limits](BrotliMaskUnion.md).
+
+**Next.** Replace repeated list searches with a compact scatter pass.
+
+## 276.03 · A bounded scatter of maxima
+
+**Proof.** Each array cell ends at the maximum of its initial value and the requests at that index. Size is invariant and packetized insertion gives the same array.
+
+**Evidence.** All 1,362 sampled cells matched direct maxima for 42 dimensions and trace lengths. The largest artificial sequence had 4,096 requests.
+[Derivation and limits](BrotliMaskScatter.md).
+
+**Next.** Establish which table name denotes the built-in word source.
+
+## 276.04 · Sixty-five names for at most sixty-four bindings
+
+**Proof.** For a valid file the key equals the encoded word ID. The table with an extra built-in entry has at most 65 positions and every reference fits.
+
+**Evidence.** All 1,792 byte-valued word selectors tested across seven table sizes preserved words while switching between two transform arrays.
+[Derivation and limits](BrotliMaskNames.md).
+
+**Next.** Allocate one mask bank at each requested name without evaluating unused rows.
+
+## 276.05 · One physical bank per requested name
+
+**Proof.** The pool has exactly one descriptor per possible key. Each descriptor reads as the correct bank for the maximum request, and zero demand yields a constant empty descriptor.
+
+**Evidence.** On the 65-name case with 64 requests, 57 names received positive caps and eight stayed blank. Every bank matched an independently built page.
+[Derivation and limits](BrotliMaskPool.md).
+
+**Next.** Attach each compiled binding to its original dictionary and its pooled bank.
+
+## 276.06 · Sharing rows and preserving every occurrence
+
+**Proof.** Every pooled page equals an independent page built at its source maximum. Pages project to the original dictionary list, and each occurrence receives at least its requested cap.
+
+**Evidence.** The 20 configurations passed 7,020 lookup probes. With 64 bindings at one source the assigned total of 10,794 slots fell to 336 pooled entries.
+[Derivation and limits](BrotliMaskBinding.md).
+
+**Next.** Compile a complete resolver that captures the pool before any lookup.
+
+## 276.07 · Full decoding after source pooling
+
+**Proof.** For every plan the installed decoder agrees with direct inflation, and the serialized entry point succeeds exactly for a represented stream within the output budget.
+
+**Evidence.** Three plans across five context orders and two prefix lengths gave 1,800 comparisons and 1,530 successful decodes. Every shorter budget failed.
+[Derivation and limits](BrotliMaskInstallation.md).
+
+**Next.** Relate actual array lengths to the aggregate charge and find a lower bound.

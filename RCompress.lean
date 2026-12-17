@@ -1938,3 +1938,11 @@ import RCompress.Formats.Brotli.Segmentation.SnapshotPath
 import RCompress.Formats.Brotli.Segmentation.SnapshotFront
 import RCompress.Formats.Brotli.Segmentation.SnapshotGap
 import RCompress.Formats.Brotli.Segmentation.TileCampaign
+import RCompress.Formats.Shared.Masks.LegalPage
+import RCompress.Formats.Shared.Masks.ResolverOrder
+import RCompress.Formats.Shared.Masks.DemandJoin
+import RCompress.Formats.Shared.Masks.MaxArray
+import RCompress.Formats.Shared.Masks.WordKeys
+import RCompress.Formats.Shared.Masks.SourcePool
+import RCompress.Formats.Shared.Masks.StagedBindings
+import RCompress.Formats.Shared.Masks.FrameDecoder
