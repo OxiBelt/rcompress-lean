@@ -2943,3 +2943,10 @@ jobs:
           .lake/build/bin/LabelEndpointsStudy MLComb | cmp - Research/Data/MLComb.csv
           .lake/build/bin/LabelEndpointsStudy MLTogether | cmp - Research/Data/MLTogether.csv
           .lake/build/bin/LabelEndpointsStudy MLSteps | cmp - Research/Data/MLSteps.csv
+      - name: Compare CSV outputs from MLScalar through MLData
+        run: |
+          .lake/build/bin/LabelLookupStudy MLScalar | cmp - Research/Data/MLScalar.csv
+          .lake/build/bin/LabelLookupStudy MLTrade | cmp - Research/Data/MLTrade.csv
+          .lake/build/bin/LabelLookupStudy MLFront | cmp - Research/Data/MLFront.csv
+          .lake/build/bin/LabelLookupStudy MLSuite | cmp - Research/Data/MLSuite.csv
+          .lake/build/bin/LabelLookupStudy MLData | cmp - Research/Data/MLData.csv

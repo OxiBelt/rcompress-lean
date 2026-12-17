@@ -2038,3 +2038,8 @@ import RCompress.Formats.Brotli.Snapshots.Pages.UnitsCost
 import RCompress.Formats.Brotli.Snapshots.Pages.ReadConsecutive
 import RCompress.Formats.Brotli.Snapshots.Pages.EndpointPair
 import RCompress.Formats.Brotli.Snapshots.Pages.CombinedTraffic
+import RCompress.Formats.Brotli.Snapshots.Pages.CombinedEndpoints
+import RCompress.Formats.Brotli.Snapshots.Pages.EndpointSelection
+import RCompress.Formats.Brotli.Snapshots.Pages.EndpointFrontier
+import RCompress.Formats.Brotli.Snapshots.Pages.EndpointDecoder
+import RCompress.Formats.Brotli.Snapshots.Pages.LayoutStudy

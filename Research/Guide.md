@@ -1958,3 +1958,8 @@ Each study gives its own model, scope and reproducible checks.
 - [A single window for adjacent fields](BrotliLabelFieldFusion.md) reconstructs two arbitrary contiguous fields by one read and a split.
 - [Fusing the directory dependency](BrotliLabelEndpointPair.md) substitutes one contiguous pair read in the complete label reader.
 - [Exactly one shared byte at an unaligned boundary](BrotliLabelEndpointTraffic.md) derives the merged access charge and a sharp five-byte bound.
+- [A combined endpoint and representative table](BrotliLabelEndpointTable.md) supports unpaged and scaled labels under the same final mask lookup.
+- [A smaller physical menu optimum](BrotliLabelEndpointMenu.md) proves a comparison between independently selected layouts.
+- [The access cost of smaller directories](BrotliLabelEndpointFrontier.md) compares each selected representation under four workload objectives.
+- [Complete decoding with the endpoint cache](BrotliLabelEndpointDecoder.md) extends the guard and decoder invariants to the selected cumulative directory.
+- [Lookup spans of the retained-space winners](BrotliLabelLookupBudget.md) derives an absolute byte bound and preserves the storage-versus-traffic tradeoff.

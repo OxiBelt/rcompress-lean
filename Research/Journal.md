@@ -17656,3 +17656,48 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliLabelEndpointTraffic.md).
 
 **Next.** Integrate the merged reader directly with the compressed support array.
+
+## 280.12.4 · A combined endpoint and representative table
+
+**Proof.** Every positive unit gives a correct paged representation. Unit zero selects the unpaged form. The physical byte charge equals the corresponding ordinal cost plus the packed mask table.
+
+**Evidence.** The 567 layouts recovered 364,608 entries. With fixed frequency order and period 32 the sum was 1,406 retained bytes across all built-in lengths.
+[Derivation and limits](BrotliLabelEndpointTable.md).
+
+**Next.** Select the least retained charge and compare it with a matched explicit directory menu.
+
+## 280.12.5 · A smaller physical menu optimum
+
+**Proof.** The endpoint winner has minimum retained bytes on the supplied units and three orders. For support at most 16 and length at most 32,768, it cannot cost more than the matching byte-directory winner.
+
+**Evidence.** All 4,536 physical alternatives agreed with the prediction. The full standard choice used 1,330 bytes compared with 1,935 for the previous menu.
+[Derivation and limits](BrotliLabelEndpointMenu.md).
+
+**Next.** Evaluate the separate traffic objectives for every candidate.
+
+## 280.12.6 · The access cost of smaller directories
+
+**Proof.** The filter keeps exactly the nondominated entries for retained bytes, logical probes, bytes touched and field extractions. Each live query uses at most three probes and four extractions.
+
+**Evidence.** There were 496 retained entries among 2,268 candidates, counting equal-cost alternatives. The four profiles retained 60, 177, 61 and 198 respectively.
+[Derivation and limits](BrotliLabelEndpointFrontier.md).
+
+**Next.** Integrate the smaller directory as a guarded verified builder.
+
+## 280.12.7 · Complete decoding with the endpoint cache
+
+**Proof.** Every label recovers its original mask and the chosen payload remains bounded by the raw fallback. The ordinary and Shared decoders are preserved for all budgets and inputs.
+
+**Evidence.** The two layouts and four support caps checked 108,032 dictionary masks, 2,712 ordinary outputs, 2,712 shifted outputs and 5,424 rejected budgets.
+[Derivation and limits](BrotliLabelEndpointDecoder.md).
+
+**Next.** Give an absolute logical byte bound for lookup and compare it with actual charges.
+
+## 280.13 · Lookup spans of the retained-space winners
+
+**Proof.** For a live index under the sixteen-value, 32,768-entry profile the query charge is at most sixteen bytes. The header needs at most five, the label two and the packed representative nine.
+
+**Evidence.** A full built-in pass touched 62,431 logical bytes in 30,672 probes, with 43,536 field extractions. The largest observed span sum was eight bytes. The retained payload was 1,330.
+[Derivation and limits](BrotliLabelLookupBudget.md).
+
+**Next.** Optimize ordering beyond simple frequency counts and preserve counterexamples to each shortcut.
