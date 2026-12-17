@@ -21530,3 +21530,336 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationPowerControls.md).
 
 **Next.** Evaluate lower-storage planning for arbitrary monotone budgets outside the shortcut.
+
+## 305 · A price set in fixed-width words
+
+**Proof.** Lean proves exact single-word replacement, zero extension and the resulting array size.
+
+**Evidence.** There are 660 word writes and 66,216 observations of new or retained positions.
+[Derivation and limits](ReservationWords.md).
+
+**Next.** Refine the update to insertion of one cost bit.
+
+## 305.01 · One update changes only the selected bit
+
+**Proof.** Lean proves membership after insertion, idempotence at the selected index by the bit equation, and exact length in words.
+
+**Evidence.** Across eleven spacings the checks include 869 insertions, 72 duplicate marks and 86,747 observations.
+[Derivation and limits](ReservationBits.md).
+
+**Next.** Identify the price that represents a predecessor.
+
+## 305.02 · An implicit parent pointer in a monotone price sequence
+
+**Proof.** The previous price at row i is F(i)−i and there is exactly one row having that price.
+
+**Evidence.** The 1,725,830 equality checks cover 4,710 links, including the implicit root.
+[Derivation and limits](ReservationPointer.md).
+
+**Next.** Represent the entire graph as a set of attained prices.
+
+## 305.03 · One bit per possible price
+
+**Proof.** An image marks exactly the rows' costs. The empty problem has its own zero marker and there is no set bit strictly between consecutive prices.
+
+**Evidence.** The 45 controls check occupied positions and missing positions in 239,767 observations.
+[Derivation and limits](ReservationPriceSet.md).
+
+**Next.** Use the empty intervals to skip between consecutive capacities.
+
+## 305.04 · Bounded scalar successor search
+
+**Proof.** A hit at j beginning at i costs j−i+1 reads. Exhaustion costs exactly the range length and returns its end.
+
+**Evidence.** The 24,624 probes of bounded ranges include 6,901 hits and 17,723 misses.
+[Derivation and limits](ReservationSeekBit.md).
+
+**Next.** Carry the query meter between searches for consecutive prices.
+
+## 305.05 · The successor price pays for its search
+
+**Proof.** Lean proves the next-price lookup, its exact bit probes and the terminating sentinel.
+
+**Evidence.** The 44 packed price sets cost 899,543 bit probes to traverse through their last prices.
+[Derivation and limits](ReservationConsecutive.md).
+
+**Next.** Replace dense candidate reads with packed jumps.
+
+## 305.06 · Matching a dense forward scan
+
+**Proof.** The packed scan returns the very same answer record and the meter ends at the last price examined.
+
+**Evidence.** The checks cover 34,165 starting positions, including 52 exhaustions.
+[Derivation and limits](ReservationPriceScan.md).
+
+**Next.** Carry the relation into the mutable state of a full planner.
+
+## 305.07 · One shared price and read counter
+
+**Proof.** Lean proves exact state simulation including the bitmap, counter reuse, table size, high price and word footprint.
+
+**Evidence.** The 48 controls include ten stopped prefixes.
+[Derivation and limits](ReservationPackedState.md).
+
+**Next.** Prove the complete loop including negative answers.
+
+## 305.08 · Completing or rejecting a packed run
+
+**Proof.** Lean proves matching observations on both success and failure for arbitrary monotone budgets.
+
+**Evidence.** All 8,640 requests agreed, split into 3,397 successful results and 5,243 obstructions.
+[Derivation and limits](ReservationPackedRun.md).
+
+**Next.** Recover a chronological path without the discarded parent column.
+
+## 305.09 · Counting marks in a half-open interval
+
+**Proof.** A tail-recursive loop counts exactly the marked positions and charges the interval length.
+
+**Evidence.** Of 1,690 controls, 500 have no marks, 345 have one and 845 have multiple marks.
+[Derivation and limits](ReservationRankBits.md).
+
+**Next.** Use the rank of each attained price as its row index.
+
+## 305.1 · Decoding the parent by local rank
+
+**Proof.** Lean proves rank(F(i)) = i and the parent-distance formula for all correct packed images.
+
+**Evidence.** At 4,347 sampled rows the local intervals need 707,799 bit reads against 2,295,909 for two zero-based counts.
+[Derivation and limits](ReservationPriceRank.md).
+
+**Next.** Turn the rank equation into a backward pointer step.
+
+## 305.11 · Conserving the sum of cost and reads
+
+**Proof.** The parent operation returns the correct lower price, index and meter, conserving their cost and read sum.
+
+**Evidence.** The 44 paths traverse 1,896 links and end at zero price.
+[Derivation and limits](ReservationBackStep.md).
+
+**Next.** Induct over the entire backward reconstruction.
+
+## 305.12 · Recovering the entire optimal history
+
+**Proof.** The recovered sequence is exact and reconstruction charges precisely F(v) bit probes.
+
+**Evidence.** All 66 reachable prefixes recovered the same events as the dense walk.
+[Derivation and limits](ReservationPackedReplay.md).
+
+**Next.** Remove the dense table from the executable solver.
+
+## 305.13 · A complete packed finite solver
+
+**Proof.** The packed solver equals both the global enumeration and the dense algorithm on all budgets and ceilings.
+
+**Evidence.** All 32,256 calls agreed with the dense solver. Enumeration checked 20,160 small requests.
+[Derivation and limits](ReservationPackedOracle.md).
+
+**Next.** Bound storage including the final partial word on either outcome.
+
+## 305.14 · The exact packed footprint
+
+**Proof.** A bill S occupies floor(S/64)+1 words, with at most 63 unoccupied padding bits after the final mark.
+
+**Evidence.** The 96 controls cover 72 successes and 24 obstructions.
+[Derivation and limits](ReservationMarkSpace.md).
+
+**Next.** Bound the bit work separately from predecessor comparisons.
+
+## 305.15 · Exact forward and reverse probe costs
+
+**Proof.** The successful construction reads F(v)−v bits and reconstruction reads F(v), with at most 2v−1 predecessor tests.
+
+**Evidence.** The 103 charges include thirteen failed requests.
+[Derivation and limits](ReservationMarkWork.md).
+
+**Next.** Use the resource estimates to decide when to allow packed execution.
+
+## 305.16 · A conservative packed admission test
+
+**Proof.** When the guard allows marking, both packed bounds hold. Either implementation returns the oracle result.
+
+**Evidence.** Across 205 comparisons the guard selected marking 102 times. Another 76 cases fit only when measured afterwards.
+[Derivation and limits](ReservationSelectMarks.md).
+
+**Next.** Compare dense and packed costs per workload and investigate exact early admission.
+
+## 305.17 · Per-workload storage and lookup frontiers
+
+**Proof.** Lean classifies both candidates by nondominance and proves their read equations and bounds.
+
+**Evidence.** Both survive in 73 profiles while the dense table dominates in 44.
+[Derivation and limits](ReservationMarkTrade.md).
+
+**Next.** Investigate storage guards and faster word-level access for the packed option.
+
+## 306 · Predict a full packed request before walking the path
+
+**Proof.** The calculated requirement equals the observed charge including the actual scalar backward traversal.
+
+**Evidence.** Across sixty requests the predicted and observed totals both equal 270,150 bit probes.
+[Derivation and limits](ReservationAllowance.md).
+
+**Next.** Find the smallest necessary charge known at each partial state.
+
+## 306.01 · A resource floor before the next append
+
+**Proof.** The next price determines the new payload size before allocation. Any scan from a reachable state ends within its current highest price.
+
+**Evidence.** The 54 cases include 8,984 additions within an already allocated word.
+[Derivation and limits](ReservationProgressFloor.md).
+
+**Next.** Stop before passing either cap while preserving the exact result.
+
+## 306.02 · An adaptive gate before each allocation
+
+**Proof.** The installed pair forms a lower bound on the eventual complete request for every number of future iterations.
+
+**Evidence.** The 1,680 requests include 280 missing seeds, 612 blocked appends and eleven blocked reconstructions.
+[Derivation and limits](ReservationEarly.md).
+
+**Next.** Show equivalence with filtering a finished run by its exact costs.
+
+## 306.03 · The same admission as measuring a complete execution
+
+**Proof.** The option of a completed outcome equals the full run filtered by its observed payload words and bit probes.
+
+**Evidence.** All 5,760 tests at and around the actual thresholds agree on both admission and result.
+[Derivation and limits](ReservationExactAdmission.md).
+
+**Next.** Prove that stopped attempts never exceed their resource budgets.
+
+## 306.04 · Accounting for an interrupted solve
+
+**Proof.** The recorded use fits the caller's caps, the unmet requirement violates at least one cap, and the probe count is at most 2v.
+
+**Evidence.** Among 2,800 attempts, 1,697 stopped early including 28 at reconstruction.
+[Derivation and limits](ReservationRefusal.md).
+
+**Next.** Expose the distinction between blocked computation and proved impossibility.
+
+## 306.05 · A three-way interface for bounded planning
+
+**Proof.** A completed answer is returned exactly on a fitting execution and agrees with the independent oracle. A distinct error carries the resource report.
+
+**Evidence.** The 2,548 boundary queries include 1,247 resource refusals on actually feasible targets and 217 on impossible ones.
+[Derivation and limits](ReservationOutcomes.md).
+
+**Next.** Verify every intermediate call as well as terminal reports.
+
+## 306.06 · Resource safety of all intermediate scans
+
+**Proof.** Induction over reachable visits keeps both caps and bounds the end meter of the next scan.
+
+**Evidence.** A total of 36,049 searches and 35,088 permitted appends were checked.
+[Derivation and limits](ReservationActiveGuard.md).
+
+**Next.** Account for retry overhead and compare the static and adaptive gates.
+
+## 306.07 · A bounded optional retry
+
+**Proof.** Every conservatively allowed solve fits the adaptive rule. When provisioned, a dense restart preserves the oracle solution and takes at most 4v total predecessor probes including the failed attempt.
+
+**Evidence.** The 1,620 requests include 520 static admissions, 128 additional adaptive admissions and 972 retries.
+[Derivation and limits](ReservationRestartCost.md).
+
+**Next.** Replay the original conservative thresholds and separate the newly solved cases from proved impossibilities.
+
+## 306.08 · Exact admission on matched workloads
+
+**Proof.** Small kernel witnesses prove both kinds of improvement and distinguish resource refusals across opposite feasibility outcomes.
+
+**Evidence.** Of the original 205 settings, 178 fit adaptively including 76 additional completions.
+[Derivation and limits](ReservationMatched.md).
+
+**Next.** Reduce the per-bit work of reconstruction without changing the chosen history.
+
+## 306.09 · Split a backward interval at 64-bit boundaries
+
+**Proof.** Lean proves descent, valid lane offsets and the exact number of intersected words.
+
+**Evidence.** The 6,194 intervals include 138,849 fragments and seventeen empty ranges.
+[Derivation and limits](ReservationFragments.md).
+
+**Next.** Count only the selected lanes in the current word.
+
+## 306.1 · Scalar semantics of masked population count
+
+**Proof.** The reference population operation returns exactly the selected scalar set count.
+
+**Evidence.** There are 15,015 fragment cases including all offsets and lengths fitting in one word.
+[Derivation and limits](ReservationMasked.md).
+
+**Next.** Cache the word shared with the next reverse interval.
+
+## 306.11 · Carry one word across reverse query boundaries
+
+**Proof.** The held-word invariant holds at initialization and after every nonempty fragment.
+
+**Evidence.** One hundred endpoint and stride pairs exercised 88,505 consecutive intervals.
+[Derivation and limits](ReservationLatch.md).
+
+**Next.** Charge reloads and population operations separately.
+
+## 306.12 · Two telescoping resource equations
+
+**Proof.** Loads plus remaining full words are conserved. A nonaligned upper endpoint adds exactly one count to the full-word difference.
+
+**Evidence.** The 3,584 tests exercise all upper endpoint residues at fourteen lengths.
+[Derivation and limits](ReservationSliceCosts.md).
+
+**Next.** Combine the payment and rank results into one executable transition.
+
+## 306.13 · One executable reverse transition
+
+**Proof.** A slice strictly shortens a nonempty interval, leaves its start unchanged and preserves all accounting identities.
+
+**Evidence.** The 36,864 checks include 15,399 complete intervals and 21,465 partial reductions.
+[Derivation and limits](ReservationSlice.md).
+
+**Next.** Compose the transition for arbitrary spans.
+
+## 306.14 · A complete reverse interval count
+
+**Proof.** Lean proves the scalar count, terminal cache invariant and exact accounting of a run of slices.
+
+**Evidence.** The 1,884 controls aggregate 712,368 scalar positions into 12,084 population operations.
+[Derivation and limits](ReservationBatch.md).
+
+**Next.** Use the loop for one implicit parent step.
+
+## 306.15 · Implicit parents from word operations
+
+**Proof.** The recovered index and price agree with the dense table, preserving load and count equations across the call.
+
+**Evidence.** The 2,153 links compare 845,875 scalar bits with 13,246 word loads and 15,322 counts.
+[Derivation and limits](ReservationWideParent.md).
+
+**Next.** Derive a complete formula from the event prices alone.
+
+## 306.16 · Complete reverse reconstruction by price boundaries
+
+**Proof.** The path theorem proves exact chronological recovery and the resource equations for arbitrary starting latch and counters.
+
+**Evidence.** Across 54 histories, 1,245 nonaligned boundaries give 17,116 population operations.
+[Derivation and limits](ReservationWidePath.md).
+
+**Next.** Identify the exact complete-request charge after initialization.
+
+## 306.17 · An exact word-based decoder for the price set
+
+**Proof.** The complete walk reads ceil(F(v)/64) words and performs floor(F(v)/64) plus the corner count in population operations.
+
+**Evidence.** The 17,280 runs include 10,800 comparisons against exhaustive enumeration.
+[Derivation and limits](ReservationWideOracle.md).
+
+**Next.** Compute exact break-even prices under distinct load and count weights.
+
+## 306.18 · Break-even prices for the reverse pass
+
+**Proof.** Lean proves the candidate wins exactly up to the calculated threshold, including the case with no qualifying price.
+
+**Evidence.** The 272 scenarios compare 35,360 integer prices and retain all 47 exact ties.
+[Derivation and limits](ReservationWideTrade.md).
+
+**Next.** Use matched storage, setup and resource assumptions when applying these results.

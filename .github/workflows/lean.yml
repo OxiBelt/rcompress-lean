@@ -3407,3 +3407,46 @@ jobs:
           .lake/build/bin/GrowthBinaryStudy NOClosed | cmp - Research/Data/NOClosed.csv
           .lake/build/bin/GrowthBinaryStudy NOOnes | cmp - Research/Data/NOOnes.csv
           .lake/build/bin/GrowthBinaryStudy NOSweep | cmp - Research/Data/NOSweep.csv
+      - name: Compare CSV outputs from NPWord through NPTime
+        run: |
+          .lake/build/bin/GrowthMarksStudy NPWord | cmp - Research/Data/NPWord.csv
+          .lake/build/bin/GrowthMarksStudy NPBit | cmp - Research/Data/NPBit.csv
+          .lake/build/bin/GrowthMarksStudy NPPaid | cmp - Research/Data/NPPaid.csv
+          .lake/build/bin/GrowthMarksStudy NPFaith | cmp - Research/Data/NPFaith.csv
+          .lake/build/bin/GrowthMarksStudy NPNext | cmp - Research/Data/NPNext.csv
+          .lake/build/bin/GrowthMarksStudy NPRange | cmp - Research/Data/NPRange.csv
+          .lake/build/bin/GrowthMarksStudy NPScan | cmp - Research/Data/NPScan.csv
+          .lake/build/bin/GrowthMarksStudy NPState | cmp - Research/Data/NPState.csv
+          .lake/build/bin/GrowthMarksStudy NPRun | cmp - Research/Data/NPRun.csv
+          .lake/build/bin/GrowthRanksStudy NPCount | cmp - Research/Data/NPCount.csv
+          .lake/build/bin/GrowthRanksStudy NPRank | cmp - Research/Data/NPRank.csv
+          .lake/build/bin/GrowthRanksStudy NPRead | cmp - Research/Data/NPRead.csv
+          .lake/build/bin/GrowthRanksStudy NPReplay | cmp - Research/Data/NPReplay.csv
+          .lake/build/bin/GrowthRanksStudy NPSolve | cmp - Research/Data/NPSolve.csv
+          .lake/build/bin/GrowthRanksStudy NPMemory | cmp - Research/Data/NPMemory.csv
+          .lake/build/bin/GrowthRanksStudy NPTime | cmp - Research/Data/NPTime.csv
+      - name: Compare CSV outputs from NPFront through NRStep
+        run: |
+          .lake/build/bin/GrowthRanksStudy NPFront | cmp - Research/Data/NPFront.csv
+          .lake/build/bin/GrowthRanksStudy NPChoice | cmp - Research/Data/NPChoice.csv
+          .lake/build/bin/GrowthAdmissionStudy NQBudget | cmp - Research/Data/NQBudget.csv
+          .lake/build/bin/GrowthAdmissionStudy NQBound | cmp - Research/Data/NQBound.csv
+          .lake/build/bin/GrowthAdmissionStudy NQGrow | cmp - Research/Data/NQGrow.csv
+          .lake/build/bin/GrowthAdmissionStudy NQRun | cmp - Research/Data/NQRun.csv
+          .lake/build/bin/GrowthAdmissionStudy NQEarly | cmp - Research/Data/NQEarly.csv
+          .lake/build/bin/GrowthAdmissionStudy NQView | cmp - Research/Data/NQView.csv
+          .lake/build/bin/GrowthAdmissionStudy NQResource | cmp - Research/Data/NQResource.csv
+          .lake/build/bin/GrowthAdmissionStudy NQFallback | cmp - Research/Data/NQFallback.csv
+          .lake/build/bin/GrowthAdmissionStudy NQMeasure | cmp - Research/Data/NQMeasure.csv
+          .lake/build/bin/GrowthWordsStudy NRLane | cmp - Research/Data/NRLane.csv
+          .lake/build/bin/GrowthWordsStudy NRMask | cmp - Research/Data/NRMask.csv
+          .lake/build/bin/GrowthWordsStudy NRBlock | cmp - Research/Data/NRBlock.csv
+          .lake/build/bin/GrowthWordsStudy NRCharge | cmp - Research/Data/NRCharge.csv
+          .lake/build/bin/GrowthWordsStudy NRStep | cmp - Research/Data/NRStep.csv
+      - name: Compare CSV outputs from NRRun through NRStats
+        run: |
+          .lake/build/bin/GrowthWordsStudy NRRun | cmp - Research/Data/NRRun.csv
+          .lake/build/bin/GrowthWordsStudy NRPrev | cmp - Research/Data/NRPrev.csv
+          .lake/build/bin/GrowthWordsStudy NRTrace | cmp - Research/Data/NRTrace.csv
+          .lake/build/bin/GrowthWordsStudy NRTotal | cmp - Research/Data/NRTotal.csv
+          .lake/build/bin/GrowthWordsStudy NRStats | cmp - Research/Data/NRStats.csv

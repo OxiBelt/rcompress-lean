@@ -1,0 +1,5 @@
+# Exact admission on matched workloads
+
+[AdmissionTrade](../RCompress/Algorithms/Reservation/AdmissionTrade.lean) certifies a small gain at v = 2. The 2, 3, 4 case fits one word and two reads. The 1, 2, 1 case proves infeasibility with one word and one read. Both fail the conservative guard. With zero words, even a mathematically trivial outcome is refused because the chosen packed representation requires a root bit. At ceiling zero the exact condition is one available word.
+
+[NQMeasureStudy](../Experiments/NQMeasureStudy.lean) reuses the settings and order of the [conservative experiment](ReservationSelectMarks.md). Compare both admission flags and the full outcome in [NQMeasure](Data/NQMeasure.csv) with the old selection, hindsight and feasibility columns. The 76 additional completions are 49 schedules and 27 checked obstructions. No previously admitted request is lost. In the other 27 cases the packed representation would exceed a cap. These are workload counts, with no assumed frequency distribution. Reproduce with `lake exe GrowthAdmissionStudy NQMeasure | cmp - Research/Data/NQMeasure.csv`.

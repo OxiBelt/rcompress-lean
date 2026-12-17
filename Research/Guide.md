@@ -2458,3 +2458,46 @@ Each study gives its own model, scope and reproducible checks.
 - [Random access to each optimal growth event](ReservationEvent.md) read the exact chronological plan in constant scalar storage.
 - [A closed formula for optimal terminal writes](ReservationPrice.md) replace summation of all events by population count and integer logarithm.
 - [Formula controls at adjacent power boundaries](ReservationPowerControls.md) prove the exact bit corrections and instantiate standard window sizes in the kernel.
+
+## Price marks for lower-storage finite planning
+
+- [A price set in fixed-width words](ReservationWords.md) grow a packed array while preserving the meaning of all stored words.
+- [One update changes only the selected bit](ReservationBits.md) prove the exact set operation at every bit index.
+- [An implicit parent pointer in a monotone price sequence](ReservationPointer.md) recover a predecessor using only its cost.
+- [One bit per possible price](ReservationPriceSet.md) refine the table image under each append.
+- [Bounded scalar successor search](ReservationSeekBit.md) locate the next set bit and count all inspected positions.
+- [The successor price pays for its search](ReservationConsecutive.md) telescope consecutive lookup costs and handle the last marker.
+- [Matching a dense forward scan](ReservationPriceScan.md) substitute a bit scan for each successive price lookup.
+- [One shared price and read counter](ReservationPackedState.md) maintain a compact state across successful appends.
+- [Completing or rejecting a packed run](ReservationPackedRun.md) return the dense solver's first obstruction and price the last scan.
+- [Counting marks in a half-open interval](ReservationRankBits.md) implement a metered scalar rank difference.
+- [Decoding the parent by local rank](ReservationPriceRank.md) subtract the number of marks between the prior and current prices.
+- [Conserving the sum of cost and reads](ReservationBackStep.md) decode one parent while tracking exactly which price interval is consumed.
+- [Recovering the entire optimal history](ReservationPackedReplay.md) walk disjoint intervals in reverse price order and return chronological reservations.
+- [A complete packed finite solver](ReservationPackedOracle.md) return exactly the global optimum without storing the predecessor column.
+- [The exact packed footprint](ReservationMarkSpace.md) bound the number of price words on both success and failure.
+- [Exact forward and reverse probe costs](ReservationMarkWork.md) bound packed traversal using the optimal price itself.
+- [A conservative packed admission test](ReservationSelectMarks.md) check packed words and bit probes before construction.
+- [Per-workload storage and lookup frontiers](ReservationMarkTrade.md) compare logical payload bytes and reads without selecting a single global winner.
+
+## Admission control and word-level reconstruction
+
+- [Predict a full packed request before walking the path](ReservationAllowance.md) express exact word and bit requirements for both possible outcomes.
+- [A resource floor before the next append](ReservationProgressFloor.md) certify nondecreasing requirements along each live prefix.
+- [An adaptive gate before each allocation](ReservationEarly.md) stop safely before an unaffordable seed, extension or reconstruction.
+- [The same admission as measuring a complete execution](ReservationExactAdmission.md) prove no avoidable early refusal relative to the packed implementation.
+- [Accounting for an interrupted solve](ReservationRefusal.md) certify actual use, the required next charge and the probe bound at each early return.
+- [A three-way interface for bounded planning](ReservationOutcomes.md) reserve the impossibility result for fully checked negative queries.
+- [Resource safety of all intermediate scans](ReservationActiveGuard.md) prove bounds at every reachable state and every permitted reconstruction.
+- [A bounded optional retry](ReservationRestartCost.md) preserve all prior admissions and bound the work of retrying on the dense representation.
+- [Exact admission on matched workloads](ReservationMatched.md) show strict improvements on both positive and negative requests.
+- [Split a backward interval at 64-bit boundaries](ReservationFragments.md) determine exact word fragments without testing every bit.
+- [Scalar semantics of masked population count](ReservationMasked.md) reduce one word fragment to shift, low-bit masking and population count.
+- [Carry one word across reverse query boundaries](ReservationLatch.md) reuse the final partial word in the next parent query.
+- [Two telescoping resource equations](ReservationSliceCosts.md) account for every fragment and shared word.
+- [One executable reverse transition](ReservationSlice.md) combine word selection, population count and cost invariants.
+- [A complete reverse interval count](ReservationBatch.md) execute a bounded reverse loop with one population operation per intersected word.
+- [Implicit parents from word operations](ReservationWideParent.md) substitute wide rank differences for individual price bits.
+- [Complete reverse reconstruction by price boundaries](ReservationWidePath.md) express all population overhead in terms of nonaligned event prices.
+- [An exact word-based decoder for the price set](ReservationWideOracle.md) prove equality to both scalar reconstruction and the independent optimum.
+- [Break-even prices for the reverse pass](ReservationWideTrade.md) derive the greatest integer cost per masked operation allowing a strict improvement.

@@ -1,0 +1,7 @@
+# Per-workload storage and lookup frontiers
+
+[MarkFrontier](../RCompress/Algorithms/Reservation/MarkFrontier.lean) charges the [dense mixed-radix width](ReservationRowBits.md) for v+1 entries, rounded to whole bytes. It charges one dense get per price probe plus one per recovered parent. The packed design uses eight bytes per word, one logical word get per bit inspection, and one extra get at every insertion including zero. Its total is exactly 2F(v)+1 gets. The dense count is at most 3v. Each get is an abstract access. The model excludes alignment, cache behavior, writes, scalar arithmetic and any extra read from a packed field straddling a machine word.
+
+[NPChoiceStudy](../Experiments/NPChoiceStudy.lean) keeps both nondominated flags for every successful profile in [NPChoice](Data/NPChoice.csv). At 32,768 and factors 3, 4, 4 the dense candidate uses 135,173 bytes and 47,659 gets. The marked candidate uses 7,448 bytes and 119,049 gets. At 2,048 under unit growth the dense candidate uses 8,453 bytes and 6,143 gets against 262,280 and 4,196,353. The latter is a genuine rejection under both objectives.
+
+These frontiers compare the two general planners only. Where the [inverse guard](ReservationExactGuard.md) holds, the table-free alternative deserves its own comparison. No throughput ranking follows from these data. Reproduce with `lake exe GrowthRanksStudy NPChoice | cmp - Research/Data/NPChoice.csv`.

@@ -1,0 +1,4 @@
+pattern,checks,whole,partial,zeroResult,boundary
+empty,12288,5133,7155,12288,7760
+ones,12288,5133,7155,0,7760
+graded,12288,5133,7155,1189,7760

@@ -1,0 +1,5 @@
+# Exact forward and reverse probe costs
+
+[MarkEffort](../RCompress/Algorithms/Reservation/MarkEffort.lean) identifies the final cursor with the optimum's immediate parent, whose price is F(v)−v. Thus building and recovering together inspect exactly 2F(v)−v bits. The separate [predecessor count](ReservationAccounting.md) gives a combined upper bound 2L+v where L is the [bill ceiling](ReservationMarkSpace.md). On failure the construction scans up to the last attainable price and performs no reconstruction. Updates and allocation are outside the bit-probe count.
+
+[NPTimeStudy](../Experiments/NPTimeStudy.lean) independently checks these identities in [NPTime](Data/NPTime.csv). The 32,768 case at factors 3, 4, 4 has 47,648 predecessor tests, 26,756 forward bit probes and 59,524 reconstruction probes. Forced unit growth at 2,048 takes 4,194,304 bit probes. A linear write cap gives linear bit work, while the triangular bound alone permits quadratic behavior. Reproduce with `lake exe GrowthRanksStudy NPTime | cmp - Research/Data/NPTime.csv`.
