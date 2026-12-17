@@ -2601,3 +2601,24 @@ Each study gives its own model, scope and reproducible checks.
 - [Full first-error and remaining-credit agreement](ReservationPacketResult.md) refine the token-boundary reference with the scheduled implementation.
 - [Independent relational semantics and state transfer](ReservationPacketSpec.md) characterize success, failure and postconditions without reusing the scheduled implementation as the specification.
 - [Round trips with exact scheduled charges](ReservationPacketPrices.md) preserve all declaratively valid token streams and recover their allocation bills.
+
+## Fusing packet release and window growth
+
+- [A controller uniquely determined by demand](ReservationRemaining.md) recover the pending queue from the original plan and current held size.
+- [Jumping to a packet endpoint](ReservationSeekGoal.md) consume only the control entries crossed by the final demand.
+- [Exact benefit of skipping an intermediate allocation](ReservationJumpInvoice.md) compare nominal and physical replacement charges.
+- [Select a destination before transferring bytes](ReservationDestination.md) use the occupied ring and staged output to locate the final reservation.
+- [One final-size materialization](ReservationRepack.md) read exactly the surviving history and initialize all unused destination slots.
+- [Exact sources for the final fill](ReservationComponents.md) partition the array into three contiguous source ranges.
+- [Fusing growth with the final output transfer](ReservationCombine.md) avoid writing staged output twice on a growth packet.
+- [Observable equality across batch splits](ReservationArrayCuts.md) move a cut to any point of an incoming byte array.
+- [Regardless of packet boundaries](ReservationPayloads.md) prove agreement for any chunk lists with equal flattened bytes.
+- [Charging ordinary writes and replacements together](ReservationWriteFusion.md) prove a pairwise saving when adjacent releases can be fused.
+- [Bounds for arbitrarily many packet releases](ReservationDeliveryBill.md) sum physical slot charges and transient high-water marks across a whole delivery.
+- [One commit minimizes the modeled ring costs](ReservationMerge.md) prove optimality over all partitions of a fixed incoming byte sequence.
+- [First failures in the fused decoder](ReservationDecodeBatch.md) preserve the reference admission checks when replacing the release operation.
+- [Complete packet observations](ReservationObserveBatch.md) prove that every externally visible component equals the independent result.
+- [Arbitrary token packetization](ReservationTokenSeries.md) compose staged replay across all cuts, including empty packets.
+- [Continuation after a fused sequence](ReservationResumeBatch.md) certify later operations from the post-sequence history.
+- [A cost bound tied to the decoded stream](ReservationActualBatch.md) recover the actual chunk boundaries from decoder execution.
+- [A payload-independent price forecast](ReservationForecast.md) calculate exact transfer costs from packet lengths and current occupancy.

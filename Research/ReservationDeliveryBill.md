@@ -1,0 +1,5 @@
+# Bounds for arbitrarily many packet releases
+
+[BatchAggregate](../RCompress/Algorithms/Reservation/BatchAggregate.lean) uses transitivity of [the invoice relation](ReservationJumpInvoice.md). On an increase, the previous scheduled peak is bounded by twice the old capacity and hence by the new old-plus-new peak. The history induction covers both saturated circular delivery and first use. The cumulative bound includes the initial state when a dictionary was already present.
+
+[NXTotalStudy](../Experiments/NXTotalStudy.lean) records payload slots separately from total write requests in [NXTotal](Data/NXTotal.csv). For 32,811 bytes at capacity 32,768 with rounded growth, one combined packet uses 32,768 logical slot writes. The byte-loop baseline charges 131,083. These model results exclude both private output storage and the cost of obtaining the packet. Only cases with at most 1,024 packets are enumerated in this study. Reproduce with `lake exe GrowthTransferStudy NXTotal | cmp - Research/Data/NXTotal.csv`.

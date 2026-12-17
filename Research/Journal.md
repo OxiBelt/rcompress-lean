@@ -22655,3 +22655,165 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationPacketPrices.md).
 
 **Next.** Fuse resizing with packet transfer and account for skipped replacements.
+
+## 312 · A controller uniquely determined by demand
+
+**Proof.** Any two ready controllers for one plan, ceiling and demand have identical future entries and bills.
+
+**Evidence.** There are 49,153 reachable-state checks and 86,032 stable positions.
+[Derivation and limits](ReservationRemaining.md).
+
+**Next.** Advance directly to the reservation that covers a complete packet.
+
+## 312.01 · Jumping to a packet endpoint
+
+**Proof.** The direct controller is ready at the capped target and preserves the same chronology of reservations.
+
+**Evidence.** The 204,803 queries matched repeated single-byte requests.
+[Derivation and limits](ReservationSeekGoal.md).
+
+**Next.** Prove the exact difference between nominal and physically materialized arrays.
+
+## 312.02 · Exact benefit of skipping an intermediate allocation
+
+**Proof.** Crossing two growth boundaries at once saves precisely the intermediate held size. If either stage does not grow, the replacement charges agree.
+
+**Evidence.** Across 304,130 split comparisons, 107,550 save a positive intermediate allocation.
+[Derivation and limits](ReservationJumpInvoice.md).
+
+**Next.** Lift the comparison to the private output tape.
+
+## 312.03 · Select a destination before transferring bytes
+
+**Proof.** The selected controller equals the byte-by-byte result and the destination capacity never exceeds the window.
+
+**Evidence.** The 960 controls include 594 tapes whose accessible history extends beyond the configured limit.
+[Derivation and limits](ReservationDestination.md).
+
+**Next.** Populate the destination without constructing a full chronological intermediate.
+
+## 312.04 · One final-size materialization
+
+**Proof.** The new cyclic array represents the full mathematical history whenever the tape contains the required suffix.
+
+**Evidence.** Of 4,312 proposed capacities, 3,949 meet the source-availability condition and are reconstructed.
+[Derivation and limits](ReservationRepack.md).
+
+**Next.** Split the fill into old-ring, incoming and zero components.
+
+## 312.05 · Exact sources for the final fill
+
+**Proof.** Every destination slot is either a retained old byte, an incoming byte or padding. If the incoming packet covers the allocation, no history reads are necessary.
+
+**Evidence.** The 756 controls include 324 full overwrites and 2,019,330 destination slots.
+[Derivation and limits](ReservationComponents.md).
+
+**Next.** Fuse this placement with the original stable-capacity path.
+
+## 312.06 · Fusing growth with the final output transfer
+
+**Proof.** The direct transfer preserves the history invariant, controller, retained bytes and every optional distance lookup.
+
+**Evidence.** In 1,053 comparisons, 205 physical layouts differed while 86,508 distance queries agreed.
+[Derivation and limits](ReservationCombine.md).
+
+**Next.** Show that changing packet cuts preserves these observations.
+
+## 312.07 · Observable equality across batch splits
+
+**Proof.** One combined commit and two consecutive commits agree on the controller, retained history and all valid or rejected backward reads.
+
+**Evidence.** The 14,048 split checks exercise 3,795 physical layout changes.
+[Derivation and limits](ReservationArrayCuts.md).
+
+**Next.** Extend the observation law to arbitrary sequences of arrays.
+
+## 312.08 · Regardless of packet boundaries
+
+**Proof.** The controller, occupancy, logical history and lookup function agree with each other and the scalar byte loop.
+
+**Evidence.** Eighty workloads include single-byte packets, wide packets and empty boundaries.
+[Derivation and limits](ReservationPayloads.md).
+
+**Next.** Compare the costs of these equivalent schedules.
+
+## 312.09 · Charging ordinary writes and replacements together
+
+**Proof.** Fusion cannot increase logical ring-write requests. A growth packet already contains its output in the destination array.
+
+**Evidence.** Across 34,606 controls the write count falls from 85,893,568 to 74,758,324.
+[Derivation and limits](ReservationWriteFusion.md).
+
+**Next.** Sum actual work over a complete delivery.
+
+## 312.1 · Bounds for arbitrarily many packet releases
+
+**Proof.** Slots plus the old scheduled price stay under the final scheduled bill. Requests are at most slots plus input length. The ring-only peak is bounded by the final scheduled peak.
+
+**Evidence.** The 250 controls vary packet size at separate ceilings under both primary policies.
+[Derivation and limits](ReservationDeliveryBill.md).
+
+**Next.** Determine the best achievable ring counts when all bytes are already available.
+
+## 312.11 · One commit minimizes the modeled ring costs
+
+**Proof.** The merged commit preserves observations and minimizes replacement slots, total write requests and peak ring storage including the initial array.
+
+**Evidence.** Across 81,200 partition checks fusion strictly lowers requests in 35,465 cases and slots and peak in 17,880 each.
+[Derivation and limits](ReservationMerge.md).
+
+**Next.** Transfer the commit to the executable packet decoder.
+
+## 312.12 · First failures in the fused decoder
+
+**Proof.** Each successful packet gives the declarative expansion with the exact remaining credit. Error codes agree in both directions.
+
+**Evidence.** The 90,720 controls include 7,078 successes, 42,965 invalid tokens and 40,677 output-limit failures.
+[Derivation and limits](ReservationDecodeBatch.md).
+
+**Next.** Verify the final retained history and resumption contract.
+
+## 312.13 · Complete packet observations
+
+**Proof.** The observable packet result equals the reference feeder on success and all failures. The resulting history can be reused for later packets.
+
+**Evidence.** The 57,330 controls include both illegal distances and credit exhaustion.
+[Derivation and limits](ReservationObserveBatch.md).
+
+**Next.** Compose the result across any finite list of decoded token chunks.
+
+## 312.14 · Arbitrary token packetization
+
+**Proof.** The sequence result after projection equals the feeder on the concatenated tokens. First failure remains unchanged.
+
+**Evidence.** The 173,250 calls include 34,148 faults after an initial successful literal packet.
+[Derivation and limits](ReservationTokenSeries.md).
+
+**Next.** Derive the declarative round trip and returned state for subsequent decoding.
+
+## 312.15 · Continuation after a fused sequence
+
+**Proof.** A successful sequence exists exactly for an admissible expansion within credit. The resulting state agrees with scalar byte loading on all contracted observations.
+
+**Evidence.** A further 13,104 continuations exercise histories from 2,184 successful sequences.
+[Derivation and limits](ReservationResumeBatch.md).
+
+**Next.** Connect transfer costs to the actual token packets responsible for the bytes.
+
+## 312.16 · A cost bound tied to the decoded stream
+
+**Proof.** Every successful token run has a matching sequence of byte releases with the same final state and a bounded slot, request and peak charge.
+
+**Evidence.** The 200 controls execute 25,600 overlapping matches producing 17,546,240 bytes.
+[Derivation and limits](ReservationActualBatch.md).
+
+**Next.** Forecast the same prices from packet lengths alone.
+
+## 312.17 · A payload-independent price forecast
+
+**Proof.** The forecast gives precisely the same three charges as executing all ring transfers, for every valid starting state.
+
+**Evidence.** The 180 cases include 324 physical comparisons and symbolic-only controls through 2^62−16.
+[Derivation and limits](ReservationForecast.md).
+
+**Next.** Use the forecast before choosing a grouping, then transfer the scheduled engine into the wire readers.

@@ -3552,3 +3552,25 @@ jobs:
           .lake/build/bin/ReservedPacketStudy NWRound | cmp - Research/Data/NWRound.csv
           .lake/build/bin/ReservedPacketStudy NWPrice | cmp - Research/Data/NWPrice.csv
           .lake/build/bin/ReservedPacketStudy NWRun | cmp - Research/Data/NWRun.csv
+      - name: Compare CSV outputs from NXPending through NXRound
+        run: |
+          .lake/build/bin/GrowthCommitStudy NXPending | cmp - Research/Data/NXPending.csv
+          .lake/build/bin/GrowthCommitStudy NXAdvance | cmp - Research/Data/NXAdvance.csv
+          .lake/build/bin/GrowthCommitStudy NXInvoice | cmp - Research/Data/NXInvoice.csv
+          .lake/build/bin/GrowthCommitStudy NXRoute | cmp - Research/Data/NXRoute.csv
+          .lake/build/bin/GrowthCommitStudy NXTape | cmp - Research/Data/NXTape.csv
+          .lake/build/bin/GrowthCommitStudy NXCharge | cmp - Research/Data/NXCharge.csv
+          .lake/build/bin/GrowthCommitStudy NXGrow | cmp - Research/Data/NXGrow.csv
+          .lake/build/bin/GrowthCommitStudy NXPush | cmp - Research/Data/NXPush.csv
+          .lake/build/bin/GrowthCommitStudy NXBytes | cmp - Research/Data/NXBytes.csv
+          .lake/build/bin/GrowthTransferStudy NXSpace | cmp - Research/Data/NXSpace.csv
+          .lake/build/bin/GrowthTransferStudy NXTotal | cmp - Research/Data/NXTotal.csv
+          .lake/build/bin/GrowthTransferStudy NXSplit | cmp - Research/Data/NXSplit.csv
+          .lake/build/bin/GrowthTransferStudy NXDecode | cmp - Research/Data/NXDecode.csv
+          .lake/build/bin/GrowthTransferStudy NXFault | cmp - Research/Data/NXFault.csv
+          .lake/build/bin/GrowthTransferStudy NXSeries | cmp - Research/Data/NXSeries.csv
+          .lake/build/bin/GrowthTransferStudy NXRound | cmp - Research/Data/NXRound.csv
+      - name: Compare CSV outputs from NXReal through NXForecast
+        run: |
+          .lake/build/bin/GrowthTransferStudy NXReal | cmp - Research/Data/NXReal.csv
+          .lake/build/bin/GrowthTransferStudy NXForecast | cmp - Research/Data/NXForecast.csv
