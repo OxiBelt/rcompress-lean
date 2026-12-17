@@ -1988,3 +1988,13 @@ import RCompress.Formats.Brotli.Snapshots.RejectionCycle
 import RCompress.Formats.Brotli.Snapshots.MaskSerialization
 import RCompress.Formats.Brotli.Snapshots.StoredPair
 import RCompress.Formats.Brotli.Snapshots.MaskTransfers
+import RCompress.Formats.Brotli.Snapshots.ObservedMasks
+import RCompress.Formats.Brotli.Snapshots.LocalLabels
+import RCompress.Formats.Brotli.Snapshots.LabelMinimum
+import RCompress.Formats.Brotli.Snapshots.BoundedSupport
+import RCompress.Formats.Brotli.Snapshots.SupportFailure
+import RCompress.Formats.Brotli.Snapshots.StableLabels
+import RCompress.Formats.Brotli.Snapshots.CombinedStep
+import RCompress.Formats.Brotli.Snapshots.SinglePass
+import RCompress.Formats.Brotli.Snapshots.EarlyStop
+import RCompress.Formats.Brotli.Snapshots.LookupBudget

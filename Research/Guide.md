@@ -1902,3 +1902,16 @@ Each study gives its own model, scope and reproducible checks.
 - [An exact internal rank field](BrotliMaskInternalField.md) gives a bounded encoder and a checked mask reader.
 - [Dense rows with a six-byte access limit](BrotliMaskPackedRows.md) converts the ordinal to actual bytes and proves the extraction footprint.
 - [Full transform replay from packed ordinals](BrotliMaskPackedEdits.md) applies the recovered pair to every transform on a real dictionary word.
+
+## Dictionary-conditioned mask storage
+
+- [The smallest support for one row](BrotliPaletteSupport.md) identifies which word masks a local decoder must represent.
+- [Dense labels under arbitrary support order](BrotliPaletteNames.md) proves that the ordering can change without affecting mask recovery.
+- [Sharp storage for dictionary-conditioned labels](BrotliPaletteLimit.md) proves label minimality against arbitrary lookup functions.
+- [Support discovery with a strict insertion cap](BrotliPaletteCap.md) stops on an uncovered value after the available capacity is used.
+- [Why a palette request fails](BrotliPaletteFailure.md) gives a constructive certificate that one more distinct entry is essential.
+- [Appending stabilizes existing positions](BrotliPaletteAppend.md) shows how a failed lookup can supply a permanent new label.
+- [Inserting a mask and emitting its rank together](BrotliPalettePush.md) updates the support, label stream and comparison count in one operation.
+- [A resumable one-pass ordinal builder](BrotliPaletteFold.md) proves exact table and label outputs for a monadic fold.
+- [The first unsatisfied insertion](BrotliPaletteStop.md) proves early termination agrees with the independent bounded-set oracle.
+- [What the second search pass would cost](BrotliPaletteWork.md) derives an equality for completed scans and bounds partially completed ones.

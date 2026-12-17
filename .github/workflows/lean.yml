@@ -2881,3 +2881,15 @@ jobs:
           .lake/build/bin/MaskCostStudy MJStore | cmp - Research/Data/MJStore.csv
           .lake/build/bin/MaskCostStudy MJFull | cmp - Research/Data/MJFull.csv
           .lake/build/bin/MaskCostStudy MJTrials | cmp - Research/Data/MJTrials.csv
+      - name: Compare CSV outputs from MKBook through MKCost
+        run: |
+          .lake/build/bin/PaletteDiscoveryStudy MKBook | cmp - Research/Data/MKBook.csv
+          .lake/build/bin/PaletteDiscoveryStudy MKRead | cmp - Research/Data/MKRead.csv
+          .lake/build/bin/PaletteDiscoveryStudy MKBits | cmp - Research/Data/MKBits.csv
+          .lake/build/bin/PaletteDiscoveryStudy MKClip | cmp - Research/Data/MKClip.csv
+          .lake/build/bin/PaletteDiscoveryStudy MKReject | cmp - Research/Data/MKReject.csv
+          .lake/build/bin/PaletteDiscoveryStudy MKStable | cmp - Research/Data/MKStable.csv
+          .lake/build/bin/PaletteDiscoveryStudy MKPush | cmp - Research/Data/MKPush.csv
+          .lake/build/bin/PaletteDiscoveryStudy MKOnce | cmp - Research/Data/MKOnce.csv
+          .lake/build/bin/PaletteDiscoveryStudy MKStop | cmp - Research/Data/MKStop.csv
+          .lake/build/bin/PaletteDiscoveryStudy MKCost | cmp - Research/Data/MKCost.csv

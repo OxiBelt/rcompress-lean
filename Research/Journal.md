@@ -17206,3 +17206,93 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliMaskPackedEdits.md).
 
 **Next.** Compare direct interning of the much smaller observed mask support and a bounded fallback.
+
+## 279 · The smallest support for one row
+
+**Proof.** For equal lengths through 32, equal stamps are equivalent to equal paired flags. Both tile layouts agree. The observed support is a minimum list covering every stamp.
+
+**Evidence.** The built-in data have 100 distinct pairs summed across 21 nonempty rows. Only 27 classes are singletons. The direct scalar image and the two layouts agree at every word.
+[Derivation and limits](BrotliPaletteSupport.md).
+
+**Next.** Give each distinct value a dense label while preserving arbitrary word order.
+
+## 279.01 · Dense labels under arbitrary support order
+
+**Proof.** The rank image fills exactly the positions below the support size. A successful label lookup recovers the original stamp. A missing word returns no stamp.
+
+**Evidence.** Two support orders over 87,381 input strings yielded 1,339,848 successful reads and 174,762 missing-index checks. Reversal changed 87,348 label streams.
+[Derivation and limits](BrotliPaletteNames.md).
+
+**Next.** Find the minimum possible width when the lookup gets only a local label.
+
+## 279.02 · Sharp storage for dictionary-conditioned labels
+
+**Proof.** For a common word length up to 32, any decoder receiving only a fixed-width label needs at least the ceiling of log₂ U bits for U distinct pairs. The dense labeling attains the bound, with zero bits at U at most one.
+
+**Evidence.** The experiment compares two table orders at every support size from zero through 129, including all neighboring power-of-two boundaries.
+[Derivation and limits](BrotliPaletteLimit.md).
+
+**Next.** Bound setup when a custom source has a large or irregular image.
+
+## 279.03 · Support discovery with a strict insertion cap
+
+**Proof.** Every successful result is duplicate-free, contains exactly the input support and fits within the requested cap. Reading its labels recovers all values.
+
+**Evidence.** The 131,070 small input and cap combinations included 56,810 successful constructions, of which 21,845 filled the cap exactly.
+[Derivation and limits](BrotliPaletteCap.md).
+
+**Next.** Prove the converse and preserve a witness when the constructor runs out of room.
+
+## 279.04 · Why a palette request fails
+
+**Proof.** Failure is equivalent to support cardinality strictly greater than the cap. From a failing scan the proof extracts a distinct list of exactly cap plus one input values.
+
+**Evidence.** Of 4,355 capacity tests, 2,080 failed. Reversing the source preserved every admission decision.
+[Derivation and limits](BrotliPaletteFailure.md).
+
+**Next.** Preserve label numbers across insertion to remove the separate rank pass.
+
+## 279.04.1 · Appending stabilizes existing positions
+
+**Proof.** An index of an existing value survives any append. The index of a missing value equals the current length and becomes its position immediately after insertion.
+
+**Evidence.** Across 32,896 existing lookups no position changed after append. Prepending a new entry changed every position.
+[Derivation and limits](BrotliPaletteAppend.md).
+
+**Next.** Fuse insertion with emission of the stable rank.
+
+## 279.04.2 · Inserting a mask and emitting its rank together
+
+**Proof.** The buffer invariant preserves the exact support, capacity bound, stable labels and a linear bound on equality tests with fixed cap.
+
+**Evidence.** The 3,064 checks include 2,794 hits, 254 successful insertions and sixteen rejected insertions at full capacity.
+[Derivation and limits](BrotliPalettePush.md).
+
+**Next.** Extend the one-step preservation proof to any partition of an input.
+
+## 279.04.3 · A resumable one-pass ordinal builder
+
+**Proof.** Successful construction recovers the input at every position and has exactly one label per input. Two successive pieces, including failure on the first, give the same result as concatenation.
+
+**Evidence.** The campaign checked 15,840 cuts over 720 capacity and trace profiles. There were 450 completions and 270 refusals.
+[Derivation and limits](BrotliPaletteFold.md).
+
+**Next.** Find the first failed insertion and account for work before fallback.
+
+## 279.04.4 · The first unsatisfied insertion
+
+**Proof.** A failed online scan has a successful prefix and one blocked append at which the distinct count becomes K+1. Online and reference admission are equivalent.
+
+**Evidence.** Of 2,688 profiles, 933 stopped. They examined 3,809 entries through the first failure, leaving 45,971 later positions outside that scan.
+[Derivation and limits](BrotliPaletteStop.md).
+
+**Next.** Charge the abandoned work against the fallback strategy.
+
+## 279.05 · What the second search pass would cost
+
+**Proof.** On success, comparison count plus support size equals the sum of all labels plus input length. A failed scan spends at most K comparisons per visited position including the failed one.
+
+**Evidence.** All 13,504 built-in words at cap 16 used 20,171 modeled comparisons. A separate rank search against the same final table would use 20,271 more.
+[Derivation and limits](BrotliPaletteWork.md).
+
+**Next.** Pack the emitted labels and show that no fixed-width representation can improve their width.
