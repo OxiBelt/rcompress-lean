@@ -2089,3 +2089,14 @@ import RCompress.Formats.Brotli.Snapshots.Order.ActivationCount
 import RCompress.Formats.Brotli.Snapshots.Order.CoverageTrade
 import RCompress.Formats.Brotli.Snapshots.Order.SetupMode
 import RCompress.Formats.Brotli.Snapshots.Order.TransformDeployment
+import RCompress.Formats.Brotli.Snapshots.Order.ShortCharge
+import RCompress.Formats.Brotli.Snapshots.Order.AnchorCriteria
+import RCompress.Formats.Brotli.Snapshots.Order.InteriorPoint
+import RCompress.Formats.Brotli.Snapshots.Order.ShortFrontier
+import RCompress.Formats.Brotli.Snapshots.Order.HeaderCliff
+import RCompress.Formats.Brotli.Snapshots.Order.PageFamily
+import RCompress.Formats.Brotli.Snapshots.Order.WeightedReward
+import RCompress.Formats.Brotli.Snapshots.Order.MiddleConstraint
+import RCompress.Formats.Brotli.Snapshots.Order.ShortBound
+import RCompress.Formats.Brotli.Snapshots.Order.WeightedAccess
+import RCompress.Formats.Brotli.Snapshots.Order.ShortOrders

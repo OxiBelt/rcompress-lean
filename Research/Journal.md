@@ -18115,3 +18115,102 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliZetaDeployment.md).
 
 **Next.** Recover exact physical costs when the final page is short.
+
+## 284 · Two coordinates for an incomplete page
+
+**Proof.** For pages of 8u entries with t entries in the final page, both prior width P and total width S being no greater implies no greater byte cost. This includes both rounding operations.
+
+**Evidence.** There were 5,188 strict total-width reversals among 2,251,200 ordered abstract pairs. Aligned runs had none.
+[Derivation and limits](BrotliShortPrice.md).
+
+**Next.** Construct two lexicographic optima over these coordinates.
+
+## 284.01 · Exact lexicographic priorities with small coefficients
+
+**Proof.** When w is at most four, minimizing 5P + 4w orders by (S,P) and minimizing 5P + w orders by (P,S), including ties.
+
+**Evidence.** The two encodings matched 61,545 pairwise comparisons inside the width bound. Reducing the priority coefficient to four introduced 32 and 37 mismatches respectively.
+[Derivation and limits](BrotliShortAnchors.md).
+
+**Next.** Characterize the region neither priority covers.
+
+## 284.02 · At most one missing Pareto point
+
+**Proof.** A point outside both extremes forces last widths zero, two and four in that order. If the right prior is p, the three priors must be p+2, p+1 and p. With final width at most three, both extremes suffice.
+
+**Evidence.** Across 348,545 ordered triples satisfying the extreme comparisons, 119 points lay outside both dominance regions. Every one matched the predicted interior.
+[Derivation and limits](BrotliShortGap.md).
+
+**Next.** Price the only remaining candidate before paying to find it.
+
+## 284.03 · Skip tests for exact physical minimization
+
+**Proof.** The first order is sufficient on a full page, at prior width zero or without room for a two-unit width increase. Otherwise two orders suffice unless a specific interior point can strictly beat both.
+
+**Evidence.** 491,505 family and pricing combinations agreed with exhaustive pricing. A third call was allowed 384 times and strictly improved 192 of them.
+[Derivation and limits](BrotliShortPrune.md).
+
+**Next.** Determine what physical directory change can make a third search worthwhile.
+
+## 284.03.1 · A required directory jump for the third order
+
+**Proof.** A third request implies more than eight pages, at least a two-byte increase from the middle directory to the right directory, and a right total exactly equal to a power of two.
+
+**Evidence.** For the tested family of candidate shapes through 65 pages, 297 of 8,256 pairs passed the strict price test. The first abstract trigger occurred at ten pages.
+[Derivation and limits](BrotliShortJump.md).
+
+**Next.** Connect the geometric proof to the ordinal optimizer.
+
+## 284.04 · Page-family contracts for the last-page problem
+
+**Proof.** The independent objective measures widths of actual ordinal ranks. Admitted prior groups contribute at most their number times the alphabet width, and the terminal width is at most four for up to 16 labels.
+
+**Evidence.** Ninety-six families covered 70,968 orders, including empty samples, singleton tails and full-support tails.
+[Derivation and limits](BrotliShortFamily.md).
+
+**Next.** Price the two priorities by additive prefix rewards.
+
+## 284.05 · Derivation of both extreme rewards
+
+**Proof.** For k equal to four or one, maximizing five times prior savings plus k times terminal savings is exactly the required lexicographic comparison.
+
+**Evidence.** The two extreme criteria were checked against 53,226 permutation evaluations. Four samples gave distinct extreme coordinates.
+[Derivation and limits](BrotliShortWeights.md).
+
+**Next.** Obtain the conditional interior order with the same search engine.
+
+## 284.06 · One bonus enforces the middle-width constraint
+
+**Proof.** If any competitor has last width at most two, the bonus maximizer has last width at most two and prior width no greater than every such competitor.
+
+**Evidence.** A reduced bonus equal to the number of prior groups admitted invalid ties, including every tested five-label case with a separate final singleton.
+[Derivation and limits](BrotliShortConditional.md).
+
+**Next.** Bound the weighted gains before selecting a packed optimizer.
+
+## 284.07 · Packed headroom for every terminal objective
+
+**Proof.** All three per-mask prices are strictly less than five times the number of groups including the last. The common packed guard permits up to 3,355,443 groups for n ≤ 16.
+
+**Evidence.** 135 weighted solves through eight labels and 64 groups matched the unrestricted solver, including the reversed order lists.
+[Derivation and limits](BrotliShortBounds.md).
+
+**Next.** Prepare the prefix portion once and specialize the callbacks.
+
+## 284.08 · One prior-page cache for different objectives
+
+**Proof.** Under the common guard, a prepared bank answers each of the three searches with the same order as direct unbounded optimization. The additional counter payload respects its supplied cap.
+
+**Evidence.** All 73,764 callback values and 648 packed order witnesses in the sampled workloads agreed with the direct reference.
+[Derivation and limits](BrotliShortReuse.md).
+
+**Next.** Verify the whole family of search outputs together.
+
+## 284.09 · All three searches attain the family minimum
+
+**Proof.** The exact and prepared solvers produce admissible extreme and conditional orders. Their least byte price is no larger than that of any permutation.
+
+**Evidence.** For 144 small families, a complete comparison with 106,452 permutations found no price gap. None of those families required the third result.
+[Derivation and limits](BrotliShortComplete.md).
+
+**Next.** Make requests conditional and record the realized work.

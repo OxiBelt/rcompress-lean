@@ -2018,3 +2018,17 @@ Each study gives its own model, scope and reproducible checks.
 - [Exact crossover for a reusable reward cache](BrotliZetaBreakEven.md) derives when precomputation saves modeled work and when it never can.
 - [Memory-constrained selection with workload frontiers](BrotliZetaSetup.md) minimizes setup work subject to correctness and a counter-payload budget.
 - [Adaptive coverage for standard and adjusted orders](BrotliZetaDeployment.md) materializes a reusable reward table and checks its impact on all standard multi-page cases.
+
+## Exact order search with partial pages
+
+- [Two coordinates for an incomplete page](BrotliShortPrice.md) isolates the cost distinction lost by a sum-of-widths objective.
+- [Exact lexicographic priorities with small coefficients](BrotliShortAnchors.md) encodes each coordinate priority as a linear page price.
+- [At most one missing Pareto point](BrotliShortGap.md) bounds the entire two-coordinate frontier by two extreme points and one possible interior point.
+- [Skip tests for exact physical minimization](BrotliShortPrune.md) uses the inferred interior price to avoid unnecessary constrained searches.
+- [A required directory jump for the third order](BrotliShortJump.md) shows a strict interior improvement can occur only at an endpoint power of two.
+- [Page-family contracts for the last-page problem](BrotliShortFamily.md) separates the terminal group from the complete-page sample.
+- [Derivation of both extreme rewards](BrotliShortWeights.md) translates width priorities to two scalar subset objectives.
+- [One bonus enforces the middle-width constraint](BrotliShortConditional.md) eliminates a separate feasibility pass from the middle search.
+- [Packed headroom for every terminal objective](BrotliShortBounds.md) checks the combined weights against the optimizer word format.
+- [One prior-page cache for different objectives](BrotliShortReuse.md) specializes callbacks while retaining exact tie choices.
+- [All three searches attain the family minimum](BrotliShortComplete.md) connects the objective proofs to a single contract for a search provider.

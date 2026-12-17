@@ -2966,3 +2966,16 @@ jobs:
           .lake/build/bin/ZetaSetupStudy MOPlans | cmp - Research/Data/MOPlans.csv
           .lake/build/bin/ZetaSetupStudy MOChoose | cmp - Research/Data/MOChoose.csv
           .lake/build/bin/ZetaSetupStudy MOTry | cmp - Research/Data/MOTry.csv
+      - name: Compare CSV outputs from MPPoint through MPFill
+        run: |
+          .lake/build/bin/TailGeometryStudy MPPoint | cmp - Research/Data/MPPoint.csv
+          .lake/build/bin/TailGeometryStudy MPAnchors | cmp - Research/Data/MPAnchors.csv
+          .lake/build/bin/TailGeometryStudy MPGap | cmp - Research/Data/MPGap.csv
+          .lake/build/bin/TailGeometryStudy MPSelect | cmp - Research/Data/MPSelect.csv
+          .lake/build/bin/TailGeometryStudy MPCliff | cmp - Research/Data/MPCliff.csv
+          .lake/build/bin/TailObjectivesStudy MPFamily | cmp - Research/Data/MPFamily.csv
+          .lake/build/bin/TailObjectivesStudy MPGenerate | cmp - Research/Data/MPGenerate.csv
+          .lake/build/bin/TailObjectivesStudy MPBonus | cmp - Research/Data/MPBonus.csv
+          .lake/build/bin/TailObjectivesStudy MPCompact | cmp - Research/Data/MPCompact.csv
+          .lake/build/bin/TailObjectivesStudy MPCache | cmp - Research/Data/MPCache.csv
+          .lake/build/bin/TailObjectivesStudy MPFill | cmp - Research/Data/MPFill.csv
