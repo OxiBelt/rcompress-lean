@@ -1972,3 +1972,10 @@ Each study gives its own model, scope and reproducible checks.
 - [An optimal order from optimal predecessors](BrotliOrderExtension.md) proves the Bellman step for an arbitrary set reward.
 - [A complete optimizer indexed by subset](BrotliOrderGrid.md) executes the recurrence with one forward array pass.
 - [Exact work for the subset grid](BrotliOrderVolume.md) counts candidate moves separately from subset construction and witness expansion.
+- [Reconstruction by one recorded label](BrotliOrderParents.md) bounds the number of predecessor reads and recovers the exact selected order.
+- [Stable choice at score ties](BrotliOrderTieSelection.md) separates the selected predecessor from all unneeded information in the stored order.
+- [A score and predecessor grid](BrotliOrderLinks.md) uses a configurable representation of the compact pair.
+- [Refinement for any lossless score format](BrotliOrderLinkProof.md) proves table-wide equivalence when the reader preserves the reachable cells.
+- [A safe range for the optimizer cells](BrotliOrderScoreRange.md) bounds values before their conversion to a narrow integer.
+- [A packed 32-bit subset cell](BrotliOrderUInt32.md) stores both the score and the predecessor with exact reconstruction.
+- [Factorial cross-check for the exact subset solution](BrotliOrderOracle.md) proves equality of the optimum values while permitting different maximizing orders.

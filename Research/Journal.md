@@ -17755,3 +17755,66 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliOrderVolume.md).
 
 **Next.** Reconstruct the winning sequence from one recorded label per nonempty subset.
+
+## 281.06 · Reconstruction by one recorded label
+
+**Proof.** A pointer table agreeing with the head label of each solved cell replays that cell's entire reverse witness. The number of active labels is sufficient fuel.
+
+**Evidence.** Every one of 98,301 cells through fourteen labels matched. Reducing fuel by one truncated all 98,256 nonempty witnesses.
+[Derivation and limits](BrotliOrderParents.md).
+
+**Next.** Replace full witness comparison with score and predecessor selection.
+
+## 281.06.1 · Stable choice at score ties
+
+**Proof.** Two value functions agreeing on eligible indices return the same maximizing label under the same enumeration. Score-only selection records exactly the original cell's total and head label.
+
+**Evidence.** The 29,524 ternary profiles included 25,380 ties. Reversing the enumeration changed the selected label in all tied cases. The compact and original decisions always agreed in the same order.
+[Derivation and limits](BrotliOrderTieSelection.md).
+
+**Next.** Compute scores and predecessor labels in a single array without retaining full sequences.
+
+## 281.07 · A score and predecessor grid
+
+**Proof.** The compact table has exactly the requested number of cells. Reading an earlier entry gives its original encoded and decoded contents independently of later insertions.
+
+**Evidence.** The test compared 196,605 stored links against full-order witnesses through fifteen labels. Recovery matched the chosen root in every case.
+[Derivation and limits](BrotliOrderLinks.md).
+
+**Next.** Prove a representation-independent refinement theorem for the grid.
+
+## 281.07.1 · Refinement for any lossless score format
+
+**Proof.** All compact cells agree with the corresponding full-order score and head. The exact winning order is recovered, including ties.
+
+**Evidence.** A reversible coordinate permutation always worked. Keeping only four low score bits changed 268 of 320 totals and returned a strictly worse witness in 227 profiles.
+[Derivation and limits](BrotliOrderLinkProof.md).
+
+**Next.** Bound the scores of all reachable subsets before selecting a machine format.
+
+## 281.07.2 · A safe range for the optimizer cells
+
+**Proof.** With at most sixteen labels and per-step rewards below 2²⁴, every accumulated score fits 28 bits and every predecessor fits four. The general score bound is the active count times the reward cap.
+
+**Evidence.** The full sixteen-label constant maximum reached 268,435,440, just sixteen below 2²⁸. All 524,284 tested entries met their bounds.
+[Derivation and limits](BrotliOrderScoreRange.md).
+
+**Next.** Implement the compact UInt32 cell and verify its exact round trip.
+
+## 281.08 · A packed 32-bit subset cell
+
+**Proof.** The low four bits store the selected label. The upper 28 store the cumulative reward. Under the alphabet and reward limits, optimization with these cells equals the full-order solution.
+
+**Evidence.** All 411,228 tested packed links and all retrieved winners matched. The fifteen-label table contains 131,072 logical bytes. At sixteen it contains 262,144.
+[Derivation and limits](BrotliOrderUInt32.md).
+
+**Next.** Compare the complete optimized score with a separate permutation oracle.
+
+## 281.09 · Factorial cross-check for the exact subset solution
+
+**Proof.** Maximizing the independent forward objective over every permutation gives the same total as the packed solver in its certified domain.
+
+**Evidence.** The 54 profiles evaluated 277,404 orders. Seven selected a different order at the same optimum. None lost score.
+[Derivation and limits](BrotliOrderOracle.md).
+
+**Next.** Connect additive rewards to actual page widths and isolate the effect of partial final pages.

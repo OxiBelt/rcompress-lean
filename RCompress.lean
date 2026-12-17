@@ -2049,3 +2049,10 @@ import RCompress.Formats.Brotli.Snapshots.Order.AdditiveObjective
 import RCompress.Formats.Brotli.Snapshots.Order.OptimalExtension
 import RCompress.Formats.Brotli.Snapshots.Order.SubsetOrders
 import RCompress.Formats.Brotli.Snapshots.Order.SubsetBounds
+import RCompress.Formats.Brotli.Snapshots.Order.WitnessOrder
+import RCompress.Formats.Brotli.Snapshots.Order.StableMaximum
+import RCompress.Formats.Brotli.Snapshots.Order.ScoresOnly
+import RCompress.Formats.Brotli.Snapshots.Order.CompactInvariant
+import RCompress.Formats.Brotli.Snapshots.Order.RewardBound
+import RCompress.Formats.Brotli.Snapshots.Order.LinkTable
+import RCompress.Formats.Brotli.Snapshots.Order.PermutationOracle

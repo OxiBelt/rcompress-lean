@@ -2916,3 +2916,12 @@ jobs:
             wait "$pid" || failed=1
           done
           exit "$failed"
+      - name: Compare CSV outputs from MMTrace through MMEval
+        run: |
+          .lake/build/bin/OrderLinksStudy MMTrace | cmp - Research/Data/MMTrace.csv
+          .lake/build/bin/OrderLinksStudy MMEqual | cmp - Research/Data/MMEqual.csv
+          .lake/build/bin/OrderLinksStudy MMDirect | cmp - Research/Data/MMDirect.csv
+          .lake/build/bin/OrderLinksStudy MMVerify | cmp - Research/Data/MMVerify.csv
+          .lake/build/bin/OrderLinksStudy MMBound | cmp - Research/Data/MMBound.csv
+          .lake/build/bin/OrderLinksStudy MMCompact | cmp - Research/Data/MMCompact.csv
+          .lake/build/bin/OrderLinksStudy MMEval | cmp - Research/Data/MMEval.csv
