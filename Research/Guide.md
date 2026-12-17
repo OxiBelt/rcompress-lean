@@ -2582,3 +2582,22 @@ Each study gives its own model, scope and reproducible checks.
 - [A finite certificate for arbitrary rational weights](ReservationWitnessWeights.md) replace the continuum of slopes by extreme lower endpoints.
 - [Exact support without a coefficient cutoff](ReservationSupportTest.md) decide whether some nonzero nonnegative rational weighting can select a point.
 - [A support test over all legal histories](ReservationGlobalScores.md) certify exactly which efficient choices a weighted score can reach.
+
+## Scheduled cyclic histories and exact packet replay
+
+- [Locate the live allocation in a schedule](ReservationIssued.md) connect the current reservation to its actual stopping demand.
+- [Future reservations cannot affect earlier charges](ReservationUnissued.md) prove that keeping a prefix and discarding future events preserves the invoice.
+- [A chronological controller with no historical list](ReservationControl.md) keep only unissued events and the most recent bill during execution.
+- [Advance only when the live allocation fills](ReservationRequest.md) handle spare capacity, a growth boundary and a saturated window.
+- [Account for every growth transition](ReservationCharge.md) prove exactly when a full replacement is charged.
+- [Direct widening without a temporary history list](ReservationWiden.md) fill a new ring from the old cyclic representation.
+- [History semantics with spare allocation](ReservationHistory.md) couple the active control state with a partially occupied cyclic buffer.
+- [A schedule-controlled byte update](ReservationSinglePut.md) preserve the entire reservation and ring invariant after a byte arrives.
+- [Initial histories and byte-consumption splits](ReservationStateSplit.md) run any finite sequence through the scheduled updates.
+- [Exact distance and suffix semantics across policies](ReservationHistoryReads.md) return the specified byte only for a positive distance within both history and window.
+- [Staged output over a partial ring](ReservationPrivateTape.md) separate the permitted history from the private current output.
+- [Literal and overlap decisions on a scheduled tape](ReservationHistoryMatch.md) prove agreement with full-history scalar expansion for a single token.
+- [Releasing private output to a scheduled ring](ReservationReleasePacket.md) commit private bytes at any split while preserving the represented history.
+- [Full first-error and remaining-credit agreement](ReservationPacketResult.md) refine the token-boundary reference with the scheduled implementation.
+- [Independent relational semantics and state transfer](ReservationPacketSpec.md) characterize success, failure and postconditions without reusing the scheduled implementation as the specification.
+- [Round trips with exact scheduled charges](ReservationPacketPrices.md) preserve all declaratively valid token streams and recover their allocation bills.

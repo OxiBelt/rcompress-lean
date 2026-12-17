@@ -3534,3 +3534,21 @@ jobs:
           .lake/build/bin/GrowthWeightsStudy NVWitness | cmp - Research/Data/NVWitness.csv
           .lake/build/bin/GrowthWeightsStudy NVLines | cmp - Research/Data/NVLines.csv
           .lake/build/bin/GrowthWeightsStudy NVTest | cmp - Research/Data/NVTest.csv
+      - name: Compare CSV outputs from NWPhase through NWRun
+        run: |
+          .lake/build/bin/ReservedRingStudy NWPhase | cmp - Research/Data/NWPhase.csv
+          .lake/build/bin/ReservedRingStudy NWBill | cmp - Research/Data/NWBill.csv
+          .lake/build/bin/ReservedRingStudy NWState | cmp - Research/Data/NWState.csv
+          .lake/build/bin/ReservedRingStudy NWStep | cmp - Research/Data/NWStep.csv
+          .lake/build/bin/ReservedRingStudy NWTrace | cmp - Research/Data/NWTrace.csv
+          .lake/build/bin/ReservedRingStudy NWCopy | cmp - Research/Data/NWCopy.csv
+          .lake/build/bin/ReservedRingStudy NWMemory | cmp - Research/Data/NWMemory.csv
+          .lake/build/bin/ReservedRingStudy NWOnce | cmp - Research/Data/NWOnce.csv
+          .lake/build/bin/ReservedPacketStudy NWLoop | cmp - Research/Data/NWLoop.csv
+          .lake/build/bin/ReservedPacketStudy NWView | cmp - Research/Data/NWView.csv
+          .lake/build/bin/ReservedPacketStudy NWTape | cmp - Research/Data/NWTape.csv
+          .lake/build/bin/ReservedPacketStudy NWMatch | cmp - Research/Data/NWMatch.csv
+          .lake/build/bin/ReservedPacketStudy NWCommit | cmp - Research/Data/NWCommit.csv
+          .lake/build/bin/ReservedPacketStudy NWRound | cmp - Research/Data/NWRound.csv
+          .lake/build/bin/ReservedPacketStudy NWPrice | cmp - Research/Data/NWPrice.csv
+          .lake/build/bin/ReservedPacketStudy NWRun | cmp - Research/Data/NWRun.csv

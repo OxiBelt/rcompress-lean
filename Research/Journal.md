@@ -22511,3 +22511,147 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationGlobalScores.md).
 
 **Next.** Integrate the retained policy into an executable decoder ring and test physical history semantics.
+
+## 311 · Locate the live allocation in a schedule
+
+**Proof.** A valid issued suffix covers demand and reports the correct last capacity and cumulative writes.
+
+**Evidence.** The active interval check covers 2,048 schedules and 148,480 prefix and demand combinations.
+[Derivation and limits](ReservationIssued.md).
+
+**Next.** Prove later allocations cannot change that invoice.
+
+## 311.01 · Future reservations cannot affect earlier charges
+
+**Proof.** The current bill equals the schedule-wide specification and the held slots stay within the ceiling.
+
+**Evidence.** Checks cover 188,416 earlier demand queries and 24,576 changes of active event.
+[Derivation and limits](ReservationUnissued.md).
+
+**Next.** Encode the remaining events as a chronological queue.
+
+## 311.02 · A chronological controller with no historical list
+
+**Proof.** The state represents an issued prefix and its queue is empty exactly at the final capacity.
+
+**Evidence.** All 77,825 tested demand positions matched the global bill.
+[Derivation and limits](ReservationControl.md).
+
+**Next.** Verify the one-byte transition including the full-window state.
+
+## 311.03 · Advance only when the live allocation fills
+
+**Proof.** Each transition preserves the schedule relation at the next capped demand. A changed capacity covers a previously full but unsaturated state.
+
+**Evidence.** The controller takes 241 growth events in 673,904 transitions over the control profiles.
+[Derivation and limits](ReservationRequest.md).
+
+**Next.** Connect the amount allocated to actual materialization work.
+
+## 311.04 · Account for every growth transition
+
+**Proof.** The price increases by the entire new capacity on growth and stays unchanged on other steps. A valid schedule implies each positive demand's three caps.
+
+**Evidence.** The 111,702 demand checks compare 164 charged events with their plan sums.
+[Derivation and limits](ReservationCharge.md).
+
+**Next.** Construct a fresh larger ring in one direct fill.
+
+## 311.05 · Direct widening without a temporary history list
+
+**Proof.** When the old ring still represents all prior bytes, a larger array restores every legal distance. Padding slots are explicitly zero.
+
+**Evidence.** The 3,120 resizes checked 440,096 retained positions and 333,972 padding positions.
+[Derivation and limits](ReservationWiden.md).
+
+**Next.** Keep occupancy and allocated capacity distinct in the state invariant.
+
+## 311.06 · History semantics with spare allocation
+
+**Proof.** A valid history stores exactly min(window,length) available bytes and at most the window in allocated slots.
+
+**Evidence.** The 5,307 states include 377,723 unused slot observations across positions.
+[Derivation and limits](ReservationHistory.md).
+
+**Next.** Verify the combined widening and put operation.
+
+## 311.07 · A schedule-controlled byte update
+
+**Proof.** Lean proves that the original ring is usable when capacity is unchanged and that the direct fill is correct when it increases.
+
+**Evidence.** The 46,773 updates exercise 215 growth events, 195 rotations and 443,823 byte comparisons.
+[Derivation and limits](ReservationSinglePut.md).
+
+**Next.** Lift the update to arbitrary slices and state-preserving split laws.
+
+## 311.08 · Initial histories and byte-consumption splits
+
+**Proof.** Folding two byte slices gives exactly the same history and controller as folding their concatenation.
+
+**Evidence.** All 6,822 tested splits matched both the state and the invoice.
+[Derivation and limits](ReservationStateSplit.md).
+
+**Next.** Prove equality of retained and visible bytes across different schedules.
+
+## 311.09 · Exact distance and suffix semantics across policies
+
+**Proof.** Two legal schedules at the same ceiling agree on retained bytes and every optional lookup even when their array lengths differ.
+
+**Evidence.** The two-policy comparison covers 5,886 queries including 2,576 refusals.
+[Derivation and limits](ReservationHistoryReads.md).
+
+**Next.** Stage the private output of one decode call without allocating a maximal ring.
+
+## 311.1 · Staged output over a partial ring
+
+**Proof.** The combined source suffices for every permitted distance, and for distances within the window, availability equals the full-history length test.
+
+**Evidence.** The 41,780 queries include 14,282 physically available positions excluded by the window.
+[Derivation and limits](ReservationPrivateTape.md).
+
+**Next.** Execute overlapping LZ matches while preserving the window rule.
+
+## 311.11 · Literal and overlap decisions on a scheduled tape
+
+**Proof.** The executable option equals the reference option mapped to the corresponding tape append. Retaining only the legal suffix preserves the reference decision.
+
+**Evidence.** Among 61,152 decisions, 13,170 valid copies overlap and 5,308 switch from the ring to staged output.
+[Derivation and limits](ReservationHistoryMatch.md).
+
+**Next.** Commit a private packet and lift agreement to the entire run.
+
+## 311.12 · Releasing private output to a scheduled ring
+
+**Proof.** The new state represents the combined history, and two adjacent commits equal one commit of their concatenation.
+
+**Evidence.** Every one of 7,272 packet cuts matched the full physical state.
+[Derivation and limits](ReservationReleasePacket.md).
+
+**Next.** Check all token failures, credit and returned output.
+
+## 311.13 · Full first-error and remaining-credit agreement
+
+**Proof.** Each process returns precisely the staged form of the reference result. The packet wrapper returns the same bytes, history extension and credit or the same first error.
+
+**Evidence.** The 82,944 checks include 5,176 successes, 39,464 invalid-token errors and 38,304 output-limit errors.
+[Derivation and limits](ReservationPacketResult.md).
+
+**Next.** Connect successful execution to the independent expansion relation.
+
+## 311.14 · Independent relational semantics and state transfer
+
+**Proof.** Success is equivalent to a declarative expansion within credit and a precise final state. Both fault codes agree with the independent reference.
+
+**Evidence.** The 3,003 successful continuations include 88,599 optional lookups into the resulting history.
+[Derivation and limits](ReservationPacketSpec.md).
+
+**Next.** Prove all valid token round trips and the original stopping-price cap.
+
+## 311.15 · Round trips with exact scheduled charges
+
+**Proof.** For every expansion within credit the packet returns exactly the intended bytes. Every legal plan supports literal round trips. Valid budgets bound its final capped invoice.
+
+**Evidence.** The 150 controls produce 570,885 actual literal bytes and include the full 32,768-byte DEFLATE window.
+[Derivation and limits](ReservationPacketPrices.md).
+
+**Next.** Fuse resizing with packet transfer and account for skipped replacements.

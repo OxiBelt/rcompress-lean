@@ -1,0 +1,5 @@
+# Round trips with exact scheduled charges
+
+[ReserveControls](../RCompress/Algorithms/Reservation/ReserveControls.lean) takes an arbitrary legal expansion, any starting history and a sufficient remaining credit. The result includes exact output, exact updated control and ring state and the remaining credit. For the literal encoder this directly establishes a round trip. Under an admitted price plan the live size, final replacement peak and cumulative charge agree with the independent stopping specification at min(window,prior length+output length). The no-demand branch is explicit.
+
+[NWRunStudy](../Experiments/NWRunStudy.lean) compares the terminal, minimax and powers policies with matched inputs in [NWRun](Data/NWRun.csv). The larger Zstandard and Brotli window values are resource profiles, with actual input through 32,768 bytes plus up to seventeen prior bytes. These controls exercise the shared LZ engine. Factor bounds count replacement slots. The private output, additional ring writes, tape metadata and temporary memory are separate costs. Reproduce with `lake exe ReservedPacketStudy NWRun | cmp - Research/Data/NWRun.csv`.
