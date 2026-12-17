@@ -1,0 +1,9 @@
+profile,credit,reach,bits,patterns,accepted,unused,success,invalid,limited
+reject,1,0,0,1,1,0,0,1,0
+limit,1,0,0,1,1,0,0,0,1
+mixed,1,0,1,2,2,0,0,1,1
+empty,0,0,0,1,1,0,1,0,0
+short,0,1,9,512,257,255,257,0,0
+sparse,1,0,9,512,257,255,256,1,0
+wide,0,2,17,131072,65793,65279,65793,0,0
+tagged,1,2,9,512,257,255,256,1,0

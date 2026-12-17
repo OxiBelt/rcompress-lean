@@ -1,0 +1,5 @@
+# Compute the first error as a function of old length
+
+[LengthThreshold](../RCompress/Algorithms/Checkpoint/Variable/LengthThreshold.lean) checks the current size against remaining credit before validating the token. A credit failure returns a zero threshold for the suffix. An invalid policy returns unconditional rejection. Otherwise the step combines its own starting requirement with the remaining threshold after subtracting current output, taking the larger. The same transformation works for eventual success and eventual exhaustion.
+
+[NGSurveyStudy](../Experiments/NGSurveyStudy.lean) covers ten command choices, six windows and twelve grants in [NGSurvey](Data/NGSurvey.csv). There are 37,886 unconditional invalid cases and 24,044 unconditional credit failures. Another 2,511 permit some source to succeed. Treating every always-failing trace as a one-state computation loses the distinction in the mixed cases. Reproduce with `lake exe VariableFaultStudy NGSurvey | cmp - Research/Data/NGSurvey.csv`.

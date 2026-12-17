@@ -3203,3 +3203,33 @@ jobs:
           .lake/build/bin/CheckpointReplayStudy NFWitness | cmp - Research/Data/NFWitness.csv
           .lake/build/bin/CheckpointReplayStudy NFChoice | cmp - Research/Data/NFChoice.csv
           .lake/build/bin/CheckpointReplayStudy NFSample | cmp - Research/Data/NFSample.csv
+      - name: Compare CSV outputs from NGOffset through NGCenter
+        run: |
+          .lake/build/bin/VariableSuccessStudy NGOffset | cmp - Research/Data/NGOffset.csv
+          .lake/build/bin/VariableSuccessStudy NGInvert | cmp - Research/Data/NGInvert.csv
+          .lake/build/bin/VariableSuccessStudy NGCard | cmp - Research/Data/NGCard.csv
+          .lake/build/bin/VariableSuccessStudy NGNormalize | cmp - Research/Data/NGNormalize.csv
+          .lake/build/bin/VariableSuccessStudy NGShape | cmp - Research/Data/NGShape.csv
+          .lake/build/bin/VariableSuccessStudy NGNumber | cmp - Research/Data/NGNumber.csv
+          .lake/build/bin/VariableSuccessStudy NGDecode | cmp - Research/Data/NGDecode.csv
+          .lake/build/bin/VariableSuccessStudy NGLower | cmp - Research/Data/NGLower.csv
+          .lake/build/bin/VariableSuccessStudy NGWidth | cmp - Research/Data/NGWidth.csv
+          .lake/build/bin/VariableSuccessStudy NGDelta | cmp - Research/Data/NGDelta.csv
+          .lake/build/bin/VariableFaultStudy NGSurvey | cmp - Research/Data/NGSurvey.csv
+          .lake/build/bin/VariableFaultStudy NGAdmit | cmp - Research/Data/NGAdmit.csv
+          .lake/build/bin/VariableFaultStudy NGValid | cmp - Research/Data/NGValid.csv
+          .lake/build/bin/VariableFaultStudy NGReject | cmp - Research/Data/NGReject.csv
+          .lake/build/bin/VariableFaultStudy NGLabel | cmp - Research/Data/NGLabel.csv
+          .lake/build/bin/VariableFaultStudy NGCenter | cmp - Research/Data/NGCenter.csv
+      - name: Compare CSV outputs from NGMinimum through NGOracle
+        run: |
+          .lake/build/bin/VariableFaultStudy NGMinimum | cmp - Research/Data/NGMinimum.csv
+          .lake/build/bin/VariableFaultStudy NGFormula | cmp - Research/Data/NGFormula.csv
+          .lake/build/bin/VariableBytesStudy NGFast | cmp - Research/Data/NGFast.csv
+          .lake/build/bin/VariableBytesStudy NGPacket | cmp - Research/Data/NGPacket.csv
+          .lake/build/bin/VariableBytesStudy NGWhole | cmp - Research/Data/NGWhole.csv
+          .lake/build/bin/VariableBytesStudy NGPacketBits | cmp - Research/Data/NGPacketBits.csv
+          .lake/build/bin/VariableBytesStudy NGPacketCheck | cmp - Research/Data/NGPacketCheck.csv
+          .lake/build/bin/VariableBytesStudy NGStable | cmp - Research/Data/NGStable.csv
+          .lake/build/bin/VariableBytesStudy NGVerify | cmp - Research/Data/NGVerify.csv
+          .lake/build/bin/VariableBytesStudy NGOracle | cmp - Research/Data/NGOracle.csv

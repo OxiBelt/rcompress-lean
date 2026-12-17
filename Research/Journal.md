@@ -19953,3 +19953,237 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](CheckpointFrontier.md).
 
 **Next.** Account separately for unknown history length, cache reuse and future principal format constraints.
+
+## 296 · Enumerate histories of several lengths without aliases
+
+**Proof.** A string of length n occupies exactly the interval after all shorter admitted lengths. Every string at a longer length has a larger rank.
+
+**Evidence.** The 36 boundary checks compare zero-filled and all-255 strings against both interval endpoints.
+[Derivation and limits](LengthIntervals.md).
+
+**Next.** Recover bytes and length from the integer alone.
+
+## 296.01 · Recover length before the byte payload
+
+**Proof.** Unranking a ranked string returns the original string. Every in-range integer decodes to an allowed length and ranks back to itself.
+
+**Evidence.** The 205,345 checks exhaust ranges up to 65,793 values and sample larger sets, including every change of length.
+[Derivation and limits](LengthInversion.md).
+
+**Next.** Derive a closed count and the minimum fixed bit width.
+
+## 296.02 · One extra bit covers every shorter permitted string
+
+**Proof.** For minimum s and maximum t, 255 times the count plus 256^s equals 256^(t+1). Exactly 8t bits suffice when s = t and exactly 8t+1 otherwise.
+
+**Evidence.** Eighty-one length pairs include nine exact lengths and 72 nontrivial ranges. All pass the lower and upper width tests.
+[Derivation and limits](LengthCount.md).
+
+**Next.** Identify when all variable lengths really correspond to distinct observations.
+
+## 296.03 · Normalize an arbitrary successful history
+
+**Proof.** The clipped history preserves both observations and exactly attains the minimum ordinary base length. The support predicate separates policy validity from available input extent.
+
+**Evidence.** The 9,441 valid starts remove 228,096 old bytes in aggregate. In 3,011 cases no shortening is possible.
+[Derivation and limits](LengthNormalize.md).
+
+**Next.** Classify which byte values and effective lengths remain observable.
+
+## 296.04 · Two visibility regimes for unknown lengths
+
+**Proof.** For c ≤ s the ordinary base always has length s, so equality of the fixed sparse code is necessary and sufficient. For c ≥ s equality of the clipped suffix itself is necessary and sufficient.
+
+**Evidence.** All 788,733 binary-alphabet comparisons agree. Of the 166,797 equal outcomes, 98,136 occur across different original lengths.
+[Derivation and limits](LengthSplit.md).
+
+**Next.** Assign a single dense numbering without storing the original length.
+
+## 296.05 · Assign a dense successful state number
+
+**Proof.** Every accepted history maps inside the selected capacity and equality of the ranks is equivalent to equality of the paired observations.
+
+**Evidence.** The 63 sampled configurations agree on distinct labels and distinct observations across 24,966 successful cases.
+[Derivation and limits](LengthNumber.md).
+
+**Next.** Show that every number in each proposed interval is realized.
+
+## 296.06 · Construct a source for every successful rank
+
+**Proof.** Each in-range rank has a feasible representative of length from s through max(s,c). It is fixed by normalization and encodes back to the original rank.
+
+**Evidence.** All 43,308 sampled ranks have the correct length and label, including both endpoints.
+[Derivation and limits](LengthSources.md).
+
+**Next.** Use the representatives to prove a lower bound for arbitrary encodings.
+
+## 296.07 · Exact successful capacity with no length side channel
+
+**Proof.** A faithful assignment into a specified finite range exists exactly when the proposed capacity fits. The bound quantifies over possible save functions.
+
+**Evidence.** All 62 nontrivial cases give distinct responses when folding the final rank onto zero. The single-state control has no such distinction.
+[Derivation and limits](LengthCapacity.md).
+
+**Next.** Compute the required bit width and compare with the known-length case.
+
+## 296.08 · Exact fixed-width storage for successful histories
+
+**Proof.** The exact bit count is the fixed key width for c ≤ s and 8c+1 for c > s. At equality it is exactly 8s. A requested reach within policy costs at most 8w+1.
+
+**Evidence.** The 265 examples agree with both the exact capacity and the lower power-of-two test at windows through 256.
+[Derivation and limits](LengthWidth.md).
+
+**Next.** Show the precise surcharge relative to a sufficiently long known source.
+
+## 296.08.1 · Compare known and unknown lengths directly
+
+**Proof.** Relative to any known base at least max(s,c) long, the exact additional width is one bit if s < c and zero otherwise. Only the former leaves room for another state.
+
+**Evidence.** Among 5,060 workloads, 1,712 need the extra bit. Exactly the same 1,712 leave a spare pattern.
+[Derivation and limits](LengthDelta.md).
+
+**Next.** Bring failures and insufficient grants into the observation.
+
+## 296.09 · Compute the first error as a function of old length
+
+**Proof.** Every trace is an unconditional rejection, a threshold between invalid and output-limit faults, or a threshold between invalid and success. The reply agrees with the independent reference feed for every history.
+
+**Evidence.** Across 72,000 triples and 516,000 scalar outcomes, 7,559 triples distinguish the two faults by prior length.
+[Derivation and limits](LengthThreshold.md).
+
+**Next.** Tie the success threshold to the ordinary span and global grant.
+
+## 296.1 · Translate decisions to full admission conditions
+
+**Proof.** The no-fault reply holds precisely for a supported trace with sufficient old length and output credit. Any reported fault equals that of the reference feed and restricted stream.
+
+**Evidence.** All 66,150 comparisons agree, including 32,211 invalid and 32,664 credit failures.
+[Derivation and limits](LengthAdmission.md).
+
+**Next.** Identify the minimum old length of a successful decision.
+
+## 296.11 · Determine when any source can succeed
+
+**Proof.** The decision is allow d exactly when the complete trace is supported, its size is funded and d is its initial history requirement.
+
+**Evidence.** Of 25,200 single-copy requests after a literal lead, 2,701 can succeed and 1,683 of those can also reject a short prior.
+[Derivation and limits](LengthEntrance.md).
+
+**Next.** Separate all remaining failure and success classes.
+
+## 296.12 · Two histories can fail differently on the same block
+
+**Proof.** Every rejecting class has a fixed fault. The credit case depends on the threshold. Successful histories use the clipped visible reach and no rejected source shares their response.
+
+**Evidence.** Of 108 configurations, 72 exhibit different statuses between the short prior and the threshold prior.
+[Derivation and limits](LengthFaults.md).
+
+**Next.** Assign a dense number to every observable outcome.
+
+## 296.13 · Number all response classes including faults
+
+**Proof.** Two labels agree exactly when restricted streaming outcomes agree. Labels lie strictly below the proposed capacity.
+
+**Evidence.** The 871,200 ordered comparisons include invalid tokens, inadequate starts, exhausted grants and oversized reaches.
+[Derivation and limits](LengthTotal.md).
+
+**Next.** Realize each in-range number and prove no smaller range suffices.
+
+## 296.14 · Realize every response label
+
+**Proof.** Every integer below the total capacity is attained. The range has at least one label even when no input can succeed.
+
+**Evidence.** The 28,484 sampled representatives include 28,057 successes and 427 failures.
+[Derivation and limits](LengthRepresentatives.md).
+
+**Next.** Convert the surjection into a sharp lower bound against arbitrary save and restore functions.
+
+## 296.15 · Exact capacity of the entire stream response
+
+**Proof.** A save and restore pair exists exactly when its range can hold the computed state count. The proof covers arbitrary source lengths and every token trace.
+
+**Evidence.** All 13,230 round trips agree. Folding the last rank onto zero collides on all 483 multi-state settings.
+[Derivation and limits](LengthMinimum.md).
+
+**Next.** Determine exactly when a failure requires an additional bit.
+
+## 296.16 · When exactly one rejection bit is needed
+
+**Proof.** A sparse successful key needs one further bit exactly for a positive seed. A dense variable-length key already has room for rejection. The pure failure cases cost zero or one bit.
+
+**Evidence.** All 1,296 configurations fit the proposed width and violate the next lower width whenever the width is positive.
+[Derivation and limits](LengthFormula.md).
+
+**Next.** Replace arithmetic ranking with a direct byte-oriented encoding.
+
+## 296.17 · A direct flag and byte delimiter
+
+**Proof.** Every in-range length yields exactly the declared body size. Decoding recovers arbitrary bytes and a distinguished absent form cannot equal any marked source.
+
+**Evidence.** All 380 payloads including zeros and ones round-trip through limits up to 32,768 bytes.
+[Derivation and limits](LengthMarker.md).
+
+**Next.** Combine this representation with direct sparse scatter.
+
+## 296.17.1 · Choose the sparse key or the marked suffix
+
+**Proof.** An admitted source yields a representative with the same joint observation. A missing source yields no history. The regime comes from shared parameters.
+
+**Evidence.** Of 6,936 trials, 3,035 are missing histories, 2,216 have clear tags and 1,685 use variable-length markers.
+[Derivation and limits](LengthPayload.md).
+
+**Next.** Handle rejection and exhausted grants without a success payload.
+
+## 296.17.11 · Restore success and both faults without a large integer
+
+**Proof.** The direct save and delivery functions reproduce the reference stream result for all histories and all token requests.
+
+**Evidence.** There are 6,656 successes, 13,424 invalid histories or commands and 11,672 grant failures across 31,752 trials.
+[Derivation and limits](LengthWhole.md).
+
+**Next.** Count only the flag bits needed by the active regime.
+
+## 296.17.2 · Omit every unnecessary tag
+
+**Proof.** A missing tag is provably false. Eight times the byte count plus the selected flag charge equals the minimum fixed width in all cases.
+
+**Evidence.** Among 9,504 packets, 4,308 transmit a flag and 5,196 infer it. Total logical payload is 1,099,908 bits.
+[Derivation and limits](LengthFlag.md).
+
+**Next.** Supply exact bit serialization and a matching lower bound for all fixed-width binary encoders.
+
+## 296.17.3 · Serialize the minimum packet and prove no shorter fixed code suffices
+
+**Proof.** Generated strings have exactly the stated width and read back to the reference response. Any binary encoder of constant width with a faithful decoder needs at least that width.
+
+**Evidence.** All 11,088 packets round-trip. Each extra-bit case and 5,264 nonempty one-bit truncations fail the length guard.
+[Derivation and limits](LengthBinary.md).
+
+**Next.** Recognize unused patterns at the same length as an emitted code.
+
+## 296.17.4 · Find a history that reproduces a packet
+
+**Proof.** For every emitted packet the candidate history emits that identical packet. This covers the special failure branches, the sparse scatter and marked payload.
+
+**Evidence.** In 19,208 examples, 15,675 witness histories differ from the source. Of those, 15,115 have different lengths.
+[Derivation and limits](LengthStability.md).
+
+**Next.** Use the witness to recognize the entire image, including unused patterns.
+
+## 296.17.5 · Check membership by reconstruction and re-encoding
+
+**Proof.** The verified reader accepts with a response exactly when some history emits these bits and yields that response. A legitimate encoded error is distinct from rejection of the encoding.
+
+**Evidence.** Exhaustive testing of 132,613 patterns across eight profiles accepts 66,569 and rejects 66,044 unused patterns.
+[Derivation and limits](LengthImage.md).
+
+**Next.** Compare this result with an independent source census.
+
+## 296.18 · Count scalar responses from all bounded histories
+
+**Proof.** Every observable response and every dense rank has a representative no longer than the policy window. Testing every source through that window is therefore complete for fixed parameters.
+
+**Evidence.** Across eleven configurations, the 723,723 independent scalar executions give exactly the predicted cardinalities.
+[Derivation and limits](LengthCensus.md).
+
+**Next.** Use the same discipline for dictionary identities and extension-specific reach rules before transferring the result to another codec.

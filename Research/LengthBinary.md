@@ -1,0 +1,5 @@
+# Serialize the minimum packet and prove no shorter fixed code suffices
+
+[PacketBits](../RCompress/Algorithms/Checkpoint/Variable/PacketBits.lean) prefixes the tag where required and unpacks each byte using the existing bit convention. The decoder knows whether that position exists. It verifies length before projecting the packet. The converse theorem maps any competing fixed-width string to a natural below the corresponding power of two and uses the general state lower bound.
+
+[NGPacketCheckStudy](../Experiments/NGPacketCheckStudy.lean) checks extensions, truncations and all response fields in [NGPacketCheck](Data/NGPacketCheck.csv). The length guard by itself is insufficient to establish membership in the image. Use the stricter recognizer when undesignated patterns must be rejected. This is a research checkpoint format with its own shared parameters, independent of any compressor's public wire format. Reproduce with `lake exe VariableBytesStudy NGPacketCheck | cmp - Research/Data/NGPacketCheck.csv`.

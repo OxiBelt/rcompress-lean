@@ -2257,3 +2257,32 @@ Each study gives its own model, scope and reproducible checks.
 - [An exact raw separator after a common block](CheckpointMinimal.md) builds a shortest distinguishing raw input whenever current outputs agree but a retained position differs.
 - [Certify four comparable checkpoint strategies](CheckpointMenu.md) establishes a common target before any comparison of memory and work.
 - [Separate checkpoint frontiers for each workload](CheckpointFrontier.md) retains all undominated choices, including metric ties, without assigning a universal winner.
+
+## Variable history lengths, failure classes and exact binary checkpoints
+
+- [Enumerate histories of several lengths without aliases](LengthIntervals.md) assigns adjacent intervals to all strings between two byte lengths.
+- [Recover length before the byte payload](LengthInversion.md) inverts the cumulative intervals and proves every admitted integer is used.
+- [One extra bit covers every shorter permitted string](LengthCount.md) proves the exact geometric count and fixed-width penalty.
+- [Normalize an arbitrary successful history](LengthNormalize.md) clips the old history to the larger of initial seed and residual visibility.
+- [Two visibility regimes for unknown lengths](LengthSplit.md) classifies successful histories by a sparse key or a complete clipped suffix.
+- [Assign a dense successful state number](LengthNumber.md) combines the two representations without an external length argument.
+- [Construct a source for every successful rank](LengthSources.md) realizes the whole selected range with canonical histories.
+- [Exact successful capacity with no length side channel](LengthCapacity.md) counts all successful equivalence classes for arbitrary old lengths.
+- [Exact fixed-width storage for successful histories](LengthWidth.md) specializes the interval bounds to the observable portion of a source.
+- [Compare known and unknown lengths directly](LengthDelta.md) proves the surcharge and unused-pattern test for arbitrary supported lengths.
+- [Compute the first error as a function of old length](LengthThreshold.md) classifies the entire response domain before inspecting a source.
+- [Translate decisions to full admission conditions](LengthAdmission.md) connects the threshold abstraction to both feasibility and fault identity.
+- [Determine when any source can succeed](LengthEntrance.md) shows that a successful threshold can only be the required seed of a supported funded trace.
+- [Two histories can fail differently on the same block](LengthFaults.md) distinguishes the three decision forms at the actual stream interface.
+- [Number all response classes including faults](LengthTotal.md) assigns labels based solely on the shared parameters and the source.
+- [Realize every response label](LengthRepresentatives.md) constructs source histories for accepted and failed cases.
+- [Exact capacity of the entire stream response](LengthMinimum.md) proves necessity and sufficiency against any fixed finite state representation.
+- [When exactly one rejection bit is needed](LengthFormula.md) combines the successful label count and possible error into the minimum fixed width.
+- [A direct flag and byte delimiter](LengthMarker.md) packs a variable-length suffix into a fixed byte payload and one tag.
+- [Choose the sparse key or the marked suffix](LengthPayload.md) restores a usable history directly from a fixed body and flag.
+- [Restore success and both faults without a large integer](LengthWhole.md) selects a direct encoding and decodes by the shared threshold.
+- [Omit every unnecessary tag](LengthFlag.md) counts the body and conditional flag for the complete representation.
+- [Serialize the minimum packet and prove no shorter fixed code suffices](LengthBinary.md) connects the direct packet to the exact width of a binary interface.
+- [Find a history that reproduces a packet](LengthStability.md) re-encodes from a canonical witness without needing any original history.
+- [Check membership by reconstruction and re-encoding](LengthImage.md) rejects every pattern outside the emitted checkpoint language.
+- [Count scalar responses from all bounded histories](LengthCensus.md) proves a finite input oracle for an unbounded history domain.

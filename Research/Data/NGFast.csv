@@ -1,0 +1,16 @@
+limit,lengths,payloads,tagged,clear,absentDistinct
+0,1,5,0,5,true
+1,2,10,5,5,true
+2,3,15,10,5,true
+3,4,20,15,5,true
+7,6,30,25,5,true
+8,6,30,25,5,true
+16,6,30,25,5,true
+32,6,30,25,5,true
+63,6,30,25,5,true
+64,6,30,25,5,true
+128,6,30,25,5,true
+256,6,30,25,5,true
+512,6,30,25,5,true
+4096,6,30,25,5,true
+32768,6,30,25,5,true

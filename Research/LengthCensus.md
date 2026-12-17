@@ -1,0 +1,5 @@
+# Count scalar responses from all bounded histories
+
+[LabelCensus](../RCompress/Algorithms/Checkpoint/Variable/LabelCensus.lean) uses the ordinary reference entry point, whose retained history is idempotent. Clipping to the policy window thus preserves the result for successful and unsuccessful inputs. The exact rank theorem transfers this fact to the label census.
+
+[NGOracleStudy](../Experiments/NGOracleStudy.lean) constructs the empty history, all 256 one-byte histories and all 65,536 two-byte histories without invoking the rank inverse. For each configuration it counts distinct records containing output, exit suffix and credit or an explicit fault. [NGOracle](Data/NGOracle.csv) includes a profile with 65,536 successes and one extra rejection state, as well as a profile requiring two states despite zero successful outputs. The oracle scales exponentially in window size. The machine-checked proofs do not share this restriction. Reproduce with `lake exe VariableBytesStudy NGOracle | cmp - Research/Data/NGOracle.csv`.
