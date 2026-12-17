@@ -2102,3 +2102,25 @@ Each study gives its own model, scope and reproducible checks.
 - [Hoisting length through the ascending scan](BrotliRangeLength.md) removes repeated length requests from the rejection path.
 - [A memory-capped choice of support schedule](BrotliRangePolicy.md) selects an exact minimum in the two-option equal-transfer model.
 - [The support frontier on standard rows](BrotliRangeFrontier.md) compares logical support work and additional mask storage separately by workload.
+
+## Direct pricing from optimal root scores
+
+- [Recovering price coordinates from a single weighted loss](BrotliRootDigit.md) extracts both complete-page and terminal widths by constant division.
+- [Exact inverse from prefix score to physical variables](BrotliRootInverse.md) separates a weighted cost from the complementary reward in the dynamic program.
+- [What the third objective must reveal](BrotliRootProjection.md) reduces the conditional comparison to a test on the prior width alone.
+- [One equality decides whether the third order wins](BrotliRootTest.md) uses forced feasibility to recover the middle objective's decisive statistic.
+- [Exposing the score along with its order](BrotliRootCells.md) identifies the packed root total with the independent objective of the returned permutation.
+- [Stable two-order pricing using only the roots](BrotliRootPair.md) preserves the first-on-tie rule and the complete order.
+- [The winning conditional order without repricing](BrotliRootThird.md) uses the projected middle score while preserving the original comparison.
+- [Control and pricing from solver cells alone](BrotliRootControl.md) makes the inputs to each adaptive decision explicit.
+- [A complete score-only refinement theorem](BrotliRootRefinement.md) compares the optimized offer with the full traced reference.
+- [What the optimization bank must remember](BrotliRootMasks.md) replaces the split families by one mask per page and the final length.
+- [Sufficiency of masks and terminal population](BrotliRootSufficient.md) eliminates original-group reconstruction for every evaluated period.
+- [Early and late gathering of page masks](BrotliRootTiming.md) derives two equivalent execution schedules with different speculative work.
+- [A search loop with no original ordinal argument](BrotliRootLoop.md) checks a complete fusion of table updates, bounds and paid trials.
+- [A bounded installer using root prices](BrotliRootInstall.md) retains the original fallback and complete book optimum.
+- [Stream acceptance from mask-only order search](BrotliRootDecode.md) proves both ordinary and Shared results against their independent relations.
+- [A conservation law for speculative gathering](BrotliRootCharges.md) shows exactly when eagerly storing candidate masks saves transfers.
+- [Charging actual admitted candidates](BrotliRootMeter.md) instruments the live cursor without changing its decisions.
+- [A gather frontier for one realized workload](BrotliRootFrontier.md) keeps both memory and work in the constrained oracle.
+- [Complete gather charges on the standard dictionary](BrotliRootStandard.md) checks exact immediate traffic and per-row descriptor peaks on every supported prefix.

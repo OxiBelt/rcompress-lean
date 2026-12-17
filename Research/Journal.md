@@ -18747,3 +18747,174 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](BrotliRangeFrontier.md).
 
 **Next.** Remove repeated ordinal work after an offer passes by reusing optimizer totals.
+
+## 289 · Recovering price coordinates from a single weighted loss
+
+**Proof.** For w ≤ 4, both 5P + 4w and 5P + w determine P and w exactly. The functions cease to be injective on the expanded width range up to five.
+
+**Evidence.** Both inversions recovered all 83,285 in-range coordinate pairs tested. Each failed on every tested above-bound pair.
+[Derivation and limits](BrotliRootDigit.md).
+
+**Next.** Subtract the actual optimized reward from the fixed credit before extracting coordinates.
+
+## 289.01 · Exact inverse from prefix score to physical variables
+
+**Proof.** Subtracting a valid order's score from its fixed weighted budget and applying the appropriate inversion recovers its full physical point. The theorem holds for every admissible permutation.
+
+**Evidence.** 29,570 permutation evaluations recovered both coordinates exactly across 40 samples.
+[Derivation and limits](BrotliRootInverse.md).
+
+**Next.** Determine which information survives the middle objective.
+
+## 289.02 · What the third objective must reveal
+
+**Proof.** When the interior-price test fires, a qualifying middle answer either has the predicted interior point or ties the left prior and is dominated by the left result.
+
+**Evidence.** 750 price settings generated 3,000 compatible points. Exactly 750 could improve. Every decision matched the single-coordinate test.
+[Derivation and limits](BrotliRootProjection.md).
+
+**Next.** Derive that coordinate comparison from the third packed score.
+
+## 289.03 · One equality decides whether the third order wins
+
+**Proof.** A gap forces more than eight labels and a qualifying left order. The middle solver earns the bonus. Its score plus the right prior plus one equals adjusted credit precisely on a strict improvement.
+
+**Evidence.** Two 17-page examples gave identical extreme charges of 137 bytes at unit two and tail length four. Their third scores were 68 and 67. Only 68 won.
+[Derivation and limits](BrotliRootTest.md).
+
+**Next.** Bind the abstract identities to the actual prepared solver roots.
+
+## 289.04 · Exposing the score along with its order
+
+**Proof.** All prepared searches satisfying the common guard have the required permutation properties and exact root scores. The first two roots therefore recover their true points directly.
+
+**Evidence.** 252 order and score checks passed from empty alphabets to nine labels and through the byte-to-word reward boundary.
+[Derivation and limits](BrotliRootCells.md).
+
+**Next.** Compare the resulting offers without reading the row.
+
+## 289.05 · Stable two-order pricing using only the roots
+
+**Proof.** Both decoded offers have the true coordinate pair and inverse order. Comparing their physical prices returns the same order as the list-based comparison.
+
+**Evidence.** 192 comparisons included 183 ties. All retained the earlier order. The other nine chose the second candidate.
+[Derivation and limits](BrotliRootPair.md).
+
+**Next.** Extend the same tie discipline to the exceptional middle case.
+
+## 289.06 · The winning conditional order without repricing
+
+**Proof.** On a successful interior guard, the score test returns the original better-of-three record, including the true winning point. A losing third answer needs no physical estimate.
+
+**Evidence.** Across 40 triggered comparisons, 20 improved and 20 retained the initial winner. Both preparation budgets agreed.
+[Derivation and limits](BrotliRootThird.md).
+
+**Next.** Compose the three paths into a controller without original ordinal inputs.
+
+## 289.07 · Control and pricing from solver cells alone
+
+**Proof.** The controller accepts scalar dimensions and an objective-to-cell callback. It consumes one through three results. A full page uses one, and an admitted alphabet through eight labels uses at most two.
+
+**Evidence.** 288 trials included 217 single requests, 70 pairs and one triple. Every complete offer matched.
+[Derivation and limits](BrotliRootControl.md).
+
+**Next.** Prove the control decisions and recorded price equal the reference for all admitted inputs.
+
+## 289.08 · A complete score-only refinement theorem
+
+**Proof.** The root controller returns an identical offer to the prior page scheduler, including unit, order, charge and request count. It inherits optimality against every permutation.
+
+**Evidence.** Across 10,476 physically emitted alternatives the selected prices matched the independent minima. All 72 resulting offers reproduced their quoted sizes.
+[Derivation and limits](BrotliRootRefinement.md).
+
+**Next.** Construct the remaining callback input directly from support words.
+
+## 289.09 · What the optimization bank must remember
+
+**Proof.** Every collected descriptor equals the summary of the actual split. Its prepared optimizer bank equals the direct family's bank for any rates and limits.
+
+**Evidence.** 8,298 masks were compared across 1,632 periods, including 4,287 repeated mask occurrences. Terminal counts matched exactly.
+[Derivation and limits](BrotliRootMasks.md).
+
+**Next.** Prove that identical descriptors determine identical offers.
+
+## 289.1 · Sufficiency of masks and terminal population
+
+**Proof.** An assessed offer depends only on the descriptor, alphabet size, unit and policy. With a ready support row the compact trial gives the same order, price and call count as direct assessment.
+
+**Evidence.** In 180 trials, reversing and deduplicating within prior groups removed 11,465 labels without changing any offer. The terminal order was reversed while preserving its count.
+[Derivation and limits](BrotliRootSufficient.md).
+
+**Next.** Choose whether to materialize the list before or after screening.
+
+## 289.11 · Early and late gathering of page masks
+
+**Proof.** The early variant collects all masks before computing the bound. The late variant computes a bound and collects again only on a pass. Both return the complete reference event.
+
+**Evidence.** All 2,370 comparisons agreed, including 1,444 rejections, 416 paid trials and 510 outside cases.
+[Derivation and limits](BrotliRootTiming.md).
+
+**Next.** Eliminate all references to original ordinals inside the search fold.
+
+## 289.12 · A search loop with no original ordinal argument
+
+**Proof.** The new cursor agrees with the original at every prefix, including the table, scale, incumbent, calls and counters. Running the useful range gives the same final state as the direct scan.
+
+**Evidence.** Sixty complete searches covered 756 periods and 39 paid trials. All cursor comparisons passed.
+[Derivation and limits](BrotliRootLoop.md).
+
+**Next.** Apply the fused loop to once-only dictionary emission.
+
+## 289.13 · A bounded installer using root prices
+
+**Proof.** Either schedule gives the same emitted object as the rolling reference on eligible rows. The full installation is equal on arbitrary rows and the raw and unsupported paths retain their behavior.
+
+**Evidence.** 48 input rows produced 399,096 successful position and end checks, including ten spills.
+[Derivation and limits](BrotliRootInstall.md).
+
+**Next.** Replay both stream-level paths using the fused optimizer.
+
+## 289.14 · Stream acceptance from mask-only order search
+
+**Proof.** For either gather mode the optimized row builder preserves both success languages with output bounds and the pooled footprint inequality.
+
+**Evidence.** Each mode produced the same 1,276-byte pool and passed 1,652 decodes and 1,652 insufficient-budget checks across the two formats.
+[Derivation and limits](BrotliRootDecode.md).
+
+**Next.** Compare preparation costs on an identical schedule of real decisions.
+
+## 289.15 · A conservation law for speculative gathering
+
+**Proof.** With equal charges, early transfers plus the avoided second reads beyond one per paid page equal late transfers plus twice the rejected page count. Late gathering never has greater peak descriptor length.
+
+**Evidence.** The 60 policy and length cases checked fully paid, alternating, power-only, non-power-only and fully rejected schedules.
+[Derivation and limits](BrotliRootCharges.md).
+
+**Next.** Attach the charges to real solver admissions.
+
+## 289.15.1 · Charging actual admitted candidates
+
+**Proof.** The measured execution projects exactly to the uninstrumented loop. Both modes produce the same cursor and comparison ledger at each prefix on admitted inputs.
+
+**Evidence.** On the first 60 workloads the late charge was smaller in 42 and tied in 18, with no early wins. Total charges were 3,164 and 5,526 respectively.
+[Derivation and limits](BrotliRootMeter.md).
+
+**Next.** Search beyond these workloads for strict early wins before adopting a policy.
+
+## 289.15.2 · A gather frontier for one realized workload
+
+**Proof.** Closed inequalities characterize dominance. When the late peak fits, the oracle minimizes transfer count under the cap and then minimizes descriptor space among tied choices.
+
+**Evidence.** The broader 720-case sweep reversed the earlier apparent uniformity. Immediate won four cases, delayed won 716. The largest immediate saving was nine units.
+[Derivation and limits](BrotliRootFrontier.md).
+
+**Next.** Evaluate the real dictionary population separately from the exploratory generator.
+
+## 289.16 · Complete gather charges on the standard dictionary
+
+**Proof.** The earlier peak never exceeds one word per eight input positions. The immediate total equals all interval requests plus two transfers per page. The ledger fixes the delayed total from paid and wasted work.
+
+**Evidence.** Delayed dominated on each of 21 standard rows. Including the shared preparation phase the modeled charges were 74,238 delayed and 82,258 immediate. Both produced a 1,276-byte payload and 200 solver calls.
+[Derivation and limits](BrotliRootStandard.md).
+
+**Next.** Keep the measured per-row choices separate from the synthetic counterexamples and from a future native evaluation.

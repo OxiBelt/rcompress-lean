@@ -3045,3 +3045,26 @@ jobs:
           .lake/build/bin/RangeCostsStudy MSHoist | cmp - Research/Data/MSHoist.csv
           .lake/build/bin/RangeCostsStudy MSPolicy | cmp - Research/Data/MSPolicy.csv
           .lake/build/bin/RangeCostsStudy MSProfile | cmp - Research/Data/MSProfile.csv
+      - name: Compare CSV outputs from MTDigit through MTBound
+        run: |
+          .lake/build/bin/RootChoiceStudy MTDigit | cmp - Research/Data/MTDigit.csv
+          .lake/build/bin/RootChoiceStudy MTInverse | cmp - Research/Data/MTInverse.csv
+          .lake/build/bin/RootChoiceStudy MTMiddle | cmp - Research/Data/MTMiddle.csv
+          .lake/build/bin/RootChoiceStudy MTGoal | cmp - Research/Data/MTGoal.csv
+          .lake/build/bin/RootChoiceStudy MTCells | cmp - Research/Data/MTCells.csv
+          .lake/build/bin/RootChoiceStudy MTPair | cmp - Research/Data/MTPair.csv
+          .lake/build/bin/RootChoiceStudy MTHidden | cmp - Research/Data/MTHidden.csv
+          .lake/build/bin/RootChoiceStudy MTPlan | cmp - Research/Data/MTPlan.csv
+          .lake/build/bin/RootChoiceStudy MTAnswer | cmp - Research/Data/MTAnswer.csv
+          .lake/build/bin/RootLoopStudy MTMask | cmp - Research/Data/MTMask.csv
+          .lake/build/bin/RootLoopStudy MTAssess | cmp - Research/Data/MTAssess.csv
+          .lake/build/bin/RootLoopStudy MTGuard | cmp - Research/Data/MTGuard.csv
+          .lake/build/bin/RootLoopStudy MTLoop | cmp - Research/Data/MTLoop.csv
+          .lake/build/bin/RootLoopStudy MTInstall | cmp - Research/Data/MTInstall.csv
+          .lake/build/bin/RootLoopStudy MTRead | cmp - Research/Data/MTRead.csv
+          .lake/build/bin/RootCostStudy MTBound | cmp - Research/Data/MTBound.csv
+      - name: Compare CSV outputs from MTMeter through MTBench
+        run: |
+          .lake/build/bin/RootCostStudy MTMeter | cmp - Research/Data/MTMeter.csv
+          .lake/build/bin/RootCostStudy MTTrade | cmp - Research/Data/MTTrade.csv
+          .lake/build/bin/RootCostStudy MTBench | cmp - Research/Data/MTBench.csv

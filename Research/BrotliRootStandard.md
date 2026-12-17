@@ -1,0 +1,7 @@
+# Complete gather charges on the standard dictionary
+
+[MaskFrontiers](../RCompress/Formats/Brotli/Snapshots/Order/MaskFrontiers.lean) proves the exact immediate charge by following every useful period. A page count never exceeds the original number of groups. The peak bound is about the transient descriptor, distinct from the simultaneously resident rolling mask level. At the maximum row length each has at most 4,096 words. This does not include the subset table or the optional reward counters.
+
+The 21 standard workloads contributed 45,456 shared transfers to seed and advance the mask level. Immediate gathering added 36,802 transfers and delayed gathering added 28,782. The difference is twice 4,994 rejected page words minus 1,968 avoided second reads. These costs include paid-trial extraction of the descriptors. The earlier support-only total of 62,190 excluded that extraction. Neither total includes the common optimizer, book assembly, later dictionary lookups or platform-specific effects.
+
+[MTBenchStudy](../Experiments/MTBenchStudy.lean) checks the entire state and every one of the 13,504 emitted stamp positions. [MTBench](Data/MTBench.csv) reports separate transfer totals and peaks for each row. A future implementation can keep both schedules, with delayed gathering as the observed per-row choice for this corpus. The four opposite examples prohibit treating that observation as a universal law. Reproduce with `lake exe RootCostStudy MTBench | cmp - Research/Data/MTBench.csv`.
