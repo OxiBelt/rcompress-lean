@@ -17980,3 +17980,66 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliOrderRealStreams.md).
 
 **Next.** Correct partial-page ordering, compare alternative reward computation methods and keep the lower-setup candidates.
+
+## 283 · From exact masks to subset rewards
+
+**Proof.** At stage k, the lower k required bits must be contained and all higher ones equal. Relaxing the next bit partitions eligible masks by that bit.
+
+**Evidence.** All 757,305 stage and mask pairs through eight labels agree with an independent per-bit predicate.
+[Derivation and limits](BrotliZetaPartial.md).
+
+**Next.** Count both disjoint contributions with multiplicity.
+
+## 283.01 · Page multiplicities in each transform stage
+
+**Proof.** For a clear bit the count stays fixed. For a set bit the new count is the previous count plus the previous count at the cleared mask.
+
+**Evidence.** At eight labels, 640 pages over 256 masks contribute 16,767 hits across all queries. The distinct-only variant contributes 6,561.
+[Derivation and limits](BrotliZetaStage.md).
+
+**Next.** Scatter the exact histogram into bounded counters.
+
+## 283.02 · Exact scatter into fixed counter arrays
+
+**Proof.** For any counter codec exact through the page count, scattering into 2^n cleared cells gives the stage-zero relation. A more general lemma allows a nonzero initial value and remaining headroom.
+
+**Evidence.** Sixty-five histograms through 4,096 cells checked all in-range frequencies and accounted for discarded out-of-range masks separately.
+[Derivation and limits](BrotliZetaHistogram.md).
+
+**Next.** Define the simultaneous read and write specification.
+
+## 283.03 · A simultaneous layer for page coverage
+
+**Proof.** Every output slot of the fresh-array gather encodes its corresponding next-stage count. Each set bit refers to a strictly smaller valid partner.
+
+**Evidence.** Across 66 layers and 20,481 destinations the gathered values agreed with direct stage counts, including one pass past the highest used bit.
+[Derivation and limits](BrotliZetaGather.md).
+
+**Next.** Compose the stage contract into a complete table.
+
+## 283.04 · Whole-table refinement to direct page tests
+
+**Proof.** Any update satisfying the layer contract gives the same array at every stage. The simultaneous instance returns the direct coverage count for every bounded query on bounded requirements.
+
+**Evidence.** The direct oracle tested 185,695 cells using 12,515,843 individual page comparisons.
+[Derivation and limits](BrotliZetaLayers.md).
+
+**Next.** Remove the extra layer of storage without changing the counts.
+
+## 283.05 · Safe writes into the current coverage table
+
+**Proof.** Any partial ascending pass preserves the array size and every skipped or unreached position. Every updated position contains the simultaneous result from the original array.
+
+**Evidence.** 529,182 intermediate reads agreed with frozen inputs, including arrays of lengths 17, 63, 127 and 192.
+[Derivation and limits](BrotliZetaOverwrite.md).
+
+**Next.** Lift partial progress to full equivalence of schedules.
+
+## 283.06 · Equality of resident and simultaneous coverage tables
+
+**Proof.** The one-array schedule satisfies the stage contract for any codec exact through the page count. Its encoded array equals the two-array gather after any number of passes.
+
+**Evidence.** The comparison covers 5,121,027 stage cells through 16 labels. At 16 labels the resident capacity is 65,536 counters versus 131,072 for distinct input and output buffers.
+[Derivation and limits](BrotliZetaResident.md).
+
+**Next.** Bound the smallest lossless counters for this representation.

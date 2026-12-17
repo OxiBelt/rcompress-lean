@@ -2947,3 +2947,12 @@ jobs:
           .lake/build/bin/OrderPhysicalStudy MNStandard | cmp - Research/Data/MNStandard.csv
           .lake/build/bin/OrderPhysicalStudy MNSuite | cmp - Research/Data/MNSuite.csv
           .lake/build/bin/OrderPhysicalStudy MNTests | cmp - Research/Data/MNTests.csv
+      - name: Compare CSV outputs from MOCube through MOUniform
+        run: |
+          .lake/build/bin/ZetaLayersStudy MOCube | cmp - Research/Data/MOCube.csv
+          .lake/build/bin/ZetaLayersStudy MOStage | cmp - Research/Data/MOStage.csv
+          .lake/build/bin/ZetaLayersStudy MOHist | cmp - Research/Data/MOHist.csv
+          .lake/build/bin/ZetaLayersStudy MOPass | cmp - Research/Data/MOPass.csv
+          .lake/build/bin/ZetaLayersStudy MOArray | cmp - Research/Data/MOArray.csv
+          .lake/build/bin/ZetaLayersStudy MOInplace | cmp - Research/Data/MOInplace.csv
+          .lake/build/bin/ZetaLayersStudy MOUniform | cmp - Research/Data/MOUniform.csv

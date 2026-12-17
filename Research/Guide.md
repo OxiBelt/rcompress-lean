@@ -2000,3 +2000,13 @@ Each study gives its own model, scope and reproducible checks.
 - [Exact optimization of the standard row family](BrotliOrderStandard.md) proves a finite menu covers every dyadic period in the stated representation.
 - [A bounded deployment for the exact order search](BrotliOrderGuard.md) keeps the original mask array when support discovery or storage selection rules it out.
 - [Decoding from the globally ordered standard rows](BrotliOrderRealStreams.md) combines the exact optimizer with ordinary and pooled stream equivalence.
+
+## Subset counts for repeated order searches
+
+- [From exact masks to subset rewards](BrotliZetaPartial.md) defines the bit relation connecting a page histogram to reusable prefix scores.
+- [Page multiplicities in each transform stage](BrotliZetaStage.md) proves that duplicate requirements must contribute once per occurrence.
+- [Exact scatter into fixed counter arrays](BrotliZetaHistogram.md) tracks each histogram cell through repeated increments.
+- [A simultaneous layer for page coverage](BrotliZetaGather.md) establishes an independent read-before-write semantics for batched evaluation.
+- [Whole-table refinement to direct page tests](BrotliZetaLayers.md) separates layer correctness from the choice of execution schedule.
+- [Safe writes into the current coverage table](BrotliZetaOverwrite.md) shows why updating a destination cannot corrupt a later source.
+- [Equality of resident and simultaneous coverage tables](BrotliZetaResident.md) proves full and partial schedule equivalence and states the logical memory saving.

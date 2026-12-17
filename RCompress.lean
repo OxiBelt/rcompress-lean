@@ -2074,3 +2074,10 @@ import RCompress.Formats.Brotli.Snapshots.Order.AlignedMenu
 import RCompress.Formats.Brotli.Snapshots.Order.CompleteRows
 import RCompress.Formats.Brotli.Snapshots.Order.MaterializedOrder
 import RCompress.Formats.Brotli.Snapshots.Order.PrefixDeployment
+import RCompress.Formats.Brotli.Snapshots.Order.PartialCoverage
+import RCompress.Formats.Brotli.Snapshots.Order.CountingStep
+import RCompress.Formats.Brotli.Snapshots.Order.RequiredMasks
+import RCompress.Formats.Brotli.Snapshots.Order.WidthTransform
+import RCompress.Formats.Brotli.Snapshots.Order.SumCoverage
+import RCompress.Formats.Brotli.Snapshots.Order.InplaceStage
+import RCompress.Formats.Brotli.Snapshots.Order.ResidentCounts
