@@ -2979,3 +2979,21 @@ jobs:
           .lake/build/bin/TailObjectivesStudy MPCompact | cmp - Research/Data/MPCompact.csv
           .lake/build/bin/TailObjectivesStudy MPCache | cmp - Research/Data/MPCache.csv
           .lake/build/bin/TailObjectivesStudy MPFill | cmp - Research/Data/MPFill.csv
+      - name: Compare CSV outputs from MPTrace through MPTight
+        run: |
+          .lake/build/bin/TailSearchStudy MPTrace | cmp - Research/Data/MPTrace.csv
+          .lake/build/bin/TailSearchStudy MPFast | cmp - Research/Data/MPFast.csv
+          .lake/build/bin/TailSearchStudy MPRounds | cmp - Research/Data/MPRounds.csv
+          .lake/build/bin/TailSearchStudy MPVector | cmp - Research/Data/MPVector.csv
+          .lake/build/bin/TailSearchStudy MPAddress | cmp - Research/Data/MPAddress.csv
+          .lake/build/bin/TailSearchStudy MPBytes | cmp - Research/Data/MPBytes.csv
+          .lake/build/bin/TailSearchStudy MPCheck | cmp - Research/Data/MPCheck.csv
+          .lake/build/bin/TailLayoutsStudy MPFixed | cmp - Research/Data/MPFixed.csv
+          .lake/build/bin/TailLayoutsStudy MPUse | cmp - Research/Data/MPUse.csv
+          .lake/build/bin/TailLayoutsStudy MPMany | cmp - Research/Data/MPMany.csv
+          .lake/build/bin/TailLayoutsStudy MPRescue | cmp - Research/Data/MPRescue.csv
+          .lake/build/bin/TailLayoutsStudy MPStream | cmp - Research/Data/MPStream.csv
+          .lake/build/bin/TailWitnessStudy MPBad | cmp - Research/Data/MPBad.csv
+          .lake/build/bin/TailWitnessStudy MPMinor | cmp - Research/Data/MPMinor.csv
+          .lake/build/bin/TailWitnessStudy MPSharp | cmp - Research/Data/MPSharp.csv
+          .lake/build/bin/TailWitnessStudy MPTight | cmp - Research/Data/MPTight.csv

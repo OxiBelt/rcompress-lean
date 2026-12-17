@@ -2032,3 +2032,22 @@ Each study gives its own model, scope and reproducible checks.
 - [Packed headroom for every terminal objective](BrotliShortBounds.md) checks the combined weights against the optimizer word format.
 - [One prior-page cache for different objectives](BrotliShortReuse.md) specializes callbacks while retaining exact tie choices.
 - [All three searches attain the family minimum](BrotliShortComplete.md) connects the objective proofs to a single contract for a search provider.
+- [A demand-driven order search with an exact request trace](BrotliShortRequests.md) models the solver calls with an explicit decision tree.
+- [Exact adaptive optimization and policy invariance](BrotliShortAdaptive.md) proves the early exits cannot lose an attainable byte improvement.
+- [Resource bounds from actual search traces](BrotliShortCalls.md) counts optimizer visits and exposes structural conditions on worst cases.
+- [An exact split for arbitrary row lengths](BrotliShortShape.md) models the last page separately without requiring divisibility.
+- [Exact directory and data size for a short final page](BrotliShortPhysical.md) identifies the price with emitted bytes for every order.
+- [Physical optimality of the guarded order routine](BrotliShortOptimum.md) proves a successful order is an admissible least-byte permutation.
+- [A factorial oracle over emitted fields](BrotliShortOracle.md) checks the partial-page correction independently of the price derivation.
+- [Complete relabeled books with short pages](BrotliShortBook.md) adds the palette bytes and proves positional recovery.
+- [Joint optimization over arbitrary period menus](BrotliShortMenu.md) removes the alignment condition on competing page sizes.
+- [All positive integer units through a finite menu](BrotliShortPeriods.md) derives completeness for dyadic or unrestricted page units.
+- [No-growth installation under finite support](BrotliShortFallback.md) retains a raw fallback with every period family.
+- [Uneven cache budgets in ordinary and Shared Brotli](BrotliShortStreams.md) transfers the partial-row solver to both decompression interfaces.
+
+## A strict three-search counterexample
+
+- [A physical witness against two extreme solutions](BrotliInteriorRow.md) constructs a 260-label input where the interior wins by one byte.
+- [Support lower bounds coupling two pages](BrotliInteriorFloor.md) proves rank capacity constraints shared by every permutation.
+- [All extreme witnesses lose to the interior](BrotliInteriorForced.md) rules out changing only the tie policy as a repair.
+- [Tightness of the three-call request bound](BrotliInteriorSharp.md) connects the counterexample to every setup policy and the guarded executable.

@@ -18214,3 +18214,147 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliShortComplete.md).
 
 **Next.** Make requests conditional and record the realized work.
+
+## 284.09.1 · A demand-driven order search with an exact request trace
+
+**Proof.** The operational interpreter returns precisely one of the three prefix traces and the associated price-minimizing witness for the calls it made.
+
+**Evidence.** Among 84 constructed cases there were 14 single calls, 63 pairs and seven triples. For 17 pages, unit two and four tail entries, the third order saved one byte.
+[Derivation and limits](BrotliShortRequests.md).
+
+**Next.** Prove the adaptive interpreter still selects a global minimum.
+
+## 284.1 · Exact adaptive optimization and policy invariance
+
+**Proof.** The returned order is a globally least-price permutation. Every eligible cache policy, including inaccurate reuse hints, yields the same full result and trace as the direct search.
+
+**Evidence.** Across 96 families and two setup policies, all outputs matched 70,968 exhaustive prices. There were 55 one-call and 41 two-call results.
+[Derivation and limits](BrotliShortAdaptive.md).
+
+**Next.** Charge predecessor visits and bound third-call conditions.
+
+## 284.10.1 · Resource bounds from actual search traces
+
+**Proof.** The trace has between one and three calls. A full last page uses one. A third call requires more than eight labels and pages, an incomplete tail and a power-of-two endpoint total.
+
+**Evidence.** At 16 labels the certified limits are 196,608 table visits and 1,572,864 predecessor choices. The 99 sampled workloads used 113 calls.
+[Derivation and limits](BrotliShortCalls.md).
+
+**Next.** Show physical page splitting meets the family assumptions.
+
+## 284.11 · An exact split for arbitrary row lengths
+
+**Proof.** For positive units, all preceding groups have exactly 8u entries and the last has at most that many. Nonempty rows reproduce the ordinary page split. The empty sentinel represents no emitted data.
+
+**Evidence.** The 72 row and period combinations covered 700,758 label positions, including boundaries around 32,768 entries.
+[Derivation and limits](BrotliShortShape.md).
+
+**Next.** Relate the quoted family price to the physical field arrays.
+
+## 284.12 · Exact directory and data size for a short final page
+
+**Proof.** On every row and positive unit the size of the constructed pair of fields equals the family price. This holds for arbitrary label orders independently of optimality.
+
+**Evidence.** 483 complete layouts agreed with predicted byte counts. All 31,257 direct positional checks, including the position at the end, passed.
+[Derivation and limits](BrotliShortPhysical.md).
+
+**Next.** Expose a guarded API whose results minimize actual storage.
+
+## 284.13 · Physical optimality of the guarded order routine
+
+**Proof.** Positive unit, no more than 16 labels and the common page bound exactly characterize passing the resource guard. On admitted rows the chosen order minimizes emitted bytes against every permutation.
+
+**Evidence.** 147 accepted inputs and 77 refusals covered both guard boundaries and short rows. Accepted layouts used 3,142 ordinal bytes versus 3,194 in original order.
+[Derivation and limits](BrotliShortOptimum.md).
+
+**Next.** Compare against factorial enumeration of actual fields.
+
+## 284.14 · A factorial oracle over emitted fields
+
+**Proof.** Enumerating all permutations and minimizing built field lengths produces the exact same byte minimum as any successful guarded order. The original-order representation is one valid competitor.
+
+**Evidence.** All 10,464 permutation evaluations across 60 workloads agreed. Twelve rows improved over total-width optimization, recovering 49 bytes in aggregate.
+[Derivation and limits](BrotliShortOracle.md).
+
+**Next.** Include complete ordinal dictionaries in the comparison.
+
+## 284.15 · Complete relabeled books with short pages
+
+**Proof.** Every returned book recovers all original stamps, including out-of-range behavior, and costs no more than any competing representative book for the same page unit.
+
+**Evidence.** 180 successful calls covered 7,327 lookups. Twenty unsupported positive-unit calls were rejected.
+[Derivation and limits](BrotliShortBook.md).
+
+**Next.** Choose an order and period together.
+
+## 284.16 · Joint optimization over arbitrary period menus
+
+**Proof.** The best retained row over any finite unit list and the unpaged choice is optimal across that menu and every representative book for at most 16 symbols and 32,768 labels.
+
+**Evidence.** All 4,590 joint candidates agreed with exhaustive book permutation and period search. Twelve of 25 rows improved over the unpaged candidate.
+[Derivation and limits](BrotliShortMenu.md).
+
+**Next.** Eliminate the need to supply a search cutoff.
+
+## 284.17 · All positive integer units through a finite menu
+
+**Proof.** For up to 32,768 entries, at most 4,095 positive units cover all potentially useful periods. Twelve powers of two cover every dyadic competitor. Both include an unpaged alternative.
+
+**Evidence.** The unrestricted selection saved 243 internal bytes over the power-of-two menu on 40 structured rows. Thirty-two improved and eight tied.
+[Derivation and limits](BrotliShortPeriods.md).
+
+**Next.** Bound growth on excessive support and oversized input.
+
+## 284.18 · No-growth installation under finite support
+
+**Proof.** The installed cache returns the original stamp option at every index and costs at most eight bytes per entry. On supported rows the complete and dyadic installers dominate every corresponding book and unit.
+
+**Evidence.** 42 cases covered 398,976 reads through the last invalid index. Oversized and excessive-support cases retained the raw representation.
+[Derivation and limits](BrotliShortFallback.md).
+
+**Next.** Refine both decoder entry points through the frozen-row contract.
+
+## 284.19 · Uneven cache budgets in ordinary and Shared Brotli
+
+**Proof.** The frozen-row builder meets the verification and payload contracts for any cost policy, period menu and tile layout. Ordinary and Shared decompression agree with their existing semantic baselines.
+
+**Evidence.** 375 ordinary and 375 Shared decodes passed, plus 750 insufficient-output rejections. The position selections included 166 beyond-prefix cases in each decoder.
+[Derivation and limits](BrotliShortStreams.md).
+
+**Next.** Exhibit a concrete row for which neither extreme can be optimal.
+
+## 285 · A physical witness against two extreme solutions
+
+**Proof.** For a 17-page family with unit two, the chosen extreme orders each emit 137 bytes. The interior emits 136. The equalities refer to actual encoded fields.
+
+**Evidence.** Nine insertion positions gave sizes 137, 138, 136, 136, 139, 139, 139, 139 and 137. All 2,340 positional checks passed.
+[Derivation and limits](BrotliInteriorRow.md).
+
+**Next.** Prove the endpoint losses apply to every admissible tie choice.
+
+## 285.01 · Support lower bounds coupling two pages
+
+**Proof.** A page containing a duplicate-free sublist of k labels needs at least the bit width of k choices. Two pages cannot both have width at most d if their union contains more than 2^d labels.
+
+**Evidence.** Enumerating all 362,880 orders recovered tight prior-width floors of 62, 62, 61, 61 and 60 at final widths zero through four.
+[Derivation and limits](BrotliInteriorFloor.md).
+
+**Next.** Use these floors to certify the global minimum and all extreme ties.
+
+## 285.02 · All extreme witnesses lose to the interior
+
+**Proof.** The three exhibited points cover the whole attainable cost region. Every solver satisfying the three objective contracts must return the same three coordinate pairs on this input.
+
+**Evidence.** Twelve alternate within-group permutations all gave 137, 137 and 136 bytes and requested the third objective.
+[Derivation and limits](BrotliInteriorForced.md).
+
+**Next.** Confirm the guarded production-independent solver actually reaches this worst case.
+
+## 285.03 · Tightness of the three-call request bound
+
+**Proof.** For every rate vector, hint and memory cap the guarded search succeeds, makes exactly three requests, emits 136 bytes and attains the minimum against every permutation.
+
+**Evidence.** All 25 policy cases emitted 13 directory and 123 payload bytes. Per case the solver visited 1,536 cells and considered 6,912 predecessor transitions.
+[Derivation and limits](BrotliInteriorSharp.md).
+
+**Next.** Use single-page support bounds to prune the search over periods before order synthesis.
