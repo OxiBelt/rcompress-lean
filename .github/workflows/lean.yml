@@ -2685,3 +2685,13 @@ jobs:
           .lake/build/bin/BrotliChoicesStudy MAAll | cmp - Research/Data/MAAll.csv
           .lake/build/bin/BrotliChoicesStudy MARead | cmp - Research/Data/MARead.csv
           .lake/build/bin/BrotliChoicesStudy MAProof | cmp - Research/Data/MAProof.csv
+      - name: Compare CSV outputs from MACells through MAReal
+        run: |
+          .lake/build/bin/BrotliLimitsStudy MACells | cmp - Research/Data/MACells.csv
+          .lake/build/bin/BrotliLimitsStudy MABudget | cmp - Research/Data/MABudget.csv
+          .lake/build/bin/BrotliLimitsStudy MASmall | cmp - Research/Data/MASmall.csv
+          .lake/build/bin/BrotliLimitsStudy MABank | cmp - Research/Data/MABank.csv
+          .lake/build/bin/BrotliLimitsStudy MACut | cmp - Research/Data/MACut.csv
+          .lake/build/bin/BrotliLimitsStudy MAFast | cmp - Research/Data/MAFast.csv
+          .lake/build/bin/BrotliLimitsStudy MAFence | cmp - Research/Data/MAFence.csv
+          .lake/build/bin/BrotliLimitsStudy MAReal | cmp - Research/Data/MAReal.csv

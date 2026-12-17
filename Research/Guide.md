@@ -1730,3 +1730,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Combine all action families without duplicating jobs](BrotliParetoForest.md) preserves unique labels and costs through regrouping.
 - [Recover an executable selector at the exact surviving cost](BrotliParetoReadback.md) eliminates speculative overcharges from returned plans.
 - [Characterize the true selector frontier](BrotliParetoExact.md) gives an exact membership theorem and a finite storage bound for surviving bills.
+- [Price the actual fields of a sparse key](BrotliParetoBits.md) bounds logical packed entries independently of allocation overhead.
+- [Recover the best assignment under any per-bank cap](BrotliParetoCaps.md) permits any monotone objective over feasible efficient bills.
+- [A real optimum unreachable by every nonzero linear weighting](BrotliParetoUnsupported.md) proves that budgeted selection can expose a point missed by scalar optimization.
+- [Collapse single-rank groups to conditional extrema](BrotliParetoSingleton.md) dominates arbitrary local path assignments in the unit event model.
+- [Reduce a family to two candidate policies](BrotliParetoBinary.md) proves coverage in both the open and closed branches.
+- [Reduce only the eligible families of a mixed bank](BrotliParetoCompressed.md) preserves coverage and real feasibility under composition.
+- [Preserve every capped optimum through the reduction](BrotliParetoPreservation.md) recovers complete selectors from the compact expression.
+- [Built-in frontiers across five separate request distributions](BrotliParetoWorkloads.md) records every efficient triple and an executable family assignment.

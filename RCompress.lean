@@ -1837,3 +1837,11 @@ import RCompress.Formats.Shared.Search.Trade.FamilyAlternatives
 import RCompress.Formats.Shared.Search.Trade.AllProjections
 import RCompress.Formats.Shared.Search.Trade.PlanWitness
 import RCompress.Formats.Shared.Search.Trade.ExactPolicySet
+import RCompress.Formats.Shared.Search.Trade.MapReservations
+import RCompress.Formats.Shared.Search.Trade.StorageSelection
+import RCompress.Formats.Shared.Search.Trade.MixedPriceOracle
+import RCompress.Formats.Shared.Search.Trade.DictionaryFrontiers
+import RCompress.Formats.Shared.Search.Trade.BinarySetup
+import RCompress.Formats.Shared.Search.Trade.ReducedFamilies
+import RCompress.Formats.Shared.Search.Trade.FrontierReduction
+import RCompress.Formats.Shared.Search.Trade.StandardCharges

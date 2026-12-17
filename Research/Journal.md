@@ -15847,3 +15847,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliParetoExact.md).
 
 **Next.** Set concrete field widths and derive safe key-storage reservations.
+
+## 269.1 · Price the actual fields of a sparse key
+
+**Proof.** A posted code fits 17 bits and its bank rank fits eight. A projected phase fits 21 bits and a word position fits fifteen. The actual projected byte extent and both occupancy bounds imply the proposed reservations.
+
+**Evidence.** The built-in projected tables occupied 15,953,648 logical bits against a combined reservation of 19,317,760. A 255-entry posted table ranged from 100 to 15,975 bits on repeated and consecutive fields.
+[Derivation and limits](BrotliParetoBits.md).
+
+**Next.** Choose an efficient assignment subject to an explicit storage cap.
+
+## 269.11 · Recover the best assignment under any per-bank cap
+
+**Proof.** Filtering the frontier by reserved bits preserves feasibility and the minimum of every score respecting the cost order. The all-scan policy gives a legal zero-reservation fallback.
+
+**Evidence.** Fifteen caps and five setup-to-query preferences matched all 729 independent assignments of six classes.
+[Derivation and limits](BrotliParetoCaps.md).
+
+**Next.** Check whether a family of linear weights can find all valuable points without a cap.
+
+## 269.12 · A real optimum unreachable by every nonzero linear weighting
+
+**Proof.** All three costs are attainable in a valid four-word file. Posting is efficient, yet every nonzero vector of nonnegative integer weights strictly prefers another assignment. Posting minimizes query work at a 250-bit cap.
+
+**Evidence.** All 4,912 small nonzero weight vectors missed the posted point. All nine cap choices produced identical nine-byte wires and decoded correctly.
+[Derivation and limits](BrotliParetoUnsupported.md).
+
+**Next.** Exploit one-rank classes where the posted option is instead dominated.
+
+## 269.13 · Collapse single-rank groups to conditional extrema
+
+**Proof.** In a single-rank class a scan dominates posting when projection is unavailable. With a paid projection every class can use it at no greater variable cost. Each conditional group therefore has one sufficient bill.
+
+**Evidence.** All 420 built-in family and length pairs had the predicted conditional minima. The full decision retained two bills in 383 cases and one in 37.
+[Derivation and limits](BrotliParetoSingleton.md).
+
+**Next.** Replace each eligible family by a binary choice expression.
+
+## 269.13.1 · Reduce a family to two candidate policies
+
+**Proof.** For an eligible family the binary expression is a subspace of the full expression and has a no-worse witness for every omitted alternative. Union and independent addition preserve this reduction.
+
+**Evidence.** All 150 workload and population combinations through 255 classes had identical efficient cost sets with the binary and unrestricted family solvers.
+[Derivation and limits](BrotliParetoBinary.md).
+
+**Next.** Combine this reduction with unreduced multi-rank groups.
+
+## 269.13.2 · Reduce only the eligible families of a mixed bank
+
+**Proof.** The compact program covers the complete planning expression. If each class has one rank, its raw binary expansion has exactly 2^F proposals for F distinct families.
+
+**Evidence.** All 45 comparisons, including mixtures with several multi-rank families and 192 classes in total, produced identical sets of efficient costs.
+[Derivation and limits](BrotliParetoCompressed.md).
+
+**Next.** Prove that the reduced frontier still supplies executable selectors at every budget.
+
+## 269.13.3 · Preserve every capped optimum through the reduction
+
+**Proof.** The compact and original frontiers have the same cost set. Every compact witness has the reported actual cost. At every cap there is a selector attaining the global minimum of the requested monotone objective.
+
+**Evidence.** The two planners agreed in score on all 220 volume, cap and objective combinations in the mixed-rank example.
+[Derivation and limits](BrotliParetoPreservation.md).
+
+**Next.** Record the full frontier across distinct workloads without selecting a preferred scalar price.
+
+## 269.13.4 · Built-in frontiers across five separate request distributions
+
+**Proof.** The returned bills are precisely the efficient real charges. When no class can receive a requested core, the unique efficient cost is zero. This holds for every target longer than 541 bytes at any legal base length.
+
+**Evidence.** There are 1,129 efficient points across 105 workloads and lengths. The mixed cases contribute 856 of them and reach 51 at a single length.
+[Derivation and limits](BrotliParetoWorkloads.md).
+
+**Next.** Check the executable boundary between directory preparation and repeated queries.
