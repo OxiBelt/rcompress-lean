@@ -2088,3 +2088,17 @@ Each study gives its own model, scope and reproducible checks.
 - [An exact complete scan with one rolling mask array](BrotliRangeWinner.md) proves output equality for the full set of useful periods.
 - [Installation and support-size fallback](BrotliRangeInstall.md) places the size checks before constructing the narrow mask row.
 - [Range-assisted ordinary and Shared decoding](BrotliRangeStreams.md) proves full stream equivalence and the aggregate retained-payload bound.
+
+## Exact charges for support construction
+
+- [Counting queries across every useful period](BrotliRangeDivisors.md) turns the complete page-count sum into a divisor sum.
+- [A rectangle oracle for the divisor sum](BrotliRangeRectangle.md) validates the count by an independent product inequality.
+- [Two-sided logarithmic bounds for page queries](BrotliRangeHarmonic.md) proves the growth rate of all-interval support requests.
+- [Discounts for exact power-of-two units](BrotliRangePowerLoads.md) reindexes the saved lookup count from period order to bit position.
+- [An exact correction by zero bits](BrotliRangeBinary.md) telescopes the cost of all one-read periods using shifts.
+- [Exact support requests including clipped intervals](BrotliRangeLoads.md) derives a closed integer expression for logical mask reads.
+- [Initialization and level traffic](BrotliRangeBill.md) charges every logical support-table request and write.
+- [A sharp eighteen-position threshold](BrotliRangeCrossover.md) proves the full support-traffic comparison under equal charges.
+- [Hoisting length through the ascending scan](BrotliRangeLength.md) removes repeated length requests from the rejection path.
+- [A memory-capped choice of support schedule](BrotliRangePolicy.md) selects an exact minimum in the two-option equal-transfer model.
+- [The support frontier on standard rows](BrotliRangeFrontier.md) compares logical support work and additional mask storage separately by workload.

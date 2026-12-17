@@ -2148,3 +2148,14 @@ import RCompress.Formats.Brotli.Snapshots.Order.AscendingUnits
 import RCompress.Formats.Brotli.Snapshots.Order.RollingScreen
 import RCompress.Formats.Brotli.Snapshots.Order.RangeDecoder
 import RCompress.Formats.Brotli.Snapshots.Order.RangeIntegration
+import RCompress.Formats.Brotli.Snapshots.Order.DivisorEvents
+import RCompress.Formats.Brotli.Snapshots.Order.SummaryArea
+import RCompress.Formats.Brotli.Snapshots.Order.SummaryEnvelope
+import RCompress.Formats.Brotli.Snapshots.Order.PowerDiscounts
+import RCompress.Formats.Brotli.Snapshots.Order.CarryDiscount
+import RCompress.Formats.Brotli.Snapshots.Order.SupportLoads
+import RCompress.Formats.Brotli.Snapshots.Order.SummaryCharges
+import RCompress.Formats.Brotli.Snapshots.Order.TransferThreshold
+import RCompress.Formats.Brotli.Snapshots.Order.RowLength
+import RCompress.Formats.Brotli.Snapshots.Order.SupportPolicy
+import RCompress.Formats.Brotli.Snapshots.Order.SummaryFrontiers

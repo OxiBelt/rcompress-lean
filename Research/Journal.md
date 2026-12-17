@@ -18648,3 +18648,102 @@ A local Linux Lean build measured 2,220,617,616 bytes across 16 affected study e
 lake build
 stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build/bin/DZRankStudy .lake/build/bin/KCOracleStudy .lake/build/bin/KCProfitStudy .lake/build/bin/KCWitnessStudy .lake/build/bin/RangeMasksStudy .lake/build/bin/RangeRowsStudy .lake/build/bin/ScreenOffersStudy .lake/build/bin/ScreenTotalsStudy .lake/build/bin/StairStudy .lake/build/bin/TailLayoutsStudy .lake/build/bin/TailObjectivesStudy .lake/build/bin/TailSearchStudy .lake/build/bin/TailWitnessStudy .lake/build/bin/ZetaSetupStudy | awk '{s+=$1} END{print s}'
 ```
+
+## 288 · Counting queries across every useful period
+
+**Proof.** For M = floor((L−1)/8) useful units, the number of support queries is M plus the sum of floor(M/u) over positive u through M. Empty rows give zero queries.
+
+**Evidence.** For lengths 32,767 and 32,768 the common M is 4,095. Both give 34,707 extra pairs and 38,802 page queries.
+[Derivation and limits](BrotliRangeDivisors.md).
+
+**Next.** Check the sum by independent rectangle counting and bound the cost of a block of denominators.
+
+## 288.01 · A rectangle oracle for the divisor sum
+
+**Proof.** The divisor sum through denominator k counts positive pairs (i,j) with i ≤ k and ij ≤ M. Denominators from q through 2q−1 add at most M for q positive.
+
+**Evidence.** 252 rectangles, including rectangles extending past M, matched the division formula. Each tested bucket met its upper bound.
+[Derivation and limits](BrotliRangeRectangle.md).
+
+**Next.** Obtain both upper and lower order bounds using disjoint dyadic buckets.
+
+## 288.02 · Two-sided logarithmic bounds for page queries
+
+**Proof.** Writing T for queries, 4T is at least M times floor(log₂ M) plus 4M. T is at most M times one plus the bit width of M. For zero periods the convention is Nat.log2 0 = 0.
+
+**Evidence.** All 4,096 supported M values passed. The largest T was 38,802 versus the upper bound 53,235.
+[Derivation and limits](BrotliRangeHarmonic.md).
+
+**Next.** Count the single-read subset exactly to refine the logical traffic model.
+
+## 288.02.1 · Discounts for exact power-of-two units
+
+**Proof.** The number of one-read calls is the sum of floor(M/2^d)+1 over bit positions d below the width of M.
+
+**Evidence.** Fifty boundary cases agreed with direct level tracking. For M = 4,095 the one-read subset has 8,190 queries.
+[Derivation and limits](BrotliRangePowerLoads.md).
+
+**Next.** Eliminate the remaining exponent sum using binary carries.
+
+## 288.02.2 · An exact correction by zero bits
+
+**Proof.** The discount for M useful periods equals 2M plus the count of zero bits below the most significant one. The empty representation contributes zero.
+
+**Evidence.** The digit identity matched every integer through 65,535. Each positive bit-width bucket had one all-ones value with no correction.
+[Derivation and limits](BrotliRangeBinary.md).
+
+**Next.** Combine this identity with the physical query total.
+
+## 288.02.3 · Exact support requests including clipped intervals
+
+**Proof.** Logical interval requests plus the zero-bit correction equal twice the divisor sum. For M = 2^d−1 the correction vanishes. The full count is at most twice M times its bit width.
+
+**Evidence.** Across all 4,096 supported budgets, no mismatch occurred. The peak was 69,414 interval reads at 4,095 useful periods.
+[Derivation and limits](BrotliRangeLoads.md).
+
+**Next.** Charge initialization and every doubling read and write before declaring a crossover.
+
+## 288.03 · Initialization and level traffic
+
+**Proof.** With G groups, d doubling passes and R interval requests, the equal-transfer charge is L + G(3d+1) + R. The direct support pass charges ML original ordinals. Rolling storage uses 2G bytes.
+
+**Evidence.** At length 32,768, the direct reference charged 134,184,960 transfers. The rolling model charged 241,446, including 49,152 writes.
+[Derivation and limits](BrotliRangeBill.md).
+
+**Next.** Determine exactly which lengths favor rolling under equal tariffs.
+
+## 288.03.1 · A sharp eighteen-position threshold
+
+**Proof.** The rolling count is strictly below the direct count exactly at lengths at least 18. Lengths zero and 17 tie. The remaining short inputs favor direct screening.
+
+**Evidence.** For all lengths from zero through 32,768 the test found 16 strict direct wins, two ties and 32,751 rolling wins.
+[Derivation and limits](BrotliRangeCrossover.md).
+
+**Next.** Prevent the representation of a row length from adding a separate input walk per period.
+
+## 288.03.11 · Hoisting length through the ascending scan
+
+**Proof.** Supplying the actual row length once to the fold yields the same complete cursor, mask representation and decision meter. A rejection no longer needs to evaluate the length of the original list.
+
+**Evidence.** The two cursors agreed on all 45 cases including 887 rejected offers in 910 visits.
+[Derivation and limits](BrotliRangeLength.md).
+
+**Next.** Choose between direct and rolling access under a separate scratch grant.
+
+## 288.03.2 · A memory-capped choice of support schedule
+
+**Proof.** The chosen schedule respects the extra mask cap, is no costlier than scanning and is no costlier than the rolling schedule whenever that fits. Every cap preserves the final proposal and counters.
+
+**Evidence.** 77 length and cap combinations included the last byte below the required allocation and the exact payload. Twenty-four selected the rolling path.
+[Derivation and limits](BrotliRangePolicy.md).
+
+**Next.** Measure the tradeoff for each standard dictionary row and across shared caps.
+
+## 288.04 · The support frontier on standard rows
+
+**Proof.** Direct support strictly dominates rolling exactly for positive lengths below 18. Rolling can never strictly dominate direct in both dimensions under the Pareto definition. For larger rows fewer transfers require positive temporary storage.
+
+**Evidence.** A 512-byte reusable allowance reduced aggregate support charges from 2,043,968 to 62,190 on the 21 standard word lengths. Every cap gave the same 1,276-byte retained layout and 200 optimizer calls.
+[Derivation and limits](BrotliRangeFrontier.md).
+
+**Next.** Remove repeated ordinal work after an offer passes by reusing optimizer totals.

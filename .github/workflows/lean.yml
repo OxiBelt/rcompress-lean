@@ -3032,3 +3032,16 @@ jobs:
           .lake/build/bin/RangeRowsStudy MRFold | cmp - Research/Data/MRFold.csv
           .lake/build/bin/RangeRowsStudy MRWrite | cmp - Research/Data/MRWrite.csv
           .lake/build/bin/RangeRowsStudy MRRows | cmp - Research/Data/MRRows.csv
+      - name: Compare CSV outputs from MSPage through MSProfile
+        run: |
+          .lake/build/bin/RangeCountsStudy MSPage | cmp - Research/Data/MSPage.csv
+          .lake/build/bin/RangeCountsStudy MSGrid | cmp - Research/Data/MSGrid.csv
+          .lake/build/bin/RangeCountsStudy MSReduce | cmp - Research/Data/MSReduce.csv
+          .lake/build/bin/RangeCountsStudy MSOne | cmp - Research/Data/MSOne.csv
+          .lake/build/bin/RangeCountsStudy MSShift | cmp - Research/Data/MSShift.csv
+          .lake/build/bin/RangeCountsStudy MSExact | cmp - Research/Data/MSExact.csv
+          .lake/build/bin/RangeCostsStudy MSSetup | cmp - Research/Data/MSSetup.csv
+          .lake/build/bin/RangeCostsStudy MSCross | cmp - Research/Data/MSCross.csv
+          .lake/build/bin/RangeCostsStudy MSHoist | cmp - Research/Data/MSHoist.csv
+          .lake/build/bin/RangeCostsStudy MSPolicy | cmp - Research/Data/MSPolicy.csv
+          .lake/build/bin/RangeCostsStudy MSProfile | cmp - Research/Data/MSProfile.csv
