@@ -3646,3 +3646,35 @@ jobs:
           .lake/build/bin/GrowthMeterStudy OBSession | cmp - Research/Data/OBSession.csv
           .lake/build/bin/GrowthMeterStudy OBView | cmp - Research/Data/OBView.csv
           .lake/build/bin/OBTrialsStudy | cmp - Research/Data/OBTrials.csv
+      - name: Compare CSV outputs from OCCount through OCWitness
+        run: |
+          .lake/build/bin/CompactRingStudy OCCount | cmp - Research/Data/OCCount.csv
+          .lake/build/bin/CompactRingStudy OCSeek | cmp - Research/Data/OCSeek.csv
+          .lake/build/bin/CompactRingStudy OCLoc | cmp - Research/Data/OCLoc.csv
+          .lake/build/bin/CompactRingStudy OCWipe | cmp - Research/Data/OCWipe.csv
+          .lake/build/bin/CompactRingStudy OCSplit | cmp - Research/Data/OCSplit.csv
+          .lake/build/bin/CompactRingStudy OCArray | cmp - Research/Data/OCArray.csv
+          .lake/build/bin/CompactRingStudy OCBound | cmp - Research/Data/OCBound.csv
+          .lake/build/bin/CompactRingStudy OCBatch | cmp - Research/Data/OCBatch.csv
+          .lake/build/bin/CompactReaderStudy OCPrice | cmp - Research/Data/OCPrice.csv
+          .lake/build/bin/CompactReaderStudy OCTotal | cmp - Research/Data/OCTotal.csv
+          .lake/build/bin/CompactReaderStudy OCDrain | cmp - Research/Data/OCDrain.csv
+          .lake/build/bin/CompactReaderStudy OCFlow | cmp - Research/Data/OCFlow.csv
+          .lake/build/bin/CompactReaderStudy OCRecord | cmp - Research/Data/OCRecord.csv
+          .lake/build/bin/CompactReaderStudy OCDelta | cmp - Research/Data/OCDelta.csv
+          .lake/build/bin/CompactReaderStudy OCDecode | cmp - Research/Data/OCDecode.csv
+          .lake/build/bin/CompactReaderStudy OCWitness | cmp - Research/Data/OCWitness.csv
+      - name: Compare CSV outputs from OCShape through ODCorpusStudy
+        run: |
+          .lake/build/bin/CompactCodecStudy OCShape | cmp - Research/Data/OCShape.csv
+          .lake/build/bin/CompactCodecStudy OCSharp | cmp - Research/Data/OCSharp.csv
+          .lake/build/bin/CompactCodecStudy OCOnly | cmp - Research/Data/OCOnly.csv
+          .lake/build/bin/CompactCodecStudy OCZstd | cmp - Research/Data/OCZstd.csv
+          .lake/build/bin/CompactCodecStudy OCFrames | cmp - Research/Data/OCFrames.csv
+          .lake/build/bin/CompactCodecStudy OCPacket | cmp - Research/Data/OCPacket.csv
+          .lake/build/bin/CompactCodecStudy OCInflate | cmp - Research/Data/OCInflate.csv
+          .lake/build/bin/CompactCodecStudy OCWrap | cmp - Research/Data/OCWrap.csv
+          .lake/build/bin/CompactSurveyStudy ODBatch | cmp - Research/Data/ODBatch.csv
+          .lake/build/bin/CompactSurveyStudy ODMeasure | cmp - Research/Data/ODMeasure.csv
+          .lake/build/bin/CompactSurveyStudy ODSource | cmp - Research/Data/ODSource.csv
+          .lake/build/bin/ODCorpusStudy | cmp - Research/Data/ODCorpus.csv

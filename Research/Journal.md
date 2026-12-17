@@ -23393,3 +23393,255 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationEventCorpus.md).
 
 **Next.** Eliminate stable-ring updates that a large packet overwrites before the next read.
+
+## 317 · Separate cursor motion from ring occupancy
+
+**Proof.** Loads preserve capacity. Equal initial cells and cursor give equal final cells and cursor for every pair of occupancy counts. A nonempty load restores both index bounds.
+
+**Evidence.** The 1,620 checks included 1,260 nonempty updates and deliberately malformed metadata.
+[Derivation and limits](ReservationCompactCount.md).
+
+**Next.** Advance the cursor over an omitted input prefix in constant arithmetic work.
+
+## 317.01 · Advance past dead writes without loading their bytes
+
+**Proof.** The arithmetic jump agrees with the cursor of every nonempty discarded prefix, including capacity zero and initially out-of-range positions.
+
+**Evidence.** All 462 jumps matched scalar replay. The fixture includes 204 initial out-of-range positions.
+[Derivation and limits](ReservationCompactCursor.md).
+
+**Next.** Relate physical array indices to the ring's semantic lookup distances.
+
+## 317.02 · Recover every physical slot through backward lookups
+
+**Proof.** Every valid index denotes a positive backward distance through capacity. With identical cursors and full logical histories the concrete arrays agree.
+
+**Evidence.** The 87,082 address probes covered every slot of 516 cursor configurations. Writing one byte less than a full ring left a difference in every configuration.
+[Derivation and limits](ReservationCompactIndex.md).
+
+**Next.** Prove that the payload erases all pre-existing storage when long enough.
+
+## 317.03 · Prove erasure of old contents and occupancy
+
+**Proof.** At equal capacity and cursor, loading at least one capacity of bytes gives exactly equal rings from arbitrary valid occupancies and cell contents.
+
+**Evidence.** All 297 replacements agreed. For the 243 cases with capacity above one, changing the starting position changed the final cursor.
+[Derivation and limits](ReservationCompactFull.md).
+
+**Next.** Combine the cursor jump and full overwrite.
+
+## 317.04 · Drop exactly the overwritten input prefix
+
+**Proof.** For every ring and list, jump over any nonempty prefix followed by at least one capacity of data. Loading the suffix gives the same ring as loading the whole input.
+
+**Evidence.** All 1,600 results agreed. Directly dropping bytes without advancing the cursor disagreed in 608 cases.
+[Derivation and limits](ReservationCompactErase.md).
+
+**Next.** Replace list slicing with the array fold start parameter.
+
+## 317.05 · Start an array fold at the first surviving byte
+
+**Proof.** The range fold equals the complete ring fold for every input and initial state. Dropping the first byte without a cursor jump fails on three bytes and two cells.
+
+**Evidence.** All 224 physical updates and 224 continuations agreed, including lengths up to 196,567 bytes.
+[Derivation and limits](ReservationCompactArray.md).
+
+**Next.** Establish a matching worst-case write lower bound.
+
+## 317.06 · Attain the sharp single-cell write bound
+
+**Proof.** The shortened trace has exactly min(n,w) indices and covers all changed cells. On an initially zero ring loaded with n ones, every valid result must change at least min(n,w) cells.
+
+**Evidence.** All 70 witnesses attained the bound, with 6,010 changed cells across the grid.
+[Derivation and limits](ReservationCompactOptimal.md).
+
+**Next.** Apply this update to the stable-capacity branch of batch delivery.
+
+## 317.07 · Replace the stable batch update under exact equality
+
+**Proof.** Transfer, release and push equal the previous functions. Folding the new push preserves the scheduled suffix and billing invariant.
+
+**Evidence.** Across 270 transfers carrying 5,404,836 bytes, all states agreed. There were 87 growth events and 114 shortened stable transfers.
+[Derivation and limits](ReservationCompactBatch.md).
+
+**Next.** Price the two branches separately.
+
+## 317.08 · Price a clipped transfer exactly
+
+**Proof.** For a valid staged transfer, requests equal the smaller of the old request count and new capacity. Adding the stable overflow back recovers the original charge.
+
+**Evidence.** All 297 transfers satisfied the accounting identity, with 119 strict improvements.
+[Derivation and limits](ReservationCompactRequests.md).
+
+**Next.** Bound cumulative traffic at arbitrary packet cuts.
+
+## 317.09 · Bound cumulative requests by clipped volume
+
+**Proof.** For any packet list the two recorded counts sum to the original requests. New requests are bounded by both the number of packets times capacity and the sum of new slots and capped packet lengths.
+
+**Evidence.** Across 126 cases the exact total identity and both bounds held. Seven 131,072-byte packets at 32,768 cells fell from 819,200 to 229,376 requests.
+[Derivation and limits](ReservationCompactVolume.md).
+
+**Next.** Apply the exact state equality to rolling Brotli.
+
+## 317.1 · Substitute shortened transfers at live Brotli boundaries
+
+**Proof.** The compact delivery transition equals the original transition on arbitrary states. The lifted drain returns the same complete flow.
+
+**Evidence.** The 360 delivery checks covered 63 stable oversize transfers, with 72 complete stream recoveries.
+[Derivation and limits](ReservationCompactDelivery.md).
+
+**Next.** Test future copies that refer to the oldest surviving byte.
+
+## 317.11 · Consume a shortened ring from the oldest live byte
+
+**Proof.** The new send equals the original transition and the consumer law holds for every byte projection respecting concatenation.
+
+**Evidence.** The 135 exact recoveries, 135 shortages and 135 trailing-byte checks passed on full-distance echoes after raw replacements.
+[Derivation and limits](ReservationCompactReentry.md).
+
+**Next.** Connect measured history traffic to the optimized operation.
+
+## 317.12 · Predict the shortened reader's actual writes
+
+**Proof.** The cost of the executable range fold or growth destination equals the original charge with writes capped at the new held capacity.
+
+**Evidence.** All 180 prices agreed with direct counting, including 135 live updates.
+[Derivation and limits](ReservationCompactBill.md).
+
+**Next.** Recover whole-stream savings from previously collected measurements.
+
+## 317.13 · Translate observed excess into an exact saving
+
+**Proof.** Adding the sum of stable overflow lengths to shortened requests yields the original recorded write count for every stream, including failures.
+
+**Evidence.** The 135 controls gave 12 strict changes and 35,916 skipped requests in aggregate.
+[Derivation and limits](ReservationCompactDifference.md).
+
+**Next.** Transport the decoder contracts through the full ordinary and shared APIs.
+
+## 317.14 · Recover full ordinary and Shared Brotli streams
+
+**Proof.** The decoder equals the full reference for arbitrary context, sources, extension flag, credit and packets. The serialized shared reader equals the independent shared interface.
+
+**Evidence.** The 516 all-cut recoveries agreed, with 516 refusals each for short credit and extra data.
+[Derivation and limits](ReservationCompactRecovery.md).
+
+**Next.** Construct a parameterized family of legal wires with forced stable overflows.
+
+## 317.15 · Produce legal streams with arbitrary nonterminal packet size
+
+**Proof.** For every legal ordinary window, positive first prefix and arbitrary second bytes, the three packets decode to the concatenated data at sufficient credit.
+
+**Evidence.** All 54 runs finished with the expected packet output sizes, including 65,537- and 131,073-byte second inputs.
+[Derivation and limits](ReservationCompactWire.md).
+
+**Next.** Prove the exact event sequence independently of the chosen strategy.
+
+## 317.16 · Prove the three delivery events from the wire
+
+**Proof.** The first event delivers one window. The second delivers the arbitrary next length. The last delivers nothing, has six unread bits and accepts.
+
+**Evidence.** All 324 event records agreed across 108 complete runs.
+[Derivation and limits](ReservationCompactEvents.md).
+
+**Next.** Derive a sharp cost gap and exhibit it on accepted ordinary files.
+
+## 317.17 · Exhibit an unbounded additive history-write gap
+
+**Proof.** At window w and second delivery length n, the earlier reader makes w+n requests. The shortened reader makes w+min(w,n) with one allocation and peak w in both cases.
+
+**Evidence.** Each of 24 complete checks agreed. The largest produced 264,160 bytes and made 2,016 shortened requests.
+[Derivation and limits](ReservationCompactGap.md).
+
+**Next.** Determine when the improvement is possible under an arbitrary schedule.
+
+## 317.18 · Characterize exactly when a stable suffix helps
+
+**Proof.** Strict improvement is equivalent to starting at final capacity and receiving more than that capacity in one transfer.
+
+**Evidence.** The 1,701 probes covered 466 growth steps, 342 states with spare cells and 372 strict changes.
+[Derivation and limits](ReservationCompactTrigger.md).
+
+**Next.** Apply the criterion to the maximum output of one Zstandard block.
+
+## 317.19 · Prove the one-write Zstandard limit
+
+**Proof.** The gain is at most one request per transferred block. Positive gain requires strict reach, empty dictionary, positive window at most 131,072, a window-sized output and an already allocated window minus one.
+
+**Evidence.** Of 216 block cases, 15 saved one request each. The others saved zero.
+[Derivation and limits](ReservationCompactZstd.md).
+
+**Next.** Keep the exact decoder refinement available while assigning a low optimization priority.
+
+## 317.2 · Preserve full Zstandard series decoding
+
+**Proof.** The complete decoder equals the reference for all byte lists, policies, strategies and credits.
+
+**Evidence.** All 21 external recoveries, 18 shortages, 21 damaged checksums and 21 joined-series trials passed.
+[Derivation and limits](ReservationCompactFrames.md).
+
+**Next.** Check DEFLATE, where the delivery unit is a token group.
+
+## 317.21 · Locate the DEFLATE token-count threshold
+
+**Proof.** A group of at most b tokens can produce at most 258b bytes for b positive. At 32,768 cells a preference through 127 tokens cannot help. The bound adjusts for smaller zlib windows.
+
+**Evidence.** All 144 initialized-history checks reached the predicted maximum with repeated distance-one length-258 copies.
+[Derivation and limits](ReservationCompactTokens.md).
+
+**Next.** Exercise real compressed streams on both sides of the threshold.
+
+## 317.22 · Decode full DEFLATE streams with shortened transfers
+
+**Proof.** Expansion agrees with the scalar token interpreter. Parameterized parsing equals the reference and complete inflation rejects surplus bytes.
+
+**Evidence.** All 15 dynamic recoveries, 15 short-credit refusals, 15 preserved suffixes and 15 surplus refusals passed.
+[Derivation and limits](ReservationCompactInflate.md).
+
+**Next.** Propagate the same parse function through both wrapper families.
+
+## 317.23 · Preserve gzip and zlib around the compact DEFLATE reader
+
+**Proof.** The gzip member and concatenation readers and the dictionary-aware zlib readers equal their reference functions, with the existing bounded acceptance relations.
+
+**Evidence.** The external control grid passed 180 recoveries, 96 shortages, 120 damaged trailers, 60 concatenations and 120 suffix checks.
+[Derivation and limits](ReservationCompactWrappers.md).
+
+**Next.** Review the scope ledger and summarize implementation priorities and remaining caveats.
+
+## 317.24 · Price a DEFLATE transfer without materializing alternate output
+
+**Proof.** A successful nonterminal token group preserves the invariant and supplies exactly the predicted row, including both write charges.
+
+**Evidence.** Of 288 attempts, 216 succeeded and matched their prediction. The others lacked valid initial history.
+[Derivation and limits](ReservationTokenInvoice.md).
+
+**Next.** Lift the price to arbitrary group lists without pricing an omitted final update.
+
+## 317.25 · Simulate all nonterminal DEFLATE transfers
+
+**Proof.** Instrumented decoding equals ordinary grouped decoding with a predicted log attached on success. A list of b groups gives max(0,b−1) records.
+
+**Evidence.** All 216 cases agreed. There were 108 successes and 108 refusals across three windows.
+[Derivation and limits](ReservationTokenMeasurements.md).
+
+**Next.** Substitute strategies and grouping widths on a successful parse.
+
+## 317.26 · Reuse a successful DEFLATE parse across the entire settings grid
+
+**Proof.** A successful empty-history report licenses a different batch width and policy over the same tokens, yielding identical bytes and the predicted trace. Whole-file projection equals the strict inflate function.
+
+**Evidence.** Ninety alternate reports matched on the five external raw controls. The 72 lower-credit checks all refused.
+[Derivation and limits](ReservationTokenReport.md).
+
+**Next.** Test the complete Canterbury streams to see whether the synthetic opportunities recur.
+
+## 317.27 · Qualify compact decoding and count useful DEFLATE transfers
+
+**Proof.** The measured replay theorem preserves acceptance, exact output and the original-minus-shortened charge identity. Substitution applies to all successful empty-history token lists.
+
+**Evidence.** All 209 vector decodes matched 50,616,640 output bytes counting repeated workloads. Of 1,386 projected DEFLATE configurations, only 36 saved writes.
+[Derivation and limits](ReservationTransferCorpus.md).
+
+**Next.** Keep the shortened operation as a targeted candidate and use recorded distributions to design independent port experiments.

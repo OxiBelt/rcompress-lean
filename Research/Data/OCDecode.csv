@@ -1,0 +1,5 @@
+mode,output,wire,checks,correct,short,invalid
+stored,129,133,402,402,402,402
+word,6,10,33,33,33,33
+cross,7,15,48,48,48,48
+prefix,67,10,33,33,33,33

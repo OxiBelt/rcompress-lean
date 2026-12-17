@@ -2698,3 +2698,34 @@ Each study gives its own model, scope and reproducible checks.
 - [Record output and allocation charges in one pass](ReservationEventMeter.md) proves the instrument cannot alter the returned output or projected log.
 - [Certify the per-workload menu from one accepted meter run](ReservationEventMenus.md) connects the observable recording's success to the credit and policy substitution theorems.
 - [When output credit changes the preferred Brotli schedule](ReservationEventCorpus.md) compares separately certified allocation frontiers on complete Canterbury workloads.
+
+## Avoiding overwritten history writes
+
+- [Separate cursor motion from ring occupancy](ReservationCompactCount.md) proves which parts of a ring update depend on prior occupancy.
+- [Advance past dead writes without loading their bytes](ReservationCompactCursor.md) jumps to the correct write address using the discarded length.
+- [Recover every physical slot through backward lookups](ReservationCompactIndex.md) proves cell-array equality from a full history and a shared cursor.
+- [Prove erasure of old contents and occupancy](ReservationCompactFull.md) identifies precisely what a complete cyclic overwrite forgets.
+- [Drop exactly the overwritten input prefix](ReservationCompactErase.md) proves physical equality between a shortened list update and full replay.
+- [Start an array fold at the first surviving byte](ReservationCompactArray.md) implements the physical update without building a suffix array.
+- [Attain the sharp single-cell write bound](ReservationCompactOptimal.md) proves an optimal worst-case request count for a fixed mutable array.
+- [Replace the stable batch update under exact equality](ReservationCompactBatch.md) preserves slot allocation, controller state and the complete ring representation.
+- [Price a clipped transfer exactly](ReservationCompactRequests.md) identifies the saving and the cost components that cannot change.
+- [Bound cumulative requests by clipped volume](ReservationCompactVolume.md) limits a sequence of transfers even if the input contains very large packets.
+- [Substitute shortened transfers at live Brotli boundaries](ReservationCompactDelivery.md) preserves terminal retirement and each active parser variant.
+- [Consume a shortened ring from the oldest live byte](ReservationCompactReentry.md) preserves every output consumer across later copies and arbitrary packetization.
+- [Predict the shortened reader's actual writes](ReservationCompactBill.md) derives the new per-event bill using only the previous price.
+- [Translate observed excess into an exact saving](ReservationCompactDifference.md) ties the measured excess column to the difference between two executable readers.
+- [Recover full ordinary and Shared Brotli streams](ReservationCompactRecovery.md) proves complete decoding and dictionary recovery under the shorter update.
+- [Produce legal streams with arbitrary nonterminal packet size](ReservationCompactWire.md) constructs a family with a fixed positive first payload, a free second payload and a terminal marker.
+- [Prove the three delivery events from the wire](ReservationCompactEvents.md) fixes the first payload at the actual window size.
+- [Exhibit an unbounded additive history-write gap](ReservationCompactGap.md) gives an accepted-file witness for every number of skipped writes.
+- [Characterize exactly when a stable suffix helps](ReservationCompactTrigger.md) removes the need to forecast a new reservation to test eligibility.
+- [Prove the one-write Zstandard limit](ReservationCompactZstd.md) rules out material savings from this change for ordinary per-block Zstandard delivery.
+- [Preserve full Zstandard series decoding](ReservationCompactFrames.md) applies the exact update to every nonterminal output of the frame reader.
+- [Locate the DEFLATE token-count threshold](ReservationCompactTokens.md) gives a workload-specific necessary bound for compact delivery.
+- [Decode full DEFLATE streams with shortened transfers](ReservationCompactInflate.md) substitutes the physical update beneath grouped expansion and the suffix-preserving parser.
+- [Preserve gzip and zlib around the compact DEFLATE reader](ReservationCompactWrappers.md) keeps wrapper validation and suffix contracts unchanged.
+- [Price a DEFLATE transfer without materializing alternate output](ReservationTokenInvoice.md) recovers output length and both physical capacities from the token sizes and prior position.
+- [Simulate all nonterminal DEFLATE transfers](ReservationTokenMeasurements.md) relates the list of actual transfer records to a length-only forecast.
+- [Reuse a successful DEFLATE parse across the entire settings grid](ReservationTokenReport.md) separates token legality from the choice of schedule and delivery width.
+- [Qualify compact decoding and count useful DEFLATE transfers](ReservationTransferCorpus.md) checks all five codec families and keeps each workload's schedule frontier.

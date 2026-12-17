@@ -1,0 +1,5 @@
+# Attain the sharp single-cell write bound
+
+[CompactWork](../RCompress/Algorithms/Reservation/CompactWork.lean) defines coverage independently of the implementation. At an index absent from the write list the old and new byte must agree. Repetitions and no-op writes are allowed. For the upper bound, a trace names each visited cursor and leaves every omitted cell unchanged. For the lower bound, each valid backward distance must read one instead of zero. The inverse distance map shows these obligations require distinct indices even if the final cursor is freely chosen.
+
+The lower bound counts named single-cell changes to the same storage. It does not constrain page remapping, replacement by a borrowed view, vector instruction count, cursor bookkeeping or the time to produce a packet. A special input can require fewer changes. [OCBoundStudy](../Experiments/OCBoundStudy.lean) compares the worst case with a zero payload in [OCBound](Data/OCBound.csv). Reproduce with `lake exe CompactRingStudy OCBound | cmp - Research/Data/OCBound.csv`.
