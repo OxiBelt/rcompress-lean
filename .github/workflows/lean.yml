@@ -2950,3 +2950,11 @@ jobs:
           .lake/build/bin/LabelLookupStudy MLFront | cmp - Research/Data/MLFront.csv
           .lake/build/bin/LabelLookupStudy MLSuite | cmp - Research/Data/MLSuite.csv
           .lake/build/bin/LabelLookupStudy MLData | cmp - Research/Data/MLData.csv
+      - name: Compare CSV outputs from MMSet through MMLimit
+        run: |
+          .lake/build/bin/OrderGridStudy MMSet | cmp - Research/Data/MMSet.csv
+          .lake/build/bin/OrderGridStudy MMReduce | cmp - Research/Data/MMReduce.csv
+          .lake/build/bin/OrderGridStudy MMScore | cmp - Research/Data/MMScore.csv
+          .lake/build/bin/OrderGridStudy MMOptimal | cmp - Research/Data/MMOptimal.csv
+          .lake/build/bin/OrderGridStudy MMGrid | cmp - Research/Data/MMGrid.csv
+          .lake/build/bin/OrderGridStudy MMLimit | cmp - Research/Data/MMLimit.csv

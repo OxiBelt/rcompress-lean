@@ -1963,3 +1963,12 @@ Each study gives its own model, scope and reproducible checks.
 - [The access cost of smaller directories](BrotliLabelEndpointFrontier.md) compares each selected representation under four workload objectives.
 - [Complete decoding with the endpoint cache](BrotliLabelEndpointDecoder.md) extends the guard and decoder invariants to the selected cumulative directory.
 - [Lookup spans of the retained-space winners](BrotliLabelLookupBudget.md) derives an absolute byte bound and preserves the storage-versus-traffic tradeoff.
+
+## Optimizing the label order over all permutations
+
+- [An order-independent prefix address](BrotliOrderMasks.md) represents any subset of original labels by its exact bit mask.
+- [Removing a final label by address](BrotliOrderPredecessors.md) orders the dynamic program so every dependency is already available.
+- [A set reward on every nonempty prefix](BrotliOrderPrefixReward.md) defines an independent objective and an equivalent recursive orientation.
+- [An optimal order from optimal predecessors](BrotliOrderExtension.md) proves the Bellman step for an arbitrary set reward.
+- [A complete optimizer indexed by subset](BrotliOrderGrid.md) executes the recurrence with one forward array pass.
+- [Exact work for the subset grid](BrotliOrderVolume.md) counts candidate moves separately from subset construction and witness expansion.

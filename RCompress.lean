@@ -2043,3 +2043,9 @@ import RCompress.Formats.Brotli.Snapshots.Pages.EndpointSelection
 import RCompress.Formats.Brotli.Snapshots.Pages.EndpointFrontier
 import RCompress.Formats.Brotli.Snapshots.Pages.EndpointDecoder
 import RCompress.Formats.Brotli.Snapshots.Pages.LayoutStudy
+import RCompress.Formats.Brotli.Snapshots.Order.OrdinalSet
+import RCompress.Formats.Brotli.Snapshots.Order.EarlierSubset
+import RCompress.Formats.Brotli.Snapshots.Order.AdditiveObjective
+import RCompress.Formats.Brotli.Snapshots.Order.OptimalExtension
+import RCompress.Formats.Brotli.Snapshots.Order.SubsetOrders
+import RCompress.Formats.Brotli.Snapshots.Order.SubsetBounds

@@ -17701,3 +17701,57 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliLabelLookupBudget.md).
 
 **Next.** Optimize ordering beyond simple frequency counts and preserve counterexamples to each shortcut.
+
+## 281 · An order-independent prefix address
+
+**Proof.** Two permutations have the same key. Every mask below 2ⁿ decodes to a duplicate-free list of positions below n and round trips. The bitwise containment test is equivalent to list inclusion.
+
+**Evidence.** The test checked every one of 131,071 masks across the alphabet sizes zero through sixteen and ran 655,355 containment queries.
+[Derivation and limits](BrotliOrderMasks.md).
+
+**Next.** Connect every possible last label to a strictly smaller table index.
+
+## 281.01 · Removing a final label by address
+
+**Proof.** Clearing a present position decreases the numerical mask and erases exactly that position from the canonical list. Adding the label back preserves the original set and every permutation has a corresponding decomposition.
+
+**Evidence.** The campaign checked 983,041 removals. All 524,288 transitions in the sixteen-label problem reached an earlier cell.
+[Derivation and limits](BrotliOrderPredecessors.md).
+
+**Next.** Relate the final-label decomposition to the sum of prefix rewards.
+
+## 281.02 · A set reward on every nonempty prefix
+
+**Proof.** Summing rewards over all nonempty prefixes of the forward order equals scoring suffix sets in reverse order. Removing the latest label removes exactly one reward.
+
+**Evidence.** Reversing 4,352 orders under different price functions changed 3,812 objective values despite preserving the final set. The two orientations of the specification agreed.
+[Derivation and limits](BrotliOrderPrefixReward.md).
+
+**Next.** Prove that only one optimum per predecessor set is needed.
+
+## 281.03 · An optimal order from optimal predecessors
+
+**Proof.** Comparing predecessor scores and adding one common terminal reward constructs an optimal extension. Every competitor is covered by its last label. The empty set has the empty order and score zero.
+
+**Evidence.** Across 128 profiles the one-step selection agreed with 94,624 independently priced full orders. Ties occurred in 36 profiles.
+[Derivation and limits](BrotliOrderExtension.md).
+
+**Next.** Store every predecessor at its mask index and prove the array fill invariant.
+
+## 281.04 · A complete optimizer indexed by subset
+
+**Proof.** At every numerical mask the stored witness is a permutation of the active labels, its score equals the independent objective and no other permutation has a higher score. The top mask solves all n labels.
+
+**Evidence.** The 2,044 tested table cells matched 502,692 complete orders through eight labels, including the empty table entry.
+[Derivation and limits](BrotliOrderGrid.md).
+
+**Next.** Bound the work needed to produce the grid and the storage required to expose all orders.
+
+## 281.05 · Exact work for the subset grid
+
+**Proof.** The grid has 2ⁿ cells and exactly n·2ⁿ/2 candidate extensions. Explicit expansion of every stored witness has that same number of label positions.
+
+**Evidence.** At fifteen labels, 32,768 cells expose 245,760 alternatives. At sixteen labels the counts are 65,536 and 524,288.
+[Derivation and limits](BrotliOrderVolume.md).
+
+**Next.** Reconstruct the winning sequence from one recorded label per nonempty subset.
