@@ -20198,3 +20198,165 @@ and all callers use the unchanged interface. The observation concerns
 Lean's generated code and does not measure a native codec.
 
 See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during-a-point-update).
+
+## 297 · Distinguish source format from numeric identity
+
+**Proof.** Each accepted source denotes a unique dictionary with a 32-bit ID. The zero-labelled raw case agrees with the ordinary raw reader. Every formatted ID is nonzero.
+
+**Evidence.** All 200 combinations of length, label and prefix agree with the declared source mode. Of 108 accepted raw cases, 54 begin with the formatted magic.
+[Derivation and limits](ZstdCatalogueFiles.md).
+
+**Next.** Separate the public distribution interpretations and private use.
+
+## 297.01 · Explicit policies for reserved dictionary identifiers
+
+**Proof.** Exact-source approval implements the independent authorization relation. Two sources approved for the same reserved label by one assignment must be identical.
+
+**Evidence.** Thirteen boundary IDs include seven nonzero reserved values. The assigned profile rejects absent or changed sources for all seven.
+[Derivation and limits](ZstdCatalogueProfiles.md).
+
+**Next.** Enforce both the external lookup slot and the internal source identity.
+
+## 297.02 · Bind every entry before it can be selected
+
+**Proof.** A successful entry has exactly the specified binding, with both labels in range. Reserved public entries are tied to the caller's associated source even when installed at slot zero.
+
+**Evidence.** Of 102 combinations, 18 succeed. The other outcomes comprise 46 malformed sources, 20 mismatched slots and 18 policy refusals.
+[Derivation and limits](ZstdCatalogueBinding.md).
+
+**Next.** Reject ambiguous manifests and retain the first setup error.
+
+## 297.03 · Validate the whole dictionary manifest
+
+**Proof.** Compilation succeeds exactly for duplicate-free manifests whose entries all have valid bindings. Installation onto an existing tree also requires disjoint slots.
+
+**Evidence.** Of 2,187 ordered triples, 84 compile. The failure categories include 304 duplicates and all three entry validation errors.
+[Derivation and limits](ZstdCatalogueManifest.md).
+
+**Next.** Prove exact map contents and size, including the disjoint extension case.
+
+## 297.04 · Prove exact lookup contents after installation
+
+**Proof.** Successful extension retains all old bindings, adds exactly the new ones and increases size by the entry count. A fresh installation therefore has one node per manifest entry.
+
+**Evidence.** The 20,760 lookups include 12,288 hits and 8,472 misses. All agree with a linear manifest search.
+[Derivation and limits](ZstdCatalogueContents.md).
+
+**Next.** Define omitted and explicit dictionary selection without conflating misses.
+
+## 297.05 · Default selection without fallback on a named miss
+
+**Proof.** Only a missing zero slot yields the built-in empty dictionary. Valid manifests determine one result at each key where resolution succeeds.
+
+**Evidence.** The 48 cases separate absent defaults, raw defaults, named defaults and explicit entries sharing a dictionary number.
+[Derivation and limits](ZstdCatalogueSelection.md).
+
+**Next.** Install the validated table as an ordinary decoder policy.
+
+## 297.06 · Bridge validated manifests to the existing decoder
+
+**Proof.** For every successfully compiled manifest the existing dictionary chooser equals the independent lookup and realizes exactly the source relation.
+
+**Evidence.** The 162 cases cover ID zero, both reserved ranges, missing and permitted-but-unavailable sources.
+[Derivation and limits](ZstdCatalogueSettings.md).
+
+**Next.** Make the default and nonzero cases individually usable in later frame proofs.
+
+## 297.07 · Characterize selection of real formatted defaults
+
+**Proof.** The default case uses its explicit valid source if present. The nonzero case needs both a matching source and a matching ID. The strict profile excludes reserved default sources.
+
+**Evidence.** The 162 configurations admit 78 formatted dictionary selections and reject mismatched or unapproved entries.
+[Derivation and limits](ZstdCatalogueDefault.md).
+
+**Next.** Prove order independence after all entries are validated.
+
+## 297.08 · Reordering a valid catalogue preserves every policy consumer
+
+**Proof.** Validity is permutation invariant. Successful reorderings agree on every lookup, the full installed policy and map cardinality.
+
+**Evidence.** The 552 rotations and reversals preserve 47,648 lookup outcomes. Two invalid entries demonstrate that the first setup failure can change.
+[Derivation and limits](ZstdCatalogueOrder.md).
+
+**Next.** Exploit the validation invariant to avoid rechecking an approved hit.
+
+## 297.09 · Avoid repeated policy work on validated hits
+
+**Proof.** Every installed hit can return its dictionary immediately. A miss still distinguishes reserved from missing. The wrong-ID diagnostic is unreachable for a validated table.
+
+**Evidence.** Across 720 queries there are 225 successes, 239 missing IDs and 256 reserved IDs. Only the 495 misses need a permission decision on this path.
+[Derivation and limits](ZstdCatalogueFault.md).
+
+**Next.** Prevent a consumer from switching the policy after validation.
+
+## 297.09.1 · Keep a prepared table tied to its validation contract
+
+**Proof.** A store can be provisioned exactly for a valid manifest. Each store includes a proof that some manifest compiled into it under the same contract. Its selection function agrees extensionally with the original report chooser.
+
+**Evidence.** Of 108 installations 88 open and select successfully. Twenty strict cases refuse reserved IDs. Another 20 assigned cases reject mutated replacements.
+[Derivation and limits](ZstdCatalogueValidated.md).
+
+**Next.** Lift source selection to frame interpretation.
+
+## 297.1 · Require a manifest witness for every decoded frame
+
+**Proof.** A standard frame can deliver output only under the configured window, an independent source witness, an actual block decoding, the content-size predicate and any checksum obligation. A missing named slot cannot be guessed.
+
+**Evidence.** The 540 semantic frame tests have 72 successes and 240 missing-source cases within the window bound.
+[Derivation and limits](ZstdCatalogueFrame.md).
+
+**Next.** Lift the relation to grammar-constrained byte streams.
+
+## 297.11 · Resolve complete and packetized frame series
+
+**Proof.** The setup-and-read function succeeds exactly on a valid manifest and a nonempty accepted series within cumulative credit. All packetizations of a file agree.
+
+**Evidence.** Of 1,180 two-piece splits with empty packets, 760 have all sources available and pass at full credit. None passes one byte short.
+[Derivation and limits](ZstdCatalogueSeries.md).
+
+**Next.** Substitute the validated lookup into the diagnostic byte-step decoder.
+
+## 297.11.1 · Use the lookup-first path at frame opening
+
+**Proof.** Opening, mode dispatch and cursor steps are equal to the reference diagnostic functions, including on partial or incompatible states.
+
+**Evidence.** The 84 configurations exercise window priority and selection over implicit, known, missing and reserved IDs.
+[Derivation and limits](ZstdCatalogueByte.md).
+
+**Next.** Propagate equality across complete packet streams.
+
+## 297.12 · Preserve all file results and numeric fault details
+
+**Proof.** The store's report equals the existing packet report for every file and every split. Success coincides with the manifest grammar and output bound.
+
+**Evidence.** All 2,945 comparisons agree. The controls include short and altered checksums, insufficient grants, malformed headers and two kinds of dictionary rejection.
+[Derivation and limits](ZstdCatalogueDiagnostics.md).
+
+**Next.** Exercise actual compressed blocks requiring the supplied dictionary tables.
+
+## 297.13 · Run repeated entropy tables from named dictionaries
+
+**Proof.** For the dictionary echo construction, a listed formatted source with the required embedded ID yields the chosen periodic output at every split exactly when the output fits the grant.
+
+**Evidence.** Both repeat rules pass all 1,848 split cases at exact credit. All 1,848 one-byte-short controls report exhaustion.
+[Derivation and limits](ZstdCatalogueEcho.md).
+
+**Next.** Show why checking only the integer ID would be insufficient.
+
+## 297.14 · Reject changed bytes under an exact source assignment
+
+**Proof.** For a reserved assigned echo source at the same number and distance, replacing its data is provisionable exactly when the content is unchanged.
+
+**Evidence.** Of 500 ordered byte pairs, 100 identical cases pass and 400 changes are refused. Each changed local arrangement yields different output from the same frame bytes.
+[Derivation and limits](ZstdCatalogueAssignment.md).
+
+**Next.** Check the generated files with an independent decoder and compose mixed streams.
+
+## 297.15 · Cross-check named frames and compose independently loaded dictionaries
+
+**Proof.** Two nonempty accepted streams under one validated catalogue compose. Their concatenation produces the concatenated output exactly when cumulative credit covers it, for every partition.
+
+**Evidence.** Lean checks 192 dictionary-dependent pairs under one-byte delivery. Zstandard CLI 1.5.7 independently matches all 192 first-frame outputs byte for byte.
+[Derivation and limits](ZstdCatalogueVectors.md).
+
+**Next.** Investigate reducing per-frame ID overhead while preserving the receiver's actual source selection.

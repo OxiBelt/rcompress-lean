@@ -1,0 +1,5 @@
+# Validate the whole dictionary manifest
+
+[CatalogueValidity](../RCompress/Formats/Zstd/Catalogue/CatalogueValidity.lean) tail-recursively inserts each newly validated source into an ordered map. Check for a duplicate before parsing its bytes. This research interface refuses duplicate keys even for identical payloads. It does not imply that two separate applications must share one global assignment. A failed installation never returns a partially populated book.
+
+[NHSetupStudy](../Experiments/NHSetupStudy.lean) compares success against the conjunction of independent entry checks and distinct slot count in [NHSetup](Data/NHSetup.csv). The population deliberately includes malformed and mismatched rows. The strict sample has too few different permitted slots for a successful triple. Later tests include valid strict catalogues. Full eager validation may reject even an unused malformed entry. Applications wanting lazy resolution need a different installation contract. Reproduce with `lake exe CatalogueInstallStudy NHSetup | cmp - Research/Data/NHSetup.csv`.

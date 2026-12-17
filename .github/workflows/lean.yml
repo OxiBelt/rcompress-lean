@@ -3233,3 +3233,25 @@ jobs:
           .lake/build/bin/VariableBytesStudy NGStable | cmp - Research/Data/NGStable.csv
           .lake/build/bin/VariableBytesStudy NGVerify | cmp - Research/Data/NGVerify.csv
           .lake/build/bin/VariableBytesStudy NGOracle | cmp - Research/Data/NGOracle.csv
+      - name: Compare CSV outputs from NHSource through NHEcho
+        run: |
+          .lake/build/bin/CatalogueInstallStudy NHSource | cmp - Research/Data/NHSource.csv
+          .lake/build/bin/CatalogueInstallStudy NHScope | cmp - Research/Data/NHScope.csv
+          .lake/build/bin/CatalogueInstallStudy NHIdentity | cmp - Research/Data/NHIdentity.csv
+          .lake/build/bin/CatalogueInstallStudy NHSetup | cmp - Research/Data/NHSetup.csv
+          .lake/build/bin/CatalogueInstallStudy NHCompile | cmp - Research/Data/NHCompile.csv
+          .lake/build/bin/CatalogueInstallStudy NHResolve | cmp - Research/Data/NHResolve.csv
+          .lake/build/bin/CatalogueInstallStudy NHPolicy | cmp - Research/Data/NHPolicy.csv
+          .lake/build/bin/CatalogueInstallStudy NHDefault | cmp - Research/Data/NHDefault.csv
+          .lake/build/bin/CatalogueInstallStudy NHOrder | cmp - Research/Data/NHOrder.csv
+          .lake/build/bin/CatalogueStreamStudy NHFault | cmp - Research/Data/NHFault.csv
+          .lake/build/bin/CatalogueStreamStudy NHSeal | cmp - Research/Data/NHSeal.csv
+          .lake/build/bin/CatalogueStreamStudy NHFrame | cmp - Research/Data/NHFrame.csv
+          .lake/build/bin/CatalogueStreamStudy NHSeries | cmp - Research/Data/NHSeries.csv
+          .lake/build/bin/CatalogueStreamStudy NHStep | cmp - Research/Data/NHStep.csv
+          .lake/build/bin/CatalogueStreamStudy NHReport | cmp - Research/Data/NHReport.csv
+          .lake/build/bin/CatalogueStreamStudy NHEcho | cmp - Research/Data/NHEcho.csv
+      - name: Compare CSV outputs from NHSub through NHControl
+        run: |
+          .lake/build/bin/CatalogueStreamStudy NHSub | cmp - Research/Data/NHSub.csv
+          .lake/build/bin/CatalogueStreamStudy NHControl | cmp - Research/Data/NHControl.csv

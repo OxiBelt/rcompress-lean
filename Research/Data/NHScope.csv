@@ -1,0 +1,14 @@
+id,reserved,local,strict,noAssignment,assigned,changed
+0,false,true,true,true,true,true
+1,true,true,false,false,true,false
+13,true,true,false,false,true,false
+32766,true,true,false,false,true,false
+32767,true,true,false,false,true,false
+32768,false,true,true,true,true,true
+32769,false,true,true,true,true,true
+65535,false,true,true,true,true,true
+65536,false,true,true,true,true,true
+2147483647,false,true,true,true,true,true
+2147483648,true,true,false,false,true,false
+2147483649,true,true,false,false,true,false
+4294967295,true,true,false,false,true,false

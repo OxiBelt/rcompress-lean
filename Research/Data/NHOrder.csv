@@ -1,0 +1,12 @@
+entries,rotations,orders,lookups,selected,diagnosticChanges
+0,1,2,12,2,true
+1,2,4,28,8,true
+2,3,6,48,18,true
+3,4,8,72,32,true
+4,5,10,100,50,true
+7,8,16,208,128,true
+8,9,18,252,162,true
+16,17,34,748,578,true
+32,33,66,2508,2178,true
+64,65,130,9100,8450,true
+128,129,258,34572,33282,true

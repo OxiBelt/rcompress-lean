@@ -2286,3 +2286,24 @@ Each study gives its own model, scope and reproducible checks.
 - [Find a history that reproduces a packet](LengthStability.md) re-encodes from a canonical witness without needing any original history.
 - [Check membership by reconstruction and re-encoding](LengthImage.md) rejects every pattern outside the emitted checkpoint language.
 - [Count scalar responses from all bounded histories](LengthCensus.md) proves a finite input oracle for an unbounded history domain.
+
+## Zstandard dictionary provenance and compiled resolution
+
+- [Distinguish source format from numeric identity](ZstdCatalogueFiles.md) supplies explicit raw and formatted dictionary interpretations.
+- [Explicit policies for reserved dictionary identifiers](ZstdCatalogueProfiles.md) distinguishes local availability, public assignment and excluding reserved numbers.
+- [Bind every entry before it can be selected](ZstdCatalogueBinding.md) checks source decoding, slot agreement and distribution policy in order.
+- [Validate the whole dictionary manifest](ZstdCatalogueManifest.md) compiles only unique lookup slots with admissible sources.
+- [Prove exact lookup contents after installation](ZstdCatalogueContents.md) relates the compiled tree to independent manifest membership.
+- [Default selection without fallback on a named miss](ZstdCatalogueSelection.md) specifies successful dictionary resolution independently of the ordered map.
+- [Bridge validated manifests to the existing decoder](ZstdCatalogueSettings.md) proves that the policy callback and the compiled tree agree.
+- [Characterize selection of real formatted defaults](ZstdCatalogueDefault.md) checks the implicit slot against formatted sources with internal labels.
+- [Reordering a valid catalogue preserves every policy consumer](ZstdCatalogueOrder.md) permits storage or construction order changes without changing decoder behavior.
+- [Avoid repeated policy work on validated hits](ZstdCatalogueFault.md) moves the source lookup before a possible permission query while preserving diagnostics.
+- [Keep a prepared table tied to its validation contract](ZstdCatalogueValidated.md) makes the contract a type parameter of the prepared store.
+- [Require a manifest witness for every decoded frame](ZstdCatalogueFrame.md) relates each standard or skippable frame to the catalogue specification.
+- [Resolve complete and packetized frame series](ZstdCatalogueSeries.md) links dictionary setup to the full sequence of frame grammars and outputs.
+- [Use the lookup-first path at frame opening](ZstdCatalogueByte.md) substitutes the prepared chooser into the incremental byte machine.
+- [Preserve all file results and numeric fault details](ZstdCatalogueDiagnostics.md) lifts the specialized byte transition to packet iteration and exact report identity.
+- [Run repeated entropy tables from named dictionaries](ZstdCatalogueEcho.md) proves compressed frame decoding in a catalogue with arbitrary other valid entries.
+- [Reject changed bytes under an exact source assignment](ZstdCatalogueAssignment.md) distinguishes a numeric match from the specific dictionary associated with it.
+- [Cross-check named frames and compose independently loaded dictionaries](ZstdCatalogueVectors.md) preserves the cumulative bound across two accepted dictionary-dependent files.
