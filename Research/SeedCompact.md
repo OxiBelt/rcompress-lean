@@ -1,0 +1,5 @@
+# Stop reserving the entire policy window at startup
+
+[BorrowedInitial](../RCompress/Algorithms/Seeds/BorrowedInitial.lean) starts with the array produced by the suffix cut, a zero cursor and an occupied count equal to its length. It establishes the growing-ring invariant with the original source as logical history. A short history yields a shorter base, so an arbitrary consumer that inspects physical fields can tell the difference from direct padded initialization. Restrict substitution to consumers proved compatible with this representation.
+
+[NEPackStudy](../Experiments/NEPackStudy.lean) records logical array sizes and field equality in [NEPack](Data/NEPack.csv). A snapshot with three live bytes and a 32 KiB window requires only three base slots. Capacity here refers to visible array length, without accounting for spare backing storage or the source owner. The policy still permits a much larger ring after output accumulates. Reproduce with `lake exe SeedStartStudy NEPack | cmp - Research/Data/NEPack.csv`.

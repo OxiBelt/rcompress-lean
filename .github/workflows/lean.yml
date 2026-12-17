@@ -3155,3 +3155,20 @@ jobs:
       - name: External projection results
         run: |
           .lake/build/bin/ProjectFeeStudy NDCheck | cmp - Research/Data/NDCheck.csv
+      - name: Compare CSV outputs from NEFill through NEMeasure
+        run: |
+          .lake/build/bin/SeedStartStudy NEFill | cmp - Research/Data/NEFill.csv
+          .lake/build/bin/SeedStartStudy NEClip | cmp - Research/Data/NEClip.csv
+          .lake/build/bin/SeedStartStudy NEInit | cmp - Research/Data/NEInit.csv
+          .lake/build/bin/SeedStartStudy NEForge | cmp - Research/Data/NEForge.csv
+          .lake/build/bin/SeedStartStudy NEBudget | cmp - Research/Data/NEBudget.csv
+          .lake/build/bin/SeedStartStudy NEPack | cmp - Research/Data/NEPack.csv
+          .lake/build/bin/SeedStartStudy NEReach | cmp - Research/Data/NEReach.csv
+          .lake/build/bin/SeedReplayStudy NELane | cmp - Research/Data/NELane.csv
+          .lake/build/bin/SeedReplayStudy NEMode | cmp - Research/Data/NEMode.csv
+          .lake/build/bin/SeedReplayStudy NEIssue | cmp - Research/Data/NEIssue.csv
+          .lake/build/bin/SeedReplayStudy NERun | cmp - Research/Data/NERun.csv
+          .lake/build/bin/SeedReplayStudy NEBatch | cmp - Research/Data/NEBatch.csv
+          .lake/build/bin/SeedReplayStudy NEFlush | cmp - Research/Data/NEFlush.csv
+          .lake/build/bin/SeedReplayStudy NEStream | cmp - Research/Data/NEStream.csv
+          .lake/build/bin/SeedReplayStudy NEMeasure | cmp - Research/Data/NEMeasure.csv

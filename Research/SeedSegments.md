@@ -1,0 +1,5 @@
+# Replay an arbitrary token partition
+
+[BorrowedPackets](../RCompress/Algorithms/Seeds/BorrowedPackets.lean) issues one group, transfers its pending bytes, drains using the policy limit, then continues with residual credit and the new base. The observation concatenates delivered chunks and compares chronological history. A failed result reports the same fault. The theorem concerns a transactional batch with a final result. It does not specify rollback for an external sink that already published a prefix.
+
+[NEStreamStudy](../Experiments/NEStreamStudy.lean) varies all ordered pairs of cuts of a six-token sequence, including repeated cuts, under seven windows, seven credit limits and four initial lengths. Three engines agree with a single unpartitioned reference feed in [NEStream](Data/NEStream.csv). The collected list is a test witness. A future sink can consume each successful chunk separately subject to its own error contract. Reproduce with `lake exe SeedReplayStudy NEStream | cmp - Research/Data/NEStream.csv`.

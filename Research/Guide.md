@@ -2209,3 +2209,21 @@ Each study gives its own model, scope and reproducible checks.
 - [Equal stopping points for direct and projected readers](ZlibPresetSameWork.md) aligns the work comparison across algorithms.
 - [A crossover for shared token analysis](ZlibPresetProjectionCost.md) compares the same attempted candidates under explicit per-stage charges.
 - [Measured projection volumes for external zlib frames](ZlibPresetProjectionExternal.md) checks actual trial counts, reconstructed results and key bytes on both kinds of compressed DEFLATE.
+
+## Direct history initialization and compact replay
+
+- [Start a ring from the live array and its unused gap](SeedPhysical.md) replaces per-byte put transitions with a representation formula.
+- [Choose the nearest history boundary once](SeedSlice.md) projects a source array onto a window without converting the entire source to a list.
+- [Substitute a direct start under arbitrary tape consumers](SeedExact.md) lifts initialization to all fields of an active tape.
+- [Construct every physical slot from one index](SeedIndexed.md) removes the separate padding object from the logical construction.
+- [Locate the exact cost crossover for temporary padding](SeedPrices.md) compares three startup strategies in a full-materialization write model.
+- [Stop reserving the entire policy window at startup](SeedCompact.md) wraps only the live bytes and keeps an independent policy limit.
+- [Use both a policy limit and current availability](SeedGuard.md) separates past occupancy from legal distance after new output.
+- [Schedule independent lanes from a partial snapshot](SeedLanes.md) proves periodic gather semantics with only an availability hypothesis.
+- [Separate compact and full-capacity engine contracts](SeedEngines.md) identifies the extra proof obligation before accepting an engine.
+- [Decide a token on the compact tape](SeedIssue.md) checks literal, range, positive distance and history availability before issuing.
+- [Preserve the first failed token and output priority](SeedFault.md) lifts compact issuance to whole runs with finite credit.
+- [Charge the base and pending output separately](SeedBatch.md) bounds the exact room required until the next delivery.
+- [Grow to the requested window at each cut](SeedDrain.md) preserves all future readable bytes when the initial base is short.
+- [Replay an arbitrary token partition](SeedSegments.md) preserves history, credit, bytes and first error across cuts.
+- [Recover the exact shape of delivered output](SeedShape.md) predicts successful segment lengths from token bills before replay.

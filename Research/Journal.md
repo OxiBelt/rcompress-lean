@@ -19575,3 +19575,138 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](ZlibPresetProjectionExternal.md).
 
 **Next.** Compare direct and sparse history initialization with explicit continuation requirements.
+
+## 294 · Start a ring from the live array and its unused gap
+
+**Proof.** The initialized fields agree for every occupied length up to capacity, even at zero capacity.
+
+**Evidence.** All 1,024 occupancy cases agree with scalar loading for sixteen capacities through 256.
+[Derivation and limits](SeedPhysical.md).
+
+**Next.** Translate a full source array to a legal initializer without walking the discarded prefix.
+
+## 294.01 · Choose the nearest history boundary once
+
+**Proof.** Suffix extraction translates every optional index, including misses. Two successive limits reduce to their minimum.
+
+**Evidence.** The 1,452 pairs of cuts agree on source lengths through 100,000.
+[Derivation and limits](SeedSlice.md).
+
+**Next.** Use the same cut for both list and array callers.
+
+## 294.02 · Substitute a direct start under arbitrary tape consumers
+
+**Proof.** List and array variants agree with the scalar initial state under any pure consumer. The array variant runs any certified engine with the reference outcome.
+
+**Evidence.** Across 3,528 attempts the scalar, split and seven-lane engines preserve success state, invalid-token failure and output-limit failure.
+[Derivation and limits](SeedExact.md).
+
+**Next.** Eliminate temporary padding with direct indexed generation.
+
+## 294.02.5 · Construct every physical slot from one index
+
+**Proof.** An array tabulated by final index, with exact-size reuse, agrees with all fields of the padded implementation.
+
+**Evidence.** The 49 configurations include a 98,305-byte input cut to a 32,768-byte suffix.
+[Derivation and limits](SeedIndexed.md).
+
+**Next.** Compare initialization strategies under an explicit logical write tariff.
+
+## 294.03 · Locate the exact cost crossover for temporary padding
+
+**Proof.** For a positive capacity w, separate padding strictly wins over scalar fill and rewrite exactly if 2n exceeds w. Indexed construction weakly dominates both in destination writes.
+
+**Evidence.** At w = 32,768 both earlier strategies charge 49,152 writes for n = 16,384. Indexed generation charges 32,768.
+[Derivation and limits](SeedPrices.md).
+
+**Next.** Permit partially populated rings to omit unused storage altogether.
+
+## 294.04 · Stop reserving the entire policy window at startup
+
+**Proof.** Availability is unchanged. The exact initial array saving is max(0,w−n), with equal physical states precisely when n is at least w.
+
+**Evidence.** All 56 boundary configurations agree on chronological history and available length.
+[Derivation and limits](SeedCompact.md).
+
+**Next.** Derive safe guards for copies spanning current output and earlier history.
+
+## 294.05 · Use both a policy limit and current availability
+
+**Proof.** Within the window, the availability and full-history tests are equivalent. Accepted ring reads agree with the full-state baseline.
+
+**Evidence.** In 59,394 distance checks, a capacity-only guard rejects 6,348 legal reads and availability alone overaccepts 9,492.
+[Derivation and limits](SeedGuard.md).
+
+**Next.** Derive the gather identity without assuming the source fits in the base.
+
+## 294.06 · Schedule independent lanes from a partial snapshot
+
+**Proof.** Every lane agrees with the scalar origin. Any offset and schedule of groups preserves the gathered bytes, and generated schedules yield the scalar copy.
+
+**Evidence.** For each of ten widths, 1,904 copies include 728 with distance exceeding base capacity, 468 spanning the boundary and 816 with overlap.
+[Derivation and limits](SeedLanes.md).
+
+**Next.** State the engine contract that permits this lifting.
+
+## 294.07 · Separate compact and full-capacity engine contracts
+
+**Proof.** Serial, split and every vector width meet the compact contract. An engine that suppresses work beyond physical base size satisfies the original full-capacity contract and violates the compact one.
+
+**Evidence.** Of 4,400 legal calls, the separating engine skips 1,140 on compact snapshots. It agrees with the baseline on every full snapshot.
+[Derivation and limits](SeedEngines.md).
+
+**Next.** Check all token branches under the stronger contract.
+
+## 294.08 · Decide a token on the compact tape
+
+**Proof.** Successful issuance is equivalent to the relational step followed by appending its output. Rejection is preserved too.
+
+**Evidence.** The 44,700 tests include 4,296 accepted tokens under five copy-length policies and four engine choices.
+[Derivation and limits](SeedIssue.md).
+
+**Next.** Lift rejection to ordered faults across complete batches.
+
+## 294.09 · Preserve the first failed token and output priority
+
+**Proof.** The run equals projection of the complete reference feed on every token list. It produces each specific fault exactly when that feed does.
+
+**Evidence.** All 46,656 trials agree, with 1,680 successes, 23,550 invalid-token failures and 21,426 credit failures.
+[Derivation and limits](SeedFault.md).
+
+**Next.** Prove a live-byte bound from the accepted run relation.
+
+## 294.1 · Charge the base and pending output separately
+
+**Proof.** A successful run fixes the base and conserves credit plus local output. Its final two array lengths sum to at most the initial base and output plus the smaller of granted credit and the token work bound.
+
+**Evidence.** All 504 constructed cases attain the live-slot upper bound for their policy and submitted token count.
+[Derivation and limits](SeedBatch.md).
+
+**Next.** Make release use the future window even while physical length is still small.
+
+## 294.11 · Grow to the requested window at each cut
+
+**Proof.** Window-aware draining preserves the growing invariant and exact retained suffix. On every positive window a one-literal witness refutes fixed-capacity release from an empty base.
+
+**Evidence.** Among 2,854 cut configurations, the old release loses data in 1,980.
+[Derivation and limits](SeedDrain.md).
+
+**Next.** Link arbitrarily many cuts to a single reference execution.
+
+## 294.12 · Replay an arbitrary token partition
+
+**Proof.** After erasing the segmentation, the compact runner equals the flat reference feed for every partition and growing snapshot.
+
+**Evidence.** The 16,464 checks include 2,016 successes, 9,408 invalid runs and 5,040 insufficient credits.
+[Derivation and limits](SeedSegments.md).
+
+**Next.** Keep output segment sizes visible as well as flattened results.
+
+## 294.13 · Recover the exact shape of delivered output
+
+**Proof.** Each chunk length is its declared work, total output and residual credit sum to the grant, and final base occupancy equals min(window, original length plus total output).
+
+**Evidence.** All 700 trials preserve the packet bound, including zero work, 31 data packets and two empty boundary packets.
+[Derivation and limits](SeedShape.md).
+
+**Next.** Use these lengths to evaluate the repeated cost of growing compact storage.
