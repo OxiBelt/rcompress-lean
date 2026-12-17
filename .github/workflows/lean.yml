@@ -2657,3 +2657,19 @@ jobs:
           .lake/build/bin/BrotliSharingStudy LYBook | cmp - Research/Data/LYBook.csv
           .lake/build/bin/BrotliSharingStudy LYPrice | cmp - Research/Data/LYPrice.csv
           .lake/build/bin/BrotliSharingStudy LYResult | cmp - Research/Data/LYResult.csv
+      - name: Compare CSV outputs from LZLocal through LZPayload
+        run: |
+          .lake/build/bin/BrotliFileStudy LZLocal | cmp - Research/Data/LZLocal.csv
+          .lake/build/bin/BrotliFileStudy LZGain | cmp - Research/Data/LZGain.csv
+          .lake/build/bin/BrotliFileStudy LZOpt | cmp - Research/Data/LZOpt.csv
+          .lake/build/bin/BrotliFileStudy LZAll | cmp - Research/Data/LZAll.csv
+          .lake/build/bin/BrotliFileStudy LZOrd | cmp - Research/Data/LZOrd.csv
+          .lake/build/bin/BrotliFileStudy LZTurn | cmp - Research/Data/LZTurn.csv
+          .lake/build/bin/BrotliFileStudy LZWide | cmp - Research/Data/LZWide.csv
+          .lake/build/bin/BrotliFileStudy LZRise | cmp - Research/Data/LZRise.csv
+          .lake/build/bin/BrotliFileStudy LZReturn | cmp - Research/Data/LZReturn.csv
+          .lake/build/bin/BrotliFileStudy LZShape | cmp - Research/Data/LZShape.csv
+          .lake/build/bin/BrotliFileStudy LZTie | cmp - Research/Data/LZTie.csv
+          .lake/build/bin/BrotliFileStudy LZBoth | cmp - Research/Data/LZBoth.csv
+          .lake/build/bin/BrotliFileStudy LZTest | cmp - Research/Data/LZTest.csv
+          .lake/build/bin/BrotliFileStudy LZPayload | cmp - Research/Data/LZPayload.csv

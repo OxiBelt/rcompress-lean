@@ -1700,3 +1700,20 @@ Each study gives its own model, scope and reproducible checks.
 - [Transfer the physical wire theorem to a shared encoder](BrotliSearchSharedOracle.md) tests both padded length fields and a context map.
 - [Account for one retained table per active family](BrotliSearchSaving.md) proves an exact saving formula for additive metrics.
 - [Measure all retained built-in projection keys](BrotliSearchBuiltinMemory.md) distinguishes source visits, occupied cells and retained byte strings.
+
+## When to build a shared projection
+
+- [Price three paths before and after a projection is available](BrotliSearchTariff.md) allows arbitrary nonnegative costs for each class.
+- [Sum the benefits of a common projection](BrotliSearchCredit.md) reduces an assignment problem to one total saving.
+- [An exact opening rule for a shared word table](BrotliSearchOpening.md) proves when paying setup is compulsory, forbidden by optimality or optional.
+- [Optimize all family activation decisions without a ternary search](BrotliSearchGlobal.md) proves a minimum over arbitrary mappings of jobs to paths.
+- [Use gated query frequencies to price preparation and reuse](BrotliSearchEventModel.md) compares five independently weighted event counts.
+- [Why more reuse can favor a different index](BrotliSearchTurnover.md) characterizes activation for one class in the unit model.
+- [Identify which alternative can delay an opening](BrotliSearchCreditSlope.md) isolates the only increasing component of low projection credit.
+- [Only one low term can still rise after two queries](BrotliSearchRising.md) uses integer constraints to isolate a tie.
+- [A real gap in strict activation when classes share setup](BrotliSearchReentry.md) proves the only possible reopening and constructs a witness.
+- [Detect every strict activation gap at two volumes](BrotliSearchGap.md) characterizes an unbounded decision sequence by a finite test.
+- [Keep a projection through positive setup ties](BrotliSearchTie.md) obtains a connected decision interval without sacrificing modeled optimality.
+- [Derive workload rates from repeated byte targets](BrotliSearchBatch.md) transfers the activation analysis to the actual gate predicate.
+- [A 73-byte dictionary that realizes the exceptional gap](BrotliSearchGapFile.md) makes the workload counterexample executable at the wire boundary.
+- [Byte-identical policies under different training data](BrotliSearchHeldOut.md) separates cost adaptation from the validity of a query.

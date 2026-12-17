@@ -15631,3 +15631,129 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliSearchBuiltinMemory.md).
 
 **Next.** Optimize the choice of which families to activate under explicit workload prices.
+
+## 268 · Price three paths before and after a projection is available
+
+**Proof.** The closed choice minimizes scan and post fees. The enabled choice minimizes all three variable fees and uses a projection only if it is strictly cheaper than both local paths.
+
+**Evidence.** The 35,937 combinations of prices from zero through 32 passed both minimization tests and included ties.
+[Derivation and limits](BrotliSearchTariff.md).
+
+**Next.** Aggregate the savings from access to a common projected table.
+
+## 268.01 · Sum the benefits of a common projection
+
+**Proof.** The closed variable fee equals the enabled fee plus the sum of positive local advantages. That sum is positive exactly when at least one enabled class requests projection.
+
+**Evidence.** Fifty-four configurations tested zero through 255 classes and varied projection prices. At 255 classes the requesting set varied from zero to a large majority.
+[Derivation and limits](BrotliSearchCredit.md).
+
+**Next.** Derive the exact setup threshold and characterize the full set of activation decisions at a tie.
+
+## 268.02 · An exact opening rule for a shared word table
+
+**Proof.** Opening when total credit exceeds setup minimizes cost. Strict inequality forces the same activation state in every optimum. At positive equality both activation and avoidance are optimal.
+
+**Evidence.** For eight users with unit savings and setup seven the joint charge was 55 versus 56 for independent decisions. Setup eight gave two tied optimum user counts.
+[Derivation and limits](BrotliSearchOpening.md).
+
+**Next.** Combine the family decisions into one strategy.
+
+## 268.03 · Optimize all family activation decisions without a ternary search
+
+**Proof.** The scheduled selection attains the minimum sum over all families. The total improvement over the closed selections is exactly the sum of positive net family credits.
+
+**Evidence.** The independent pricing loop compared 52,488 assignments across 24 models. Ten models had tied minima and all selected charges matched the oracle.
+[Derivation and limits](BrotliSearchGlobal.md).
+
+**Next.** Instantiate the fee model with observable loop counts and demand after affix checks.
+
+## 268.04 · Use gated query frequencies to price preparation and reuse
+
+**Proof.** Demand counts exactly the requests with matching affixes and positive cores of the required length. A class with no demand chooses a scan. The resulting strategy minimizes the stated additive quote.
+
+**Evidence.** Across six workloads at eight populations the mixed optimum was strictly cheaper than each uniform strategy in eleven cases.
+[Derivation and limits](BrotliSearchEventModel.md).
+
+**Next.** Investigate how the decision changes under repeated batches.
+
+## 268.05 · Why more reuse can favor a different index
+
+**Proof.** Strictly profitable projection volumes form an integer interval. When the rank count does not exceed the word population, profitability persists. With W=2 and T=3 it holds exactly from one through nine.
+
+**Evidence.** All 169 bank shapes were checked at each volume from zero through 1,024. No isolated class returned after losing profitability.
+[Derivation and limits](BrotliSearchTurnover.md).
+
+**Next.** Check whether sharing the setup charge across classes preserves that interval.
+
+## 268.05.1 · Identify which alternative can delay an opening
+
+**Proof.** When a positive query count increases and credit rises from at most setup, the initial credit must equal the saving over the scan. The population is at least two and the rank count is positive.
+
+**Evidence.** Among 1,615,680 monotone volume comparisons, 99 showed increasing credit from at most setup. None was strictly posting-limited at the earlier point.
+[Derivation and limits](BrotliSearchCreditSlope.md).
+
+**Next.** Use integrality to pin down a rising term after at least two requests.
+
+## 268.05.2 · Only one low term can still rise after two queries
+
+**Proof.** When Q≥2, credit at most W can increase at a larger query count only at W=2, T=1, Q=2, with credit exactly two. For repeated identical batches this requires one eligible target per batch at batch two.
+
+**Evidence.** The 2,297,856 rate and batch comparisons found three increases under that condition, all at the same exceptional tuple.
+[Derivation and limits](BrotliSearchRising.md).
+
+**Next.** Lift the exception from a class to a sum over arbitrarily many classes.
+
+## 268.05.3 · A real gap in strict activation when classes share setup
+
+**Proof.** After at least two batches, returning from a closed state to strict opening requires W=2, a tie at batch two and a one-rank class hit once per batch. Every subsequent count then strictly favors opening.
+
+**Evidence.** Of the tested ordered pairs, 30 exhibited an activation gap, all at population two and none following a strict loss.
+[Derivation and limits](BrotliSearchReentry.md).
+
+**Next.** Give a finite necessary and sufficient test for the gap.
+
+## 268.05.4 · Detect every strict activation gap at two volumes
+
+**Proof.** A gap occurs exactly at population two with positive net credit at one, a setup tie at two and a one-rank, one-request row. Strict loss at any volume from two onward bounds all later credit by the loss-point total.
+
+**Evidence.** The finite test matched all 546,750 three-class workloads across ten sampled volumes. All 780 gaps were at population two.
+[Derivation and limits](BrotliSearchGap.md).
+
+**Next.** Eliminate the gap by opening when an economically useful table ties.
+
+## 268.05.5 · Keep a projection through positive setup ties
+
+**Proof.** The positive-tie policy has exactly the strict policy's minimum cost for arbitrary nonnegative tariffs. In the repeated unit model its opening set is always an interval.
+
+**Evidence.** The exceptional example changes activation state three times under strict opening and once under tie retention. Both have zero net improvement at batch two.
+[Derivation and limits](BrotliSearchTie.md).
+
+**Next.** Connect the repeated workload abstraction to actual target gates.
+
+## 268.06 · Derive workload rates from repeated byte targets
+
+**Proof.** Repeating a target list k times multiplies each eligible request count by k. Family credit becomes exactly the sum over row loads, and both policies' opening decisions match their arithmetic criteria.
+
+**Evidence.** At six built-in word lengths and seven repetition counts, both conventions made 168 family openings and agreed on the minimum charge in every row.
+[Derivation and limits](BrotliSearchBatch.md).
+
+**Next.** Construct an admitted serialized dictionary for the exceptional rate profile.
+
+## 268.07 · A 73-byte dictionary that realizes the exceptional gap
+
+**Proof.** A valid two-word, four-operation file and ten actual targets induce row loads (1,1) and (3,9). All targets have direct static hits. Strict opening skips only batch two among positive volumes and tie retention opens throughout.
+
+**Evidence.** All nine assignment costs were compared at each of eighteen volumes. The 1,530 selected streams decoded correctly. At batch two two assignments attained the minimum 52.
+[Derivation and limits](BrotliSearchGapFile.md).
+
+**Next.** Verify that tie-aware planning gives the same physical answer even on held-out targets.
+
+## 268.08 · Byte-identical policies under different training data
+
+**Proof.** The integrated positive-tie strategy attains the same minimum quote as strict planning and obeys the connectedness criterion. Different training corpora and event weights cannot change the emitted bytes.
+
+**Evidence.** Across six workloads, four tariffs and eight batch sizes, both policies matched the scan baseline on 960 held-out checks. The two different activation choices had identical fees.
+[Derivation and limits](BrotliSearchHeldOut.md).
+
+**Next.** Keep nondominated construction, lookup and storage tradeoffs for each workload separately.

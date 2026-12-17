@@ -1813,3 +1813,17 @@ import RCompress.Formats.Shared.Search.Share.SharedRefinement
 import RCompress.Formats.Shared.Search.Share.PreparedRefinement
 import RCompress.Formats.Shared.Search.Share.SharedSavings
 import RCompress.Formats.Shared.Search.Share.BuiltinWork
+import RCompress.Formats.Shared.Search.Share.BeforeOpening
+import RCompress.Formats.Shared.Search.Share.ActivationCredit
+import RCompress.Formats.Shared.Search.Share.OpenOptimum
+import RCompress.Formats.Shared.Search.Share.CrossFamily
+import RCompress.Formats.Shared.Search.Share.ProbeTariff
+import RCompress.Formats.Shared.Search.Share.ActivationInterval
+import RCompress.Formats.Shared.Search.Share.CreditDirection
+import RCompress.Formats.Shared.Search.Share.RisingCredit
+import RCompress.Formats.Shared.Search.Share.SoleReentry
+import RCompress.Formats.Shared.Search.Share.SharedInterval
+import RCompress.Formats.Shared.Search.Share.StableOpening
+import RCompress.Formats.Shared.Search.Share.JointThreshold
+import RCompress.Formats.Shared.Search.Share.ActivationOracle
+import RCompress.Formats.Shared.Search.Share.PricedWriter
