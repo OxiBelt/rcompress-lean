@@ -2081,3 +2081,11 @@ import RCompress.Formats.Brotli.Snapshots.Order.WidthTransform
 import RCompress.Formats.Brotli.Snapshots.Order.SumCoverage
 import RCompress.Formats.Brotli.Snapshots.Order.InplaceStage
 import RCompress.Formats.Brotli.Snapshots.Order.ResidentCounts
+import RCompress.Formats.Brotli.Snapshots.Order.SmallCounter
+import RCompress.Formats.Brotli.Snapshots.Order.WordTransform
+import RCompress.Formats.Brotli.Snapshots.Order.AdditionCount
+import RCompress.Formats.Brotli.Snapshots.Order.BitPopulation
+import RCompress.Formats.Brotli.Snapshots.Order.ActivationCount
+import RCompress.Formats.Brotli.Snapshots.Order.CoverageTrade
+import RCompress.Formats.Brotli.Snapshots.Order.SetupMode
+import RCompress.Formats.Brotli.Snapshots.Order.TransformDeployment

@@ -1,0 +1,7 @@
+# Exact crossover for a reusable reward cache
+
+[CoverageTrade](../RCompress/Formats/Brotli/Snapshots/Order/CoverageTrade.lean) prices a direct mask test, clearing a slot, scattering a page, testing a bit, merging a source into a destination and fetching a reward. A merge includes both operand reads and the write. The bit-test charge applies at every slot. The fixed cost F includes initialization, tests, merges and all active fetches. Let D be active tests across t searches times their unit price, and H the per-page scatter tariff. For B pages, the comparison is F + BH against BD.
+
+When D exceeds H, the strict crossover is floor(F/(D−H)) + 1. Otherwise there is no strict improvement. This arithmetic ignores counter exposure limits until the mode check. Common key extraction, cardinality evaluation, order search, and emission cancel. Policy computation and obtaining the page count are separate control costs. The controller can reuse a known page count and cache the 17 possible query counts.
+
+[MOPlansStudy](../Experiments/MOPlansStudy.lean) varies five named profiles, six reuse counts and every supported label count, checking 15 page counts per row. [MOPlans](Data/MOPlans.csv) uses zero for no crossover. Charging only arithmetic favors a grid too early. For instance, with 15 labels and 32 pages, unit initialization and access charges keep scanning ahead. Reproduce with `lake exe ZetaSetupStudy MOPlans | cmp - Research/Data/MOPlans.csv`.

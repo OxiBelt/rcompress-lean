@@ -18043,3 +18043,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliZetaResident.md).
 
 **Next.** Bound the smallest lossless counters for this representation.
+
+## 283.07 · Sharp counter capacity for a complete reward grid
+
+**Proof.** One unsigned byte per mask suffices exactly below 256 admitted pages, and one unsigned 16-bit word suffices exactly below 65,536. Necessity holds for any table interpreted by the stated single-counter accessor.
+
+**Evidence.** The first overflowing page counts produced zero at the full mask for the respective widths in repeated and distributed samples.
+[Derivation and limits](BrotliZetaCapacity.md).
+
+**Next.** Transfer the table to the complete ordinal solver.
+
+## 283.08 · Table lookup preserves every optimizer tie
+
+**Proof.** Two reward functions agreeing on the queried cube give identical packed solutions. A table exact through the page count yields that agreement even for out-of-range requirements, which can never match a queried key.
+
+**Evidence.** Fifty-five populations through 16 labels and 1,024 pages preserved the direct score and complete witness. Small alphabets also had exhaustive permutation checks.
+[Derivation and limits](BrotliZetaBindings.md).
+
+**Next.** Count the actual set-bit updates and active-query volume.
+
+## 283.09 · Exact additions by transposing the bit incidence matrix
+
+**Proof.** The resident transform has exactly n times 2^n divided by two taken updates, equal to the number of single-label predecessor choices in the order graph.
+
+**Evidence.** For 15 labels there are 245,760 additions, versus 7,920 direct page tests per page. The addition-only threshold is 32 pages.
+[Derivation and limits](BrotliZetaUpdates.md).
+
+**Next.** Calculate the number of direct tests without enumerating the cube.
+
+## 283.09.1 · Mask cardinalities from a multiplicative binomial count
+
+**Proof.** The exact number of n-bit keys with r set bits equals the existing staircase volume at n−r and r for r at most n, and vanishes outside that range.
+
+**Evidence.** An independent histogram checked 131,071 masks across all alphabet sizes through 16 and one out-of-range rank per alphabet.
+[Derivation and limits](BrotliZetaPopulation.md).
+
+**Next.** Sum only the ranks used by active thresholds.
+
+## 283.09.2 · Closed preflight for all active prefixes
+
+**Proof.** The active query count equals the sum of binomial coefficients for ranks 2^d strictly below n. Its value is zero at zero and one labels, 106 at eight, 7,920 at fifteen and 14,826 at sixteen.
+
+**Evidence.** The computed values agree with enumeration for all 17 supported label counts. The largest case uses 15 multiplicative recurrence steps.
+[Derivation and limits](BrotliZetaQueries.md).
+
+**Next.** Include setup, reuse and the per-page marginal work.
+
+## 283.1 · Exact crossover for a reusable reward cache
+
+**Proof.** Under six nonnegative tariffs the grid costs less precisely from the first reported page count. The threshold is absent exactly when scanning is always weakly cheaper.
+
+**Evidence.** For 15 labels and one search the unit threshold is 99 pages. With four searches on the same input it falls to 26. Higher merge charges move the single-search threshold to 192.
+[Derivation and limits](BrotliZetaBreakEven.md).
+
+**Next.** Admit only modes fitting both the memory cap and the counter range.
+
+## 283.11 · Memory-constrained selection with workload frontiers
+
+**Proof.** The selected mode is feasible, minimizes work among the three modes, and uses least counter space among work ties. Every legal mode returns the identical direct solution.
+
+**Evidence.** The 900 unit-profile cases selected scanning 723 times, a byte table 135 times and a word table 42 times. Every selected grid shared a frontier with scanning.
+[Derivation and limits](BrotliZetaSetup.md).
+
+**Next.** Measure the effect of these choices on the standard row workloads.
+
+## 283.12 · Adaptive coverage for standard and adjusted orders
+
+**Proof.** Prepared reward payload fits the stated cap. Adding any second reward term gives exactly the packed witness of adjusted direct scanning. The guarded single-search API agrees on successful results and refusals.
+
+**Evidence.** Across 113 standard row and period pairs, the unit-profile total drops from 2,180,746 to 2,078,018 with a 4,096-byte cap and to 1,842,354 with a 131,072-byte cap. Peak counter payloads are 0, 512 and 32,768 bytes.
+[Derivation and limits](BrotliZetaDeployment.md).
+
+**Next.** Recover exact physical costs when the final page is short.

@@ -2010,3 +2010,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Whole-table refinement to direct page tests](BrotliZetaLayers.md) separates layer correctness from the choice of execution schedule.
 - [Safe writes into the current coverage table](BrotliZetaOverwrite.md) shows why updating a destination cannot corrupt a later source.
 - [Equality of resident and simultaneous coverage tables](BrotliZetaResident.md) proves full and partial schedule equivalence and states the logical memory saving.
+- [Sharp counter capacity for a complete reward grid](BrotliZetaCapacity.md) proves when byte and word lookups can exactly represent every mask.
+- [Table lookup preserves every optimizer tie](BrotliZetaBindings.md) replaces the page scan inside the packed permutation solver.
+- [Exact additions by transposing the bit incidence matrix](BrotliZetaUpdates.md) identifies the arithmetic work common to a subset transform and the order search.
+- [Mask cardinalities from a multiplicative binomial count](BrotliZetaPopulation.md) derives a compact alternative to a preflight scan.
+- [Closed preflight for all active prefixes](BrotliZetaQueries.md) computes the direct scan multiplier before allocating either table.
+- [Exact crossover for a reusable reward cache](BrotliZetaBreakEven.md) derives when precomputation saves modeled work and when it never can.
+- [Memory-constrained selection with workload frontiers](BrotliZetaSetup.md) minimizes setup work subject to correctness and a counter-payload budget.
+- [Adaptive coverage for standard and adjusted orders](BrotliZetaDeployment.md) materializes a reusable reward table and checks its impact on all standard multi-page cases.

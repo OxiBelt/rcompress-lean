@@ -2956,3 +2956,13 @@ jobs:
           .lake/build/bin/ZetaLayersStudy MOArray | cmp - Research/Data/MOArray.csv
           .lake/build/bin/ZetaLayersStudy MOInplace | cmp - Research/Data/MOInplace.csv
           .lake/build/bin/ZetaLayersStudy MOUniform | cmp - Research/Data/MOUniform.csv
+      - name: Compare CSV outputs from MOFinite through MOTry
+        run: |
+          .lake/build/bin/ZetaSetupStudy MOFinite | cmp - Research/Data/MOFinite.csv
+          .lake/build/bin/ZetaSetupStudy MOGrid | cmp - Research/Data/MOGrid.csv
+          .lake/build/bin/ZetaSetupStudy MOSum | cmp - Research/Data/MOSum.csv
+          .lake/build/bin/ZetaSetupStudy MOPascal | cmp - Research/Data/MOPascal.csv
+          .lake/build/bin/ZetaSetupStudy MOQuery | cmp - Research/Data/MOQuery.csv
+          .lake/build/bin/ZetaSetupStudy MOPlans | cmp - Research/Data/MOPlans.csv
+          .lake/build/bin/ZetaSetupStudy MOChoose | cmp - Research/Data/MOChoose.csv
+          .lake/build/bin/ZetaSetupStudy MOTry | cmp - Research/Data/MOTry.csv
