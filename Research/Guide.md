@@ -1990,3 +1990,13 @@ Each study gives its own model, scope and reproducible checks.
 - [The minimum sum of widths over every label order](BrotliOrderWidthOptimal.md) optimizes a single consistent dictionary order for all pages together.
 - [Compiled rewards from page masks](BrotliOrderMaskBatch.md) reduces the variable work to one containment test per page at active cells.
 - [A bounded exact solver for page widths](BrotliOrderPackedWidths.md) checks both exponential state count and integer overflow limits.
+- [Transporting rank order through the page splitter](BrotliOrderPhysicalWidth.md) proves directory optimality and preserves a failed stronger conjecture.
+- [Exact storage when every page is full](BrotliOrderFullPages.md) derives the missing link between width units and payload bytes.
+- [Every physical mask order is reachable](BrotliOrderTableBridge.md) connects original IDs to real representative arrays without identifying equal byte payloads.
+- [A minimum across stored mask tables](BrotliOrderDictionaryMinimum.md) establishes the physical comparison against arbitrary duplicate-free representations of the observed support.
+- [An explicit admission test for full-page optimization](BrotliOrderAlignedAPI.md) returns an optimum only on the supported geometry and budgets.
+- [A single page cannot improve on an unpaged row](BrotliOrderOversized.md) eliminates every candidate whose first page can contain the entire input.
+- [A combined optimum over compatible sizes](BrotliOrderPeriodMenu.md) retains the baseline while removing candidates that cannot improve it.
+- [Exact optimization of the standard row family](BrotliOrderStandard.md) proves a finite menu covers every dyadic period in the stated representation.
+- [A bounded deployment for the exact order search](BrotliOrderGuard.md) keeps the original mask array when support discovery or storage selection rules it out.
+- [Decoding from the globally ordered standard rows](BrotliOrderRealStreams.md) combines the exact optimizer with ordinary and pooled stream equivalence.

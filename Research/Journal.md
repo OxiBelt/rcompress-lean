@@ -17890,3 +17890,93 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliOrderPackedWidths.md).
 
 **Next.** Transport the sum-of-widths result to the physical directory and payload representation.
+
+## 282.08 · Transporting rank order through the page splitter
+
+**Proof.** Splitting after label assignment equals assignment within every original slice. A minimizing order for the width sum also minimizes endpoint directory bytes, even with a partial final page.
+
+**Evidence.** Across 10,464 order comparisons, the width-only choice missed minimum combined bytes in 12 profiles. The worst observed gap was 11 bytes.
+[Derivation and limits](BrotliOrderPhysicalWidth.md).
+
+**Next.** Prove the stronger result under the full-page hypothesis and retain the partial-page loss as a separate problem.
+
+## 282.09 · Exact storage when every page is full
+
+**Proof.** When the row length is divisible by 8u for a positive u, all segments contain 8u entries. The payload costs u bytes per width unit. The checked solver therefore minimizes combined label and directory bytes.
+
+**Evidence.** All 17,460 direct order prices agreed with the selected minimum. The winner improved the starting order in 44 of 120 profiles.
+[Derivation and limits](BrotliOrderFullPages.md).
+
+**Next.** Lift the theorem from integer IDs to every ordering of the actual mask values.
+
+## 282.1 · Every physical mask order is reachable
+
+**Proof.** A valid numeric permutation induces a permutation of the physical support and remaps the ordinal stream exactly. Conversely every physical permutation arises from such a numeric order.
+
+**Evidence.** The 5,914 orders through seven labels gave 161,276 successful reads. All but eight orderings changed the ordinal stream.
+[Derivation and limits](BrotliOrderTableBridge.md).
+
+**Next.** Combine the invariant representative cost with the selected ordinal optimum.
+
+## 282.11 · A minimum across stored mask tables
+
+**Proof.** At a fixed complete-page size the resulting row has exact lookup at every index and no other covering permutation uses fewer bytes. For an unpaged row all such permutations have the same cost.
+
+**Evidence.** The 18 test profiles reconstructed 2,619 alternative packed arrays. Even the exact paged winner exceeded the unpaged cost in twelve profiles.
+[Derivation and limits](BrotliOrderDictionaryMinimum.md).
+
+**Next.** Keep the unpaged candidate and enforce the page domain in the executable interface.
+
+## 282.12 · An explicit admission test for full-page optimization
+
+**Proof.** Positive periods require divisibility and an admitted subset domain. Period zero constructs the unpaged representation directly. Every returned layout satisfies the physical minimum specification.
+
+**Evidence.** Of 112 boundary configurations the interface admitted 64. The resulting 4,512 in-range and absent queries agreed with their source arrays.
+[Derivation and limits](BrotliOrderAlignedAPI.md).
+
+**Next.** Prove that any candidate covering the whole row with one page can be omitted.
+
+## 282.12.1 · A single page cannot improve on an unpaged row
+
+**Proof.** The only nonempty slice then equals the source. Its packed field charge is unchanged and an endpoint directory can only add cost. The empty case also obeys the inequality.
+
+**Evidence.** In 3,960 comparisons unpaged rows were smaller 3,528 times and tied 432 times. None increased in size.
+[Derivation and limits](BrotliOrderOversized.md).
+
+**Next.** Combine all compatible sizes in one certified selector.
+
+## 282.12.2 · A combined optimum over compatible sizes
+
+**Proof.** When each offered period either covers the row or divides its length, the selected payload is no larger than any admissible ordering at any offered period. The selected row has exact lookup.
+
+**Evidence.** All 17,460 period and order competitors matched the selected minima. Fourteen of 24 profiles improved on uniform storage. Ten tied.
+[Derivation and limits](BrotliOrderPeriodMenu.md).
+
+**Next.** Show that the eight standard page units suffice even when compared to unbounded powers of two.
+
+## 282.12.3 · Exact optimization of the standard row family
+
+**Proof.** Each standard row population is zero or a power of two no larger than 2,048. Every positive page unit equal to a power of two is covered either by explicit search or the oversized-page bound. Up to 16 observed masks suffice for exact order search.
+
+**Evidence.** The full dictionary used 1,324 bytes. Compared with the earlier menu the eight-byte row saved two bytes and the nine-byte row four. All other lengths tied.
+[Derivation and limits](BrotliOrderStandard.md).
+
+**Next.** Guard the exponential solver and compare its six-byte gain with permanent setup work.
+
+## 282.12.4 · A bounded deployment for the exact order search
+
+**Proof.** Every position recovers its original stamp, including absent entries. Retained storage is bounded by eight bytes per word. For eligible dyadic rows it is no larger than every covered layout.
+
+**Evidence.** There were 2,037 lookups on 63 profiles. Eight exceeded the sixteen-entry support cap and correctly used raw masks.
+[Derivation and limits](BrotliOrderGuard.md).
+
+**Next.** Combine the checked row builder with the ordinary and shared decoder.
+
+## 282.13 · Decoding from the globally ordered standard rows
+
+**Proof.** Under the support bound the protected standard-sized layout is at least as small as every dyadic competitor. Regardless of that bound both decoder entry points retain baseline behavior and the raw payload limit.
+
+**Evidence.** The study checked 13,504 mask positions, 826 ordinary streams, 826 shared streams and 1,652 rejected budgets. Both standard and pooled arrays charged 1,324 payload bytes.
+[Derivation and limits](BrotliOrderRealStreams.md).
+
+**Next.** Correct partial-page ordering, compare alternative reward computation methods and keep the lower-setup candidates.

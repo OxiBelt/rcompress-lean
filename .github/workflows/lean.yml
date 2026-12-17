@@ -2935,3 +2935,15 @@ jobs:
           .lake/build/bin/OrderPagesStudy MNPage | cmp - Research/Data/MNPage.csv
           .lake/build/bin/OrderPagesStudy MNMasks | cmp - Research/Data/MNMasks.csv
           .lake/build/bin/OrderPagesStudy MNReward | cmp - Research/Data/MNReward.csv
+      - name: Compare CSV outputs from MNRank through MNTests
+        run: |
+          .lake/build/bin/OrderPhysicalStudy MNRank | cmp - Research/Data/MNRank.csv
+          .lake/build/bin/OrderPhysicalStudy MNFlat | cmp - Research/Data/MNFlat.csv
+          .lake/build/bin/OrderPhysicalStudy MNWire | cmp - Research/Data/MNWire.csv
+          .lake/build/bin/OrderPhysicalStudy MNBook | cmp - Research/Data/MNBook.csv
+          .lake/build/bin/OrderPhysicalStudy MNVerify | cmp - Research/Data/MNVerify.csv
+          .lake/build/bin/OrderPhysicalStudy MNWide | cmp - Research/Data/MNWide.csv
+          .lake/build/bin/OrderPhysicalStudy MNSizes | cmp - Research/Data/MNSizes.csv
+          .lake/build/bin/OrderPhysicalStudy MNStandard | cmp - Research/Data/MNStandard.csv
+          .lake/build/bin/OrderPhysicalStudy MNSuite | cmp - Research/Data/MNSuite.csv
+          .lake/build/bin/OrderPhysicalStudy MNTests | cmp - Research/Data/MNTests.csv

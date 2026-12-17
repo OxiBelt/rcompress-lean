@@ -2064,3 +2064,13 @@ import RCompress.Formats.Brotli.Snapshots.Order.OrdinalSavings
 import RCompress.Formats.Brotli.Snapshots.Order.WidthSum
 import RCompress.Formats.Brotli.Snapshots.Order.ActiveRewards
 import RCompress.Formats.Brotli.Snapshots.Order.CompiledRewards
+import RCompress.Formats.Brotli.Snapshots.Order.ExactWidthSum
+import RCompress.Formats.Brotli.Snapshots.Order.AlignedPages
+import RCompress.Formats.Brotli.Snapshots.Order.StableAddress
+import RCompress.Formats.Brotli.Snapshots.Order.AlphabetBridge
+import RCompress.Formats.Brotli.Snapshots.Order.GlobalOptimum
+import RCompress.Formats.Brotli.Snapshots.Order.SinglePageBound
+import RCompress.Formats.Brotli.Snapshots.Order.AlignedMenu
+import RCompress.Formats.Brotli.Snapshots.Order.CompleteRows
+import RCompress.Formats.Brotli.Snapshots.Order.MaterializedOrder
+import RCompress.Formats.Brotli.Snapshots.Order.PrefixDeployment
