@@ -2149,3 +2149,24 @@ Each study gives its own model, scope and reproducible checks.
 - [A thirteen-byte file with two valid outputs](ZlibPresetDualResult.md) shows why a successful checksum cannot determine the intended preset.
 - [Realizing every suffix cutoff at equal identifiers](ZlibPresetEqualID.md) demonstrates the need for a history comparison even with matching IDs.
 - [Distinct amounts of equally identified history](ZlibPresetAmbiguity.md) separates a missing source position from a changed value.
+
+## Minimal preset comparison records
+
+- [Ten visible-history thresholds](ZlibPresetTier.md) compresses the history boundary using the actual query set.
+- [A constant-size query from the header](ZlibPresetHeaderDemand.md) eliminates explicit history-length construction on the decision path.
+- [A reusable preset-pair code](ZlibPresetPairCode.md) decides exact agreement using one threshold comparison.
+- [A finite basis for every comparison query](ZlibPresetQueryBasis.md) separates any two different codes using a valid preset header and finite budgets.
+- [All eleven comparison behaviors exist](ZlibPresetPairWitness.md) realizes each profile with concrete dictionaries and the complete file test.
+- [Four bits are necessary and sufficient](ZlibPresetPairMinimum.md) proves a sharp information bound on reusable comparison decisions.
+- [Two preset decisions in one byte](ZlibPresetDecisionByte.md) packs independently queried codes and rejects all invalid nibbles.
+- [Dense base-eleven comparison blocks](ZlibPresetDecisionDigits.md) supports direct positional lookup without reconstructing the whole vector.
+- [Exact joint capacity for independent preset pairs](ZlibPresetDecisionCapacity.md) derives a tight 11^n lower bound without assuming independent encoding.
+- [Nine comparisons per 32-bit word](ZlibPresetDecisionIndex.md) proves exact addressing including padding and absent indices.
+- [Sharp word capacities and rounded payload crossovers](ZlibPresetDecisionCharges.md) quantifies the trade between direct nibble access and denser positional reads.
+- [A minimum law for chained comparisons](ZlibPresetAgreementLaw.md) turns each threshold into a transitive substitution relation.
+- [Associative merge with a concrete history](ZlibPresetAgreementMerge.md) proves that catalogue comparisons can be reduced in any parenthesization.
+- [Linear consensus for a set of known presets](ZlibPresetAgreementScan.md) replaces the quadratic catalogue test by comparisons to one representative.
+- [One member explains all failed group questions](ZlibPresetAgreementWitness.md) identifies an attained minimum and its shortest-file consequences.
+- [A frozen identifier and bounded history image](ZlibPresetAgreementImage.md) avoids hashing a retained suffix as though it were the full preset.
+- [Stopping a comparison at the current threshold](ZlibPresetAgreementClip.md) proves that a falling consensus level limits all later suffix comparisons.
+- [Compiling a group to one bounded sample](ZlibPresetAgreementCompiler.md) retains a frozen representative and updates only the consensus score.

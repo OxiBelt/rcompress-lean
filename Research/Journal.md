@@ -19116,3 +19116,165 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](ZlibPresetAmbiguity.md).
 
 **Next.** Compress the reusable decision record by quotienting the possible queries.
+
+## 291 · Ten visible-history thresholds
+
+**Proof.** At a threshold included in the list, comparing its rank with the rank of any length is equivalent to comparing the lengths themselves. Ranks lie between one and ten.
+
+**Evidence.** All 32,769 possible common lengths passed 327,690 threshold comparisons.
+[Derivation and limits](ZlibPresetTier.md).
+
+**Next.** Derive the query rank directly from CINFO and budgets.
+
+## 291.01 · A constant-size query from the header
+
+**Proof.** For a valid zlib header every budgeted reach lies in the threshold list. The required rank is a piecewise arithmetic function of CINFO, raw bytes and output credit.
+
+**Evidence.** The formula matched direct computation in 384 combinations including every CINFO value and both credit boundaries.
+[Derivation and limits](ZlibPresetHeaderDemand.md).
+
+**Next.** Prove the full replacement answer can be obtained from one comparison code.
+
+## 291.02 · A reusable preset-pair code
+
+**Proof.** Code zero marks unequal complete IDs. Otherwise use the rank of the common history length. For valid FDICT queries the comparison with the demand is equivalent to complete-file compatibility.
+
+**Evidence.** 15,960 combinations over equal presets, different equal-ID presets and a different ID agreed with the two-field reference.
+[Derivation and limits](ZlibPresetPairCode.md).
+
+**Next.** Find a complete finite family of questions separating distinct codes.
+
+## 291.03 · A finite basis for every comparison query
+
+**Proof.** Two dictionary pairs induce identical answers for every valid query if and only if their codes are equal. Every demand zero through ten is realized by a valid header.
+
+**Evidence.** Eleven queries produced a triangular Boolean matrix with 66 positive answers.
+[Derivation and limits](ZlibPresetQueryBasis.md).
+
+**Next.** Construct actual preset pairs realizing every column of this matrix.
+
+## 291.04 · All eleven comparison behaviors exist
+
+**Proof.** A different-ID pair realizes zero. An equal-ID pair with agreement exactly at its threshold realizes every other code. No two witness pairs answer every query identically.
+
+**Evidence.** The executable constructor and shortest separating file procedure agreed on all 121 pair and query combinations.
+[Derivation and limits](ZlibPresetPairWitness.md).
+
+**Next.** Turn the distinguishing family into an information lower bound.
+
+## 291.05 · Four bits are necessary and sufficient
+
+**Proof.** Any save and lookup functions answering all valid questions without the original dictionaries require at least eleven distinguishable states. The least fixed-width binary representation has four bits.
+
+**Evidence.** Modulo reduction to fewer states introduced answer conflicts for every tested capacity below eleven. Larger capacities preserved the complete query basis.
+[Derivation and limits](ZlibPresetPairMinimum.md).
+
+**Next.** Build an exact two-per-byte representation and check the unused field values.
+
+## 291.06 · Two preset decisions in one byte
+
+**Proof.** Packing places the first code in the low four bits. Decoding is exact in both directions on accepted words. Exactly 121 of 256 bytes are valid.
+
+**Evidence.** Exhaustive byte checks rejected 135 encodings and verified 2,662 query results.
+[Derivation and limits](ZlibPresetDecisionByte.md).
+
+**Next.** Remove the unused per-digit states by switching to radix eleven.
+
+## 291.06.1 · Dense base-eleven comparison blocks
+
+**Proof.** Every list of n codes maps to a natural below 11^n and is recovered using n digits. Every smaller natural is reached. Digit i is obtained by dividing by 11^i and taking the residue modulo eleven.
+
+**Evidence.** 156,105 block samples produced 1,782,810 successful positional checks. The study includes both ends of the supported word capacities.
+[Derivation and limits](ZlibPresetDecisionDigits.md).
+
+**Next.** Prove that a different joint representation cannot use fewer states on independent pairs.
+
+## 291.06.2 · Exact joint capacity for independent preset pairs
+
+**Proof.** Any representation answering all positional questions on n independent pairs needs at least 11^n states. The mixed-radix implementation attains the bound.
+
+**Evidence.** Thirty-six blocks assembled from concrete equal- and unequal-ID witnesses passed 3,135 queries.
+[Derivation and limits](ZlibPresetDecisionCapacity.md).
+
+**Next.** Bound the array representation and guard the incomplete last word.
+
+## 291.06.3 · Nine comparisons per 32-bit word
+
+**Proof.** Every logical position in the constructed array returns its input code, and every larger index returns none. The payload is four times the ceiling of n divided by nine.
+
+**Evidence.** 50 sizes through 32,768 entries gave 40,535 address and 439,285 threshold checks. All matched.
+[Derivation and limits](ZlibPresetDecisionIndex.md).
+
+**Next.** Determine the exact maximum occupancy of a word and the effect of alignment.
+
+## 291.06.4 · Sharp word capacities and rounded payload crossovers
+
+**Proof.** A 32-bit word supports at most nine independent decisions. A 64-bit word supports at most eighteen. Starting at 47 records the 32-bit layout never exceeds the nibble payload, and from 65 it is always smaller.
+
+**Evidence.** At 32,768 records the dense layout costs 14,564 bytes versus 16,384 paired. At 46 records the dense layout loses and at 64 it ties.
+[Derivation and limits](ZlibPresetDecisionCharges.md).
+
+**Next.** Exploit the algebra of comparison codes when pairs share members.
+
+## 291.07 · A minimum law for chained comparisons
+
+**Proof.** The code from x to z is at least the smaller of the codes on x to y and y to z. If the two codes differ, the smaller value is the exact endpoint code.
+
+**Evidence.** 10,648 triples met the inequality. Unequal consecutive scores forced 1,720 endpoint values. The inequality was strict on 860 triples.
+[Derivation and limits](ZlibPresetAgreementLaw.md).
+
+**Next.** Use this law to merge independently computed group summaries.
+
+## 291.08 · Associative merge with a concrete history
+
+**Proof.** Merge retains the left representative and takes the minimum of both prior codes and the score between representatives. It is associative. The score is symmetric, and a zero score is absorbing on the left.
+
+**Evidence.** 4,913 triples agreed under both parenthesizations. Swapping the initial groups changed the stored representative in 4,624 cases.
+[Derivation and limits](ZlibPresetAgreementMerge.md).
+
+**Next.** Prove agreement with the independent all-pairs specification.
+
+## 291.09 · Linear consensus for a set of known presets
+
+**Proof.** For every valid question, the group decision is true exactly when all pairs of members agree. The fold uses one additional representative comparison per new member.
+
+**Evidence.** 56 groups gave 472 linear comparisons versus 5,232 unordered pair comparisons, preserving every threshold.
+[Derivation and limits](ZlibPresetAgreementScan.md).
+
+**Next.** Recover a witness for a denied group and separate code agreement from preset identity.
+
+## 291.1 · One member explains all failed group questions
+
+**Proof.** An exact nonempty summary has a representative-to-member edge equal to its code. Every denied question admits a file within its budget that distinguishes that pair. Permuting the group preserves the minimum.
+
+**Evidence.** The test exercised 55 rotations, with all 275 denied questions explained by a real separating file.
+[Derivation and limits](ZlibPresetAgreementWitness.md).
+
+**Next.** Reuse the original preset ID and a bounded suffix during subsequent comparisons.
+
+## 291.11 · A frozen identifier and bounded history image
+
+**Proof.** The identifier equals Adler-32 of the original bytes. A reverse view of at most 32,768 bytes recovers any permitted window exactly. Comparing two images gives the original pair code.
+
+**Evidence.** Inputs through 131,075 bytes passed 384 history checks. The frozen history never exceeded the window limit.
+[Derivation and limits](ZlibPresetAgreementImage.md).
+
+**Next.** Truncate the next comparison at the current group's threshold.
+
+## 291.12 · Stopping a comparison at the current threshold
+
+**Proof.** The minimum of a current code and a new full comparison equals the result of stopping at the corresponding cutoff, including the unequal-identifier path.
+
+**Evidence.** For 187 matched-ID trials, the modeled pair-position inspections fell from 1,132,703 to 283,839 while preserving all final scores.
+[Derivation and limits](ZlibPresetAgreementClip.md).
+
+**Next.** Combine clipping and one-time preset preparation into a bounded retained group.
+
+## 291.13 · Compiling a group to one bounded sample
+
+**Proof.** The cached fold equals freezing the all-pairs-equivalent group fold. The first representative survives unchanged, all codes fit the four-bit bound, and all query decisions are preserved.
+
+**Evidence.** The compiler matched direct comparison on 75 groups totaling 240 supplied dictionaries, with repeats, unequal IDs and early or late mismatches.
+[Derivation and limits](ZlibPresetAgreementCompiler.md).
+
+**Next.** Integrate a catalogue keyed by complete DICTID with exact message-specific fallback.

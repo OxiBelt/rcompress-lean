@@ -3094,3 +3094,25 @@ jobs:
           .lake/build/bin/PresetWitnessStudy NAWire | cmp - Research/Data/NAWire.csv
           .lake/build/bin/PresetWitnessStudy NAGen | cmp - Research/Data/NAGen.csv
           .lake/build/bin/PresetWitnessStudy NAStrict | cmp - Research/Data/NAStrict.csv
+      - name: Compare CSV outputs from NBRank through NBStorage
+        run: |
+          .lake/build/bin/PresetTierStudy NBRank | cmp - Research/Data/NBRank.csv
+          .lake/build/bin/PresetTierStudy NBWindow | cmp - Research/Data/NBWindow.csv
+          .lake/build/bin/PresetTierStudy NBCompare | cmp - Research/Data/NBCompare.csv
+          .lake/build/bin/PresetTierStudy NBTest | cmp - Research/Data/NBTest.csv
+          .lake/build/bin/PresetTierStudy NBWitness | cmp - Research/Data/NBWitness.csv
+          .lake/build/bin/PresetTierStudy NBMinimum | cmp - Research/Data/NBMinimum.csv
+          .lake/build/bin/PresetRadixStudy NBPack | cmp - Research/Data/NBPack.csv
+          .lake/build/bin/PresetRadixStudy NBBlock | cmp - Research/Data/NBBlock.csv
+          .lake/build/bin/PresetRadixStudy NBJoint | cmp - Research/Data/NBJoint.csv
+          .lake/build/bin/PresetRadixStudy NBArray | cmp - Research/Data/NBArray.csv
+          .lake/build/bin/PresetRadixStudy NBRates | cmp - Research/Data/NBRates.csv
+          .lake/build/bin/PresetGroupStudy NBMeet | cmp - Research/Data/NBMeet.csv
+          .lake/build/bin/PresetGroupStudy NBTree | cmp - Research/Data/NBTree.csv
+          .lake/build/bin/PresetGroupStudy NBScan | cmp - Research/Data/NBScan.csv
+          .lake/build/bin/PresetGroupStudy NBDiameter | cmp - Research/Data/NBDiameter.csv
+          .lake/build/bin/PresetGroupStudy NBStorage | cmp - Research/Data/NBStorage.csv
+      - name: Compare CSV outputs from NBChunk through NBPolicy
+        run: |
+          .lake/build/bin/PresetGroupStudy NBChunk | cmp - Research/Data/NBChunk.csv
+          .lake/build/bin/PresetGroupStudy NBPolicy | cmp - Research/Data/NBPolicy.csv
