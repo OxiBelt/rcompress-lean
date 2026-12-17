@@ -1,0 +1,5 @@
+# Predict the first error without reading a history value
+
+[FaultSurvey](../RCompress/Algorithms/Checkpoint/FaultSurvey.lean) carries a span accumulator, current logical length and remaining grant. For each token, compare its size with the grant first. Then check the policy and available length. If successful, update the span with the existing associative composition rule. A subsequent copy can be validated without knowing the byte values. Failed inputs never require a scatter or output expansion on this path.
+
+[NFSurveyStudy](../Experiments/NFSurveyStudy.lean) checks every length-three list from ten token choices, including simultaneous error causes, across five windows, five prior lengths and eleven grants. [NFSurvey](Data/NFSurvey.csv) compares against the full scalar execution. This survey applies after tokenization. Format parsing and checksum validation still have their own work and error order. Reproduce with `lake exe CheckpointStateStudy NFSurvey | cmp - Research/Data/NFSurvey.csv`.

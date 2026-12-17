@@ -1,0 +1,13 @@
+block,reach,sources,outputs,observablePairs,capacity
+empty,0,65536,1,1,1
+empty,1,65536,1,256,256
+empty,2,65536,1,65536,65536
+literal,0,65536,1,1,1
+literal,1,65536,1,1,1
+literal,2,65536,1,256,256
+oldest,0,65536,256,256,256
+oldest,1,65536,256,256,256
+oldest,2,65536,256,65536,65536
+newest,0,65536,256,256,256
+newest,1,65536,256,256,256
+newest,2,65536,256,256,256

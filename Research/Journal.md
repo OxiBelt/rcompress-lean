@@ -19710,3 +19710,246 @@ stat -c '%s' .lake/build/bin/DZAreaStudy .lake/build/bin/DZBankStudy .lake/build
 [Derivation and limits](SeedShape.md).
 
 **Next.** Use these lengths to evaluate the repeated cost of growing compact storage.
+
+## 295 · Preserve this output and a future suffix
+
+**Proof.** Given an accepted parse, another history yields the same observation exactly when it supports the same output and the prior suffix of length max(0,r−output) agrees.
+
+**Evidence.** In 13,608 oriented comparisons, 6,066 have equal current outputs but only 3,598 also preserve the requested future suffix.
+[Derivation and limits](CheckpointResidual.md).
+
+**Next.** Find the minimum contiguous base before seeking a sparser representation.
+
+## 295.01 · Shortest sufficient ordinary history
+
+**Proof.** For an initial length n, required starting extent s and residual cut c, the shortest replacement length is max(s,min(n,c)). Precisely the suffixes at least that long preserve the observation.
+
+**Evidence.** Across 1,316 valid configurations, 397 need more contiguous history than output alone. All 30,982 length probes agree.
+[Derivation and limits](CheckpointSpan.md).
+
+**Next.** Separate the address extent from the values carried.
+
+## 295.02 · One copy of every live address
+
+**Proof.** The dense interval followed by the remaining touched offsets contains exactly the needed addresses and fits inside the minimum contiguous span.
+
+**Evidence.** Across 6,588 two-copy cases the key uses 106,705 values for 275,364 contiguous slots. Sharing removes 8,976 duplicate values.
+[Derivation and limits](CheckpointPositions.md).
+
+**Next.** Bound storage without assumptions about the particular token mix.
+
+## 295.03 · Bound the key by the larger observation
+
+**Proof.** For a valid block emitting m bytes at reach r ≤ w, the key has at most min(n,w,max(m,r)) bytes. A demand list with repetitions already has at most m entries.
+
+**Evidence.** The 193 boundary cases meet the minimum of all three bounds.
+[Derivation and limits](CheckpointVolume.md).
+
+**Next.** Exhibit a legal worst case for every positive copy length, including short starting histories.
+
+## 295.03.1 · Reach the key bound from any nonempty base
+
+**Proof.** A single legal copy beginning at distance min(n,w) attains min(n,w,max(m,r)) for every permitted length m and every r ≤ w.
+
+**Evidence.** The 2,576 trials include 1,641 overlapping copies and source lengths through 65,536.
+[Derivation and limits](CheckpointMaximum.md).
+
+**Next.** Check exactly which assignments can change the paired observation.
+
+## 295.04 · Exactly classify successful observations by key
+
+**Proof.** Two histories with adequate extent and the same clipped residual length have equal keys exactly when both observations match, assuming success on the original.
+
+**Evidence.** Among 5,724 individual source changes, every one of the 2,483 visible changes coincides with membership. The other 3,241 remain hidden.
+[Derivation and limits](CheckpointEquivalence.md).
+
+**Next.** Construct an inverse when no other byte information is available.
+
+## 295.05 · Restore a minimum-size ordinary replay base
+
+**Proof.** Every correctly sized vector of values survives scatter and gather. Replaying the original vector preserves output and final suffix. Matching the original observation forces the vector itself to match.
+
+**Evidence.** All 376 replay cases agree. The 6,939 single-coordinate mutations all change the observation.
+[Derivation and limits](CheckpointRestore.md).
+
+**Next.** Generate only the positions outside the already retained prefix.
+
+## 295.05.1 · Shift the address scan by the already retained length
+
+**Proof.** For every offset k, the shifted plan translated back by k is exactly the original ordered list filtered to positions at least k.
+
+**Evidence.** Across 2,268 constructed plans a sweep of displacements reduces 35,478 attempted insertions to 14,154.
+[Derivation and limits](CheckpointOffset.md).
+
+**Next.** Check both components of the discovery work for actual residual lengths.
+
+## 295.05.2 · Bound discovery by the uncovered window
+
+**Proof.** Increasing the starting offset weakly reduces each charge. When retaining k old bytes, the shifted insertion attempts plus k fit in one window.
+
+**Evidence.** Across 53,256 valid settings attempts fall from 848,997 to 670,531. Token inspections stay at 198,184.
+[Derivation and limits](CheckpointRelative.md).
+
+**Next.** Explain why a predicted reduction of token inspections fails.
+
+## 295.05.3 · Why displacement alone never skips another token
+
+**Proof.** For every legal parse and r ≤ w the residual shift leaves the number of inspected tokens unchanged.
+
+**Evidence.** None of 1,851 legal observations saves a check. Applying the requested reach itself as an unconstrained offset appears to win 1,155 times.
+[Derivation and limits](CheckpointBarrier.md).
+
+**Next.** Use the realized maximum distance in place of the format ceiling.
+
+## 295.05.4 · Tighten the stopping point to the maximum actual distance
+
+**Proof.** This change preserves the ordered outside positions and the exact number of attempted insertions. It bounds token checks by the maximum distance minus the starting offset.
+
+**Evidence.** Of 3,000 cases, 1,674 use fewer checks. Total checks fall from 97,800 to 34,072 at the same 423,769 attempted insertions.
+[Derivation and limits](CheckpointReach.md).
+
+**Next.** Skip the whole discovery pass when the summary certifies complete coverage.
+
+## 295.05.5 · Skip discovery when the suffix already covers the seed
+
+**Proof.** The selected pass does no token inspections precisely when seed ≤ k. It retains the same insertion multiplicity and never exceeds the distance-based bound.
+
+**Evidence.** The bypass triggers on 3,632 of 5,800 trials. The policy cap costs 208,140 checks, the maximum-distance cap 101,108 and the selected pass 27,300.
+[Derivation and limits](CheckpointDispatch.md).
+
+**Next.** Gather from the original source in the resulting order.
+
+## 295.06 · Gather by backwards index without reversing the entire input
+
+**Proof.** On every successful array-backed parse, indexed capture equals the specified key and its reconstruction recovers the paired observation.
+
+**Evidence.** Across 2,280 captures, 960,877 positions are in the contiguous backwards prefix and 24,980 are outside it.
+[Derivation and limits](CheckpointArray.md).
+
+**Next.** Compare cached and separately computed summaries fairly.
+
+## 295.07 · Account for summary acquisition before selecting a scan
+
+**Proof.** The exact improvement condition is that weighted savings exceed the extra per-token charge times length. A separate equal-cost full pass cannot win on inspections alone.
+
+**Evidence.** In 2,250 cases with free summaries, inspection count improves 1,091 times with no losses. Charging a full pass gives zero wins, 529 ties and 1,721 losses.
+[Derivation and limits](CheckpointTariff.md).
+
+**Next.** Prove that no unrestricted fixed-length checkpoint can use fewer states.
+
+## 295.08 · Number all keys of a given length
+
+**Proof.** Every integer in the proposed range has a representative with the original history length. Decoding a saved value needs only the minimum contiguous extent.
+
+**Evidence.** The 397,824 rank checks enumerate all eight- and sixteen-bit values and sample wider cases through 64 bits.
+[Derivation and limits](CheckpointWords.md).
+
+**Next.** Derive the exact information lower bound against any reconstruction scheme.
+
+## 295.09 · Exact checkpoint capacity for a known history length
+
+**Proof.** For a fixed valid parse, policy, length and reach, a key of q positions needs exactly 2^(8q) distinguishable states. Any representation equating two inputs must preserve the paired observation.
+
+**Evidence.** An independent set oracle enumerates 65,536 sources for each of twelve configurations. All observed cardinalities match.
+[Derivation and limits](CheckpointCapacity.md).
+
+**Next.** Carry the classification into a credit-limited packet decoder.
+
+## 295.1 · Preserve residual credit as well as the boundary
+
+**Proof.** For a legal block within the original grant and a reach within policy, equality of restricted stream responses is equivalent to equality of output and exit suffix.
+
+**Evidence.** Among 26,390 comparisons against 3,770 successful starts, 14,432 preserve all observed stream fields.
+[Derivation and limits](CheckpointStream.md).
+
+**Next.** Compute failures before touching the history payload.
+
+## 295.10.1 · Predict the first error without reading a history value
+
+**Proof.** The survey equals replacement of any successful reference output by its span summary while preserving the first fault unchanged.
+
+**Evidence.** Across 275,000 runs the reference gives 3,437 successes, 145,768 invalid-token errors and 125,795 insufficient grants. All classifications match.
+[Derivation and limits](CheckpointSurvey.md).
+
+**Next.** Bound the number of inspections before the first fault.
+
+## 295.10.2 · Bound first-fault survey inspections
+
+**Proof.** A successful survey certifies the complete bill and existence of a legal expansion within credit. Inspections are at most min(tokens,credit+1), and twice their number is at most scalar reference work plus one.
+
+**Evidence.** The 666 controls include one-byte accepted prefixes immediately followed by failures attaining both bounds.
+[Derivation and limits](CheckpointWork.md).
+
+**Next.** Build a single address layout after admission.
+
+## 295.11 · Share one layout between capture and reconstruction
+
+**Proof.** For accepted blocks at reach r ≤ window, stored positions are unique, in range and bounded by both the extent and max(r,grant). The extent is bounded by available window and history.
+
+**Evidence.** Of 7,320 cases the survey admits 2,046. These produce 567,431 values for 611,017 reconstruction slots.
+[Derivation and limits](CheckpointLayout.md).
+
+**Next.** Carry the survey across contiguous packet groups without first combining their token lists.
+
+## 295.11.01 · Carry the survey over original packet boundaries
+
+**Proof.** Starting a packet from the cumulative span produces the same summary or first fault as processing the flattened sequence, including empty groups.
+
+**Evidence.** All 28,350 partitions and configurations agree, including 1,134 successes and both failure categories.
+[Derivation and limits](CheckpointGroups.md).
+
+**Next.** Run the compact engine from the captured state on the successful branch only.
+
+## 295.11.1 · One end-to-end checkpoint decoder
+
+**Proof.** On every input, any certified compact engine produces the reference output, bounded exit history, remaining credit and first fault. Excess requested reach saturates at policy.
+
+**Evidence.** The 68,796 comparisons have 6,318 accepted paths, 33,942 invalid paths and 28,536 grant failures.
+[Derivation and limits](CheckpointReplay.md).
+
+**Next.** Identify what exit visibility is observable by subsequent token commands alone.
+
+## 295.12 · Recover visibility from future token outputs
+
+**Proof.** If a policy permits at least one positive copy length, agreement on all future token decoding results is equivalent to equality of the visible suffix.
+
+**Evidence.** A finite probe family distinguishes 4,220 of 5,445 tested pairs, including absent-value cases.
+[Derivation and limits](CheckpointFuture.md).
+
+**Next.** Replace unconstrained token continuations with a wire-budgeted DEFLATE observer.
+
+## 295.13 · Price future observability in actual raw DEFLATE bytes
+
+**Proof.** For windows through 32,768, equal current expansion and equal responses to every raw input within budget are equivalent to the paired observation using the exact preset reach.
+
+**Evidence.** Across 217,600 ordered history comparisons, present output alone misses 42,888 observable differences.
+[Derivation and limits](CheckpointRaw.md).
+
+**Next.** Construct a shortest witness and prove optimal capacity under this wire observer.
+
+## 295.14 · An exact raw separator after a common block
+
+**Proof.** For known history length, the previous exact information bound holds against this independent raw observer. Different keys force different current output or a minimum-length fixed-copy witness.
+
+**Evidence.** All 48 constructed separators and 96 reference decoder checks agree at distances through 32,768.
+[Derivation and limits](CheckpointMinimal.md).
+
+**Next.** Compare implementation candidates only after proving that they return the required paired observation.
+
+## 295.14.1 · Certify four comparable checkpoint strategies
+
+**Proof.** Window, shortest suffix, ordinary union and shifted union all satisfy the same paired observation on accepted traces at a reach within policy. The two union layouts agree exactly.
+
+**Evidence.** In 4,900 successful comparisons, 1,793 reconstructed histories differ from the full chronological window while preserving every required observation.
+[Derivation and limits](CheckpointMenu.md).
+
+**Next.** Compare the four candidates per workload under cached and uncached summary assumptions.
+
+## 295.15 · Separate checkpoint frontiers for each workload
+
+**Proof.** Membership is equivalent to absence of any strictly dominating candidate. Shifted discovery weakly dominates the ordinary union under these charges for accepted inputs.
+
+**Evidence.** For each summary setting there are 180 independent comparisons. Shifted discovery is efficient in 94, ordinary union in 49. Suffix storage is efficient in 97 without the summary and all 180 with it.
+[Derivation and limits](CheckpointFrontier.md).
+
+**Next.** Account separately for unknown history length, cache reuse and future principal format constraints.

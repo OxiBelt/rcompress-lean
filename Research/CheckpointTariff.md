@@ -1,0 +1,5 @@
+# Account for summary acquisition before selecting a scan
+
+[CheckpointEnvelope](../RCompress/Algorithms/Checkpoint/CheckpointEnvelope.lean) charges one coefficient per inspected token and another per attempted insertion. Both component savings are nonnegative by the shifted discovery proofs. Computing the length, seed and maximum distance during existing validation can have a small incremental cost. Re-reading every token can be much more expensive. The theorem takes the incremental cost as input.
+
+[NFStopStudy](../Experiments/NFStopStudy.lean) evaluates six distinct tariffs for literal, near, far, late and mixed traces in [NFStop](Data/NFStop.csv). Keep the columns separate by workload. No tariff measures a real processor. This comparison isolates the changed discovery loop. It omits common key handling, and does not claim that two different sets with the same insertion count have equal implementation cost. Reproduce with `lake exe CheckpointScanStudy NFStop | cmp - Research/Data/NFStop.csv`.

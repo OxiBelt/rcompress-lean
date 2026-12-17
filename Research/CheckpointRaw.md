@@ -1,0 +1,5 @@
+# Price future observability in actual raw DEFLATE bytes
+
+[RawContinuation](../RCompress/Algorithms/Checkpoint/RawContinuation.lean) connects the LZ checkpoint condition with the independently specified [raw preset language](ZlibPresetFiniteBasis.md). For fewer than three output credits no historical byte is visible. Otherwise use the smaller of the window and the reachable distance. The latter is zero through two raw bytes, 16 at three, 4,096 at four and 32,768 thereafter. The theorem compares the raw reader result, including unconsumed input.
+
+[NFRawStudy](../Experiments/NFRawStudy.lean) evaluates fixed probes with distinct source lengths and binary-valued histories for five token prefixes in [NFRaw](Data/NFRaw.csv). The proof quantifies over all admitted raw inputs, not only the probes. This is a fresh byte-aligned DEFLATE invocation with supplied history. An interior bit-positioned block requires a separate alignment argument. No wrapper dictionary identifier is included in this observer. Reproduce with `lake exe CheckpointReplayStudy NFRaw | cmp - Research/Data/NFRaw.csv`.

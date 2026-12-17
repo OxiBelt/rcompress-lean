@@ -2227,3 +2227,33 @@ Each study gives its own model, scope and reproducible checks.
 - [Grow to the requested window at each cut](SeedDrain.md) preserves all future readable bytes when the initial base is short.
 - [Replay an arbitrary token partition](SeedSegments.md) preserves history, credit, bytes and first error across cuts.
 - [Recover the exact shape of delivered output](SeedShape.md) predicts successful segment lengths from token bills before replay.
+
+## Checkpoint information for present output and future reads
+
+- [Preserve this output and a future suffix](CheckpointResidual.md) derives exactly which history bytes must survive across a token boundary.
+- [Shortest sufficient ordinary history](CheckpointSpan.md) finds the minimal contiguous base and proves that no shorter substitute suffices.
+- [One copy of every live address](CheckpointPositions.md) forms a duplicate-free union of residual suffix positions and initial source reads.
+- [Bound the key by the larger observation](CheckpointVolume.md) limits distinct old bytes by history, policy and the larger of output and future reach.
+- [Reach the key bound from any nonempty base](CheckpointMaximum.md) proves sharpness under every compatible positive-length copy policy.
+- [Exactly classify successful observations by key](CheckpointEquivalence.md) proves necessity and sufficiency of equality on the union.
+- [Restore a minimum-size ordinary replay base](CheckpointRestore.md) scatters a key into exactly the shortest contiguous extent.
+- [Shift the address scan by the already retained length](CheckpointOffset.md) changes the discovery origin to avoid enumerating duplicate bytes.
+- [Bound discovery by the uncovered window](CheckpointRelative.md) proves simultaneous bounds on inspections and insertion attempts.
+- [Why displacement alone never skips another token](CheckpointBarrier.md) rejects an early-stop prediction under the actual residual constraint.
+- [Tighten the stopping point to the maximum actual distance](CheckpointReach.md) replaces the policy ceiling by the largest distance in the validated parse.
+- [Skip discovery when the suffix already covers the seed](CheckpointDispatch.md) proves an exact zero-inspection test for the summarized plan.
+- [Gather by backwards index without reversing the entire input](CheckpointArray.md) connects the optimized route to the mathematical key and its inverse.
+- [Account for summary acquisition before selecting a scan](CheckpointTariff.md) derives when reduced inspection and insertion work repays an extra pass.
+- [Number all keys of a given length](CheckpointWords.md) constructs an inverse mapping without limiting the possible byte values.
+- [Exact checkpoint capacity for a known history length](CheckpointCapacity.md) proves a matching lower bound and executable construction for arbitrary byte assignments.
+- [Preserve residual credit as well as the boundary](CheckpointStream.md) relates the reference feed to the independently specified paired observation.
+- [Predict the first error without reading a history value](CheckpointSurvey.md) checks the token lengths and builds a resource summary during one ordered pass.
+- [Bound first-fault survey inspections](CheckpointWork.md) gives an exact admission criterion and a credit-dependent cost bound.
+- [Share one layout between capture and reconstruction](CheckpointLayout.md) binds a prevalidated span to a bounded address list and scatter extent.
+- [Carry the survey over original packet boundaries](CheckpointGroups.md) keeps the early exit before any complete flattening of the token input.
+- [One end-to-end checkpoint decoder](CheckpointReplay.md) links preflight, layout construction, compact replay and observable status.
+- [Recover visibility from future token outputs](CheckpointFuture.md) removes final physical state from the continuation observer.
+- [Price future observability in actual raw DEFLATE bytes](CheckpointRaw.md) identifies the exact checkpoint class for a following byte-aligned raw stream.
+- [An exact raw separator after a common block](CheckpointMinimal.md) builds a shortest distinguishing raw input whenever current outputs agree but a retained position differs.
+- [Certify four comparable checkpoint strategies](CheckpointMenu.md) establishes a common target before any comparison of memory and work.
+- [Separate checkpoint frontiers for each workload](CheckpointFrontier.md) retains all undominated choices, including metric ties, without assigning a universal winner.

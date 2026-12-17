@@ -1,0 +1,5 @@
+# Shift the address scan by the already retained length
+
+[OffsetPlan](../RCompress/Algorithms/Checkpoint/OffsetPlan.lean) starts ordinary interval discovery with k bytes already available. A reference with j new output bytes behind it can touch an unretained old byte only beyond k+j. Each relative position i denotes the original i+k. The equality is stronger than membership. Strict order from the tree, monotonic translation, uniqueness and equal support establish list equality. A decoder can therefore keep its existing scatter order and layout identifiers.
+
+[NFShiftStudy](../Experiments/NFShiftStudy.lean) compares a separate filter of the complete set against shifted accumulation. The arbitrary displacements in [NFShift](Data/NFShift.csv) include values beyond the window. These are mathematical controls. They need not be reachable as the suffix surviving a real block. In particular they cannot establish a reduction of inspections on a valid residual by themselves. Reproduce with `lake exe CheckpointScanStudy NFShift | cmp - Research/Data/NFShift.csv`.

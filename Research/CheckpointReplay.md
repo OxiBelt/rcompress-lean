@@ -1,0 +1,5 @@
+# One end-to-end checkpoint decoder
+
+[CheckpointReplay](../RCompress/Algorithms/Checkpoint/CheckpointReplay.lean) inspects the original groups. On failure, report the survey fault and stop. On success, flatten the tokens once to define the address plan, capture the key and restore into the shortest base. Start a compact tape and replay the original groups. Return the concatenated observation with exit history trimmed to the requested width. The proof uses a separate scalar feed, equality of the reconstructed observation and the partition theorem.
+
+[NFFullStudy](../Experiments/NFFullStudy.lean) covers serial, split and width-five abstract vector execution. [NFFull](Data/NFFull.csv) includes oversized requested reaches, missing history, zero distance and insufficient credit. The reference result is transactional. The executable research model materializes a successful flat parse and collects all delivered buffers for comparison. Bounded ring state alone does not bound those additional objects. Reproduce with `lake exe CheckpointReplayStudy NFFull | cmp - Research/Data/NFFull.csv`.

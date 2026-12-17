@@ -1,0 +1,5 @@
+# Shortest sufficient ordinary history
+
+[ShortestBase](../RCompress/Algorithms/Checkpoint/ShortestBase.lean) obtains independent lower bounds from the first required old position and from the length of the suffix that remains visible at exit. They combine by maximum because both constraints concern the same end of a chronological source. Sufficiency follows by the history-transfer theorem and nesting of suffix cuts. This proves minimality among arbitrary replacement histories even if the input is all equal bytes.
+
+[NFSpanStudy](../Experiments/NFSpanStudy.lean) compares the proposed cutoff against every suffix length including a redundant length just above the source. [NFSpan](Data/NFSpan.csv) covers literal-only streams and copies including overlap. The aggregate required extent grows from 8,575 to 11,952 slots once exit visibility counts. Those extents are necessary for an ordinary contiguous-address replay. They do not measure encoded state size. Reproduce with `lake exe CheckpointKeysStudy NFSpan | cmp - Research/Data/NFSpan.csv`.

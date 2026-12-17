@@ -3172,3 +3172,34 @@ jobs:
           .lake/build/bin/SeedReplayStudy NEFlush | cmp - Research/Data/NEFlush.csv
           .lake/build/bin/SeedReplayStudy NEStream | cmp - Research/Data/NEStream.csv
           .lake/build/bin/SeedReplayStudy NEMeasure | cmp - Research/Data/NEMeasure.csv
+      - name: Compare CSV outputs from NFResidual through NFOptimal
+        run: |
+          .lake/build/bin/CheckpointKeysStudy NFResidual | cmp - Research/Data/NFResidual.csv
+          .lake/build/bin/CheckpointKeysStudy NFSpan | cmp - Research/Data/NFSpan.csv
+          .lake/build/bin/CheckpointKeysStudy NFAddress | cmp - Research/Data/NFAddress.csv
+          .lake/build/bin/CheckpointKeysStudy NFCount | cmp - Research/Data/NFCount.csv
+          .lake/build/bin/CheckpointKeysStudy NFSharp | cmp - Research/Data/NFSharp.csv
+          .lake/build/bin/CheckpointKeysStudy NFKeys | cmp - Research/Data/NFKeys.csv
+          .lake/build/bin/CheckpointKeysStudy NFRestore | cmp - Research/Data/NFRestore.csv
+          .lake/build/bin/CheckpointScanStudy NFShift | cmp - Research/Data/NFShift.csv
+          .lake/build/bin/CheckpointScanStudy NFInside | cmp - Research/Data/NFInside.csv
+          .lake/build/bin/CheckpointScanStudy NFNoScan | cmp - Research/Data/NFNoScan.csv
+          .lake/build/bin/CheckpointScanStudy NFReach | cmp - Research/Data/NFReach.csv
+          .lake/build/bin/CheckpointScanStudy NFFast | cmp - Research/Data/NFFast.csv
+          .lake/build/bin/CheckpointScanStudy NFRead | cmp - Research/Data/NFRead.csv
+          .lake/build/bin/CheckpointScanStudy NFStop | cmp - Research/Data/NFStop.csv
+          .lake/build/bin/CheckpointStateStudy NFWord | cmp - Research/Data/NFWord.csv
+          .lake/build/bin/CheckpointStateStudy NFOptimal | cmp - Research/Data/NFOptimal.csv
+      - name: Compare CSV outputs from NFObservation through NFSample
+        run: |
+          .lake/build/bin/CheckpointStateStudy NFObservation | cmp - Research/Data/NFObservation.csv
+          .lake/build/bin/CheckpointStateStudy NFSurvey | cmp - Research/Data/NFSurvey.csv
+          .lake/build/bin/CheckpointStateStudy NFAdmit | cmp - Research/Data/NFAdmit.csv
+          .lake/build/bin/CheckpointStateStudy NFResume | cmp - Research/Data/NFResume.csv
+          .lake/build/bin/CheckpointStateStudy NFGroups | cmp - Research/Data/NFGroups.csv
+          .lake/build/bin/CheckpointReplayStudy NFFull | cmp - Research/Data/NFFull.csv
+          .lake/build/bin/CheckpointReplayStudy NFFuture | cmp - Research/Data/NFFuture.csv
+          .lake/build/bin/CheckpointReplayStudy NFRaw | cmp - Research/Data/NFRaw.csv
+          .lake/build/bin/CheckpointReplayStudy NFWitness | cmp - Research/Data/NFWitness.csv
+          .lake/build/bin/CheckpointReplayStudy NFChoice | cmp - Research/Data/NFChoice.csv
+          .lake/build/bin/CheckpointReplayStudy NFSample | cmp - Research/Data/NFSample.csv
