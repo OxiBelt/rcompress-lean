@@ -1930,3 +1930,11 @@ import RCompress.Formats.Brotli.Segmentation.ReadbackArrays
 import RCompress.Formats.Brotli.Segmentation.CompleteTable
 import RCompress.Formats.Brotli.Segmentation.PreparedCopy
 import RCompress.Formats.Brotli.Segmentation.PreparedStream
+import RCompress.Formats.Brotli.Segmentation.MaskBudget
+import RCompress.Formats.Brotli.Segmentation.SnapshotDominance
+import RCompress.Formats.Brotli.Segmentation.SnapshotDeltas
+import RCompress.Formats.Brotli.Segmentation.SnapshotHistogram
+import RCompress.Formats.Brotli.Segmentation.SnapshotPath
+import RCompress.Formats.Brotli.Segmentation.SnapshotFront
+import RCompress.Formats.Brotli.Segmentation.SnapshotGap
+import RCompress.Formats.Brotli.Segmentation.TileCampaign

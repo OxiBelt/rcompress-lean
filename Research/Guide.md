@@ -1835,3 +1835,11 @@ Each study gives its own model, scope and reproducible checks.
 - [Preserving context order with prepared pages](BrotliSnapshotSelection.md) lifts one dictionary lookup to an ordered family of bindings.
 - [The exact contract for replacing a static lookup](BrotliSnapshotResolver.md) retains literal, local-history and shared-prefix behavior under a different dictionary path.
 - [Reusing a prepared source across complete streams](BrotliSnapshotDecoder.md) transports exact stream acceptance and output limits to cached decoding.
+- [When precomputing flags saves builds](BrotliSnapshotBalance.md) relates actual array hits to the complete cost of initial and fallback snapshots.
+- [The record test for efficient limits](BrotliSnapshotRecords.md) reduces the full two-axis dominance check to earlier capacities.
+- [A difference equation for each new column](BrotliSnapshotMarginal.md) expresses the next bill in terms of two counts.
+- [A resumable histogram of future hits](BrotliSnapshotCounts.md) replaces one full trace filter per limit with a bounded array.
+- [Every uniform budget from one histogram](BrotliSnapshotSweep.md) constructs all bills in increasing limit order.
+- [All useful capacities for each workload](BrotliSnapshotFrontier.md) returns the first representative of every efficient bill once the cap covers every row.
+- [An efficient one-slot choice that no linear price selects](BrotliSnapshotCounterexample.md) proves two failure modes on a valid four-word source.
+- [Minimal one-reference streams with a cached decoder](BrotliSnapshotStreams.md) proves an end-to-end writer and prepared decoder result under the original spelling constraints.

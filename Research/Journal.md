@@ -16684,3 +16684,75 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliSnapshotDecoder.md).
 
 **Next.** Measure setup against reuse at the actual whole-word request boundary.
+
+## 275.08.3 · When precomputing flags saves builds
+
+**Proof.** A cap saves paired mask constructions exactly when its successful whole-word hits outnumber the initialized slots. The difference criterion also compares two nonzero caps.
+
+**Evidence.** On the front-loaded trace a limit of four covers 672 requests with 84 constructions. On the tail-loaded trace that cap incurs 756 constructions.
+[Derivation and limits](BrotliSnapshotBalance.md).
+
+**Next.** Prove how to enumerate all efficient uniform limits without selecting a universal price.
+
+## 275.08.4 · The record test for efficient limits
+
+**Proof.** Increasing a cap either strictly increases the slot count or leaves the whole bill unchanged. An efficient point beats every earlier distinct bill in builds.
+
+**Evidence.** The record test matched pairwise domination on 102,400 decisions including 15,360 repetitions of saturated bills.
+[Derivation and limits](BrotliSnapshotRecords.md).
+
+**Next.** Derive the difference equations for one unit of additional cap.
+
+## 275.08.5 · A difference equation for each new column
+
+**Proof.** Incrementing i to i+1 adds one slot in every row whose population exceeds i. The gain in hits is precisely the number of legal trace entries with index i.
+
+**Evidence.** All 16,400 adjacent steps in eight deterministic traces matched complete repricing, including illegal lengths and indices outside the rows.
+[Derivation and limits](BrotliSnapshotMarginal.md).
+
+**Next.** Build the frequency counts for all indices with a single fold.
+
+## 275.08.6 · A resumable histogram of future hits
+
+**Proof.** Folding into an arbitrary array adds exactly the appropriate frequency to every existing element. The size stays fixed and concatenated traces compose.
+
+**Evidence.** The experiment cross-checked 16,823 individual bins and every array total at 36 combinations of trace length and capacity, including a 65,536-request trace.
+[Derivation and limits](BrotliSnapshotCounts.md).
+
+**Next.** Sweep the histogram to reconstruct complete bills.
+
+## 275.08.7 · Every uniform budget from one histogram
+
+**Proof.** A fold invariant identifies the current bill and every earlier array cell with the direct formula. K counters produce exactly K+1 bills.
+
+**Evidence.** All 19,386 sampled cells matched direct filtering. The longest trace has 65,536 requests and the widest sweep reaches limit 4,096.
+[Derivation and limits](BrotliSnapshotSweep.md).
+
+**Next.** Remove dominated points during an ordered pass and certify full coverage.
+
+## 275.08.8 · All useful capacities for each workload
+
+**Proof.** The scan retains exactly the efficient bills at their earliest limit. A covering sweep represents every efficient value, even when compared to unbounded natural limits.
+
+**Evidence.** The seven built-in workloads returned 1, 1, 2,049, 5, 1, 2 and 4 distinct efficient bills. Pairwise filtering at every limit through 2,050 agreed.
+[Derivation and limits](BrotliSnapshotFrontier.md).
+
+**Next.** Test whether a weighted combination or a greedy stopping rule can replace the full curve.
+
+## 275.08.9 · An efficient one-slot choice that no linear price selects
+
+**Proof.** Every nonzero pair of nonnegative integer weights strictly prefers an endpoint to the middle efficient bill. Stopping at the first regression can also miss the minimum.
+
+**Evidence.** Of 289 two-address frequency patterns, 105 had an efficient middle limit missed by the sampled prices. Fourteen exhibited the strict early-stop trap.
+[Derivation and limits](BrotliSnapshotCounterexample.md).
+
+**Next.** Close the loop by running real reference spellings through the installed decoder.
+
+## 275.09 · Minimal one-reference streams with a cached decoder
+
+**Proof.** Ordinary built-in words and Shared static references decode exactly under the stated size premises. The writer retains its minimum byte length against spellings of the same base length and no smaller ordinal.
+
+**Evidence.** There were 26,880 comparisons, with 6,720 intended outputs, 6,720 rejected tight budgets, no accepted truncations and 5,856 accepted bit flips.
+[Derivation and limits](BrotliSnapshotStreams.md).
+
+**Next.** Reuse identical word metadata across different Shared bindings without collapsing the logical dictionary order.

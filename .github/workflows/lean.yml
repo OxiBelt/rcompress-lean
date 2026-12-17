@@ -2809,3 +2809,13 @@ jobs:
           .lake/build/bin/BrotliSnapshotsStudy MGBits | cmp - Research/Data/MGBits.csv
           .lake/build/bin/BrotliSnapshotsStudy MGIssue | cmp - Research/Data/MGIssue.csv
           .lake/build/bin/BrotliSnapshotsStudy MGDecode | cmp - Research/Data/MGDecode.csv
+      - name: Compare CSV outputs from MGPrice through MGCampaign
+        run: |
+          .lake/build/bin/BrotliCapStudy MGPrice | cmp - Research/Data/MGPrice.csv
+          .lake/build/bin/BrotliCapStudy MGFront | cmp - Research/Data/MGFront.csv
+          .lake/build/bin/BrotliCapStudy MGChange | cmp - Research/Data/MGChange.csv
+          .lake/build/bin/BrotliCapStudy MGCount | cmp - Research/Data/MGCount.csv
+          .lake/build/bin/BrotliCapStudy MGSweep | cmp - Research/Data/MGSweep.csv
+          .lake/build/bin/BrotliCapStudy MGPick | cmp - Research/Data/MGPick.csv
+          .lake/build/bin/BrotliCapStudy MGHard | cmp - Research/Data/MGHard.csv
+          .lake/build/bin/BrotliCapStudy MGCampaign | cmp - Research/Data/MGCampaign.csv

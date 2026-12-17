@@ -1,0 +1,7 @@
+# Minimal one-reference streams with a cached decoder
+
+[TileCampaign](../RCompress/Formats/Brotli/Segmentation/TileCampaign.lean) combines the one-reference serializer with the installed decoder and the exact output-budget theorem for any admitted dictionary serialization. The minimum compares one-reference spellings at a fixed base length and fixed output, restricted to ordinals at least the selected one. Longer parses and other base lengths lie outside that guarantee. The cache limit affects neither spelling nor acceptance.
+
+For reuse, bind the completed page array to its original source, apply context selection for each request, and let the ordinary interpreter handle history and shared-prefix copies. Keep the original payload alive across requests. A future implementation should validate byte equality, output limits, source lifetime and peak storage before measuring throughput.
+
+[MGCampaignStudy](../Experiments/MGCampaignStudy.lean) uses the standard and a 255-Shift dictionary, both layouts, caps 0, 4, 20 and 2,048, five ranks and four within-row indices per populated standard length. For each stream it tests the intended output, a budget short by one, a missing final byte and a flipped bit. The counts in [MGCampaign](Data/MGCampaign.csv) include successful alterations because a changed wire can still represent a valid stream. Baseline equality is required on every variant. Reproduce with `lake exe BrotliCapStudy MGCampaign | cmp - Research/Data/MGCampaign.csv`.
