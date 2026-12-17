@@ -1,0 +1,6 @@
+family,m,targets,largestJump,equalities,strictlyBelow,totalIncrease
+double,2,1024,10,19,1005,2037
+linear,1,1024,1024,1024,0,524800
+linear,3,1024,342,1024,0,175275
+linear,7,1024,147,1024,0,75411
+linear,128,1024,8,1024,0,4608

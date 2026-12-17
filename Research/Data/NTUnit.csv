@@ -1,0 +1,6 @@
+family,parameter,queries,stays,jumps,records
+double,2,65536,32769,32767,32767
+linear,1,65536,1,65535,65535
+linear,2,65536,2,65534,65534
+linear,17,65536,17,65519,65519
+linear,511,65536,511,65025,65025

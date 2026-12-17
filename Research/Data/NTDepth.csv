@@ -1,0 +1,5 @@
+family,stride,targets,maximumDepth,priceTotal,oracleChecks
+double,2,512,9,256244,11
+linear,1,512,511,22369536,11
+linear,3,512,171,7500231,11
+linear,32,512,16,763776,11

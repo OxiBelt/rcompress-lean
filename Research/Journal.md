@@ -21863,3 +21863,318 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ReservationWideTrade.md).
 
 **Next.** Use matched storage, setup and resource assumptions when applying these results.
+
+## 307 · The cost of actually stopping
+
+**Proof.** Lean separates excess caused by earlier choices from excess caused by unused capacity.
+
+**Evidence.** Direct enumeration checked 39,065 positive stops of 3,978 histories, including 29,441 writes hidden by retroactive clipping.
+[Derivation and limits](ReservationActual.md).
+
+**Next.** Express the worst excess as an independent finite objective.
+
+## 307.01 · Independent minimax objective
+
+**Proof.** Lean proves equivalence to comparison against all valid competing histories at each positive stop.
+
+**Evidence.** The 983 full schedules agreed with 135,534 comparisons against shorter-horizon competitors.
+[Derivation and limits](ReservationWorst.md).
+
+**Next.** Construct an exhaustive oracle for a chosen point on the frontier.
+
+## 307.02 · Enumerating minimax policies
+
+**Proof.** Lean proves existence of an optimum and exact characterization of rejection.
+
+**Evidence.** The 54 horizon and budget pairs include 43 feasible targets with 654 accepted schedules.
+[Derivation and limits](ReservationExhaustive.md).
+
+**Next.** Replace exhaustive search by an equivalent threshold decision.
+
+## 307.03 · An additional cumulative constraint
+
+**Proof.** Intersecting the original write cap with any increasing benchmark plus a constant exactly enforces both constraints.
+
+**Evidence.** There are 28,840 checks across increasing, constant and stepwise benchmark curves.
+[Derivation and limits](ReservationAdditional.md).
+
+**Next.** Obtain a suitable benchmark in a single independent planning pass.
+
+## 307.04 · A reusable curve of all offline minimum prices
+
+**Proof.** A completed table supplies a globally optimal bill at every earlier target and a monotone extension beyond its last row.
+
+**Evidence.** The checks cover 150,544 positions and include 376 comparisons against exhaustive minima.
+[Derivation and limits](ReservationOffline.md).
+
+**Next.** Prove the equivalence of decisions without calling the exhaustive benchmark in the solver.
+
+## 307.05 · Exact reduction and uniqueness
+
+**Proof.** At a faithful benchmark, the transformed budget accepts exactly the valid histories of excess at most g.
+
+**Evidence.** The 5,776 threshold checks compare local feasibility against the independent objective.
+[Derivation and limits](ReservationThresholdLaw.md).
+
+**Next.** Turn the theorem into a decision query with an explicit resource count.
+
+## 307.06 · One bounded decision pass
+
+**Proof.** The predicate is monotone in the allowance and uses at most 2v−1 predecessor tests per query.
+
+**Evidence.** Linear threshold sweeps issued 4,898 independent queries and spent 1,986,570 probes.
+[Derivation and limits](ReservationAllow.md).
+
+**Next.** Find a sharp bound on the initial search interval.
+
+## 307.07 · A sharp search bound independent of the write limit
+
+**Proof.** Every terminal optimum has at most this excess. A constant budget attains it for every positive v.
+
+**Evidence.** The controls compare the tight example and a zero-regret policy with a triangular write bill.
+[Derivation and limits](ReservationSharpAllowance.md).
+
+**Next.** Search the inclusive interval without probing the high endpoint first.
+
+## 307.08 · Search between the last refusal and the first acceptance
+
+**Proof.** Lean proves the least accepted integer for any monotone Boolean predicate with a certified high endpoint.
+
+**Evidence.** All 67,872 possible thresholds on the selected intervals were recovered.
+[Derivation and limits](ReservationBisect.md).
+
+**Next.** Choose the smallest sufficient fuel and bound total query work.
+
+## 307.09 · Exact height and charged search work
+
+**Proof.** Lean proves the least height satisfying the span condition and the cumulative work bound for any capped query.
+
+**Evidence.** The 21 arithmetic controls cover small ceilings and values through 2^64.
+[Derivation and limits](ReservationSearchCost.md).
+
+**Next.** Use the monotone decision engine in this search.
+
+## 307.1 · The first feasible allowance is the exact minimax loss
+
+**Proof.** The searched gap equals the exhaustive minimum. Every feasible allowance is at least that gap.
+
+**Evidence.** The 76 workloads include 385 decision passes and 4,088,577 measured predecessor tests.
+[Derivation and limits](ReservationMinimax.md).
+
+**Next.** Construct a history at the exact cap and apply the terminal tie break.
+
+## 307.11 · The complete minimax solver
+
+**Proof.** A feasible original request yields a schedule meeting both objectives, and the attained loss equals the search result.
+
+**Evidence.** The 68 workload controls recompute the actual worst stop independently from every output demand.
+[Derivation and limits](ReservationPolicy.md).
+
+**Next.** Establish full option equality including impossible targets.
+
+## 307.12 · Full minimax oracle equality
+
+**Proof.** The optimized solver and exhaustive search return identical options and entire histories for all monotone budgets and targets.
+
+**Evidence.** The 3,200 executable queries include 1,676 successes and 1,524 refusals.
+[Derivation and limits](ReservationAgreement.md).
+
+**Next.** Package the optimum as a comparator-independent certificate.
+
+## 307.13 · A minimax certificate without executable search
+
+**Proof.** The certificate is equivalent to solver equality and the exact reported loss. Both components are unique.
+
+**Evidence.** All 36 workloads had exactly one certificate across 42,773 pairwise comparisons.
+[Derivation and limits](ReservationCertificate.md).
+
+**Next.** Reduce work when evaluating a proposed policy.
+
+## 307.14 · One price lookup per allocation
+
+**Proof.** Lean proves equivalence to the maximum over all actual stopping lengths and computes terminal spend in the same pass.
+
+**Evidence.** Across 7,527 policies this replaces 81,304 stopping positions by 43,069 event checks.
+[Derivation and limits](ReservationOnsets.md).
+
+**Next.** Account for search, baseline and extraction together.
+
+## 307.15 · Accounting for the complete optimizer
+
+**Proof.** The metered output equals exhaustive minimax and needs at most (height(v)+2) times max(0,2v−1) predecessor probes.
+
+**Evidence.** Ninety-six workload rows compare both objectives and record the charged probes.
+[Derivation and limits](ReservationTotalCost.md).
+
+**Next.** Identify strict tradeoffs and seek conditions permitting direct minimax growth.
+
+## 307.16 · A strict price versus stopping tradeoff
+
+**Proof.** The first conflict under doubling budgets occurs at three. Every disagreement between optimizers trades terminal cost for lower maximum excess.
+
+**Evidence.** Of 2,560 requests the two objectives chose different histories 2,404 times.
+[Derivation and limits](ReservationTrade.md).
+
+**Next.** Prove or refute the largest-step shortcut and the depth formula observed under direct inversion.
+
+## 308 · A local criterion for the maximum-step rule
+
+**Proof.** The upper and lower edge conditions imply the exact reach at every terminal optimum.
+
+**Evidence.** The constant-increment controls check 1,450,251 pairs of prior and target capacities.
+[Derivation and limits](ReservationShape.md).
+
+**Next.** Prove that the inverse predecessor moves in unit increments.
+
+## 308.01 · Why the predecessor can only move one row
+
+**Proof.** P is nondecreasing, P(y) < y for positive y and P(y+1) ≤ P(y)+1. At H(x) and H(x)+1 the parents are exactly x and x+1.
+
+**Evidence.** The 327,680 adjacent queries include 294,380 unit jumps.
+[Derivation and limits](ReservationStepSize.md).
+
+**Next.** Construct offline optimal histories directly from the inverse.
+
+## 308.02 · Optimal histories from inverse edges
+
+**Proof.** The recursive chain terminates by strict descent and is a minimum-price history for every applicable budget.
+
+**Evidence.** All 2,048 sampled queries matched explicit dynamic-programming paths.
+[Derivation and limits](ReservationDepthLevels.md).
+
+**Next.** Bound the change in optimum bill between adjacent ceilings.
+
+## 308.03 · A one-event-per-level price increase
+
+**Proof.** The proof follows either an unchanged parent or exactly one unit of change at the previous level.
+
+**Evidence.** Of 5,120 observed increments, 4,115 reach the upper bound.
+[Derivation and limits](ReservationIncrement.md).
+
+**Next.** Use the bill at the last allocation to constrain all policies.
+
+## 308.04 · An unavoidable last-allocation cost
+
+**Proof.** For any predecessor j and budget allowance g the last event requires v ≤ g+L(j+1) ≤ g+L(v).
+
+**Evidence.** All 3,262 legal histories in the small doubling controls satisfy this inequality.
+[Derivation and limits](ReservationLower.md).
+
+**Next.** Locate the earliest predecessor capable of meeting equality.
+
+## 308.05 · The maximum capacity at each depth
+
+**Proof.** For E(0) = 0 and E(k+1) = H(E(k)), L(v) ≤ k exactly when v ≤ E(k).
+
+**Evidence.** The 540 checks cover four growth laws and depths through 127.
+[Derivation and limits](ReservationEdge.md).
+
+**Next.** Show that the first capacity of a new level achieves the full price jump.
+
+## 308.06 · First occurrence of the largest increment
+
+**Proof.** The price increase at E(k)+1 equals k+1 while every earlier increase is at most k.
+
+**Evidence.** The 48 record cases check 10,423 adjacent comparisons below the boundary.
+[Derivation and limits](ReservationPriceRecord.md).
+
+**Next.** Use these record increments to construct a minimax path.
+
+## 308.07 · Attaining the minimax bound
+
+**Proof.** At E(k) < v ≤ E(k+1), the policy has worst excess at most v−(k+1).
+
+**Evidence.** The study checks every positive ceiling through 65,534 under doubling.
+[Derivation and limits](ReservationAchieve.md).
+
+**Next.** Prove that this policy also wins the terminal-price tie.
+
+## 308.08 · The cheapest minimax witness
+
+**Proof.** Every schedule of optimal regret at depth k+1 must jump from at least E(k), and the cheapest prefix there realizes the minimum terminal bill.
+
+**Evidence.** The exhaustive controls found seven ties with strictly higher terminal cost.
+[Derivation and limits](ReservationCheapest.md).
+
+**Next.** Combine the schedule, price and regret as a reusable certificate.
+
+## 308.09 · The full optimal history under strict reach
+
+**Proof.** The closed policy agrees with the general solver and has L(v) events with loss v−L(v).
+
+**Evidence.** The constant-increment controls include 72 table comparisons and 42 exhaustive ones.
+[Derivation and limits](ReservationOptimum.md).
+
+**Next.** Show the elementary largest-step algorithm produces the same history.
+
+## 308.1 · The largest-step rule under a proved contract
+
+**Proof.** Starting at any completed maximum endpoint, the original greedy routine reaches the same final schedule with enough fuel.
+
+**Evidence.** All 3,072 comparisons in the control grid agreed with the minimax solver, including matched rejections.
+[Derivation and limits](ReservationGreedy.md).
+
+**Next.** Instantiate the condition for rational budgets and test cases beyond it separately.
+
+## 308.11 · Rational live and transient limits have strict reach
+
+**Proof.** For positive d with h ≥ d and p ≥ 2d, memory-only reach increases by at least the change in current capacity.
+
+**Evidence.** The controls span 2,293,760 capacities with integer and fractional increases.
+[Derivation and limits](ReservationPhysical.md).
+
+**Next.** Justify that the write budget can pay for this much memory.
+
+## 308.12 · Paying the maximum memory step
+
+**Proof.** The previously certified inverse rate makes the maximum memory step legal from every optimal prefix.
+
+**Evidence.** The 14,343 prefix checks include 71,715 candidate edges.
+[Derivation and limits](ReservationRationalLaw.md).
+
+**Next.** Produce the minimax policy with no reference table and no repeated cumulative sums.
+
+## 308.13 · Direct minimax generation
+
+**Proof.** Under the safe inverse inequality the generated schedule matches both general minimax and largest-step solvers, with exact regret and event count.
+
+**Evidence.** All 65 window and rate controls passed. Fifty were also solved by the full dynamic program.
+[Derivation and limits](ReservationEmitPolicy.md).
+
+**Next.** Reduce the doubling formulas to explicit expressions.
+
+## 308.14 · Exact minimax excess for factors two, three and four
+
+**Proof.** Maximum endpoints satisfy E(k)+2 = 2^(k+1). Optimal loss is v−floor(log₂(v+1)).
+
+**Evidence.** Seventy-two controls span binary transitions through exponent 127.
+[Derivation and limits](ReservationBinaryLoss.md).
+
+**Next.** Compute the total terminal bill and connect this solution to the original rounded policy.
+
+## 308.15 · The rounded rule is minimax
+
+**Proof.** For k = floor(log₂(v+1)), the terminal bill plus 2(k+1) is v+2^(k+1). The original rounded rule realizes this optimum.
+
+**Evidence.** All 37,408 control queries agree on the full list and terminal bill.
+[Derivation and limits](ReservationRoundedBill.md).
+
+**Next.** Compare the two endpoints on window workloads without constructing horizon-sized tables.
+
+## 308.16 · Known horizon and uncertain stopping compared directly
+
+**Proof.** The kernel verifies both terminal bills and the minimum worst excess at 32,768.
+
+**Evidence.** The six workload rows keep costs, regret, depths and final predecessors separate.
+[Derivation and limits](ReservationHorizon.md).
+
+**Next.** Look for counterexamples where the strict reach condition is absent.
+
+## 308.17 · A successful greedy policy can lose on both costs
+
+**Proof.** Kernel reduction verifies a tied loss with an inferior price at five, then worse results on both measures at six.
+
+**Evidence.** Of 792 jointly feasible stepped-limit controls, 37 select different histories.
+[Derivation and limits](ReservationFlatReach.md).
+
+**Next.** Seek the complete frontier between known and unknown stopping objectives under the proved shape conditions.

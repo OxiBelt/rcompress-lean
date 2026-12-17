@@ -2501,3 +2501,44 @@ Each study gives its own model, scope and reproducible checks.
 - [Complete reverse reconstruction by price boundaries](ReservationWidePath.md) express all population overhead in terms of nonaligned event prices.
 - [An exact word-based decoder for the price set](ReservationWideOracle.md) prove equality to both scalar reconstruction and the independent optimum.
 - [Break-even prices for the reverse pass](ReservationWideTrade.md) derive the greatest integer cost per masked operation allowing a strict improvement.
+
+## Policies for an unknown stopping length
+
+- [The cost of actually stopping](ReservationActual.md) compare every paid prefix with every valid schedule for its own horizon.
+- [Independent minimax objective](ReservationWorst.md) compute the worst actual excess with exhaustive offline optima.
+- [Enumerating minimax policies](ReservationExhaustive.md) select the least terminal bill among all schedules tied for minimum regret.
+- [An additional cumulative constraint](ReservationAdditional.md) reduce an early-stop allowance to an ordinary budget with one more cap.
+- [A reusable curve of all offline minimum prices](ReservationOffline.md) supply all benchmark values from one optimum table.
+- [Exact reduction and uniqueness](ReservationThresholdLaw.md) prove both directions of the threshold transformation and uniqueness of the resulting minimax policy.
+- [One bounded decision pass](ReservationAllow.md) test a proposed regret bound using the existing forward solver.
+- [A sharp search bound independent of the write limit](ReservationSharpAllowance.md) prove that v−1 always suffices when a solution exists.
+- [Search between the last refusal and the first acceptance](ReservationBisect.md) implement a metered first-true search over integers.
+- [Exact height and charged search work](ReservationSearchCost.md) bound the number and total charge of the minimax decisions.
+- [The first feasible allowance is the exact minimax loss](ReservationMinimax.md) identify the search result with the enumerated optimum.
+- [The complete minimax solver](ReservationPolicy.md) produce the cheapest full path achieving the smallest possible worst excess.
+- [Full minimax oracle equality](ReservationAgreement.md) transfer both positive and negative outcomes to the independent global oracle.
+- [A minimax certificate without executable search](ReservationCertificate.md) recognize an optimal schedule by inequalities against all legal competitors.
+- [One price lookup per allocation](ReservationOnsets.md) evaluate regret using only the starts of reservation intervals.
+- [Accounting for the complete optimizer](ReservationTotalCost.md) prove a probe bound including all planning passes.
+- [A strict price versus stopping tradeoff](ReservationTrade.md) show that distinct optima differ strictly on both measures.
+
+## Direct minimax growth from increasing reach
+
+- [A local criterion for the maximum-step rule](ReservationShape.md) separate the growth geometry from the objective being optimized.
+- [Why the predecessor can only move one row](ReservationStepSize.md) derive the discrete step and boundary laws for inverse thresholds.
+- [Optimal histories from inverse edges](ReservationDepthLevels.md) derive the whole optimal path and its monotone event depth from local reach.
+- [A one-event-per-level price increase](ReservationIncrement.md) prove F(n+1) ≤ F(n) + L(n+1) for every inverse chain.
+- [An unavoidable last-allocation cost](ReservationLower.md) bound the minimum worst excess by the target less the optimal depth.
+- [The maximum capacity at each depth](ReservationEdge.md) derive the threshold between two consecutive event counts.
+- [First occurrence of the largest increment](ReservationPriceRecord.md) prove the exact jump across every event boundary.
+- [Attaining the minimax bound](ReservationAchieve.md) advance to each successive maximum capacity and clip only the last step.
+- [The cheapest minimax witness](ReservationCheapest.md) prove the last predecessor lower bound among all minimax ties.
+- [The full optimal history under strict reach](ReservationOptimum.md) identify the unique minimax policy and both its event and excess formulas.
+- [The largest-step rule under a proved contract](ReservationGreedy.md) refine the earlier farthest-step implementation to the exact minimax policy.
+- [Rational live and transient limits have strict reach](ReservationPhysical.md) derive the physical cap and verify its exact inverse threshold.
+- [Paying the maximum memory step](ReservationRationalLaw.md) connect the inverse tariff to the full local reach contract.
+- [Direct minimax generation](ReservationEmitPolicy.md) execute the rule from the next memory capacity without recomputing any historical bills.
+- [Exact minimax excess for factors two, three and four](ReservationBinaryLoss.md) solve the stopping problem at doubling by integer logarithm.
+- [The rounded rule is minimax](ReservationRoundedBill.md) derive the exact terminal bill of the unknown-stop policy at doubling.
+- [Known horizon and uncertain stopping compared directly](ReservationHorizon.md) certify the two cost endpoints over decoder-window controls.
+- [A successful greedy policy can lose on both costs](ReservationFlatReach.md) disprove unrestricted use of the largest-step shortcut.

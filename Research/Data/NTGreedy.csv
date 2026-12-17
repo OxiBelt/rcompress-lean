@@ -1,0 +1,7 @@
+h,p,r,limits,greedyMatches,solutionMatchesBinary,solverMatches,firstDifference
+2,3,4,512,512,512,512,0
+2,4,4,512,512,512,512,0
+2,3,5,512,512,512,512,0
+3,3,4,512,2,2,512,0
+3,4,4,512,2,2,512,0
+4,6,3,512,2,2,512,0

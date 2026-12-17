@@ -1,0 +1,5 @@
+# Accounting for the complete optimizer
+
+[MinimaxWindows](../RCompress/Algorithms/Reservation/MinimaxWindows.lean) retains the baseline table while evaluating each decision. Release each decision table before the next one. The last solve uses the terminal tie break and returns the actual schedule. For unit-cost caps, arithmetic and array access, this gives O(v log(v+1)) work and O(v+1) live cells, with at most two logical tables at a time under sequential disposal. Lean proves the probe bound and result equality. Allocation overhead and runtime garbage collection are separate.
+
+[NSWinStudy](../Experiments/NSWinStudy.lean) records 9,515,600 predecessor probes against a sum of per-request bounds of 10,818,390 in [NSWin](Data/NSWin.csv). At 32,768 under factors 2, 3, 4 the terminal optimum has worst excess 32,767 and costs 65,520. The minimax schedule reduces the maximum excess by 14 to 32,753 but increases terminal writes by 32,752 to 98,272. Each uses fifteen reservations. The maxima can occur at different demands. Reproduce with `lake exe GrowthMinimaxStudy NSWin | cmp - Research/Data/NSWin.csv`.

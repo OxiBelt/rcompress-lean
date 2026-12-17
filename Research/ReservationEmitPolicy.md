@@ -1,0 +1,5 @@
+# Direct minimax generation
+
+[SafeMinimax](../RCompress/Algorithms/Reservation/SafeMinimax.lean) advances x to min(v,H(x)) from zero. Stop on covering v. The [reach theorem](ReservationRationalLaw.md) removes cumulative-price calculation from this loop. The proof obtains the direct minimax loss v−L(v), with the same number of events as the inverse history. Under a fixed rational growth factor strictly greater than one, the [logarithmic bound](ReservationLogWalk.md) applies. Each step uses a constant number of arithmetic operations. A decoder can keep just its current capacity and the cap parameters when computing one step on demand.
+
+[NTDirectStudy](../Experiments/NTDirectStudy.lean) compares the rule with the original greedy method, checks the selected edges and compares smaller cases with general minimax in [NTDirect](Data/NTDirect.csv). The largest cases allocate lists of sizes only. A port needs checked arithmetic and distinct resource-limit reporting before materializing arrays. Reproduce with `lake exe GrowthDirectStudy NTDirect | cmp - Research/Data/NTDirect.csv`.

@@ -1,0 +1,5 @@
+# The first feasible allowance is the exact minimax loss
+
+[RegretSearch](../RCompress/Algorithms/Reservation/RegretSearch.lean) combines [monotonicity](ReservationAllow.md), the [certified upper endpoint](ReservationSharpAllowance.md) and the [bounded search](ReservationBisect.md). The result is a witness that the constrained family is nonempty and every lower cap is empty. The independent minimum over full schedules satisfies both inequalities. This proof uses a faithful reference curve and therefore covers every successful original target.
+
+[NSFeasibleStudy](../Experiments/NSFeasibleStudy.lean) compares the boundary decision and, when present, the immediate lower refusal in [NSFeasible](Data/NSFeasible.csv). It evaluates the independent exhaustive oracle on small horizons. At 32,768 and factors 2, 3, 4 the smallest cap is 32,753. A sweep starting at zero would make 32,754 queries. On unit growth a sweep succeeds immediately and binary search can do more work. Reproduce with `lake exe GrowthMinimaxStudy NSFeasible | cmp - Research/Data/NSFeasible.csv`.

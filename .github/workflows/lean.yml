@@ -3450,3 +3450,44 @@ jobs:
           .lake/build/bin/GrowthWordsStudy NRTrace | cmp - Research/Data/NRTrace.csv
           .lake/build/bin/GrowthWordsStudy NRTotal | cmp - Research/Data/NRTotal.csv
           .lake/build/bin/GrowthWordsStudy NRStats | cmp - Research/Data/NRStats.csv
+      - name: Compare CSV outputs from NSLoss through NSWin
+        run: |
+          .lake/build/bin/GrowthRegretStudy NSLoss | cmp - Research/Data/NSLoss.csv
+          .lake/build/bin/GrowthRegretStudy NSSpec | cmp - Research/Data/NSSpec.csv
+          .lake/build/bin/GrowthRegretStudy NSOracle | cmp - Research/Data/NSOracle.csv
+          .lake/build/bin/GrowthRegretStudy NSBudget | cmp - Research/Data/NSBudget.csv
+          .lake/build/bin/GrowthRegretStudy NSBase | cmp - Research/Data/NSBase.csv
+          .lake/build/bin/GrowthRegretStudy NSEquation | cmp - Research/Data/NSEquation.csv
+          .lake/build/bin/GrowthRegretStudy NSCheck | cmp - Research/Data/NSCheck.csv
+          .lake/build/bin/GrowthRegretStudy NSHigh | cmp - Research/Data/NSHigh.csv
+          .lake/build/bin/GrowthRegretStudy NSBinary | cmp - Research/Data/NSBinary.csv
+          .lake/build/bin/GrowthMinimaxStudy NSQuery | cmp - Research/Data/NSQuery.csv
+          .lake/build/bin/GrowthMinimaxStudy NSFeasible | cmp - Research/Data/NSFeasible.csv
+          .lake/build/bin/GrowthMinimaxStudy NSOnline | cmp - Research/Data/NSOnline.csv
+          .lake/build/bin/GrowthMinimaxStudy NSStrong | cmp - Research/Data/NSStrong.csv
+          .lake/build/bin/GrowthMinimaxStudy NSClass | cmp - Research/Data/NSClass.csv
+          .lake/build/bin/GrowthMinimaxStudy NSPrice | cmp - Research/Data/NSPrice.csv
+          .lake/build/bin/GrowthMinimaxStudy NSWin | cmp - Research/Data/NSWin.csv
+      - name: Compare CSV outputs from NSConflict through NTTwo
+        run: |
+          .lake/build/bin/GrowthMinimaxStudy NSConflict | cmp - Research/Data/NSConflict.csv
+          .lake/build/bin/GrowthLevelsStudy NTLaw | cmp - Research/Data/NTLaw.csv
+          .lake/build/bin/GrowthLevelsStudy NTUnit | cmp - Research/Data/NTUnit.csv
+          .lake/build/bin/GrowthLevelsStudy NTDepth | cmp - Research/Data/NTDepth.csv
+          .lake/build/bin/GrowthLevelsStudy NTRise | cmp - Research/Data/NTRise.csv
+          .lake/build/bin/GrowthLevelsStudy NTLower | cmp - Research/Data/NTLower.csv
+          .lake/build/bin/GrowthLevelsStudy NTJoin | cmp - Research/Data/NTJoin.csv
+          .lake/build/bin/GrowthLevelsStudy NTSlope | cmp - Research/Data/NTSlope.csv
+          .lake/build/bin/GrowthLevelsStudy NTStretch | cmp - Research/Data/NTStretch.csv
+          .lake/build/bin/GrowthLevelsStudy NTMax | cmp - Research/Data/NTMax.csv
+          .lake/build/bin/GrowthDirectStudy NTEq | cmp - Research/Data/NTEq.csv
+          .lake/build/bin/GrowthDirectStudy NTGreedy | cmp - Research/Data/NTGreedy.csv
+          .lake/build/bin/GrowthDirectStudy NTScale | cmp - Research/Data/NTScale.csv
+          .lake/build/bin/GrowthDirectStudy NTApply | cmp - Research/Data/NTApply.csv
+          .lake/build/bin/GrowthDirectStudy NTDirect | cmp - Research/Data/NTDirect.csv
+          .lake/build/bin/GrowthDirectStudy NTTwo | cmp - Research/Data/NTTwo.csv
+      - name: Compare CSV outputs from NTPower through NTFailure
+        run: |
+          .lake/build/bin/GrowthDirectStudy NTPower | cmp - Research/Data/NTPower.csv
+          .lake/build/bin/GrowthDirectStudy NTWindow | cmp - Research/Data/NTWindow.csv
+          .lake/build/bin/GrowthDirectStudy NTFailure | cmp - Research/Data/NTFailure.csv
