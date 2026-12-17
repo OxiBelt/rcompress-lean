@@ -20360,3 +20360,309 @@ See the [diagnostic and proof boundary](RollingHistory.md#array-ownership-during
 [Derivation and limits](ZstdCatalogueVectors.md).
 
 **Next.** Investigate reducing per-frame ID overhead while preserving the receiver's actual source selection.
+
+## 298 · Change only the frame's dictionary selector and unused bit
+
+**Proof.** Retagging a valid raw header with a 32-bit ID preserves validity, non-ID meaning and HTTP window status. A second retag erases the previous choice.
+
+**Evidence.** The 1,408 cases preserve raw size forms. In 704 cases the input's unused bit is cleared for emission.
+[Derivation and limits](ZstdRelabelHeader.md).
+
+**Next.** Prove minimality among headers with the same preserved fields.
+
+## 298.01 · Choose the shortest field at fixed frame form
+
+**Proof.** The emitted header is minimal among legal competitors preserving the prescribed fields. New length plus old ID width equals old length plus the minimum replacement width.
+
+**Evidence.** The oracle checks all four possible descriptor choices at 40 old-width and replacement combinations, with 80 admissible competitors.
+[Derivation and limits](ZstdRelabelMinimum.md).
+
+**Next.** Retain exact source widths when parsing the input.
+
+## 298.02 · Recover the complete original header
+
+**Proof.** The splitter succeeds exactly on a valid raw header followed by any tail. Erasing raw-width information agrees with the ordinary header reader.
+
+**Evidence.** All 5,376 descriptor and input-length cases agree. There are 1,936 complete raw headers.
+[Derivation and limits](ZstdRelabelPeel.md).
+
+**Next.** Determine when a new source preserves every property consumed by the decoder.
+
+## 298.03 · Compare two dictionary effects
+
+**Proof.** The executable test is equivalent to successful selection of both sources, equal rules, equal tracks and equal content. The relation composes across a chain of relabelings.
+
+**Evidence.** Among 240 comparisons, 48 accept. Alternative spellings with the same decoded tables pass, while changed repeats, content, rule or table presence fail.
+[Derivation and limits](ZstdRelabelEffect.md).
+
+**Next.** Transfer both accepted and rejected frame results.
+
+## 298.04 · Transfer a frame between equivalent dictionary effects
+
+**Proof.** When the source effects agree and the policies agree on window admission, decoding the original and renamed semantic frames is identical. Valid frames also transfer to any compatible admitting target.
+
+**Evidence.** Across 3,000 requests the results match on 400 successes and 2,600 rejections.
+[Derivation and limits](ZstdRelabelTransfer.md).
+
+**Next.** Show exactly which bytes remain unchanged on the wire.
+
+## 298.05 · Keep the compressed blocks and trailer byte for byte
+
+**Proof.** Every standard frame admits the syntax-preserving replacement at any representable ID. The original blocks and checksum field remain the same. The bound includes possible excess width of the original selector.
+
+**Evidence.** The controls compare 504 frames with 30,156 untouched suffix bytes in aggregate.
+[Derivation and limits](ZstdRelabelPrefix.md).
+
+**Next.** Require semantic source and target checks before exposing the transformation to untrusted input.
+
+## 298.06 · Require a complete, accepted single standard frame
+
+**Proof.** The checked path is sound and complete for the stated admission relation. It requires an accepted source within credit, an admitting destination window and a compatible replacement. It returns an accepted renamed frame with identical output.
+
+**Evidence.** Of 800 requests, 48 pass and 27 save bytes. Truncations, trailing bytes, incompatible repeats and short grants form the negative controls.
+[Derivation and limits](ZstdRelabelChecked.md).
+
+**Next.** Prove that the receiving dictionary itself can be reissued under a new label.
+
+## 298.07 · Reissue a validated formatted dictionary
+
+**Proof.** A new positive 32-bit label preserves formatted validity, dictionary length, every byte after offset eight, decoded content and entropy tracks.
+
+**Evidence.** All 400 tests pass under both repeat rules. The 850 changed octets are confined to dictionary ID fields.
+[Derivation and limits](ZstdRelabelDictionary.md).
+
+**Next.** Connect reissued sources to separately validated receiver catalogues.
+
+## 298.08 · Arrange a compatible receiver source
+
+**Proof.** If both installations succeed under the same rule, an assigned copy of a listed source has equivalent decoder effects. Slot zero preserves the source's current embedded identity.
+
+**Evidence.** All 112 raw and formatted assignments pass, including moves to and from slot zero.
+[Derivation and limits](ZstdRelabelAssignment.md).
+
+**Next.** Separate the cost of validation from the fast prefix operation.
+
+## 298.09 · A header-only path on previously accepted frames
+
+**Proof.** On an accepted, exactly bounded single frame within credit, the shortcut and checked rewrite return identical results. The parsed header is at most eighteen bytes, with an exact field-width cost equation.
+
+**Evidence.** All 96 valid checks agree. All 96 header-only negative controls pass the shortcut and fail the checked reader.
+[Derivation and limits](ZstdRelabelShortcut.md).
+
+**Next.** Bound the emitted prefix of a series without consuming a following frame.
+
+## 298.1 · Measure the bytes of just one frame
+
+**Proof.** For every syntactically complete frame and representable mapped ID, the emitted slice has the renamed grammar. Its length obeys the selector-width bound for any following bytes.
+
+**Evidence.** All 320 controls isolate the first frame. Ninety cases shrink and ninety grow.
+[Derivation and limits](ZstdRelabelBoundary.md).
+
+**Next.** Lift the prefix invariant to an arbitrary mixed frame series.
+
+## 298.11 · Relabel a complete syntactic series
+
+**Proof.** Every nontruncated successful pass starts from a well-formed series of eligible frames. Every such series fits the public fuel and yields the specified renamed frames with the aggregate byte bound.
+
+**Evidence.** The 256-frame case has 51 skips. Length falls from 3,737 to 3,376 bytes as selector bytes fall from 565 to 204.
+[Derivation and limits](ZstdRelabelSeries.md).
+
+**Next.** Prove that the transformed stream has the same semantic decoding outcome even for corrupted payloads.
+
+## 298.12 · Preserve successful and failed series results
+
+**Proof.** The original and destination file decoders return equal optional bytes. Semantic rejection survives when a frame is syntactically valid but fails block checks or its checksum.
+
+**Evidence.** All 512 comparisons agree on 240 successes and 272 rejections. Empty inputs and incomplete frames are separately rejected by the rewrite.
+[Derivation and limits](ZstdRelabelWhole.md).
+
+**Next.** Reduce optimization over competing receiver assignments to sums of selector widths.
+
+## 298.13 · A route comparison can ignore block payloads
+
+**Proof.** For any two admitted routes, the first output plus the second field cost equals the second output plus the first field cost. Comparing total output length is equivalent to comparing field cost.
+
+**Evidence.** All 2,880 ordered assignment pairs agree on five workloads. One 16-frame assignment takes 236 bytes and the worst takes 270. Uniform weights tie.
+[Derivation and limits](ZstdRelabelOrdering.md).
+
+**Next.** Validate concrete coordinated rewrites with a separate decoder.
+
+## 298.14 · Pair rewritten frames with their actual receiver files
+
+**Proof.** Successful store reports agree for every output and grant after rewriting. Their optional results coincide even if packet boundaries differ.
+
+**Evidence.** Lean checks 84 pairs. The independent Zstandard CLI 1.5.7 checks all 168 frame decodes, including the explicitly supplied default when the frame ID is omitted.
+[Derivation and limits](ZstdRelabelInterop.md).
+
+**Next.** Derive a workload-specific optimal allocation under explicit private slot constraints.
+
+## 299 · Make room at the cheapest offered slot
+
+**Proof.** Moving the first source to a cheaper offered ID preserves distinctness of the remaining IDs and places them in the remaining pool. A free destination leaves every later assignment unchanged.
+
+**Evidence.** All 14,280 injections of three requests into pools through size sixteen preserve uniqueness. The cheapest slot was unused in 10,920 trials.
+[Derivation and limits](ZstdAllocationMove.md).
+
+**Next.** Derive the exact cost of exchanging two used slots.
+
+## 299.01 · A two-source exchange with an exact saving
+
+**Proof.** If frequency u is at least v and the price of b is at least that of a, the saving is (u−v) times the price difference. Moving a leading source cannot increase total cost when all later weights are smaller or equal.
+
+**Evidence.** Across 331,530 ordered test pairs there are 197,376 strict improvements and 134,154 ties.
+[Derivation and limits](ZstdAllocationGain.md).
+
+**Next.** Iterate the exchange against arbitrary competing injections.
+
+## 299.02 · Minimize weighted assignment over every injection
+
+**Proof.** Pairing descending weights with the leading cheapest offers weakly beats every distinct assignment of the same number of sources from the pool.
+
+**Evidence.** Of 343,980 competitors, 22,208 tie the computed minimum. The remaining 321,772 cost more.
+[Derivation and limits](ZstdAllocationExchange.md).
+
+**Next.** Compute both orderings from their respective inputs.
+
+## 299.03 · Order sources by demand and offers by field width
+
+**Proof.** Both results are permutations. Mapped source weights decrease weakly and receiver widths increase weakly. Each field costs zero, one, two or four bytes.
+
+**Evidence.** All 48 order checks pass across empty through 4,096-element inputs and four frequency profiles.
+[Derivation and limits](ZstdAllocationOrder.md).
+
+**Next.** Build an actual mapping on the original dictionary IDs.
+
+## 299.04 · Turn ordered lists into a total ID mapping
+
+**Proof.** For distinct source IDs and sufficient distinct offers, their image is exactly the first required number of offers. Every unlisted ID maps to itself.
+
+**Evidence.** Across 45 instances all 2,405 listed keys and 14,745 outside queries behave as specified.
+[Derivation and limits](ZstdAllocationPairing.md).
+
+**Next.** Prove the correspondence between weights and actual frame requests.
+
+## 299.05 · Turn per-frame requests into a weighted invoice
+
+**Proof.** For a distinct covering key list the weighted cost equals the sum of prices on all observed IDs. The invoice and dot-product representations agree.
+
+**Evidence.** The 168 profiles contain 31,704 requests with cyclic, concentrated and skewed access.
+[Derivation and limits](ZstdAllocationCounts.md).
+
+**Next.** Keep fixed charges out of an optimization without losing them from the bill.
+
+## 299.06 · Separate fixed and movable contributions
+
+**Proof.** The field cost equals the movable invoice plus the charge for all outside requests. Two routes agreeing outside the movable set share that latter term.
+
+**Evidence.** The 77 controls include 9,163 requests and 1,582 skips. Fixed charges contribute 5,893 of the 18,325 total bytes.
+[Derivation and limits](ZstdAllocationAccounting.md).
+
+**Next.** Construct and certify an optimizer with outside IDs fixed.
+
+## 299.07 · Solve the partial private assignment problem
+
+**Proof.** The computed route is feasible and has minimum total selector cost among every injection that fixes unlisted IDs.
+
+**Evidence.** All 25 sets of choices agree with exhaustive enumeration over 2,100 competitors. Selected charges sum to 653 compared with 1,180 for the original assignment.
+[Derivation and limits](ZstdAllocationBest.md).
+
+**Next.** Remove repeated frequency scans before considering larger catalogues.
+
+## 299.08 · Compile demand in one pass
+
+**Proof.** Every indexed count equals its direct request frequency. The resulting sort order agrees exactly. Node count grows by at most one per standard frame.
+
+**Evidence.** At 256 keys and 4,096 standard frames, counting each key separately examines 1,048,576 request positions. The map makes 4,096 counter updates.
+[Derivation and limits](ZstdAllocationHistogram.md).
+
+**Next.** Compile the resulting routing table and bound its number of entries.
+
+## 299.09 · Replace repeated linear routing by indexed lookup
+
+**Proof.** The compiled table's default-preserving lookup equals the ordered route on every key. Its size is bounded by the smaller of the supplied lists.
+
+**Evidence.** The 870 probes include shorter offer lists, duplicates in length settings and absent keys. A short table still requires a separate feasibility check.
+[Derivation and limits](ZstdAllocationTable.md).
+
+**Next.** Protect zero if the input actually uses an implicit default.
+
+## 299.1 · Reserve a genuinely implicit zero slot
+
+**Proof.** Filtering zero from the pool when there is a zero request but no explicit default gives exactly the legal assignments. A short filtered pool cannot support an injection. Otherwise the filtered optimum is global.
+
+**Evidence.** Of 28 demand and pool configurations, 13 have sufficient usable slots. Ten of these allocate zero.
+[Derivation and limits](ZstdAllocationDefault.md).
+
+**Next.** Show how an otherwise legal zero reassignment can change successful output.
+
+## 299.10.1 · A 17-byte witness against unguarded default reuse
+
+**Proof.** Kernel reduction checks both five-byte outputs of the same frame. A formatted default changes the first repeat offset, hence the back-reference after two literals.
+
+**Evidence.** The independent Zstandard CLI 1.5.7 reproduces ABBBB without a dictionary and ABABA with the supplied default.
+[Derivation and limits](ZstdAllocationCounterexample.md).
+
+**Next.** Construct the destination manifest while preserving implicit requests.
+
+## 299.11 · Construct a legal receiver manifest
+
+**Proof.** Compilation succeeds after any injective reassignment into representable values when both sides share the same local-use contract. Slot projection commutes with the entry transformation.
+
+**Evidence.** All 54 generated catalogues install. Their 522 receiver entries select the intended source effects.
+[Derivation and limits](ZstdAllocationReceiver.md).
+
+**Next.** Prove compatibility for every actual frame, including implicit requests.
+
+## 299.12 · Resolve every source that occurs in the file
+
+**Proof.** Every accepted frame either has a matching shifted source, uses a protected implicit zero, or is skippable. The source effects agree and the window cap is unchanged.
+
+**Evidence.** Across 24 scenarios all 408 frames are eligible. Six scenarios protect zero as an implicit no-dictionary source.
+[Derivation and limits](ZstdAllocationCompatibility.md).
+
+**Next.** Build the new stream and prove all output grants give matching results.
+
+## 299.13 · Emit every legal receiver allocation
+
+**Proof.** Given a validated private source series and any legal assignment into the offered pool, remapping succeeds. Every emitted pair yields identical complete decoder results for every grant.
+
+**Evidence.** All 120 legal assignments across eight profiles emit and decode. The 72 disallowed permutations would disturb an implicit default.
+[Derivation and limits](ZstdAllocationWire.md).
+
+**Next.** Lift the additive minimum to the lengths of real emitted files.
+
+## 299.14 · Optimal complete wire length under private assignment
+
+**Proof.** The selected pair has minimum emitted file length among all legal injections into the stated pool. Its receiver agrees with the original for every output credit.
+
+**Evidence.** Twenty of 32 configured requests have sufficient slots. Each emitted file succeeds at exact output credit and rejects one byte short.
+[Derivation and limits](ZstdAllocationGlobal.md).
+
+**Next.** Compare the optimizer with an independent exhaustive assignment oracle.
+
+## 299.15 · Enumerate every legal assignment independently
+
+**Proof.** The Cartesian generator enumerates all length-n slot vectors from an m-entry pool, with size m^n before filtering. After duplicate and default checks it represents all and only legal routes for distinct source keys.
+
+**Evidence.** Of 30,072 generated vectors, 2,069 survive. The ordered result matches the minimum for all 50 feasible instances and recognizes all 34 infeasible ones.
+[Derivation and limits](ZstdAllocationEnumeration.md).
+
+**Next.** Validate the source and return a serializable manifest with the selected wire.
+
+## 299.15.1 · Return the receiver manifest and wire together
+
+**Proof.** The success relation includes a private contract, a unique 32-bit pool, successful installation, full grammar, sufficient slots, bounded source execution, and the exact coordinated receiver and wire.
+
+**Evidence.** Of 315 calls, 33 succeed, 30 otherwise viable inputs have inadequate credit and 252 fail other preconditions. Public scopes are separately checked to refuse automatic reassignment.
+[Derivation and limits](ZstdAllocationPackage.md).
+
+**Next.** State feasibility and the minimum independently of the chosen package implementation.
+
+## 299.16 · Certified minimum, valid receiver and complete admission test
+
+**Proof.** The checked package exists exactly when a validated and funded private input has a legal injection into the well-formed pool. The resulting manifest is valid and preserves decoding under all packetizations and grants. Its wire is no longer than any legal competitor.
+
+**Evidence.** Across 20 constructed workloads the independent oracle emits 570 alternative files. All selected sizes match their minima. The inputs sum to 2,914 bytes, the outputs to 2,710, excluding dictionary distribution.
+[Derivation and limits](ZstdAllocationEndToEnd.md).
+
+**Next.** Evaluate dictionary transfer cost and the number of receiver changes before selecting a deployment plan.

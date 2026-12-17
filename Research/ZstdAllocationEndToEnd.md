@@ -1,0 +1,5 @@
+# Certified minimum, valid receiver and complete admission test
+
+[EndToEndAllocation](../RCompress/Formats/Zstd/Catalogue/Allocation/EndToEndAllocation.lean) states feasibility by the existence of an arbitrary admissible assignment. If one exists, cardinality of the duplicate-free image gives enough usable slots for the optimized construction. The result theorem also allows different source and receiver packet splits. It uses the complete receiver response with the same output limit on both sides.
+
+[NJVerifyStudy](../Experiments/NJVerifyStudy.lean) constructs the source files, emits every legal receiver alternative and verifies each decode before comparing byte lengths. The selected wire also receives a one-byte packet test at exact credit and a short-grant rejection. [NJVerify](Data/NJVerify.csv) gives one row per workload, including equal-frequency cases with multiple minima. These are reproducibility controls and imply no corpus-wide rate or native throughput estimate. Reproduce with `lake exe AllocationFileStudy NJVerify | cmp - Research/Data/NJVerify.csv`.

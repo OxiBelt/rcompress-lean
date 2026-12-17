@@ -1,0 +1,5 @@
+# Change only the frame's dictionary selector and unused bit
+
+[PreservedHeader](../RCompress/Formats/Zstd/Catalogue/Relabel/PreservedHeader.lean) fixes the frame's raw window descriptor, size payload, content-size selector, single-segment flag and checksum choice. It clears the unused bit, required of emitters under [RFC 8878 §3.1.1.1.1.3](https://www.rfc-editor.org/rfc/rfc8878.html#section-3.1.1.1.1.3), and encodes the new numeric selector at minimum width. The existing zero-ID convention allows omission when the intended source resolves through the default.
+
+[NIKeepStudy](../Experiments/NIKeepStudy.lean) checks every combination of the original dictionary selector, size selector, single flag, checksum flag and unused bit at eleven new IDs. [NIKeep](Data/NIKeep.csv) includes nonminimal original selectors and both reserved number boundaries. Policy permission is a separate condition from a representable wire value. Reproduce with `lake exe RelabelHeaderStudy NIKeep | cmp - Research/Data/NIKeep.csv`.

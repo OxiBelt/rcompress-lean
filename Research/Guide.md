@@ -2307,3 +2307,43 @@ Each study gives its own model, scope and reproducible checks.
 - [Run repeated entropy tables from named dictionaries](ZstdCatalogueEcho.md) proves compressed frame decoding in a catalogue with arbitrary other valid entries.
 - [Reject changed bytes under an exact source assignment](ZstdCatalogueAssignment.md) distinguishes a numeric match from the specific dictionary associated with it.
 - [Cross-check named frames and compose independently loaded dictionaries](ZstdCatalogueVectors.md) preserves the cumulative bound across two accepted dictionary-dependent files.
+
+## Zstandard dictionary relabeling and unchanged block bodies
+
+- [Change only the frame's dictionary selector and unused bit](ZstdRelabelHeader.md) preserves the original size encodings and checksum flag.
+- [Choose the shortest field at fixed frame form](ZstdRelabelMinimum.md) optimizes the replacement header without changing the window or size representation.
+- [Recover the complete original header](ZstdRelabelPeel.md) separates the actual raw fields and untouched byte suffix.
+- [Compare two dictionary effects](ZstdRelabelEffect.md) checks all decoder-relevant dictionary fields under two independent policies.
+- [Transfer a frame between equivalent dictionary effects](ZstdRelabelTransfer.md) preserves bounded frame decoding at every output grant.
+- [Keep the compressed blocks and trailer byte for byte](ZstdRelabelPrefix.md) replaces only a complete raw header prefix.
+- [Require a complete, accepted single standard frame](ZstdRelabelChecked.md) combines independent validation and source comparison with the byte patch.
+- [Reissue a validated formatted dictionary](ZstdRelabelDictionary.md) rewrites its nonzero identifier without changing the rest of the file.
+- [Arrange a compatible receiver source](ZstdRelabelAssignment.md) links source provisioning to the frame substitution condition.
+- [A header-only path on previously accepted frames](ZstdRelabelShortcut.md) eliminates repeated block decoding under explicit validation premises.
+- [Measure the bytes of just one frame](ZstdRelabelBoundary.md) isolates the exact compressed blocks and trailer while leaving the next frame untouched.
+- [Relabel a complete syntactic series](ZstdRelabelSeries.md) checks source compatibility at each frame and aggregates the ID-field costs.
+- [Preserve successful and failed series results](ZstdRelabelWhole.md) proves decoder equality at every grant after an accepted structural rewrite.
+- [A route comparison can ignore block payloads](ZstdRelabelOrdering.md) reduces the entire size ordering to an additive cost on the input frame list.
+- [Pair rewritten frames with their actual receiver files](ZstdRelabelInterop.md) lifts equal outcomes to arbitrary source and destination packetizations.
+
+## Optimal private dictionary assignments under complete wire costs
+
+- [Make room at the cheapest offered slot](ZstdAllocationMove.md) displaces at most one other dictionary during a greedy exchange.
+- [A two-source exchange with an exact saving](ZstdAllocationGain.md) expresses the reduction in bytes as a product of two differences.
+- [Minimize weighted assignment over every injection](ZstdAllocationExchange.md) proves the ordered optimum for arbitrary nonnegative prices and unused capacity.
+- [Order sources by demand and offers by field width](ZstdAllocationOrder.md) chooses the two permutations independently with executable merge sort.
+- [Turn ordered lists into a total ID mapping](ZstdAllocationPairing.md) pairs a prefix of the receiver pool and preserves names outside the source list.
+- [Turn per-frame requests into a weighted invoice](ZstdAllocationCounts.md) proves exact accounting by request counts.
+- [Separate fixed and movable contributions](ZstdAllocationAccounting.md) compares a partial reassignment on the complete series.
+- [Solve the partial private assignment problem](ZstdAllocationBest.md) composes ordered matching, injectivity, and cancellation of fixed charges.
+- [Compile demand in one pass](ZstdAllocationHistogram.md) replaces separate counting passes by ordered-map updates.
+- [Replace repeated linear routing by indexed lookup](ZstdAllocationTable.md) preserves the reference assignment, including queries outside the catalogue.
+- [Reserve a genuinely implicit zero slot](ZstdAllocationDefault.md) protects the existing no-dictionary interpretation only when an input frame uses it.
+- [A 17-byte witness against unguarded default reuse](ZstdAllocationCounterexample.md) exhibits different successful outputs from a single unchanged wire.
+- [Construct a legal receiver manifest](ZstdAllocationReceiver.md) assigns every source to its new slot under an explicit private arrangement.
+- [Resolve every source that occurs in the file](ZstdAllocationCompatibility.md) proves complete eligibility of an admitted input under the new receiver policy.
+- [Emit every legal receiver allocation](ZstdAllocationWire.md) constructs both the new prepared decoder and the rewritten wire.
+- [Optimal complete wire length under private assignment](ZstdAllocationGlobal.md) proves existence and minimality at the file boundary.
+- [Enumerate every legal assignment independently](ZstdAllocationEnumeration.md) supplies a finite exact oracle before relying on the sorting implementation.
+- [Return the receiver manifest and wire together](ZstdAllocationPackage.md) adds a checked executable package at the end of the research pipeline.
+- [Certified minimum, valid receiver and complete admission test](ZstdAllocationEndToEnd.md) checks the packaged optimum against actual alternative wires.

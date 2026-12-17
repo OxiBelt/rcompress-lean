@@ -1,0 +1,6 @@
+pattern,frames,plans,pairs,oldBytes,bestBytes,worstBytes,optimalPlans
+uniform,8,24,576,144,126,126,24
+early,16,24,576,288,236,270,1
+late,16,24,576,288,236,270,1
+tied,18,24,576,324,271,296,4
+single,1,24,576,18,14,18,6

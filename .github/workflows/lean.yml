@@ -3255,3 +3255,43 @@ jobs:
         run: |
           .lake/build/bin/CatalogueStreamStudy NHSub | cmp - Research/Data/NHSub.csv
           .lake/build/bin/CatalogueStreamStudy NHControl | cmp - Research/Data/NHControl.csv
+      - name: Compare CSV outputs from NIKeep through NJMove
+        run: |
+          .lake/build/bin/RelabelHeaderStudy NIKeep | cmp - Research/Data/NIKeep.csv
+          .lake/build/bin/RelabelHeaderStudy NIEmit | cmp - Research/Data/NIEmit.csv
+          .lake/build/bin/RelabelHeaderStudy NIRead | cmp - Research/Data/NIRead.csv
+          .lake/build/bin/RelabelHeaderStudy NISource | cmp - Research/Data/NISource.csv
+          .lake/build/bin/RelabelHeaderStudy NITransfer | cmp - Research/Data/NITransfer.csv
+          .lake/build/bin/RelabelHeaderStudy NIPatch | cmp - Research/Data/NIPatch.csv
+          .lake/build/bin/RelabelHeaderStudy NIGuard | cmp - Research/Data/NIGuard.csv
+          .lake/build/bin/RelabelSeriesStudy NIDict | cmp - Research/Data/NIDict.csv
+          .lake/build/bin/RelabelSeriesStudy NIAlias | cmp - Research/Data/NIAlias.csv
+          .lake/build/bin/RelabelSeriesStudy NIRaw | cmp - Research/Data/NIRaw.csv
+          .lake/build/bin/RelabelSeriesStudy NIFrame | cmp - Research/Data/NIFrame.csv
+          .lake/build/bin/RelabelSeriesStudy NIList | cmp - Research/Data/NIList.csv
+          .lake/build/bin/RelabelSeriesStudy NIStream | cmp - Research/Data/NIStream.csv
+          .lake/build/bin/RelabelSeriesStudy NIMin | cmp - Research/Data/NIMin.csv
+          .lake/build/bin/RelabelSeriesStudy NITrail | cmp - Research/Data/NITrail.csv
+          .lake/build/bin/AllocationCostStudy NJMove | cmp - Research/Data/NJMove.csv
+      - name: Compare CSV outputs from NJGain through NJExact
+        run: |
+          .lake/build/bin/AllocationCostStudy NJGain | cmp - Research/Data/NJGain.csv
+          .lake/build/bin/AllocationCostStudy NJOpt | cmp - Research/Data/NJOpt.csv
+          .lake/build/bin/AllocationCostStudy NJOrder | cmp - Research/Data/NJOrder.csv
+          .lake/build/bin/AllocationCostStudy NJRoute | cmp - Research/Data/NJRoute.csv
+          .lake/build/bin/AllocationCostStudy NJCount | cmp - Research/Data/NJCount.csv
+          .lake/build/bin/AllocationCostStudy NJCost | cmp - Research/Data/NJCost.csv
+          .lake/build/bin/AllocationCostStudy NJPlan | cmp - Research/Data/NJPlan.csv
+          .lake/build/bin/AllocationCostStudy NJTree | cmp - Research/Data/NJTree.csv
+          .lake/build/bin/AllocationCostStudy NJCompile | cmp - Research/Data/NJCompile.csv
+          .lake/build/bin/AllocationFileStudy NJPinned | cmp - Research/Data/NJPinned.csv
+          .lake/build/bin/AllocationFileStudy NJZero | cmp - Research/Data/NJZero.csv
+          .lake/build/bin/AllocationFileStudy NJManifest | cmp - Research/Data/NJManifest.csv
+          .lake/build/bin/AllocationFileStudy NJEffect | cmp - Research/Data/NJEffect.csv
+          .lake/build/bin/AllocationFileStudy NJOutput | cmp - Research/Data/NJOutput.csv
+          .lake/build/bin/AllocationFileStudy NJGlobal | cmp - Research/Data/NJGlobal.csv
+          .lake/build/bin/AllocationFileStudy NJExact | cmp - Research/Data/NJExact.csv
+      - name: Compare CSV outputs from NJBundle through NJVerify
+        run: |
+          .lake/build/bin/AllocationFileStudy NJBundle | cmp - Research/Data/NJBundle.csv
+          .lake/build/bin/AllocationFileStudy NJVerify | cmp - Research/Data/NJVerify.csv

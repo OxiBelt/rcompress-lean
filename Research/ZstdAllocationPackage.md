@@ -1,0 +1,5 @@
+# Return the receiver manifest and wire together
+
+[NegotiatedFiles](../RCompress/Formats/Zstd/Catalogue/Allocation/NegotiatedFiles.lean) first validates the source and pool, parses the series and checks available capacity. It validates total delivered bytes using the existing decoder, computes the allocation, reissues the receiver sources and rewrites the input. The returned manifest is ordinary out-of-band data. No new fields are inserted into a frame.
+
+[NJBundleStudy](../Experiments/NJBundleStudy.lean) combines a dictionary command and the implicit-default witness with empty, partial, truncated, duplicate and oversized controls. [NJBundle](Data/NJBundle.csv) separates admission and insufficient credit. The executable proof prototype may reparse bodies in the rewrite and stores lists for transparent checking. A later implementation may fuse these passes only with a separate preservation argument. Reproduce with `lake exe AllocationFileStudy NJBundle | cmp - Research/Data/NJBundle.csv`.

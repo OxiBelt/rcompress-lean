@@ -1,0 +1,9 @@
+counts,implicit,permutations,feasible,decoded,minimumBytes,maximumBytes
+1-1-1,false,24,24,24,48,52
+1-1-1,true,24,6,6,69,69
+5-2-1,false,24,24,24,124,145
+5-2-1,true,24,6,6,150,162
+1-2-5,false,24,24,24,124,145
+1-2-5,true,24,6,6,150,162
+2-0-4,false,24,24,24,92,110
+2-0-4,true,24,6,6,115,127
