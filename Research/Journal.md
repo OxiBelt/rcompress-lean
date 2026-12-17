@@ -16369,3 +16369,93 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliSegmentDecoder.md).
 
 **Next.** Compute each unit once and compare the traffic of private and shared results.
+
+## 273 · Run the fragment operation only at marked starts
+
+**Proof.** A leader returns its complete rewritten fragment, followers return an empty list and later cells correspond to the same computation at a translated position.
+
+**Evidence.** Across 190,464 candidate positions, 138,042 leaders emitted results and 52,422 inactive cells returned nothing. Total fragment length was 190,464.
+[Derivation and limits](BrotliSegmentLeader.md).
+
+**Next.** Prove the exact ordering and occupancy of all staged fragments.
+
+## 273.01 · Partition active output fragments and quiet followers
+
+**Proof.** At each piece, the first slot contains its result and the remaining slots through the piece's extent are empty. The exact rest of the stage begins at the original next-byte offset.
+
+**Evidence.** The 6,912 test words produced 69,120 candidate slots with 51,672 live entries and 17,448 silent entries. Flattening recovered the scalar bytes.
+[Derivation and limits](BrotliSegmentCells.md).
+
+**Next.** Prove exact reconstruction by flattening or indexed readback.
+
+## 273.02 · Assemble by ordered concatenation
+
+**Proof.** Flattening the staged result gives the scalar rewrite for every word. Nonempty cells are exactly the leader flags. Total stored payload length is the original word length.
+
+**Evidence.** Both the scalar and private-lane outputs matched on 24,576 words. The ordered scheme emitted 380,928 bytes. The gather control fetched 627,268 fragment bytes.
+[Derivation and limits](BrotliSegmentScatter.md).
+
+**Next.** Verify a lane-wise shuffle from the stored results.
+
+## 273.03 · Read the output from previously computed fragments
+
+**Proof.** Each indexed read succeeds and returns exactly the scalar byte. Reassembling every lane from the prepared array yields the complete transform.
+
+**Evidence.** All 222,720 lane reads across 14,080 words matched. No live lane needed a default byte.
+[Derivation and limits](BrotliSegmentShuffle.md).
+
+**Next.** Derive the exact input traffic difference between shared and private results.
+
+## 273.04 · An exact sum-of-squares law for private gathers
+
+**Proof.** If the scalar group lengths are k₁ through kᵣ, private gather charges the sum of their squares. The active-cell payload lengths sum to the source length.
+
+**Evidence.** The seven-pattern grid charged 43,648 private fragment bytes versus 20,832 for one read per active fragment. A run of four-byte leaders reached 1,904 versus 496 over lengths through 31.
+[Derivation and limits](BrotliSegmentTraffic.md).
+
+**Next.** Prove the once-only source address trace and state its lower-bound model.
+
+## 273.05 · The active fragments visit every address exactly once
+
+**Proof.** Flattening the issued address intervals gives exactly the ordered range from zero through n−1. Any read list covering all those positions must have at least as many entries.
+
+**Evidence.** All 12,288 words matched the explicit address range for 190,464 logical source positions.
+[Derivation and limits](BrotliSegmentAddresses.md).
+
+**Next.** Look for transformations that need fewer edits when the original data can be reused.
+
+## 273.06 · A cubic identity for repeated Ferment transforms
+
+**Proof.** For either mode and every byte string, three applications of Ferment equal one. A lowercase ASCII byte refutes the two-step identity claim and a complete two-byte group refutes one-step idempotence.
+
+**Evidence.** All 32,768 words satisfied the cubic law and retained segmentation. The second result differed from the input in 11,866 cases and from the first in 16,986.
+[Derivation and limits](BrotliFermentPeriod.md).
+
+**Next.** Localize changes to the final position of each complete group.
+
+## 273.07 · Only a complete terminal byte can change
+
+**Proof.** At any position in an isolated piece the scalar result equals a function of that byte, position, active mode and requested span. A short piece contains no terminal position for the requested width.
+
+**Evidence.** In 4,608 constructed fragments all 1,792 changed bytes were terminal. Every shorter fragment stayed unchanged.
+[Derivation and limits](BrotliFermentTerminal.md).
+
+**Next.** Build a direct Ferment lane implementation using precomputed width metadata.
+
+## 273.08 · Combine terminal Ferment and staged Shift decoding
+
+**Proof.** One pass over the original Ferment bytes with supplied widths and marks matches the scalar result. The mixed engine with staged Shift preserves full stream decoder behavior.
+
+**Evidence.** The byte experiments passed 524,288 cases. One reference per built-in length and transform rank gave 2,504 nonempty streams that decoded correctly. Thirty-seven empty outputs were excluded from this stream fixture.
+[Derivation and limits](BrotliFermentVector.md).
+
+**Next.** Identify the exact workload conditions under which each schedule survives.
+
+## 273.09 · When shared fragments are efficient
+
+**Proof.** For nonempty Shift words, staging survives exactly when private gathers duplicate reads and the group count exceeds prefix depth plus two. For Ferment the terminal route always dominates staging under these assumptions.
+
+**Evidence.** Staged Shift survived 10 of 77 workloads. The Ferment terminal path survived 46 of 77. The full set contains 539 independently replayed alternatives.
+[Derivation and limits](BrotliSegmentPareto.md).
+
+**Next.** Synthesize a four-byte chunk schedule and account separately for interior marks and transferred summaries.

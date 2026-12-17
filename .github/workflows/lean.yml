@@ -2768,3 +2768,15 @@ jobs:
           .lake/build/bin/BrotliLanesStudy MDExact | cmp - Research/Data/MDExact.csv
           .lake/build/bin/BrotliLanesStudy MDApply | cmp - Research/Data/MDApply.csv
           .lake/build/bin/BrotliLanesStudy MDReplay | cmp - Research/Data/MDReplay.csv
+      - name: Compare CSV outputs from MECell through MEProfile
+        run: |
+          .lake/build/bin/BrotliFragmentsStudy MECell | cmp - Research/Data/MECell.csv
+          .lake/build/bin/BrotliFragmentsStudy MESplit | cmp - Research/Data/MESplit.csv
+          .lake/build/bin/BrotliFragmentsStudy MEFlatten | cmp - Research/Data/MEFlatten.csv
+          .lake/build/bin/BrotliFragmentsStudy MEGather | cmp - Research/Data/MEGather.csv
+          .lake/build/bin/BrotliFragmentsStudy MECost | cmp - Research/Data/MECost.csv
+          .lake/build/bin/BrotliFragmentsStudy MEMin | cmp - Research/Data/MEMin.csv
+          .lake/build/bin/BrotliFragmentsStudy MECycle | cmp - Research/Data/MECycle.csv
+          .lake/build/bin/BrotliFragmentsStudy MEFerment | cmp - Research/Data/MEFerment.csv
+          .lake/build/bin/BrotliFragmentsStudy MEClamp | cmp - Research/Data/MEClamp.csv
+          .lake/build/bin/BrotliFragmentsStudy MEProfile | cmp - Research/Data/MEProfile.csv

@@ -1895,3 +1895,13 @@ import RCompress.Formats.Brotli.Segmentation.PrefixBudget
 import RCompress.Formats.Brotli.Segmentation.ScalarAgreement
 import RCompress.Formats.Brotli.Segmentation.DictionaryLanes
 import RCompress.Formats.Brotli.Segmentation.JointExecution
+import RCompress.Formats.Brotli.Segmentation.RewriteCells
+import RCompress.Formats.Brotli.Segmentation.CellPartition
+import RCompress.Formats.Brotli.Segmentation.OrderedFragments
+import RCompress.Formats.Brotli.Segmentation.UniqueReadback
+import RCompress.Formats.Brotli.Segmentation.UnitTraffic
+import RCompress.Formats.Brotli.Segmentation.ReadMinimum
+import RCompress.Formats.Brotli.Segmentation.EffectCycle
+import RCompress.Formats.Brotli.Segmentation.FermentLane
+import RCompress.Formats.Brotli.Segmentation.SinglePassCalls
+import RCompress.Formats.Brotli.Segmentation.PathFrontiers

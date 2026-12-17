@@ -1797,3 +1797,13 @@ Each study gives its own model, scope and reproducible checks.
 - [Match both scalar rewrites and bypass unused interior flags](BrotliSegmentEquivalence.md) establishes exact whole-word output for every operation.
 - [Route any verified transform engine through dictionary lookup](BrotliSegmentLookups.md) separates action execution from selection by word ID.
 - [Integrate the engine into the complete stream reader](BrotliSegmentDecoder.md) preserves ordinary and shared acceptance and output limits.
+- [Run the fragment operation only at marked starts](BrotliSegmentLeader.md) removes computation by inactive follower positions.
+- [Partition active output fragments and quiet followers](BrotliSegmentCells.md) shows that the staged layout retains the correct logical offsets.
+- [Assemble by ordered concatenation](BrotliSegmentScatter.md) proves that leader output covers the original extent.
+- [Read the output from previously computed fragments](BrotliSegmentShuffle.md) uses the owner index and an offset within that result.
+- [An exact sum-of-squares law for private gathers](BrotliSegmentTraffic.md) quantifies duplication at each group width.
+- [The active fragments visit every address exactly once](BrotliSegmentAddresses.md) proves a coverage minimum for the input-fragment reads.
+- [A cubic identity for repeated Ferment transforms](BrotliFermentPeriod.md) rejects both universal cancellation and universal idempotence.
+- [Only a complete terminal byte can change](BrotliFermentTerminal.md) derives a byte-local edit guarded by the owner and requested width.
+- [Combine terminal Ferment and staged Shift decoding](BrotliFermentVector.md) proves the mixed engine through ordinary and shared stream parsing.
+- [When shared fragments are efficient](BrotliSegmentPareto.md) derives a precise criterion and keeps the rejected schedules in the data.
