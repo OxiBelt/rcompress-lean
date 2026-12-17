@@ -15550,3 +15550,84 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliSearchThreshold.md).
 
 **Next.** Measure sharing and the construction cost that a probe-only objective omits.
+
+## 267 · Share word projections across different affixes
+
+**Proof.** Every job belongs to the group for exactly its action family. The family list is duplicate-free and no longer than the job list. Flattening groups preserves membership.
+
+**Evidence.** The 121 built-in classes use 20 families. The largest group contains 64 classes. The most varied synthetic shift bank had 255 classes but only two families.
+[Derivation and limits](BrotliSearchGroups.md).
+
+**Next.** Prove conservation of all additive class charges when jobs are regrouped.
+
+## 267.01 · Preserve class and rank counts while regrouping
+
+**Proof.** For any natural-valued fee on jobs, the sum of the within-family sums equals the original total. In particular the class count and number of original ranks are invariant.
+
+**Evidence.** Projecting all active built-in classes separately requires 1,583,808 word visits. Sharing by family requires 219,904 under the same all-projected policy.
+[Derivation and limits](BrotliSearchGroupCharges.md).
+
+**Next.** Offer direct scans and sparse postings as alternatives where building a shared table is too expensive.
+
+## 267.02 · Offer three ways to solve one core query
+
+**Proof.** A direct product scan, a posted rank lookup per word and a shared projected-word lookup per rank all minimize the same mixed-radix relation. A demanded shared directory is the correct one for the class.
+
+**Evidence.** The three paths agreed across 3,456 queries, six operation families and populations through 1,024.
+[Derivation and limits](BrotliSearchPaths.md).
+
+**Next.** Prepare the selected path once and pass a shared directory to every requesting class.
+
+## 267.03 · Stage affix checks around one shared table
+
+**Proof.** A compiled reader equals the previous page function for every target and supplied extent. Each family batch produces the corresponding sequence of reader functions, even under mixed policies.
+
+**Evidence.** Four policies, three families and four lengths passed 3,888 queries across nine affix pairs. No projected table was needed when the entire stem vanished.
+[Derivation and limits](BrotliSearchClosure.md).
+
+**Next.** Prove regrouping preserves the minimum over the complete batch.
+
+## 267.04 · Regrouped evaluation keeps the original answer
+
+**Proof.** The staged list has one reader per original class and reduces to the same optional minimum as the original length-aware page list. Relative order of distinct classes need not be preserved.
+
+**Evidence.** All 81 assignments of three paths to four classes matched on 36 targets each. The number of projected directories ranged from zero to two.
+[Derivation and limits](BrotliSearchMixed.md).
+
+**Next.** Lift reader equality through dictionary order and the entire encoded stream.
+
+## 267.05 · Preserve exact emitted bytes under any setup strategy
+
+**Proof.** Replacing the earlier tables by shared readers gives extensional equality of the entire prepared index. Every strategy emits the same optional payload and each base query agrees with the ascending oracle.
+
+**Evidence.** Four policies agreed on 182 built-in queries including 56 misses. The 126 successful streams used 1,251 bytes in aggregate and all decoded with the ordinary Brotli reader.
+[Derivation and limits](BrotliSearchRefinement.md).
+
+**Next.** Transfer the byte-level dictionary interface and the exact physical oracle to the new implementation.
+
+## 267.06 · Transfer the physical wire theorem to a shared encoder
+
+**Proof.** For every admitted dictionary spelling and path policy, the optional byte length equals the minimum over the complete singleton wire oracle. Success, exact output credit and the 19-byte bound are preserved.
+
+**Evidence.** Four strategies recovered minimum-length witnesses for eight targets with 8,704 spellings each. All rejected two misses and the trailing dictionary byte.
+[Derivation and limits](BrotliSearchSharedOracle.md).
+
+**Next.** Quantify exactly how many projection keys and stored bytes are avoided.
+
+## 267.07 · Account for one retained table per active family
+
+**Proof.** For a family with u active requesting classes and per-table charge c, the saving is max(u−1,0)·c. The reserved charge equals the measured common directory cost for any metric vanishing on the empty table.
+
+**Evidence.** In the largest synthetic case, 189 active users shared three projections. Retained string bytes fell from 193,536 to 3,072.
+[Derivation and limits](BrotliSearchSaving.md).
+
+**Next.** Measure whole-bank occupancy after duplicate keys have merged.
+
+## 267.08 · Measure all retained built-in projection keys
+
+**Proof.** Retained projection string bytes are at most population times base length times family count. The exact saving and occupied-cell bounds hold for the shared directories.
+
+**Evidence.** Across all built-in lengths the isolated policy would keep 1,512,868 keys and 13,529,861 string bytes. The shared policy kept 163,480 keys and 1,258,546 string bytes.
+[Derivation and limits](BrotliSearchBuiltinMemory.md).
+
+**Next.** Optimize the choice of which families to activate under explicit workload prices.

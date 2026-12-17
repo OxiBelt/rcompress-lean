@@ -1,0 +1,11 @@
+target,bytes,alternatives,minimum,strategies,rejectedTrailing
+0,6,8704,9,4,true
+1,6,8704,9,4,true
+2,6,8704,9,4,true
+3,6,8704,9,4,true
+4,4,8704,9,4,true
+5,4,8704,9,4,true
+6,6,8704,9,4,true
+7,6,8704,9,4,true
+8,0,0,0,4,true
+9,1,0,0,4,true

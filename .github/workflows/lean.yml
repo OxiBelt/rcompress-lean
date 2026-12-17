@@ -2646,3 +2646,14 @@ jobs:
           .lake/build/bin/BrotliLengthsStudy LXBrute | cmp - Research/Data/LXBrute.csv
           .lake/build/bin/BrotliLengthsStudy LXFiles | cmp - Research/Data/LXFiles.csv
           .lake/build/bin/BrotliLengthsStudy LXResults | cmp - Research/Data/LXResults.csv
+      - name: Compare CSV outputs from LYGroup through LYResult
+        run: |
+          .lake/build/bin/BrotliSharingStudy LYGroup | cmp - Research/Data/LYGroup.csv
+          .lake/build/bin/BrotliSharingStudy LYOnce | cmp - Research/Data/LYOnce.csv
+          .lake/build/bin/BrotliSharingStudy LYShare | cmp - Research/Data/LYShare.csv
+          .lake/build/bin/BrotliSharingStudy LYEntry | cmp - Research/Data/LYEntry.csv
+          .lake/build/bin/BrotliSharingStudy LYPlan | cmp - Research/Data/LYPlan.csv
+          .lake/build/bin/BrotliSharingStudy LYProof | cmp - Research/Data/LYProof.csv
+          .lake/build/bin/BrotliSharingStudy LYBook | cmp - Research/Data/LYBook.csv
+          .lake/build/bin/BrotliSharingStudy LYPrice | cmp - Research/Data/LYPrice.csv
+          .lake/build/bin/BrotliSharingStudy LYResult | cmp - Research/Data/LYResult.csv

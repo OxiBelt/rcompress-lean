@@ -1688,3 +1688,15 @@ Each study gives its own model, scope and reproducible checks.
 - [Enumerate every admitted singleton wire](BrotliSearchWireOracle.md) compares the optimized writer to a reference search over original addresses and syntax.
 - [A byte-level entry point for prepared static encoding](BrotliSearchFile.md) accepts noncanonical dictionary length fields without changing the guarantee.
 - [Find and emit the compulsory large-window reference](BrotliSearchThreshold.md) tests the index on the actual sharp address fixtures.
+
+## Sharing and pricing prepared word projections
+
+- [Share word projections across different affixes](BrotliSearchGroups.md) identifies the reusable part of an affixed transform.
+- [Preserve class and rank counts while regrouping](BrotliSearchGroupCharges.md) prevents dropping costs or counting a projected class twice.
+- [Offer three ways to solve one core query](BrotliSearchPaths.md) adds direct execution to the two indexed plans.
+- [Stage affix checks around one shared table](BrotliSearchClosure.md) specializes the query path while keeping dimension and empty-core shortcuts.
+- [Regrouped evaluation keeps the original answer](BrotliSearchMixed.md) permits an arbitrary path for each affix class.
+- [Preserve exact emitted bytes under any setup strategy](BrotliSearchRefinement.md) lifts the local directory proof through all dictionary and length choices.
+- [Transfer the physical wire theorem to a shared encoder](BrotliSearchSharedOracle.md) tests both padded length fields and a context map.
+- [Account for one retained table per active family](BrotliSearchSaving.md) proves an exact saving formula for additive metrics.
+- [Measure all retained built-in projection keys](BrotliSearchBuiltinMemory.md) distinguishes source visits, occupied cells and retained byte strings.

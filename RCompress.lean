@@ -1804,3 +1804,12 @@ import RCompress.Formats.Shared.Search.WinningWire
 import RCompress.Formats.Shared.Search.AllStaticOracle
 import RCompress.Formats.Shared.Search.DictionaryEncoder
 import RCompress.Formats.Shared.Search.PreparedOutputs
+import RCompress.Formats.Shared.Search.Share.ProjectClasses
+import RCompress.Formats.Shared.Search.Share.FixedClassCharge
+import RCompress.Formats.Shared.Search.Share.ThreePlans
+import RCompress.Formats.Shared.Search.Share.StagedEntries
+import RCompress.Formats.Shared.Search.Share.SharedPrepared
+import RCompress.Formats.Shared.Search.Share.SharedRefinement
+import RCompress.Formats.Shared.Search.Share.PreparedRefinement
+import RCompress.Formats.Shared.Search.Share.SharedSavings
+import RCompress.Formats.Shared.Search.Share.BuiltinWork
