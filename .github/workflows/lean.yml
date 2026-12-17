@@ -2997,3 +2997,21 @@ jobs:
           .lake/build/bin/TailWitnessStudy MPMinor | cmp - Research/Data/MPMinor.csv
           .lake/build/bin/TailWitnessStudy MPSharp | cmp - Research/Data/MPSharp.csv
           .lake/build/bin/TailWitnessStudy MPTight | cmp - Research/Data/MPTight.csv
+      - name: Compare CSV outputs from MQCard through MQEvaluate
+        run: |
+          .lake/build/bin/ScreenOffersStudy MQCard | cmp - Research/Data/MQCard.csv
+          .lake/build/bin/ScreenOffersStudy MQFee | cmp - Research/Data/MQFee.csv
+          .lake/build/bin/ScreenOffersStudy MQOrder | cmp - Research/Data/MQOrder.csv
+          .lake/build/bin/ScreenOffersStudy MQValid | cmp - Research/Data/MQValid.csv
+          .lake/build/bin/ScreenOffersStudy MQGuard | cmp - Research/Data/MQGuard.csv
+          .lake/build/bin/ScreenOffersStudy MQFold | cmp - Research/Data/MQFold.csv
+          .lake/build/bin/ScreenOffersStudy MQWin | cmp - Research/Data/MQWin.csv
+          .lake/build/bin/ScreenOffersStudy MQAll | cmp - Research/Data/MQAll.csv
+          .lake/build/bin/ScreenTotalsStudy MQLive | cmp - Research/Data/MQLive.csv
+          .lake/build/bin/ScreenTotalsStudy MQCount | cmp - Research/Data/MQCount.csv
+          .lake/build/bin/ScreenTotalsStudy MQEqual | cmp - Research/Data/MQEqual.csv
+          .lake/build/bin/ScreenTotalsStudy MQFewer | cmp - Research/Data/MQFewer.csv
+          .lake/build/bin/ScreenTotalsStudy MQLimits | cmp - Research/Data/MQLimits.csv
+          .lake/build/bin/ScreenTotalsStudy MQStandard | cmp - Research/Data/MQStandard.csv
+          .lake/build/bin/ScreenTotalsStudy MQDeploy | cmp - Research/Data/MQDeploy.csv
+          .lake/build/bin/ScreenTotalsStudy MQEvaluate | cmp - Research/Data/MQEvaluate.csv

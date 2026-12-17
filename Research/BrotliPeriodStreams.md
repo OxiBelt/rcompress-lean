@@ -1,0 +1,5 @@
+# Complete period optimization at the decoder boundary
+
+[SharedPeriod](../RCompress/Formats/Brotli/Snapshots/Order/SharedPeriod.lean) transports equality through the generic row builder, ordinary source preparation and Shared binding pool. The equivalence quantifies over every stated layout, valid filter, cost policy and menu. It covers the dictionary substitution in the existing stream specifications. HTTP negotiation, archive interpretation and external container keys are separate concerns.
+
+[MQDeployStudy](../Experiments/MQDeployStudy.lean) uses the ordinary dictionary and a 64-binding Shared file with one repeated bank. It checks positions every 17 words and each final word, varying the Shared transform and binding. The retained total for the one pooled cache repeats on each row of [MQDeploy](Data/MQDeploy.csv). It must not be summed over word lengths. The reported size excludes immutable dictionary bytes and temporary solver workspace. Reproduce with `lake exe ScreenTotalsStudy MQDeploy | cmp - Research/Data/MQDeploy.csv`.

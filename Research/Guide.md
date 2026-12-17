@@ -2051,3 +2051,22 @@ Each study gives its own model, scope and reproducible checks.
 - [Support lower bounds coupling two pages](BrotliInteriorFloor.md) proves rank capacity constraints shared by every permutation.
 - [All extreme witnesses lose to the interior](BrotliInteriorForced.md) rules out changing only the tie policy as a repair.
 - [Tightness of the three-call request bound](BrotliInteriorSharp.md) connects the counterexample to every setup policy and the guarded executable.
+
+## Exact screening before subset optimization
+
+- [Relaxed width from distinct page labels](BrotliPeriodDemand.md) derives a lower bound using independent rank assignments per page.
+- [Physical lower bounds before subset search](BrotliPeriodScreen.md) combines the support floor with terminal rounding and endpoint cost.
+- [Deferred emission and deterministic ties](BrotliPeriodProposal.md) stores the period, inverse label order and ordinal price without an emitted buffer.
+- [A price-only terminal search with an exact certificate](BrotliPeriodContract.md) verifies the proposed order and its request count.
+- [An interchangeable safe rejection rule](BrotliPeriodGate.md) proves the next incumbent is a real layout beating or tying all choices at the considered period.
+- [One incumbent across arbitrary period sequences](BrotliPeriodFold.md) proves coverage and accuracy by induction over the stream of offers.
+- [A single emitted layout after screening](BrotliPeriodEmission.md) reconstructs the selected book and fields from one winning permutation.
+- [Equivalence to the complete physical search](BrotliPeriodComplete.md) proves global minimality and exact agreement in price with the materialized menu.
+- [Conservation of period visits](BrotliPeriodMeter.md) counts relevant trials and outside offers exactly.
+- [Bounded solver calls after pruning](BrotliPeriodCalls.md) limits both successful updates and total search requests.
+- [Deterministic output under filter substitution](BrotliPeriodIdentity.md) proves screening and reward-cache choices preserve the exact serialized fields for an unchanged menu.
+- [Stronger filters weakly reduce solver calls](BrotliPeriodDominance.md) proves a work comparison while holding the menu fixed.
+- [An exact unrestricted scan of the standard dictionary](BrotliPeriodTotals.md) quantifies storage, screens, solver cells and transitions by word length.
+- [Observable equality with the list-based installer](BrotliPeriodInstall.md) avoids keeping one emitted compressed row for every period.
+- [Complete period optimization at the decoder boundary](BrotliPeriodStreams.md) preserves ordinary and Shared stream acceptance including the output budget.
+- [Stable promotion and per-length setup frontiers](BrotliPeriodSchedules.md) isolates search-order effects from final byte cost.

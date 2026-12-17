@@ -18358,3 +18358,147 @@ the same workload and each directory placement.
 [Derivation and limits](BrotliInteriorSharp.md).
 
 **Next.** Use single-page support bounds to prune the search over periods before order synthesis.
+
+## 286 · Relaxed width from distinct page labels
+
+**Proof.** Each page needs at least the bit width of its number of distinct original labels. Summing prior minima and taking the last separately gives a point dominating every admissible order.
+
+**Evidence.** 160 samples used 118,280 permutation evaluations. The total prior-width slack was 256 units.
+[Derivation and limits](BrotliPeriodDemand.md).
+
+**Next.** Turn the two-dimensional bound into a physical rejection test.
+
+## 286.01 · Physical lower bounds before subset search
+
+**Proof.** An incumbent at or below the estimated ordinal bytes cannot be beaten at that unit. The minimum can still exceed the bound, even for just two pages.
+
+**Evidence.** Of 1,667 eligible periods in the standard dictionary, an unpaged incumbent rejects 49. Seeding with the best dyadic price rejects 1,489 before considering other periods.
+[Derivation and limits](BrotliPeriodScreen.md).
+
+**Next.** Carry the best actual order through the scan.
+
+## 286.02 · Deferred emission and deterministic ties
+
+**Proof.** The unpaged incumbent has the quoted cost and a valid permutation. Selection preserves accuracy and retains the earlier proposal at equal cost.
+
+**Evidence.** Across 49 sweeps over six options, 98 ties retained the previous proposal. Every final emission matched its quoted price.
+[Derivation and limits](BrotliPeriodProposal.md).
+
+**Next.** Discharge this contract for a full terminal search.
+
+## 286.03 · A price-only terminal search with an exact certificate
+
+**Proof.** For any admissible fixed unit within the size and support guards, the assessed offer has the exact price of its order, minimizes it over all permutations and records between one and three requests.
+
+**Evidence.** The 160 assessed workloads required 175 requests. The independent support bound was attained on 143 of them.
+[Derivation and limits](BrotliPeriodContract.md).
+
+**Next.** Place the solver behind a lower-bound interface.
+
+## 286.04 · An interchangeable safe rejection rule
+
+**Proof.** A filter needs only a sound lower bound. When a useful period is rejected, the incumbent already beats or ties every order there. Otherwise the solver's exact candidate is compared.
+
+**Evidence.** 675 boundary decisions included 425 outside the useful range, 169 rejections and 81 paid trials. Sixteen paid trials could have been skipped with a tighter bound.
+[Derivation and limits](BrotliPeriodGate.md).
+
+**Next.** Accumulate these local facts across an arbitrary sequence.
+
+## 286.05 · One incumbent across arbitrary period sequences
+
+**Proof.** Every prefix keeps a valid price and a period drawn from the initial proposal or the visited units. The price cannot increase. After a useful period is seen, the incumbent is no dearer than any of its permutations.
+
+**Evidence.** 140 synthetic scans retained identical proposals across two filters. Calls dropped from 984 to 92 with independent support pricing.
+[Derivation and limits](BrotliPeriodFold.md).
+
+**Next.** Emit the selected book once and account for its charge.
+
+## 286.06 · A single emitted layout after screening
+
+**Proof.** The emitted table returns the original stamp option at every index. Its exact size is the last winning price plus the initial book charge, and never exceeds any legal unpaged book.
+
+**Evidence.** All 42 rows matched enumeration. On this input family the unpaged price tied the minimum in every case.
+[Derivation and limits](BrotliPeriodEmission.md).
+
+**Next.** Compare the filtered and exhaustive search over any supported period family.
+
+## 286.07 · Equivalence to the complete physical search
+
+**Proof.** For every legal competing book at every listed unit, the filtered result has no larger byte charge. The full period list consequently suffices for every natural unit.
+
+**Evidence.** Twenty-five workloads matched the minimum of 3,672 directly emitted alternatives. The filtered paths performed 23 solver requests.
+[Derivation and limits](BrotliPeriodComplete.md).
+
+**Next.** Verify the counters attached to the scan.
+
+## 286.08 · Conservation of period visits
+
+**Proof.** The sum of rejected and solved periods equals the number of useful menu entries. Adding outside offers gives the full menu length. The complete list contains exactly floor((L−1)/8) useful entries with truncated subtraction.
+
+**Evidence.** Across 52 menus, 1,186 visits split into 149 outside, 972 rejected and 65 solved.
+[Derivation and limits](BrotliPeriodMeter.md).
+
+**Next.** Bound the adaptive solver requests using the event counters.
+
+## 286.09 · Bounded solver calls after pruning
+
+**Proof.** Every improvement consumes a solved offer. Each solved offer makes one through three requests. Total requests are bounded by three times the number of relevant offers that were not rejected.
+
+**Evidence.** The mixed-menu experiment made 64 calls in 50 paid trials with 14 price improvements. The post-filter bound was 150.
+[Derivation and limits](BrotliPeriodCalls.md).
+
+**Next.** Check whether filter substitutions can change deterministic choices.
+
+## 286.09.1 · Deterministic output under filter substitution
+
+**Proof.** Any two valid filters, rates, reuse hints and table caps lead to the same winning proposal and encoded row. Intermediate costs can differ.
+
+**Evidence.** All 90 explicit comparisons had identical payload vectors. The filtered side used 183 calls and the zero-bound side 1,288.
+[Derivation and limits](BrotliPeriodIdentity.md).
+
+**Next.** Prove a stronger filter cannot increase requests on the same schedule.
+
+## 286.09.2 · Stronger filters weakly reduce solver calls
+
+**Proof.** A pointwise larger sound bound yields no more paid offers and no more order searches than the smaller one. The result holds even with different valid reward-cache policies.
+
+**Evidence.** A half-strength filter and the zero bound each cost 523 calls. The full support filter used 142 on the same 30 workloads.
+[Derivation and limits](BrotliPeriodDominance.md).
+
+**Next.** Charge cells, predecessor comparisons and the screening scan separately.
+
+## 286.09.3 · An exact unrestricted scan of the standard dictionary
+
+**Proof.** Filtered call counts bound cell visits and predecessor comparisons. The complete 32,768-position and 16-label envelope admits at most 805,109,760 visits and 6,440,878,080 comparisons.
+
+**Evidence.** On all 13,504 standard words, internal retained payload reached 1,276 bytes. The scan visited 348,784 optimizer cells and 2,538,840 predecessor choices, with 2,043,968 label inspections for the independent bounds.
+[Derivation and limits](BrotliPeriodTotals.md).
+
+**Next.** Transfer the single-emission result to bounded dictionary installation.
+
+## 286.1 · Observable equality with the list-based installer
+
+**Proof.** Within the guards both installers have equal retained charge and every lookup agrees. Outside the envelope both return raw stamps. The streamed implementation inherits the complete optimum and no-growth contracts.
+
+**Evidence.** All 45 cases and 332,520 cache accesses agreed, including ten spill cases.
+[Derivation and limits](BrotliPeriodInstall.md).
+
+**Next.** Use equality of the complete cache record to refine the decoders.
+
+## 286.11 · Complete period optimization at the decoder boundary
+
+**Proof.** The optimized builder gives the same frozen row as the reference installer. Both decoder success relations are equivalent to their independent stream specifications with the output-length condition. The pooled aggregate bound is preserved.
+
+**Evidence.** The complete 1,276-byte table passed 826 ordinary and 826 Shared decodes plus 1,652 rejections one byte short of the required output.
+[Derivation and limits](BrotliPeriodStreams.md).
+
+**Next.** Test alternative visit schedules while preserving the cost minimum.
+
+## 286.12 · Stable promotion and per-length setup frontiers
+
+**Proof.** Permuting periods preserves the number of relevant candidates and minimum charge. The first equally priced winner can change. Adding candidates weakly reduces the minimum.
+
+**Evidence.** All four policies reached 1,276 bytes. The best dyadic-only comparison retained 1,324. Twelve lengths improved under unrestricted search. No schedule was uniformly preferable on every objective.
+[Derivation and limits](BrotliPeriodSchedules.md).
+
+**Next.** Reduce repeated page-mask scans using reusable range summaries.
